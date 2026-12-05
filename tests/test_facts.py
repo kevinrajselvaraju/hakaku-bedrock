@@ -926,5 +926,28 @@ class TestTradeUnions(unittest.TestCase):
         self.assertIn("two-thirds", p)
 
 
+class TestIndustrialRelationsUnions(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_ira_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("IRA-")]
+        self.assertGreaterEqual(len(ids), 12)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("twenty-one days", self.idx["IRA-8"]["text"])
+        self.assertIn("fourteen days", self.idx["IRA-9"]["text"])
+        self.assertIn("three years", self.idx["IRA-12"]["text"])
+
+    def test_prompt_rule_10aj(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10aj.", p)
+        self.assertIn("twenty-one days", p)
+
+
 if __name__ == "__main__":
     unittest.main()
