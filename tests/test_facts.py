@@ -1864,5 +1864,31 @@ class TestDestitutePersons(unittest.TestCase):
         self.assertIn("Destitute Persons Act", p)
 
 
+class TestSurvivorshipTissues(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_psa_hta_facts_citable_and_exact(self):
+        for pfx, n in (("PSA-", 2), ("HTA-", 7)):
+            ids = [k for k in self.idx if k.startswith(pfx)]
+            self.assertGreaterEqual(len(ids), n)
+            for k in ids:
+                self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("younger is deemed to have survived the elder", self.idx["PSA-1"]["text"])
+        self.assertIn("two or more witnesses", self.idx["HTA-1"]["text"])
+        self.assertIn("Magistrate", self.idx["HTA-5"]["text"])
+
+    def test_prompt_rules_10by_10bz(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10by.", p)
+        self.assertIn("Presumption of Survivorship Act", p)
+        self.assertIn("10bz.", p)
+        self.assertIn("Human Tissues Act", p)
+
+
 if __name__ == "__main__":
     unittest.main()
