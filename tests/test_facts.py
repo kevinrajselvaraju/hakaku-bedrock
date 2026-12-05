@@ -439,5 +439,35 @@ class TestMigrantWorkers(unittest.TestCase):
         self.assertIn("NEVER say the employer is definitely breaking the law", p)
 
 
+class TestInsurance(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_insurance_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("INS-")]
+        self.assertGreaterEqual(len(ids), 7)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith(("https://www.fmos.org.my/", "https://www.bnm.gov.my/")), k)
+        self.assertIn("RM250,000", self.idx["INS-1"]["text"])
+        self.assertIn("6 months", self.idx["INS-3"]["text"])
+        self.assertIn("60 days", self.idx["INS-3"]["text"])
+        self.assertIn("third-party bodily injury", self.idx["INS-2"]["text"])
+
+    def test_no_unverified_limits_or_duties(self):
+        with open(os.path.join(F.FACTS_DIR, "insurance.md"), encoding="utf-8") as f:
+            text = F.strip_unverified(f.read())
+        for banned in ("RM10,000", "must pay", "14 days", "PIDM"):
+            self.assertNotIn(banned, text)
+
+    def test_prompt_rule_10q(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10q.", p)
+        self.assertIn("Never say what an insurer must pay", p)
+
+
 if __name__ == "__main__":
     unittest.main()
