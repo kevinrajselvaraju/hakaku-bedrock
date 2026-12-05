@@ -419,7 +419,7 @@ def prepare(body, now=None):
               + (SIMPLE_WORDS if body.get("simple") is True else ""))
     return {
         "lang": lang, "today": today, "exact": exact, "notice_end_date": body.get("notice_end_date"),
-        "started": time.time(),
+        "started": time.time(), "smoke": body.get("smoke") is True,
         "simple_mode": body.get("simple") is True, "has_attachment": body.get("has_attachment") is True,
         "system": system, "user": user_message(situation, area, when, exact.isoformat() if exact else ""),
     }, None
@@ -443,7 +443,8 @@ def finish(ctx, data, usage, model_used, t0):
     data["checklist"] = intake.checklist(data["issue_type"], lang)
     data["process_id"] = process_id(data["area"], data["issue_type"])
     print(json.dumps({
-        "event": "analysed", "area": data["area"], "low_confidence": data["low_confidence"], "issue": data["issue_type"], "language": lang,
+        # The deploy smoke test is logged under its own name, so the impact figures do not count it.
+        "event": "analysed_smoke" if ctx.get("smoke") else "analysed", "area": data["area"], "low_confidence": data["low_confidence"], "issue": data["issue_type"], "language": lang,
         "deadline_kind": deadline["kind"], "deadline_status": deadline["status"],
         "simple_mode": ctx["simple_mode"], "has_attachment": ctx["has_attachment"],
         "ms": int((time.time() - t0) * 1000), "in": usage.get("inputTokens"), "out": usage.get("outputTokens"),
