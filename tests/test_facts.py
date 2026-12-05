@@ -1751,5 +1751,28 @@ class TestDangerousDrugs(unittest.TestCase):
         self.assertIn("Dangerous Drugs Act", p)
 
 
+class TestRegistrationAdoptions(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_rda_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("RDA-")]
+        self.assertGreaterEqual(len(ids), 12)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("two years continuously", self.idx["RDA-2"]["text"])
+        self.assertIn("at least 25", self.idx["RDA-4"]["text"])
+        self.assertIn("validity", self.idx["RDA-9"]["text"])
+
+    def test_prompt_rule_10bt(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10bt.", p)
+        self.assertIn("Registration of Adoptions Act", p)
+
+
 if __name__ == "__main__":
     unittest.main()
