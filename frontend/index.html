@@ -65,6 +65,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .link{display:block;width:100%;min-height:48px;margin-top:8px;background:transparent;border:1px solid #ffffff66;border-radius:12px;color:var(--white);font-size:.95rem;cursor:pointer}
 .mic{margin:0 0 10px}
 .mic[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.upbtn{border:2px solid var(--gold);color:var(--gold);font-weight:700;font-size:1.05rem;min-height:56px}
 .micnote{font-size:.78rem;color:#c8d6e8;text-align:center;margin:-4px 0 10px}
 .badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;list-style:none;padding:0;margin:0 0 12px}
 .badges li{margin:0;border:1px solid var(--gold-d);border-radius:999px;padding:7px 14px;font-size:.85rem;font-weight:600;background:var(--card)}
@@ -155,6 +156,7 @@ main:focus{outline:none}
 #out.streaming .readbtn,#out.streaming .readbtn+p{display:none}
 .panel{background:var(--card);color:var(--ink);border-radius:14px;padding:14px;margin:0 0 12px}
 .panel input{width:100%;min-height:48px;font:inherit;padding:10px;border:1px solid var(--field);border-radius:10px;background:var(--card);color:var(--ink)}
+.panel textarea{width:100%;min-height:130px;font:inherit;padding:10px;border:1px solid var(--field);border-radius:10px;background:var(--card);color:var(--ink)}
 .panel .opt{color:var(--ink);border-color:var(--field)}
 .panel .opt[aria-pressed=true]{color:var(--navy)}
 .panel :focus-visible{outline:3px solid var(--accent)!important}
@@ -236,7 +238,7 @@ Act before the deadline.</h1>
     <p class="micnote" id="micNote" data-i="micNote" hidden>Voice typing uses your browser's speech service, which may send audio to its provider.</p>
     <div id="upload" hidden>
       <input type="file" id="file" class="sr" accept="image/*,application/pdf,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" tabindex="-1" aria-hidden="true">
-      <button class="link mic" id="attach" type="button" data-i="attach">Add a photo, PDF or Word file</button>
+      <button class="link mic upbtn" id="attach" type="button"><span aria-hidden="true">📎 </span><span data-i="attach">Add a photo, PDF or Word file</span></button>
       <p class="micnote" data-i="attachNote">Photos and PDFs reach the AI as they are, so cover IC numbers, names and addresses first. It reads the words, dates and amounts. Nothing is stored. It may be processed outside Malaysia.</p>
       <p class="micnote" id="fileMsg" role="status"></p>
       <div class="panel" id="found" hidden>
