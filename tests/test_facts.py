@@ -1728,5 +1728,28 @@ class TestPatents(unittest.TestCase):
         self.assertIn("Patents Act", p)
 
 
+class TestDangerousDrugs(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_dda_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("DDA-")]
+        self.assertGreaterEqual(len(ids), 13)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("not obliged to say anything", self.idx["DDA-9"]["text"])
+        self.assertIn("more than five years", self.idx["DDA-11"]["text"])
+        self.assertIn("woman may only be searched by a woman", self.idx["DDA-5"]["text"])
+
+    def test_prompt_rule_10bs(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10bs.", p)
+        self.assertIn("Dangerous Drugs Act", p)
+
+
 if __name__ == "__main__":
     unittest.main()
