@@ -42,6 +42,15 @@ Resources:
           ThrottlingBurstLimit: 10
           ThrottlingRateLimit: 5
           MetricsEnabled: true
+        # Uploads and follow-ups are the costliest calls, so they get tighter limits.
+        - ResourcePath: '/~1extract'
+          HttpMethod: POST
+          ThrottlingBurstLimit: 3
+          ThrottlingRateLimit: 1
+        - ResourcePath: '/~1followup'
+          HttpMethod: POST
+          ThrottlingBurstLimit: 5
+          ThrottlingRateLimit: 2
 
   HakAkuFunction:
     Type: AWS::Serverless::Function
@@ -73,6 +82,18 @@ Resources:
           Properties:
             RestApiId: !Ref Api
             Path: /analyze
+            Method: post
+        Extract:
+          Type: Api
+          Properties:
+            RestApiId: !Ref Api
+            Path: /extract
+            Method: post
+        Followup:
+          Type: Api
+          Properties:
+            RestApiId: !Ref Api
+            Path: /followup
             Method: post
         Feedback:
           Type: Api

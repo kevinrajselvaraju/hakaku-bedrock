@@ -1,0 +1,292 @@
+{
+ "unfair_dismissal": [
+  {
+   "en": "Copy of your identity card",
+   "ms": "Salinan kad pengenalan",
+   "zh": "身份证副本",
+   "ta": "அடையாள அட்டை நகல்"
+  },
+  {
+   "en": "Employment contract or offer letter",
+   "ms": "Kontrak kerja atau surat tawaran",
+   "zh": "雇佣合约或聘书",
+   "ta": "வேலை ஒப்பந்தம் அல்லது நியமனக் கடிதம்"
+  },
+  {
+   "en": "Dismissal letter or message",
+   "ms": "Surat atau mesej pemecatan",
+   "zh": "解雇信或解雇信息",
+   "ta": "பணிநீக்கக் கடிதம் அல்லது செய்தி"
+  },
+  {
+   "en": "Recent payslips",
+   "ms": "Slip gaji terkini",
+   "zh": "最近的工资单",
+   "ta": "சமீபத்திய ஊதியச் சீட்டுகள்"
+  },
+  {
+   "en": "Messages and emails about the matter",
+   "ms": "Mesej dan e-mel berkaitan",
+   "zh": "相关的信息和电邮",
+   "ta": "தொடர்பான செய்திகளும் மின்னஞ்சல்களும்"
+  }
+ ],
+ "wage_claim": [
+  {
+   "en": "Copy of your identity card",
+   "ms": "Salinan kad pengenalan",
+   "zh": "身份证副本",
+   "ta": "அடையாள அட்டை நகல்"
+  },
+  {
+   "en": "Employment contract or offer letter",
+   "ms": "Kontrak kerja atau surat tawaran",
+   "zh": "雇佣合约或聘书",
+   "ta": "வேலை ஒப்பந்தம் அல்லது நியமனக் கடிதம்"
+  },
+  {
+   "en": "Recent payslips",
+   "ms": "Slip gaji terkini",
+   "zh": "最近的工资单",
+   "ta": "சமீபத்திய ஊதியச் சீட்டுகள்"
+  },
+  {
+   "en": "Bank statements showing payments",
+   "ms": "Penyata bank menunjukkan bayaran",
+   "zh": "显示付款记录的银行结单",
+   "ta": "பணம் செலுத்தியதைக் காட்டும் வங்கி அறிக்கைகள்"
+  },
+  {
+   "en": "Record of days and hours worked",
+   "ms": "Rekod hari dan jam bekerja",
+   "zh": "工作天数和时数记录",
+   "ta": "வேலை செய்த நாட்கள், நேரப் பதிவு"
+  }
+ ],
+ "gig_deactivation": [
+  {
+   "en": "Copy of your identity card",
+   "ms": "Salinan kad pengenalan",
+   "zh": "身份证副本",
+   "ta": "அடையாள அட்டை நகல்"
+  },
+  {
+   "en": "Platform terms or agreement",
+   "ms": "Terma atau perjanjian platform",
+   "zh": "平台条款或协议",
+   "ta": "தள விதிமுறைகள் அல்லது ஒப்பந்தம்"
+  },
+  {
+   "en": "The platform's notice or explanation",
+   "ms": "Notis atau penjelasan platform",
+   "zh": "平台的通知或解释",
+   "ta": "தளத்தின் அறிவிப்பு அல்லது விளக்கம்"
+  },
+  {
+   "en": "Earnings records",
+   "ms": "Rekod pendapatan",
+   "zh": "收入记录",
+   "ta": "வருமானப் பதிவுகள்"
+  },
+  {
+   "en": "Messages and emails about the matter",
+   "ms": "Mesej dan e-mel berkaitan",
+   "zh": "相关的信息和电邮",
+   "ta": "தொடர்பான செய்திகளும் மின்னஞ்சல்களும்"
+  }
+ ],
+ "gig_dispute": [
+  {
+   "en": "Copy of your identity card",
+   "ms": "Salinan kad pengenalan",
+   "zh": "身份证副本",
+   "ta": "அடையாள அட்டை நகல்"
+  },
+  {
+   "en": "Platform terms or agreement",
+   "ms": "Terma atau perjanjian platform",
+   "zh": "平台条款或协议",
+   "ta": "தள விதிமுறைகள் அல்லது ஒப்பந்தம்"
+  },
+  {
+   "en": "Earnings records",
+   "ms": "Rekod pendapatan",
+   "zh": "收入记录",
+   "ta": "வருமானப் பதிவுகள்"
+  },
+  {
+   "en": "Messages and emails about the matter",
+   "ms": "Mesej dan e-mel berkaitan",
+   "zh": "相关的信息和电邮",
+   "ta": "தொடர்பான செய்திகளும் மின்னஞ்சல்களும்"
+  }
+ ],
+ "deposit": [
+  {
+   "en": "Copy of your identity card",
+   "ms": "Salinan kad pengenalan",
+   "zh": "身份证副本",
+   "ta": "அடையாள அட்டை நகல்"
+  },
+  {
+   "en": "Tenancy agreement",
+   "ms": "Perjanjian sewa",
+   "zh": "租约",
+   "ta": "வாடகை ஒப்பந்தம்"
+  },
+  {
+   "en": "Deposit receipt or transfer record",
+   "ms": "Resit atau rekod pindahan deposit",
+   "zh": "押金收据或转账记录",
+   "ta": "வைப்புத்தொகை ரசீது அல்லது பரிமாற்றப் பதிவு"
+  },
+  {
+   "en": "Photos or videos",
+   "ms": "Gambar atau video",
+   "zh": "照片或视频",
+   "ta": "புகைப்படங்கள் அல்லது காணொளிகள்"
+  },
+  {
+   "en": "Messages and emails about the matter",
+   "ms": "Mesej dan e-mel berkaitan",
+   "zh": "相关的信息和电邮",
+   "ta": "தொடர்பான செய்திகளும் மின்னஞ்சல்களும்"
+  }
+ ],
+ "consumer_claim": [
+  {
+   "en": "Copy of your identity card",
+   "ms": "Salinan kad pengenalan",
+   "zh": "身份证副本",
+   "ta": "அடையாள அட்டை நகல்"
+  },
+  {
+   "en": "Receipt or proof of payment",
+   "ms": "Resit atau bukti bayaran",
+   "zh": "收据或付款证明",
+   "ta": "ரசீது அல்லது பணம் செலுத்திய சான்று"
+  },
+  {
+   "en": "Warranty card or advertisement",
+   "ms": "Kad waranti atau iklan",
+   "zh": "保修卡或广告",
+   "ta": "உத்தரவாத அட்டை அல்லது விளம்பரம்"
+  },
+  {
+   "en": "Photos or videos",
+   "ms": "Gambar atau video",
+   "zh": "照片或视频",
+   "ta": "புகைப்படங்கள் அல்லது காணொளிகள்"
+  },
+  {
+   "en": "Messages and emails about the matter",
+   "ms": "Mesej dan e-mel berkaitan",
+   "zh": "相关的信息和电邮",
+   "ta": "தொடர்பான செய்திகளும் மின்னஞ்சல்களும்"
+  }
+ ],
+ "arrest": [
+  {
+   "en": "Copy of your identity card",
+   "ms": "Salinan kad pengenalan",
+   "zh": "身份证副本",
+   "ta": "அடையாள அட்டை நகல்"
+  },
+  {
+   "en": "Time and place of the arrest, written down",
+   "ms": "Masa dan tempat tangkapan, ditulis",
+   "zh": "记下被捕的时间和地点",
+   "ta": "கைது நடந்த நேரம், இடம் குறித்த பதிவு"
+  },
+  {
+   "en": "Police station and officer details",
+   "ms": "Butiran balai polis dan pegawai",
+   "zh": "警局和警员资料",
+   "ta": "காவல் நிலையம், அதிகாரி விவரங்கள்"
+  }
+ ],
+ "domestic_violence": [
+  {
+   "en": "Copy of your identity card",
+   "ms": "Salinan kad pengenalan",
+   "zh": "身份证副本",
+   "ta": "அடையாள அட்டை நகல்"
+  },
+  {
+   "en": "Medical report or photos of injuries",
+   "ms": "Laporan perubatan atau gambar kecederaan",
+   "zh": "医疗报告或伤势照片",
+   "ta": "மருத்துவ அறிக்கை அல்லது காயங்களின் படங்கள்"
+  },
+  {
+   "en": "Police report, if one was made",
+   "ms": "Laporan polis, jika ada",
+   "zh": "报案书（如有）",
+   "ta": "காவல் புகார் (செய்திருந்தால்)"
+  },
+  {
+   "en": "Messages and emails about the matter",
+   "ms": "Mesej dan e-mel berkaitan",
+   "zh": "相关的信息和电邮",
+   "ta": "தொடர்பான செய்திகளும் மின்னஞ்சல்களும்"
+  }
+ ],
+ "homebuyer_claim": [
+  {
+   "en": "Copy of your identity card",
+   "ms": "Salinan kad pengenalan",
+   "zh": "身份证副本",
+   "ta": "அடையாள அட்டை நகல்"
+  },
+  {
+   "en": "Sale and purchase agreement",
+   "ms": "Perjanjian jual beli",
+   "zh": "买卖合约",
+   "ta": "விற்பனை, கொள்முதல் ஒப்பந்தம்"
+  },
+  {
+   "en": "Receipt or proof of payment",
+   "ms": "Resit atau bukti bayaran",
+   "zh": "收据或付款证明",
+   "ta": "ரசீது அல்லது பணம் செலுத்திய சான்று"
+  },
+  {
+   "en": "Handover or completion documents",
+   "ms": "Dokumen serahan atau siap",
+   "zh": "交房或完工文件",
+   "ta": "ஒப்படைப்பு அல்லது நிறைவு ஆவணங்கள்"
+  },
+  {
+   "en": "Photos or videos",
+   "ms": "Gambar atau video",
+   "zh": "照片或视频",
+   "ta": "புகைப்படங்கள் அல்லது காணொளிகள்"
+  }
+ ],
+ "other": [
+  {
+   "en": "Copy of your identity card",
+   "ms": "Salinan kad pengenalan",
+   "zh": "身份证副本",
+   "ta": "அடையாள அட்டை நகல்"
+  },
+  {
+   "en": "Messages and emails about the matter",
+   "ms": "Mesej dan e-mel berkaitan",
+   "zh": "相关的信息和电邮",
+   "ta": "தொடர்பான செய்திகளும் மின்னஞ்சல்களும்"
+  },
+  {
+   "en": "Receipt or proof of payment",
+   "ms": "Resit atau bukti bayaran",
+   "zh": "收据或付款证明",
+   "ta": "ரசீது அல்லது பணம் செலுத்திய சான்று"
+  },
+  {
+   "en": "Photos or videos",
+   "ms": "Gambar atau video",
+   "zh": "照片或视频",
+   "ta": "புகைப்படங்கள் அல்லது காணொளிகள்"
+  }
+ ]
+}
