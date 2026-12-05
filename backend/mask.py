@@ -7,7 +7,8 @@ import re
 
 # Order matters: the more specific shapes first, so a longer pattern is not half-eaten.
 RULES = (
-    ("[EMAIL]", re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")),
+    # The lengths are capped: without a limit, a long run with no "@" takes quadratic time.
+    ("[EMAIL]", re.compile(r"[\w.+-]{1,64}@[\w-]{1,63}(?:\.[\w-]{1,63}){1,8}")),
     ("[IC NUMBER]", re.compile(r"(?<!\d)\d{6}[ -]?\d{2}[ -]?\d{4}(?!\d)")),
     ("[PHONE]", re.compile(r"(?<![\w.,])(?:\+?60[ -]?|0)\d{1,2}[ -]?\d{3,4}[ -]?\d{4}(?!\d)")),
     # Digits written after a word for "account", with or without spaces or dashes.

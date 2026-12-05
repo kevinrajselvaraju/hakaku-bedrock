@@ -1,0 +1,45 @@
+"""Regressions from the December 2026 security and architecture review."""
+import os
+import sys
+import time
+import unittest
+from unittest import mock
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "backend"))
+
+import mask  # noqa: E402
+
+try:
+    import app
+except ImportError:  # boto3 missing
+    app = None
+
+
+class TestPlainCode(unittest.TestCase):
+    def test_masking_long_input_stays_fast(self):
+        t0 = time.time()
+        for text in ("a" * 200000, "a." * 100000, "acc" + " " * 200000, "a@" * 100000):
+            mask.mask(text)
+        self.assertLess(time.time() - t0, 10)
+
+
+@unittest.skipIf(app is None, "boto3 not installed")
+class TestRequests(unittest.TestCase):
+    def test_followup_masks_before_cutting(self):
+        seen = []
+
+        def fake(model_id, system, content, *args):
+            seen.append(content[0]["text"])
+            raise RuntimeError("stop")
+
+        with mock.patch.object(app, "converse_tool", fake), mock.patch.object(app, "pick_files", return_value=[]), \
+                mock.patch("builtins.print"):
+            app.followup({"question": "x" * 492 + " 900101-01-1234",
+                          "previous_answer_summary": "y" * 1492 + " 900101-01-1234"})
+        self.assertTrue(seen)
+        self.assertNotIn("900101", seen[0])
+
+
+if __name__ == "__main__":
+    unittest.main()

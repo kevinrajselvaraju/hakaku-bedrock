@@ -85,6 +85,7 @@ SIMPLE_WORDS = ("\n\nSIMPLE WORDS\nWrite each item in rights and in action_plan 
                 "and official name unchanged.")
 MAX_SITUATION = 2000
 MIN_SITUATION = 10
+MASK_INPUT = 20000  # most text that is ever searched for personal numbers
 
 def _text(desc):
     return {"type": "string", "description": desc}
@@ -430,7 +431,7 @@ def prepare(body, now=None):
         msg = TOO_SHORT[lang]
         return None, resp(400, {"error": "too_short", "message": msg})
     # Mask before cutting, so a number at the limit is not left half visible.
-    situation = mask.mask(situation)[:MAX_SITUATION]
+    situation = mask.mask(situation[:MASK_INPUT])[:MAX_SITUATION]
     area = body.get("area") if body.get("area") in AREAS else "unsure"
     when = body.get("when") if body.get("when") in WHENS else ""
 
@@ -545,8 +546,9 @@ FOLLOWUP_RULES = (
 
 def followup(body, now=None):
     lang = body.get("language") if body.get("language") in LANG_NAME else "en"
-    question = mask.mask(s(body.get("question"), 500))
-    summary = mask.mask(s(body.get("previous_answer_summary"), 1500))
+    # Mask before cutting, as in prepare().
+    question = mask.mask(s(body.get("question"), MASK_INPUT))[:500]
+    summary = mask.mask(s(body.get("previous_answer_summary"), MASK_INPUT))[:1500]
     if len(question) < 5:
         return resp(400, {"error": "too_short", "message": TOO_SHORT[lang]})
     system = None
