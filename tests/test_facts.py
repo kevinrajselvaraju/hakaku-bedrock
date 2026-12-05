@@ -98,6 +98,25 @@ class TestScams(unittest.TestCase):
         self.assertNotIn("section 420", v.lower())
 
 
+class TestPdpa(unittest.TestCase):
+    def test_pdpa_facts(self):
+        v = F.load_verified()
+        self.assertIn("as soon as practicable", v)
+        self.assertIn("21 days", v)
+        self.assertNotIn("72 hours", v.split("Personal data (PDPA)")[1].split("## Not yet verified")[0])
+
+
+class TestGigConciliation(unittest.TestCase):
+    def test_sixty_day_rule_in_facts_and_deadline(self):
+        v = F.load_verified()
+        self.assertIn("SIXTY DAYS", v)
+        self.assertIn("P.U.(A) 146", v)
+        for lang in ("en", "ms"):
+            r = D.compute_deadline("gig_deactivation", None, TODAY, lang)
+            self.assertIn("60", r["rule"])
+            self.assertEqual(r["status"], "info")
+
+
 class TestResolvedItems(unittest.TestCase):
     def test_resolved_open_items(self):
         v = F.load_verified()
