@@ -880,5 +880,28 @@ class TestMaintenanceAct(unittest.TestCase):
         self.assertIn("NOT Sabah", p)
 
 
+class TestGuardianship(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_grd_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("GRD-")]
+        self.assertGreaterEqual(len(ids), 14)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("equal", self.idx["GRD-4"]["text"])
+        self.assertIn("21 years", self.idx["GRD-2"]["text"])
+        self.assertIn("welfare", self.idx["GRD-10"]["text"])
+
+    def test_prompt_rule_10ah(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10ah.", p)
+        self.assertIn("welfare of the child", p)
+
+
 if __name__ == "__main__":
     unittest.main()
