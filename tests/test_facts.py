@@ -632,5 +632,29 @@ class TestIslamicFamily(unittest.TestCase):
         self.assertIn("ONLY to the Federal Territories", p)
 
 
+class TestHirePurchase(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_hpa_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("HPA-")]
+        self.assertGreaterEqual(len(ids), 10)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("75 percent", self.idx["HPA-5"]["text"])
+        self.assertIn("not less than 21 days", self.idx["HPA-5"]["text"])
+        self.assertIn("court order", self.idx["HPA-6"]["text"])
+        self.assertIn("permit", self.idx["HPA-9"]["text"])
+
+    def test_prompt_rule_10x(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10x.", p)
+        self.assertIn("First Schedule", p)
+
+
 if __name__ == "__main__":
     unittest.main()
