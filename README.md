@@ -1,5 +1,7 @@
 # HAK AKU – Know Your Rights in Malaysia
 
+[![CI](https://github.com/kevinrajselvaraju/hakaku-bedrock/actions/workflows/ci.yml/badge.svg)](https://github.com/kevinrajselvaraju/hakaku-bedrock/actions/workflows/ci.yml)
+
 Team Spark Surge, UTHM · AWS CendekiAwan 2026 · GovTech & Social Impact
 
 **Live:** https://d19uik703m3ers.cloudfront.net
@@ -47,7 +49,7 @@ Browser → CloudFront + private S3 (OAC) → API Gateway (REST, throttled) → 
 python -m unittest discover -s tests -v
 ```
 
-Every pull request also runs these tests, a Python lint (ruff) and an HTML validity check (see `.github/workflows/ci.yml`).
+Every pull request also runs these tests, a Python compile check and lint (ruff), an HTML validity check and a secrets scan (gitleaks) (see `.github/workflows/ci.yml`).
 
 ## Adding law safely
 1. Read the official text. News and law-firm blogs are only leads.
