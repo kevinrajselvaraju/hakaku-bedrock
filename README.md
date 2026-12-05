@@ -6,7 +6,7 @@ Team Spark Surge, UTHM · AWS CendekiAwan 2026 · GovTech & Social Impact
 
 **Live:** https://d19uik703m3ers.cloudfront.net
 
-Type what happened. Get your rights, a deadline countdown, the right agency, a draft letter and a WhatsApp summary, in English or Bahasa Malaysia. No account, nothing stored. Legal information only, not legal advice.
+Type what happened. Get your rights, a deadline countdown, the right agency, a draft letter and a WhatsApp summary, in English, Bahasa Malaysia, Chinese or Tamil. No account, nothing stored. Legal information only, not legal advice.
 
 **Three promises the code keeps**
 1. **Only verified law.** Every fact comes from official text (Acts, ministries, tribunals) and carries a source link. Anything not yet checked is kept out of answers.
@@ -27,24 +27,60 @@ Green facts are used in answers. Gold points were found but are **not** used unt
 
 ## Features
 
+- **Check my situation:** guided questions, then rights with sources, a deadline, an action plan, the agency, documents to bring, a draft letter and a WhatsApp summary. One round of clarifying questions and follow-up questions.
+- **Ease of use:** four interface languages (Chinese and Tamil still need review by a native speaker), plain-words mode, bigger text, voice typing and read aloud where the browser supports them.
+- **Photo or PDF:** reads dates and amounts for you to confirm.
+- **Where to go:** verified office details by state, process stages and calendar reminders.
+- **Learn pages:** one page per topic, built from the verified facts (`frontend/learn/`).
+- **Telegram bot:** optional, see `docs/TELEGRAM.md`.
+- **Trust and privacy pages,** and an anonymous usage count page.
+- **Installable** web app with a cached shell for weak signal.
+
 ![Map of every feature and how far it got](docs/features-map.svg)
 
 Statuses are kept by hand in `scripts/features_map.py`. Regenerate with `python scripts/features_map.py`.
 
 ## Architecture
-Browser → CloudFront + private S3 (OAC) → API Gateway (REST, throttled) → AWS Lambda (Python 3.12) → Amazon Bedrock (Claude Haiku 4.5, fallback Nova 2 Lite), region ap-southeast-5 (Malaysia).
+```mermaid
+flowchart LR
+  U[Browser or phone] --> CF[CloudFront]
+  CF --> S3[(Private S3: site)]
+  U --> API[API Gateway, throttled]
+  TG[Telegram, optional] --> API
+  API --> L[AWS Lambda, Python 3.12]
+  L --> B[Amazon Bedrock: Claude Haiku 4.5, fallback Nova 2 Lite]
+  L --- F[Verified facts and deadline code]
+```
+Deployed in `ap-southeast-5` (Malaysia). The models are `global.` inference profiles, so processing may happen outside Malaysia.
 
 - `backend/app.py` – Lambda handler, prompt, structured tool output, validation, privacy-safe logging
 - `backend/deadlines.py` – deadlines are computed in plain code, not by the AI
 - `backend/stream_app.py` – optional streamed answers, off unless you deploy with `-Streaming` (`--streaming`) (see `docs/STREAMING.md`)
 - `backend/facts/` – verified Malaysian legal facts, one file per topic, each with an ID and a source link (see `backend/facts/README.md`)
 - `backend/factsload.py` – loads only the verified parts and builds the citation index
-- `frontend/index.html` – mobile-first UI, EN/BM toggle, installable app
+- `frontend/index.html` – mobile-first UI in four languages, installable app
 - `infra/template.yaml` – AWS SAM template (everything in one file)
 - `tests/` – unit tests for deadlines, facts, citations and the maps
 - `scripts/` – draws the three maps above
 - `deploy.ps1`, `deploy.sh` – package + deploy + upload site, to staging or prod
 - `tools/smoke.py` – checks a deployed API
+
+## How verification works
+1. A fact is added only after its official text (Act, ministry or tribunal page) has been read. It gets an ID, the source link and the date.
+2. Anything unconfirmed goes under "Not yet verified" and is removed before the model sees it.
+3. Answers cite fact IDs, and the app shows each source. Points with no source are marked as such. The model also receives an older summary without source links (`backend/facts_box.md`).
+4. Deadlines come from `backend/deadlines.py`.
+
+No lawyer has reviewed the facts.
+
+## Evaluation score
+**No score yet.** `evals/cases.yaml` holds the test situations, but a real run needs Amazon Bedrock and none has been published. Run `python evals/run.py --api https://YOUR-STAGING-API-URL`, then commit `evals/report.md` and `frontend/trust.json` (see `evals/README.md`).
+
+## Team
+Team Spark Surge, Universiti Tun Hussein Onn Malaysia (UTHM).
+
+## Disclaimer
+HAK AKU gives legal information only, not legal advice. It is not a lawyer and not an official government service. The AI can be wrong and laws change, so check the source and get advice, for example from Jabatan Bantuan Guaman, before you act.
 
 ## Run the tests
 ```
