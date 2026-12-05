@@ -1,5 +1,7 @@
 # HAK AKU – Know Your Rights in Malaysia
 
+[![CI](https://github.com/kevinrajselvaraju/hakaku-bedrock/actions/workflows/ci.yml/badge.svg)](https://github.com/kevinrajselvaraju/hakaku-bedrock/actions/workflows/ci.yml)
+
 Team Spark Surge, UTHM · AWS CendekiAwan 2026 · GovTech & Social Impact
 
 Type what happened. Get your rights, a deadline countdown, the right agency, a draft letter and a WhatsApp summary, in English or Bahasa Malaysia. No account, nothing stored. Legal information only, not legal advice.
@@ -20,7 +22,7 @@ Browser → CloudFront + private S3 (OAC) → API Gateway (REST, throttled) → 
 python -m unittest discover -s tests -v
 ```
 
-Every pull request also runs these tests, a Python lint (ruff) and an HTML validity check (see `.github/workflows/ci.yml`).
+Every pull request also runs these tests, a Python compile check and lint (ruff), an HTML validity check and a secrets scan (gitleaks) (see `.github/workflows/ci.yml`).
 
 ## Deploy (AWS Sandbox)
 1. Get an active lease on aws-sandbox.eliteacademy.id and sign in with your SSO login. **Never create IAM users or access keys. Never commit credentials.**

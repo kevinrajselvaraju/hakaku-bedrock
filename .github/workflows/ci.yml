@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read # the secrets scan lists the commits in a pull request
 
 jobs:
   tests:
@@ -28,6 +29,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: python -m py_compile backend/*.py
       - run: pip install ruff==0.14.0
       - run: ruff check backend tests
 
@@ -40,3 +42,15 @@ jobs:
         with:
           node-version: "22"
       - run: npx --yes html-validate@9 "frontend/**/*.html"
+
+  secrets:
+    name: Secrets scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # scan every commit, not only the latest
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: "false" # commenting would need write access
