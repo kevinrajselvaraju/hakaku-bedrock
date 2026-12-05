@@ -1252,5 +1252,28 @@ class TestLegitimacy(unittest.TestCase):
         self.assertIn("Legitimacy Act 1961", p)
 
 
+class TestSpecificRelief(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_spr_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("SPR-")]
+        self.assertGreaterEqual(len(ids), 17)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("three years", self.idx["SPR-5"]["text"])
+        self.assertIn("immovable property", self.idx["SPR-4"]["text"])
+        self.assertIn("mandamus", self.idx["SPR-13"]["text"])
+
+    def test_prompt_rule_10ax(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10ax.", p)
+        self.assertIn("specific performance", p)
+
+
 if __name__ == "__main__":
     unittest.main()
