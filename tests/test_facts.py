@@ -1136,5 +1136,28 @@ class TestGovernmentProceedings(unittest.TestCase):
         self.assertIn("Public Complaints Bureau", p)
 
 
+class TestCivilLawAct(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_cla_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("CLA-")]
+        self.assertGreaterEqual(len(ids), 14)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("three years", self.idx["CLA-5"]["text"])
+        self.assertIn("in this reprint", self.idx["CLA-4"]["text"])
+        self.assertIn("reduced", self.idx["CLA-7"]["text"])
+
+    def test_prompt_rule_10as(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10as.", p)
+        self.assertIn("three years of the death", p)
+
+
 if __name__ == "__main__":
     unittest.main()
