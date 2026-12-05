@@ -121,6 +121,20 @@ footer summary{cursor:pointer;font-weight:700;color:var(--ink)}
 #rights p{margin:0 0 10px}
 .src{display:block;width:fit-content;margin-top:4px;border:1px solid var(--gold-d);border-radius:999px;padding:4px 12px;font-size:.78rem;font-weight:600;color:var(--accent);text-decoration:none}
 .lowc{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:8px 12px;font-size:.85rem}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-bottom:12px}
+@media(max-width:560px){.fields{grid-template-columns:1fr}}
+.fields input{width:100%;min-height:48px;font:inherit;padding:10px;border:1px solid var(--field);border-radius:10px;background:var(--card);color:var(--ink)}
+#printDoc{display:none}
+@page{size:A4;margin:18mm}
+@media print{
+body.print-letter{background:#fff;color:#000}
+body.print-letter>*{display:none!important}
+body.print-letter>#printDoc{display:block!important;font-size:11.5pt}
+#printDoc .ph{display:flex;align-items:center;justify-content:space-between;border-bottom:1pt solid #000;padding-bottom:8pt;margin-bottom:16pt}
+#printDoc img{width:40pt;height:40pt}
+#printDoc .pl{white-space:pre-wrap}
+#printDoc .pf{border-top:1pt solid #000;margin-top:24pt;padding-top:8pt;font-size:9pt}
+}
 </style>
 </head>
 <body>
@@ -172,15 +186,20 @@ Act before the deadline.</h1>
 
   <div id="out" aria-live="polite">
     <p class="sample" id="sample" data-i="sample" hidden>Sample answer (offline demo)</p>
-    <section class="card deadline" id="dl"><div class="step" data-i="hDl">Deadline countdown</div><div class="big" id="dlHead"></div><div class="small" id="dlRule"></div></section>
+    <section class="card deadline" id="dl"><div class="step" data-i="hDl">Deadline countdown</div><div class="big" id="dlHead"></div><div class="small" id="dlRule"></div>
+      <div class="btns" id="cal" hidden><a class="btn" id="icsLink" href="#" download="hakaku-deadline.ics" data-i="cal">Add to calendar</a>
+      <a class="btn" id="gcalLink" href="https://calendar.google.com/" target="_blank" rel="noopener" data-i="gcal">Add to Google Calendar</a></div></section>
     <section class="card"><h2 data-i="hRights">Your rights in 30 seconds</h2><div id="rights"></div></section>
     <section class="card"><h2 data-i="hTriage">Triage</h2><div id="tags"></div><div id="triage"></div></section>
     <section class="card"><h2 data-i="hPlan">Your action plan</h2><ol id="plan"></ol>
       <h2 style="margin-top:14px" data-i="hAgency">Where to go</h2><div id="agency"></div>
       <h2 style="margin-top:14px" data-i="hDocs">Prepare these</h2><ul id="docs"></ul>
       <div class="small" id="laws"></div></section>
-    <section class="card"><h2 data-i="hLetter">Draft letter or complaint</h2><div class="pre" id="letter"></div>
-      <div class="btns"><button class="btn" id="copyLetter" type="button" data-i="copy">Copy</button></div>
+    <section class="card"><h2 data-i="hLetter">Draft letter or complaint</h2><p class="small" data-i="private">What you type here stays on your device and is not saved.</p>
+      <div class="fields" id="fields"></div>
+      <div class="pre" id="letter"></div>
+      <div class="btns"><button class="btn" id="copyLetter" type="button" data-i="copy">Copy</button>
+      <button class="btn" id="pdf" type="button" data-i="pdf">Download PDF</button></div>
       <div class="small" style="margin-top:6px" data-i="fill">Replace the [PLACEHOLDERS] with your own details before sending.</div></section>
     <section class="card"><h2 data-i="hWa">WhatsApp summary</h2><div class="pre" id="wa"></div>
       <div class="btns"><a class="btn wa" id="waShare" href="https://wa.me/" target="_blank" rel="noopener" data-i="share">Share on WhatsApp</a>
@@ -199,15 +218,21 @@ Act before the deadline.</h1>
   <div class="small" data-i="foot"></div>
 </div></footer>
 
+<div id="printDoc">
+  <div class="ph"><img src="assets/icon-192.png" alt="HAK AKU" width="40" height="40"><span id="printDate"></span></div>
+  <div class="pl" id="printLetter"></div>
+  <div class="pf" id="printFoot"></div>
+</div>
+
 <script src="config.js"></script>
 <script>
 var API = (window.HAKAKU_API || '').replace(/\/$/, '');
 var UI = {
- en:{sample:'Sample answer (offline demo)',tryEx:'Try an example',fail:'We could not prepare an answer just now. Please try again in a moment, or try an example.',source:'Source: ',checked:'checked ',lowc:'Some points above have no linked source. Confirm them with Legal Aid (Jabatan Bantuan Guaman).',hero:'Know your rights.\nAct before the deadline.',more:'More details (optional)',b2:'Nothing you type is stored',b3:'Built on AWS in Malaysia',tag:'Hak · Aduan · Kuatkuasa',notice:'Legal information only, not legal advice. No account needed.',s1:'Step 1 of 3',h1:'What happened? Type it in your own words',ph1:'e.g. I was fired and my employer has not paid my last salary.',try:'Or start from an example',s2:'Step 2 of 3',h2:'Choose language, area and when it happened',lblLang:'Reply language',lblArea:'Area',lblWhen:'When did it happen',lblExact:'Exact date (optional, for the deadline countdown)',s3:'Step 3 of 3',play:'Get my rights',working:'Reading the verified facts and preparing your answer…',hDl:'Deadline countdown',hRights:'Your rights in 30 seconds',hTriage:'Triage',hPlan:'Your action plan',hAgency:'Where to go',hDocs:'Prepare these',hLetter:'Draft letter or complaint',hWa:'WhatsApp summary',copy:'Copy',copied:'Copied ✓',share:'Share on WhatsApp',fill:'Replace the [PLACEHOLDERS] with your own details before sending.',how:'How it works',howTxt:'Your text goes to an AWS Lambda function that asks Amazon Bedrock (Claude Haiku 4.5, Malaysia region) to explain your rights using only a set of verified Malaysian legal facts. The deadline is calculated by code, not by AI, so the countdown is exact. Nothing is stored or logged.',foot:'Estimated cost: under US$0.02 per use. HAK AKU is not an official government service. Sabah and Sarawak may have different rules.',next:'Next',back:'Back',restart:'Start over',mic:'Speak instead of typing',micStop:'Stop listening',micNote:'Voice typing uses your browser\'s speech service, which may send audio to its provider.',stepOf:'Step {n} of 3',lblLoc:'Where did it happen?',locs:{'':'Not sure',Peninsular:'Peninsular',Sabah:'Sabah',Sarawak:'Sarawak'},lblAmount:'Amount in RM (optional)',lblNotice:'If you were given notice: the date your notice period ends (optional)',hFb:'Was this helpful?',fbYes:'Yes',fbNo:'No',fbNote:'Anonymous: only your answer is counted, never what you typed.',fbThanks:'Thank you!',tooShort:'Please describe what happened in a few more words.',net:'Could not reach the service. Check your connection and try again.',law:'Law: ',
+ en:{sample:'Sample answer (offline demo)',tryEx:'Try an example',fail:'We could not prepare an answer just now. Please try again in a moment, or try an example.',source:'Source: ',checked:'checked ',lowc:'Some points above have no linked source. Confirm them with Legal Aid (Jabatan Bantuan Guaman).',hero:'Know your rights.\nAct before the deadline.',more:'More details (optional)',b2:'Nothing you type is stored',b3:'Built on AWS in Malaysia',tag:'Hak · Aduan · Kuatkuasa',notice:'Legal information only, not legal advice. No account needed.',s1:'Step 1 of 3',h1:'What happened? Type it in your own words',ph1:'e.g. I was fired and my employer has not paid my last salary.',try:'Or start from an example',s2:'Step 2 of 3',h2:'Choose language, area and when it happened',lblLang:'Reply language',lblArea:'Area',lblWhen:'When did it happen',lblExact:'Exact date (optional, for the deadline countdown)',s3:'Step 3 of 3',play:'Get my rights',working:'Reading the verified facts and preparing your answer…',hDl:'Deadline countdown',hRights:'Your rights in 30 seconds',hTriage:'Triage',hPlan:'Your action plan',hAgency:'Where to go',hDocs:'Prepare these',hLetter:'Draft letter or complaint',hWa:'WhatsApp summary',copy:'Copy',copied:'Copied ✓',share:'Share on WhatsApp',fill:'Replace the [PLACEHOLDERS] with your own details before sending.',how:'How it works',howTxt:'Your text goes to an AWS Lambda function that asks Amazon Bedrock (Claude Haiku 4.5, Malaysia region) to explain your rights using only a set of verified Malaysian legal facts. The deadline is calculated by code, not by AI, so the countdown is exact. Nothing is stored or logged.',foot:'Estimated cost: under US$0.02 per use. HAK AKU is not an official government service. Sabah and Sarawak may have different rules.',next:'Next',back:'Back',restart:'Start over',mic:'Speak instead of typing',micStop:'Stop listening',micNote:'Voice typing uses your browser\'s speech service, which may send audio to its provider.',stepOf:'Step {n} of 3',lblLoc:'Where did it happen?',locs:{'':'Not sure',Peninsular:'Peninsular',Sabah:'Sabah',Sarawak:'Sarawak'},lblAmount:'Amount in RM (optional)',cal:'Add to calendar',gcal:'Add to Google Calendar',pdf:'Download PDF',private:'What you type here stays on your device and is not saved.',ph:{NAME:'Your name','IC NUMBER':'IC number',ADDRESS:'Address',DATE:'Date','OTHER PARTY':'Other party'},lblNotice:'If you were given notice: the date your notice period ends (optional)',hFb:'Was this helpful?',fbYes:'Yes',fbNo:'No',fbNote:'Anonymous: only your answer is counted, never what you typed.',fbThanks:'Thank you!',tooShort:'Please describe what happened in a few more words.',net:'Could not reach the service. Check your connection and try again.',law:'Law: ',
   areas:{unsure:'Not sure',work:'Work',gig:'Gig work (e-hailing, delivery, freelance)',renting:'Renting',consumer:'Consumer',police:'Police',family:'Family or domestic violence',housing:'Buying a home',land:'Land (Sabah/Sarawak native rights)',scam:'Online scam or bank fraud',privacy:'Personal data (PDPA)'},
   whens:{'':'Not sure',today:'Today',this_week:'This week',this_month:'This month',longer_ago:'Longer ago'},
   ex:{work:'Work',gig:'Gig',renting:'Renting',consumer:'Consumer',police:'Police',family:'Family',housing:'Home',land:'Land',scam:'Scam',privacy:'Privacy'}},
- ms:{sample:'Jawapan contoh (demo luar talian)',tryEx:'Cuba contoh',fail:'Kami tidak dapat menyediakan jawapan buat masa ini. Sila cuba lagi sebentar, atau cuba satu contoh.',source:'Sumber: ',checked:'disemak ',lowc:'Sebahagian perkara di atas tiada sumber berpaut. Sahkan dengan Jabatan Bantuan Guaman.',hero:'Ketahui hak anda.\nBertindak sebelum tarikh akhir.',more:'Butiran lanjut (pilihan)',b2:'Apa yang anda taip tidak disimpan',b3:'Dibina di AWS di Malaysia',tag:'Hak · Aduan · Kuatkuasa',notice:'Maklumat undang-undang sahaja, bukan nasihat guaman. Tiada akaun diperlukan.',s1:'Langkah 1 daripada 3',h1:'Apa yang berlaku? Taip dengan perkataan anda sendiri',ph1:'cth. Saya dipecat dan majikan belum bayar gaji terakhir saya.',try:'Atau mula dengan contoh',s2:'Langkah 2 daripada 3',h2:'Pilih bahasa, bidang dan bila ia berlaku',lblLang:'Bahasa jawapan',lblArea:'Bidang',lblWhen:'Bila ia berlaku',lblExact:'Tarikh tepat (pilihan, untuk kiraan detik tarikh akhir)',s3:'Langkah 3 daripada 3',play:'Dapatkan hak saya',working:'Membaca fakta disahkan dan menyediakan jawapan anda…',hDl:'Kiraan detik tarikh akhir',hRights:'Hak anda dalam 30 saat',hTriage:'Penilaian awal',hPlan:'Pelan tindakan anda',hAgency:'Ke mana perlu pergi',hDocs:'Sediakan perkara ini',hLetter:'Draf surat atau aduan',hWa:'Ringkasan WhatsApp',copy:'Salin',copied:'Disalin ✓',share:'Kongsi di WhatsApp',fill:'Gantikan [RUANG KOSONG] dengan butiran anda sebelum menghantar.',how:'Cara ia berfungsi',howTxt:'Teks anda dihantar ke fungsi AWS Lambda yang meminta Amazon Bedrock (Claude Haiku 4.5, rantau Malaysia) menerangkan hak anda menggunakan hanya set fakta undang-undang Malaysia yang disahkan. Tarikh akhir dikira oleh kod, bukan AI, jadi kiraan detik adalah tepat. Tiada apa-apa disimpan atau dilog.',foot:'Anggaran kos: kurang daripada US$0.02 setiap penggunaan. HAK AKU bukan perkhidmatan rasmi kerajaan. Sabah dan Sarawak mungkin mempunyai peraturan berbeza.',next:'Seterusnya',back:'Kembali',restart:'Mula semula',mic:'Cakap, tidak perlu taip',micStop:'Berhenti mendengar',micNote:'Taipan suara menggunakan perkhidmatan pertuturan pelayar anda, yang mungkin menghantar audio kepada penyedianya.',stepOf:'Langkah {n} daripada 3',lblLoc:'Di mana ia berlaku?',locs:{'':'Tidak pasti',Peninsular:'Semenanjung',Sabah:'Sabah',Sarawak:'Sarawak'},lblAmount:'Jumlah dalam RM (pilihan)',lblNotice:'Jika anda diberi notis: tarikh tempoh notis tamat (pilihan)',hFb:'Adakah ini membantu?',fbYes:'Ya',fbNo:'Tidak',fbNote:'Tanpa nama: hanya jawapan anda dikira, bukan apa yang anda taip.',fbThanks:'Terima kasih!',tooShort:'Sila terangkan apa yang berlaku dengan lebih lanjut.',net:'Tidak dapat menghubungi perkhidmatan. Semak sambungan anda dan cuba lagi.',law:'Undang-undang: ',
+ ms:{sample:'Jawapan contoh (demo luar talian)',tryEx:'Cuba contoh',fail:'Kami tidak dapat menyediakan jawapan buat masa ini. Sila cuba lagi sebentar, atau cuba satu contoh.',source:'Sumber: ',checked:'disemak ',lowc:'Sebahagian perkara di atas tiada sumber berpaut. Sahkan dengan Jabatan Bantuan Guaman.',hero:'Ketahui hak anda.\nBertindak sebelum tarikh akhir.',more:'Butiran lanjut (pilihan)',b2:'Apa yang anda taip tidak disimpan',b3:'Dibina di AWS di Malaysia',tag:'Hak · Aduan · Kuatkuasa',notice:'Maklumat undang-undang sahaja, bukan nasihat guaman. Tiada akaun diperlukan.',s1:'Langkah 1 daripada 3',h1:'Apa yang berlaku? Taip dengan perkataan anda sendiri',ph1:'cth. Saya dipecat dan majikan belum bayar gaji terakhir saya.',try:'Atau mula dengan contoh',s2:'Langkah 2 daripada 3',h2:'Pilih bahasa, bidang dan bila ia berlaku',lblLang:'Bahasa jawapan',lblArea:'Bidang',lblWhen:'Bila ia berlaku',lblExact:'Tarikh tepat (pilihan, untuk kiraan detik tarikh akhir)',s3:'Langkah 3 daripada 3',play:'Dapatkan hak saya',working:'Membaca fakta disahkan dan menyediakan jawapan anda…',hDl:'Kiraan detik tarikh akhir',hRights:'Hak anda dalam 30 saat',hTriage:'Penilaian awal',hPlan:'Pelan tindakan anda',hAgency:'Ke mana perlu pergi',hDocs:'Sediakan perkara ini',hLetter:'Draf surat atau aduan',hWa:'Ringkasan WhatsApp',copy:'Salin',copied:'Disalin ✓',share:'Kongsi di WhatsApp',fill:'Gantikan [RUANG KOSONG] dengan butiran anda sebelum menghantar.',how:'Cara ia berfungsi',howTxt:'Teks anda dihantar ke fungsi AWS Lambda yang meminta Amazon Bedrock (Claude Haiku 4.5, rantau Malaysia) menerangkan hak anda menggunakan hanya set fakta undang-undang Malaysia yang disahkan. Tarikh akhir dikira oleh kod, bukan AI, jadi kiraan detik adalah tepat. Tiada apa-apa disimpan atau dilog.',foot:'Anggaran kos: kurang daripada US$0.02 setiap penggunaan. HAK AKU bukan perkhidmatan rasmi kerajaan. Sabah dan Sarawak mungkin mempunyai peraturan berbeza.',next:'Seterusnya',back:'Kembali',restart:'Mula semula',mic:'Cakap, tidak perlu taip',micStop:'Berhenti mendengar',micNote:'Taipan suara menggunakan perkhidmatan pertuturan pelayar anda, yang mungkin menghantar audio kepada penyedianya.',stepOf:'Langkah {n} daripada 3',lblLoc:'Di mana ia berlaku?',locs:{'':'Tidak pasti',Peninsular:'Semenanjung',Sabah:'Sabah',Sarawak:'Sarawak'},lblAmount:'Jumlah dalam RM (pilihan)',cal:'Tambah ke kalendar',gcal:'Tambah ke Google Calendar',pdf:'Muat turun PDF',private:'Apa yang anda taip di sini kekal pada peranti anda dan tidak disimpan.',ph:{NAME:'Nama anda','IC NUMBER':'Nombor kad pengenalan',ADDRESS:'Alamat',DATE:'Tarikh','OTHER PARTY':'Pihak lain'},lblNotice:'Jika anda diberi notis: tarikh tempoh notis tamat (pilihan)',hFb:'Adakah ini membantu?',fbYes:'Ya',fbNo:'Tidak',fbNote:'Tanpa nama: hanya jawapan anda dikira, bukan apa yang anda taip.',fbThanks:'Terima kasih!',tooShort:'Sila terangkan apa yang berlaku dengan lebih lanjut.',net:'Tidak dapat menghubungi perkhidmatan. Semak sambungan anda dan cuba lagi.',law:'Undang-undang: ',
   areas:{unsure:'Tidak pasti',work:'Kerja',gig:'Kerja gig (e-hailing, penghantaran, bebas)',renting:'Sewaan',consumer:'Pengguna',police:'Polis',family:'Keluarga atau keganasan rumah tangga',housing:'Membeli rumah',land:'Tanah (hak adat bumiputera Sabah/Sarawak)',scam:'Penipuan dalam talian atau penipuan bank',privacy:'Data peribadi (PDPA)'},
   whens:{'':'Tidak pasti',today:'Hari ini',this_week:'Minggu ini',this_month:'Bulan ini',longer_ago:'Lebih lama dahulu'},
   ex:{work:'Kerja',gig:'Gig',renting:'Sewaan',consumer:'Pengguna',police:'Polis',family:'Keluarga',housing:'Rumah',land:'Tanah',scam:'Penipuan',privacy:'Privasi'}}
@@ -295,6 +320,7 @@ function clearIntake(){
  form.area='unsure';form.picked=false;form.when='';form.loc='';form.lang=cur;form.step=1;
  ['situation','exact','notice','amount'].forEach(function(i){$(i).value=''});
  $('out').style.display='none';$('err').style.display='none';upd();
+ $('fields').textContent='';$('letter').textContent='';$('printLetter').textContent='';
  try{sessionStorage.removeItem(STORE)}catch(e){}
 }
 // ---- Voice typing, only where the browser has it ----
@@ -354,6 +380,51 @@ function showRights(d,t){
  });
  if(d.low_confidence){var w=document.createElement('p');w.className='lowc';w.textContent=t.lowc;box.appendChild(w)}
 }
+// ---- Letter builder. Values stay in this page: never sent, never saved. ----
+var template='',disclaimer='';
+var PLACEHOLDER=/\[([A-Z][A-Z0-9 \/_]{1,40})\]/g;
+function fillLetter(){
+ var values={};
+ $('fields').querySelectorAll('input').forEach(function(i){values[i.name]=i.value.trim()});
+ $('letter').textContent=template.replace(PLACEHOLDER,function(all,key){return values[key]||all});
+}
+function buildLetter(text,t){
+ template=text||'';var box=$('fields');box.textContent='';var seen=[],m;
+ PLACEHOLDER.lastIndex=0;
+ while((m=PLACEHOLDER.exec(template))){if(seen.indexOf(m[1])<0)seen.push(m[1])}
+ seen.forEach(function(key,n){
+  var d=document.createElement('div'),l=document.createElement('label'),i=document.createElement('input');
+  i.id='ph'+n;i.name=key;i.type='text';i.autocomplete='off';i.addEventListener('input',fillLetter);
+  l.htmlFor=i.id;l.textContent=t.ph[key]||key;d.appendChild(l);d.appendChild(i);box.appendChild(d);
+ });
+ fillLetter();
+}
+$('pdf').onclick=function(){
+ $('printLetter').textContent=$('letter').textContent;
+ $('printDate').textContent=new Date().toLocaleDateString(cur==='ms'?'ms-MY':'en-MY',{day:'numeric',month:'long',year:'numeric'});
+ $('printFoot').textContent=disclaimer;
+ document.body.classList.add('print-letter');
+ window.print();
+};
+window.addEventListener('afterprint',function(){document.body.classList.remove('print-letter')});
+// ---- Calendar: built here from the computed deadline, no library ----
+function icsText(v){return String(v).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/([,;])/g,'\\$1')}
+function icsFold(line){var out=[];while(line.length>60){out.push(line.slice(0,60));line=' '+line.slice(60)}out.push(line);return out.join('\r\n')}
+function calendar(dl){
+ var ok=dl.kind==='date'&&dl.status!=='passed'&&/^\d{4}-\d\d-\d\d$/.test(dl.last_day||'');
+ $('cal').hidden=!ok;if(!ok)return;
+ var start=dl.last_day.replace(/-/g,''),next=new Date(dl.last_day+'T00:00:00Z');next.setUTCDate(next.getUTCDate()+1);
+ var end=next.toISOString().slice(0,10).replace(/-/g,'');
+ var title='HAK AKU deadline: '+String(dl.rule||'').split(':')[0].slice(0,60);
+ var stamp=new Date().toISOString().replace(/[-:]|\.\d{3}/g,'');
+ var lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//HAK AKU//Deadline//EN','BEGIN:VEVENT','UID:'+start+'-'+stamp+'@hakaku','DTSTAMP:'+stamp,
+  'DTSTART;VALUE=DATE:'+start,'DTEND;VALUE=DATE:'+end,'SUMMARY:'+icsText(title),'DESCRIPTION:'+icsText(dl.rule||'')];
+ ['-P7D','-P1D'].forEach(function(when){lines.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsText(title),'TRIGGER:'+when,'END:VALARM')});
+ lines.push('END:VEVENT','END:VCALENDAR');
+ $('icsLink').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(lines.map(icsFold).join('\r\n')+'\r\n');
+ $('gcalLink').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+start+'/'+end+'&details='+encodeURIComponent(dl.rule||'');
+}
+
 function render(d,sample){
  $('sample').hidden=!sample;$('fb').hidden=!!sample;
  var t=UI[d.language]||UI[cur];
@@ -366,7 +437,7 @@ function render(d,sample){
  $('agency').textContent=(d.agency&&d.agency.name?d.agency.name+'. ':'')+(d.agency&&d.agency.how||'');
  fillList('docs',d.documents);
  $('laws').textContent=(d.law_refs&&d.law_refs.length)?t.law+d.law_refs.join('; '):'';
- $('letter').textContent=d.letter;$('wa').textContent=d.whatsapp;
+ disclaimer=d.disclaimer||'';buildLetter(d.letter,t);calendar(dl);$('wa').textContent=d.whatsapp;
  $('waShare').href='https://wa.me/?text='+encodeURIComponent(d.whatsapp);
  $('disc').textContent=d.disclaimer||'';
  lastArea=d.area||'other';$('fbYes').disabled=false;$('fbNo').disabled=false;$('fbMsg').textContent=t.fbNote;

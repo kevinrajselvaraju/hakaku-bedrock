@@ -13,6 +13,7 @@ from botocore.config import Config
 
 import deadlines
 import factsload
+import letters
 
 MODEL_ID = os.environ.get("MODEL_ID", "global.anthropic.claude-haiku-4-5-20251001-v1:0")
 FALLBACK_MODEL_ID = os.environ.get("FALLBACK_MODEL_ID", "global.amazon.nova-2-lite-v1:0")
@@ -267,7 +268,7 @@ def handler(event, context=None, now=None):
     t0 = time.time()
     try:
         data, usage, model_used = analyse(
-            system_prompt(lang, today),
+            system_prompt(lang, today) + letters.instruction(area, situation, lang),
             user_message(situation, area, when, exact.isoformat() if exact else ""),
         )
     except Exception:  # noqa: BLE001
