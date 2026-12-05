@@ -2421,5 +2421,28 @@ class TestMentalHealth(unittest.TestCase):
         self.assertIn("Mental Health Act", p)
 
 
+class TestEducation(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_edu_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("EDU-")]
+        self.assertGreaterEqual(len(ids), 12)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("six years of age", self.idx["EDU-1"]["text"])
+        self.assertIn("five or more pupils", self.idx["EDU-8"]["text"])
+        self.assertIn("written consent", self.idx["EDU-9"]["text"])
+
+    def test_prompt_rule_10cy(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10cy.", p)
+        self.assertIn("Education Act", p)
+
+
 if __name__ == "__main__":
     unittest.main()
