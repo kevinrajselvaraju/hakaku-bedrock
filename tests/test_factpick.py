@@ -41,7 +41,7 @@ class TestPick(unittest.TestCase):
                 self.assertTrue(needed, found.group(1) + " would be sent with every question")
 
     def test_prompt_holds_only_the_chosen_files(self):
-        p = app.system_prompt("en", TODAY, factpick.choose("renting", [], app.FILE_TITLES))
+        p = app.system_prompt("en", TODAY, factpick.choose("renting", ["small_claims"], app.FILE_TITLES))
         for wanted in ("[TEN-1]", "[SCL-1]", "[LAD-1]", "10l. ", "10m. ", "10c. ", "11. Answer only", "12. Citations"):
             self.assertIn(wanted, p)
         for absent in ("[ARM-1]", "[EMP-1]", "10bm. ", "10e. "):
@@ -50,7 +50,7 @@ class TestPick(unittest.TestCase):
     def test_prompt_is_much_smaller(self):
         full = len(app.system_prompt("en", TODAY))
         for area in app.AREAS:
-            for picked in ([], None):
+            for picked in (["contracts"], None):
                 size = len(app.system_prompt("en", TODAY, factpick.choose(area, picked, app.FILE_TITLES)))
                 self.assertLess(size, full / 3, area)
 

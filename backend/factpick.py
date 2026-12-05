@@ -53,7 +53,7 @@ def tool(titles):
 
 def choose(area, picked, titles):
     """The file names for one prompt. picked is the model's list, or None when that call failed."""
-    extra = COMMON if picked is None else [f for f in picked if isinstance(f, str) and f in titles][:MAX_PICKED]
+    extra = [f for f in picked or () if isinstance(f, str) and f in titles][:MAX_PICKED] or COMMON  # never nothing
     return list(dict.fromkeys([*ALWAYS, *AREA_FILES.get(area, ()), *extra]))
 
 
