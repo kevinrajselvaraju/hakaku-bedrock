@@ -409,8 +409,9 @@ function applyUi(l){
  Object.keys(EX[l]).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='chip';b.appendChild(icon(k));b.appendChild(document.createTextNode(t.ex[k]));b.onclick=function(){var x=EX[l][k];clearIntake();form.lang=l;$('situation').value=x[0];form.area=x[1];form.picked=true;$('exact').value=x[2]?daysAgo(x[2]):'';upd();setStep(1);$('situation').scrollIntoView({block:'center'});$('situation').focus({preventScroll:true})};c.appendChild(b)});
  drawForm();
 }
+var usedFile=false;
 function clearIntake(){
- stopMic();hideNeeds();dropFound();
+ usedFile=false;stopMic();hideNeeds();dropFound();
  $('checks').textContent='';$('thread').textContent='';
  stopReading();form.simple=false;form.area='unsure';form.picked=false;form.when='';form.loc='';form.lang=cur;form.step=1;
  ['situation','exact','notice','amount'].forEach(function(i){$(i).value=''});
@@ -589,6 +590,7 @@ $('file').addEventListener('change',function(){
  }).catch(function(){if(job===fileJob)fileMsg('readFail')});
 });
 $('useFound').onclick=function(){
+ usedFile=true;
  if($('fEvent').value)$('exact').value=$('fEvent').value;
  if($('fNotice').value)$('notice').value=$('fNotice').value;
  if($('fAmount').value)$('amount').value=$('fAmount').value;
@@ -728,7 +730,7 @@ function render(d,sample){
  $('checkedOn').textContent=d.facts_checked?t.factsChecked+d.facts_checked:'';buildLetter(d.letter,t);calendar(dl);$('wa').textContent=d.whatsapp;
  $('waShare').href='https://wa.me/?text='+encodeURIComponent(d.whatsapp);
  $('disc').textContent=d.disclaimer||'';
- lastArea=d.area||'other';$('fbYes').disabled=false;$('fbNo').disabled=false;$('fbMsg').textContent=t.fbNote;
+ lastArea=d.area||'other';lastSample=!!sample;$('fbYes').disabled=false;$('fbNo').disabled=false;$('fbMsg').textContent=t.fbNote;
  form.step=3;drawForm();save();
  $('out').style.display='block';$('out').scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -785,7 +787,7 @@ function send(ask){
  if(s.length<10){setStep(1);showErr(t.tooShort);return}
  $('play').disabled=true;$('spin').style.display='block';$('out').style.display='none';
  if(DEMO||!API){Promise.resolve(fallback(s)).then(done);return}
- var payload=JSON.stringify({situation:withDetails(s),language:form.lang,area:form.area,when:form.when,exact_date:$('exact').value,notice_end_date:$('qNotice').hidden?'':$('notice').value,simple:!!form.simple,ask:ask});
+ var payload=JSON.stringify({situation:withDetails(s),language:form.lang,area:form.area,when:form.when,exact_date:$('exact').value,notice_end_date:$('qNotice').hidden?'':$('notice').value,simple:!!form.simple,has_attachment:usedFile,ask:ask});
  (STREAM?askStream(payload).catch(function(){return askPlain(s,payload)}):askPlain(s,payload)).then(done);
 }
 function askPlain(s,payload){
@@ -800,7 +802,12 @@ function askPlain(s,payload){
 }
 function copyFrom(btn,id){$(btn).onclick=function(){var b=$(btn),old=b.textContent;navigator.clipboard.writeText($(id).textContent).then(function(){b.textContent=UI[cur].copied;setTimeout(function(){b.textContent=old},1500)})}}
 copyFrom('copyLetter','letter');copyFrom('copyWa','wa');
-var lastArea='other';
+var lastArea='other',lastSample=true;
+// Counts a button press: only which button and which topic. Sample answers are not counted.
+function track(action){
+ if(API&&!lastSample)fetch(API+'/event',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({action:action,area:lastArea})}).catch(function(){});
+}
+[['pdf','letter_pdf'],['icsLink','calendar_add'],['gcalLink','calendar_add'],['waShare','whatsapp_share'],['copyLetter','copy_letter']].forEach(function(x){$(x[0]).addEventListener('click',function(){track(x[1])})});
 function sendFb(v){
  $('fbYes').disabled=true;$('fbNo').disabled=true;$('fbMsg').textContent=UI[cur].fbThanks;
  if(API)fetch(API+'/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({helpful:v,area:lastArea})}).catch(function(){});
