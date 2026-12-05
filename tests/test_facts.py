@@ -810,5 +810,28 @@ class TestPenalCodeFraudDefamation(unittest.TestCase):
         self.assertIn("never say what the punishment is", p)
 
 
+class TestSaleOfGoods(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_sog_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("SOG-")]
+        self.assertGreaterEqual(len(ids), 12)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("Peninsular Malaysia only", self.idx["SOG-1"]["text"])
+        self.assertIn("merchantable quality", self.idx["SOG-6"]["text"])
+        self.assertIn("not bound to return", self.idx["SOG-9"]["text"])
+
+    def test_prompt_rule_10ae(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10ae.", p)
+        self.assertIn("does not apply in Sabah or Sarawak", p)
+
+
 if __name__ == "__main__":
     unittest.main()
