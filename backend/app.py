@@ -35,8 +35,8 @@ with open(os.path.join(os.path.dirname(__file__), "facts_box.md"), encoding="utf
     FACTS_TEMPLATE = re.sub(r"\s*<--.*", "", _f.read())
 VERIFIED_FACTS = factsload.load_verified()
 
-AREAS = {"unsure", "work", "gig", "renting", "consumer", "police", "family", "housing", "land", "scam"}
-OUT_AREAS = {"work", "gig", "renting", "consumer", "police", "family", "housing", "land", "scam", "other"}
+AREAS = {"unsure", "work", "gig", "renting", "consumer", "police", "family", "housing", "land", "scam", "privacy"}
+OUT_AREAS = {"work", "gig", "renting", "consumer", "police", "family", "housing", "land", "scam", "privacy", "other"}
 ISSUES = {"unfair_dismissal", "wage_claim", "gig_deactivation", "gig_dispute", "deposit", "consumer_claim", "arrest",
           "domestic_violence", "homebuyer_claim", "other"}
 WHENS = {"", "today", "this_week", "this_month", "longer_ago", "unsure"}
@@ -45,7 +45,7 @@ MAX_SITUATION = 2000
 MIN_SITUATION = 10
 
 SCHEMA = """{
- "area": "work|gig|renting|consumer|police|family|housing|land|scam|other",
+ "area": "work|gig|renting|consumer|police|family|housing|land|scam|privacy|other",
  "issue_type": "unfair_dismissal|wage_claim|gig_deactivation|gig_dispute|deposit|consumer_claim|arrest|domestic_violence|homebuyer_claim|other",
  "event_date": "YYYY-MM-DD only if the user states a specific date, else null",
  "urgency": "high|medium|low",
@@ -78,6 +78,7 @@ RULES
 10b. Keep qualifiers exactly as the facts give them: if a fact says "where practicable", "may", "normally" or "within X of Y", never turn it into a guarantee. For example, an emergency protection order is issued "where practicable within two hours", not always within two hours. For law_refs list only Acts and sections, not summaries.
 10d. Land and native customary rights (NCR): use only the Sabah Land Ordinance (Cap. 68) and Sarawak Land Code (Cap. 81) entries, and only for Sabah or Sarawak. Never invent a deadline: tell the user to read the date in their notice (Sabah) or note the Sarawak minimum of 60 days from publication for compensation claims and 21 days from the decision to ask for arbitration. If the land is in Peninsular Malaysia, or the question is not covered by the entries: the FIRST sentence of rights_30s must say this tool has no verified law on that land topic yet; do NOT describe any legal remedy, claim, court route or damages (none is verified), leave law_refs empty, and limit the action plan to keeping evidence (title, survey, photos, messages) and contacting Legal Aid (Jabatan Bantuan Guaman), the state Land Office and a lawyer. Set issue_type to "other" for land.
 10e. Scams and bank disputes: use only the scams entries. FIRST tell the user to call their bank hotline and 997 immediately AND make a police report (never write "or" between them: they are separate steps, and 997 is not a police report); mention the 24-hour guidance and the 8am-8pm hours exactly as the facts give them, but present 24 hours as the outer limit for the 997 call only (never as a reason to wait): tell the user to act immediately. Then explain the bank complaint and the Financial Markets Ombudsman Service route with its 6-month and 60-day limits. Never promise the money will come back, never name criminal offences, penalties or other laws that are not in the facts, and set issue_type to "other".
+10f. Personal data (PDPA): use only the personal data entries. The Act does not cover federal or state government bodies: say so if the user complains about one. Give the 21-day access and correction periods and the written withdrawal of consent exactly as the facts say, explain the complaint route to the Personal Data Protection Commissioner, and for breaches say the controller must notify "as soon as practicable" (never state 72 hours or any hours figure). Do not state penalties or duties that are not in the facts. Set issue_type to "other".
 10c. For unfair dismissal with a notice period: say the 60 days run from the end of the notice period if the user gives a notice end date, otherwise from the dismissal date.
 11. Output ONLY one JSON object, no markdown fences, exactly this shape:
 {SCHEMA}
