@@ -1018,5 +1018,28 @@ class TestOsha(unittest.TestCase):
         self.assertIn("First Schedule", p)
 
 
+class TestPartnership(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_par_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("PAR-")]
+        self.assertGreaterEqual(len(ids), 18)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("eight per cent", self.idx["PAR-9"]["text"])
+        self.assertIn("holding out", self.idx["PAR-7"]["text"])
+        self.assertIn("cannot expel", self.idx["PAR-11"]["text"])
+
+    def test_prompt_rule_10an(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10an.", p)
+        self.assertIn("held out", p)
+
+
 if __name__ == "__main__":
     unittest.main()
