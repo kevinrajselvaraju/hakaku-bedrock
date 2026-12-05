@@ -221,5 +221,13 @@ class TestEpfSocso(unittest.TestCase):
         self.assertIn("Mention s.69 only for unpaid wages", p)
 
 
+class TestEpfFactsAreCitable(unittest.TestCase):
+    def test_epf_and_moneylender_facts_are_in_the_citation_index(self):
+        idx = F.load_index()
+        self.assertTrue(any("15th" in v["text"] and k.startswith("EPF-") for k, v in idx.items()))
+        self.assertTrue(any(k.startswith("MON-") for k in idx))
+        self.assertTrue(all(idx[k]["source_url"] for k in idx if k.startswith("EPF-")))
+
+
 if __name__ == "__main__":
     unittest.main()
