@@ -1,0 +1,26 @@
+# Child Act 2001 (Act 611) - verified entries only
+
+Source: Child Act 2001 (Act 611), online version of updated text of reprint "as at 1 February 2018" (latest amendment Act A1511, in force 1 January 2017):
+https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/010218_Act%20611_final.pdf
+Verified on 5 Dec 2026 by reading the official text. Later amendments may exist; confirm on lom.agc.gov.my.
+
+<!-- src: Child Act 2001 | https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/010218_Act%20611_final.pdf -->
+- [CHD-1] s.1(2): the Act applies throughout Malaysia (including Sabah and Sarawak). s.2: a "child" is a person under 18 years old; in criminal proceedings it means a person who has reached the age of criminal responsibility under s.82 of the Penal Code (Act 574).
+- [CHD-2] s.17(1): a child is in need of care and protection if, among other grounds, the child has been or is at substantial risk of being physically injured, emotionally injured or sexually abused by a parent, guardian or relative; or a parent or guardian who knows of the injury, abuse or risk has not protected or is unlikely to protect the child; or a parent or guardian neglects or is unwilling to give adequate care, food, clothing and shelter; or the child has been abandoned or has no parent or guardian.
+- [CHD-3] s.18: a Protector, Assistant Protector or police officer who is satisfied on reasonable grounds that a child is in need of care and protection may take the child into temporary custody. The parent or guardian must be notified, and an Assistant Protector or police officer must bring the child before a Protector within 12 hours.
+- [CHD-4] s.27: a medical officer or registered medical practitioner who believes on reasonable grounds that a child he is examining or treating has been ill-treated, neglected, abandoned, exposed or sexually abused must immediately inform a Social Welfare Officer. Failing to do so is an offence (fine up to RM5,000, imprisonment up to 2 years, or both).
+- [CHD-5] ss.28 and 29: a member of the child's family (parent, guardian or relative) or a child care provider who believes on reasonable grounds that a child has been ill-treated, neglected, abandoned, exposed or sexually abused must immediately inform a Social Welfare Officer. Failing to do so is an offence (fine up to RM5,000, imprisonment up to 2 years, or both).
+- [CHD-6] s.29A: any other person who has reason to believe that a child is physically or emotionally injured through ill-treatment, neglect, abandonment or exposure, or is sexually abused, may give that information to a Social Welfare Officer.
+- [CHD-7] s.31(1): a person having the care of a child who abuses, neglects, abandons or exposes the child, or sexually abuses the child, or causes or permits it, commits an offence: fine up to RM50,000, imprisonment up to 20 years, or both. s.31(2): the court must also order a bond of good behaviour and community service.
+- [CHD-8] s.32: causing or allowing a child to be on any street, premises or place to beg, or to carry out illegal hawking, lotteries, gambling or other illegal activities, is an offence: fine up to RM20,000, imprisonment up to 5 years, or both.
+- [CHD-9] s.33: a parent, guardian or person having the care of a child who leaves the child without reasonable provision for supervision and care, for an unreasonable period, or in unreasonable conditions, commits an offence: fine up to RM20,000, imprisonment up to 5 years, or both.
+- [CHD-10] s.15: the mass media must not reveal the name, address or school of a child involved in criminal steps (as suspect or witness), a child taken into custody under Parts V, VI and VIII, or a child against whom an offence has been or is suspected to have been committed, nor anything that could identify the child, nor publish a picture that could identify the child.
+- [CHD-11] s.83A: a child who is arrested must not be handcuffed unless the offence is a grave crime or the child resists or tries to escape. Before questioning or taking any statement, the police must tell the child the grounds of arrest and must tell the child's parent, guardian or relative, and a probation officer, where the child is, the grounds of arrest and the child's right to consult a lawyer of the child's choice.
+- [CHD-12] s.84(1)-(2): a child who is arrested must be brought before a Court For Children within 24 hours (not counting the journey time). If that is not possible, the child must be brought before a Magistrate, who may remand the child in a place of detention until the Court For Children can hear the case.
+
+## Not yet verified (do NOT use in answers)
+- Which agency or hotline to call (the Act says "Social Welfare Officer"; no hotline, office name or phone number was verified).
+- Whether any amendment after 1 February 2018 changed these sections.
+- The age of criminal responsibility itself (Penal Code s.82), and the child-sexual-offences law (Sexual Offences Against Children Act 2017, Act 792).
+- Corporal punishment, school discipline, custody and guardianship disputes, adoption, children's evidence, and the Court For Children's sentencing powers (ss.91-97).
+- Online child abuse material, cyberbullying and online safety (separate laws, not read).

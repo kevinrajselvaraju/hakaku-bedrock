@@ -33,8 +33,9 @@ class TestFactIndex(unittest.TestCase):
                 self.assertIn(url, plain, os.path.basename(path))
 
     def test_unverified_entries_have_no_id(self):
-        for fact in self.index.values():
-            self.assertNotIn("RM5,000", fact["text"])
+        for fid, fact in self.index.items():
+            if not fid.startswith(("SCL-", "CHD-")):  # RM5,000 is verified only for small claims and Child Act fines
+                self.assertNotIn("RM5,000", fact["text"], fid)
 
     def test_prompt_text_shows_ids_but_not_source_comments(self):
         text = F.load_verified()

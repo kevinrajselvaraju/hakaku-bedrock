@@ -11,3 +11,7 @@ Verified on 5 Dec 2026 by reading the official text. Later amendments may exist;
 - [CON-4] s.99(3): the Tribunal cannot deal with a claim arising from personal injury or death.
 - [CON-5] s.99(1): no jurisdiction over claims for recovery of land or interests in land, over disputes about wills or intestacy, goodwill, choses in action, trade secrets or intellectual property, over aviation service claims (Malaysian Aviation Commission Act 2015), or where another tribunal created by written law already hears that type of claim.
 - [CON-6] s.100: the Tribunal can hear a claim above RM50,000 if the parties have agreed in writing that it has jurisdiction. The agreement may be made before the claim is lodged, or after lodging and before the Tribunal records a settlement or decides the claim.
+
+<!-- src: Tribunal Tuntutan Pengguna Malaysia e-Tribunal | https://ttpm.kpdn.gov.my/ -->
+- [CON-7] The Tribunal for Consumer Claims (Tribunal Tuntutan Pengguna Malaysia) was set up under s.85, Part XII of the Consumer Protection Act 1999 and runs under the Ministry of Domestic Trade and Cost of Living. Claims are filed through its e-Tribunal system at https://ttpm.kpdn.gov.my/.
+

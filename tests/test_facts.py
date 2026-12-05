@@ -1,5 +1,6 @@
 import datetime as dt
 import os
+import re
 import sys
 import unittest
 
@@ -75,7 +76,8 @@ class TestNewTopics(unittest.TestCase):
 
     def test_tenancy_facts_present_and_unverified_excluded(self):
         self.assertIn("Distress Act", self.v)
-        self.assertNotIn("RM5,000", self.v)  # small-claims limit is unverified
+        with open(os.path.join(F.FACTS_DIR, "tenancy.md"), encoding="utf-8") as f:
+            self.assertNotIn("RM5,000", F.strip_unverified(f.read()))  # tenancy facts hold no small-claims limit
 
     def test_sarawak_has_no_six_year_limit(self):
         self.assertIn("Cap. 76", self.v)
@@ -87,7 +89,9 @@ class TestLand(unittest.TestCase):
         v = F.load_verified()
         self.assertIn("NOT LESS THAN 60 DAYS", v)
         self.assertIn("21 DAYS", v)
-        self.assertNotIn("30 days", v.split("Native customary rights (NCR)")[1])
+        with open(os.path.join(F.FACTS_DIR, "land_sabah_sarawak.md"), encoding="utf-8") as f:
+            land = F.strip_unverified(f.read())
+        self.assertNotIn("30 days", land.split("Native customary rights (NCR)")[1])
 
 
 class TestScams(unittest.TestCase):
@@ -290,6 +294,241 @@ class TestTraffic(unittest.TestCase):
         p = app.system_prompt("en", TODAY)
         self.assertIn("10k.", p)
         self.assertIn("2026 payment scheme", p)
+
+
+class TestPoliceFacts(unittest.TestCase):
+    def test_police_facts_are_citable_and_box_has_no_unsourced_law(self):
+        idx = F.load_index()
+        ids = [k for k in idx if k.startswith("POL-")]
+        self.assertGreaterEqual(len(ids), 8)
+        self.assertIn("24 hours", idx["POL-2"]["text"])
+        self.assertTrue(all(idx[k]["source_url"].startswith("https://") for k in ids))
+        with open(os.path.join(os.path.dirname(F.FACTS_DIR), "facts_box.md"), encoding="utf-8") as f:
+            box = f.read()
+        for stale in ("proven actual loss", "RM5,000", "Article 5", "s.28A", "EIS contributions are mandatory", "very low filing fee"):
+            self.assertNotIn(stale, box, stale)
+
+
+class TestDepositRule(unittest.TestCase):
+    def test_prompt_rule_10l(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10l.", p)
+        self.assertIn("NEVER cite it, or say 'dispossessed', for a deposit", p)
+
+
+class TestSmallClaims(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_core_facts_citable(self):
+        for fid in ("SCL-1", "SCL-2", "SCL-4", "SCL-6", "SCL-7", "SCL-9", "SCL-10"):
+            self.assertIn(fid, self.idx)
+            self.assertTrue(self.idx[fid]["source_url"].startswith("https://"))
+        self.assertIn("RM5,000", self.idx["SCL-1"]["text"])
+        self.assertIn("14 days", self.idx["SCL-4"]["text"])
+        self.assertIn("neither party can appeal", self.idx["SCL-6"]["text"])
+        
+
+    def test_unverified_fee_and_set_aside_period_excluded(self):
+        with open(os.path.join(F.FACTS_DIR, "small_claims.md"), encoding="utf-8") as f:
+            text = F.strip_unverified(f.read())
+        for banned in (r"RM10", r"RM20", "21 days", "twenty-one", "filing fee"):
+            self.assertIsNone(re.search(banned, text), banned)
+
+    def test_prompt_rule_10m(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10m.", p)
+        self.assertIn("never state a filing fee", p)
+
+
+class TestChildAct(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_child_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("CHD-")]
+        self.assertGreaterEqual(len(ids), 12)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("under 18", self.idx["CHD-1"]["text"])
+        self.assertIn("within 24 hours", self.idx["CHD-12"]["text"])
+        self.assertIn("RM50,000", self.idx["CHD-7"]["text"])
+        self.assertIn("12 hours", self.idx["CHD-3"]["text"])
+
+    def test_no_hotline_in_verified_text(self):
+        with open(os.path.join(F.FACTS_DIR, "child_act.md"), encoding="utf-8") as f:
+            text = F.strip_unverified(f.read())
+        for banned in ("15999", "Talian Kasih", "JKM"):
+            self.assertNotIn(banned, text)
+
+    def test_prompt_rule_10n(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10n.", p)
+        self.assertIn("Never name a hotline", p)
+
+
+class TestOnlineSafety(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_online_safety_facts_citable(self):
+        ids = [k for k in self.idx if k.startswith("OSA-")]
+        self.assertGreaterEqual(len(ids), 10)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://"), k)
+        self.assertIn("1 January 2026", self.idx["OSA-10"]["text"])
+        self.assertIn("private messaging", self.idx["OSA-1"]["text"])
+        self.assertIn("child sexual abuse material and financial fraud", self.idx["OSA-3"]["text"])
+
+    def test_no_invented_periods_or_channels(self):
+        with open(os.path.join(F.FACTS_DIR, "online_safety.md"), encoding="utf-8") as f:
+            text = F.strip_unverified(f.read())
+        self.assertIsNone(re.search(r"\b\d+\s*(days|hours)\b", text))
+        for banned in ("aduan.mcmc", "1-800", "compensation"):
+            self.assertNotIn(banned, text)
+
+    def test_prompt_rule_10o(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10o.", p)
+        self.assertIn("Never state a response time", p)
+
+
+class TestMigrantWorkers(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_migrant_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("MIG-")]
+        self.assertGreaterEqual(len(ids), 7)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("RM100,000", self.idx["MIG-2"]["text"])
+        self.assertIn("14 days", self.idx["MIG-3"]["text"])
+        self.assertIn("30 days", self.idx["MIG-4"]["text"])
+        self.assertIn("without lawful authority", self.idx["MIG-7"]["text"])
+        self.assertIn("RM10,000", self.idx["MIG-7"]["text"])
+
+    def test_passport_fact_does_not_accuse_employers(self):
+        text = self.idx["MIG-7"]["text"]
+        self.assertIn("does not define", text)
+        self.assertNotIn("illegal for employers", text)
+
+    def test_prompt_rule_10p(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10p.", p)
+        self.assertIn("NEVER say the employer is definitely breaking the law", p)
+
+
+class TestInsurance(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_insurance_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("INS-")]
+        self.assertGreaterEqual(len(ids), 7)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith(("https://www.fmos.org.my/", "https://www.bnm.gov.my/")), k)
+        self.assertIn("RM250,000", self.idx["INS-1"]["text"])
+        self.assertIn("6 months", self.idx["INS-3"]["text"])
+        self.assertIn("60 days", self.idx["INS-3"]["text"])
+        self.assertIn("third-party bodily injury", self.idx["INS-2"]["text"])
+
+    def test_no_unverified_limits_or_duties(self):
+        with open(os.path.join(F.FACTS_DIR, "insurance.md"), encoding="utf-8") as f:
+            text = F.strip_unverified(f.read())
+        for banned in ("RM10,000", "must pay", "14 days", "PIDM"):
+            self.assertNotIn(banned, text)
+
+    def test_prompt_rule_10q(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10q.", p)
+        self.assertIn("Never say what an insurer must pay", p)
+
+
+class TestNeighbours(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_neighbour_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("NBR-")]
+        self.assertGreaterEqual(len(ids), 9)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("Peninsular Malaysia only", self.idx["NBR-1"]["text"])
+        self.assertIn("between midnight and 6 a.m.", self.idx["NBR-2"]["text"])
+        self.assertIn("Inspector", self.idx["NBR-3"]["text"])
+        self.assertIn("public nuisance", self.idx["NBR-8"]["text"])
+
+    def test_no_fine_amounts_from_old_reprints(self):
+        with open(os.path.join(F.FACTS_DIR, "neighbours.md"), encoding="utf-8") as f:
+            text = F.strip_unverified(f.read())
+        self.assertIsNone(re.search(r"RM\s?\d", text))
+        self.assertIsNone(re.search(r"\b(?:one|two|four|fifty|hundred)\s+(?:hundred\s+)?ringgit", text, re.I))
+
+    def test_prompt_rule_10r(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10r.", p)
+        self.assertIn("Never state a fine or prison amount", p)
+
+
+class TestInheritance(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_inheritance_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("INH-")]
+        self.assertGreaterEqual(len(ids), 12)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        t = self.idx["INH-2"]["text"]
+        for share in ("spouse one-third, children two-thirds", "spouse one-quarter, children one-half, parent(s) one-quarter",
+                      "spouse one-half, parent(s) one-half"):
+            self.assertIn(share, t)
+        self.assertIn("Muslim", self.idx["INH-1"]["text"])
+        self.assertIn("two or more witnesses", self.idx["INH-9"]["text"])
+
+    def test_small_estate_limit_not_recorded(self):
+        with open(os.path.join(F.FACTS_DIR, "inheritance.md"), encoding="utf-8") as f:
+            text = F.strip_unverified(f.read())
+        self.assertNotIn("600,000", text)
+        self.assertNotIn("six hundred thousand", text)
+
+    def test_prompt_rule_10s(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10s.", p)
+        self.assertIn("ONLY for non-Muslims", p)
 
 
 if __name__ == "__main__":
