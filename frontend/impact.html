@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAK AKU – Impact</title>
+<meta name="theme-color" content="#0B1D33">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<style>
+@font-face{font-family:Ubuntu;font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/ubuntu-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Ubuntu;font-style:normal;font-weight:500 900;font-display:swap;src:url(assets/fonts/ubuntu-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--navy:#0B1D33;--gold:#E8C44A;--bg:#f5f7fa;--card:#fff;--ink:#0B1D33;--mute:#51606f;--line:#d8dfe8;--accent:#13406F}
+@media(prefers-color-scheme:dark){:root{--bg:#07121f;--card:#0f2440;--ink:#eef3f9;--mute:#a9b8ca;--line:#24406a;--accent:#E8C44A}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Ubuntu,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:var(--navy);color:#fff;padding:14px 0;border-bottom:3px solid var(--gold)}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+.brand img{width:34px;height:34px}
+.toggle{display:flex;border:1px solid #ffffff55;border-radius:999px;overflow:hidden}
+.toggle button{background:transparent;border:0;color:#fff;min-height:48px;min-width:52px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--gold);color:var(--navy)}
+h1{font-size:1.6rem;margin:22px 0 12px}
+h2{font-size:1.1rem;margin:0 0 8px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+dl{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0}
+dl div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+dt{color:var(--mute);font-size:.82rem}
+dd{margin:2px 0 0;font-size:1.25rem;font-weight:700;overflow-wrap:anywhere}
+dl .wide{grid-column:1/-1}
+dl .wide dd{font-size:.95rem}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:4px}
+a{color:var(--accent)}
+.small{color:var(--mute);font-size:.85rem}
+footer{padding:4px 0 30px}
+[hidden]{display:none!important}
+.tagline{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:3px 12px;font-weight:700;font-size:.85rem}
+svg{display:block;width:100%;height:auto;fill:var(--accent);font:inherit}
+svg text{fill:var(--ink);font-size:13px}
+svg .mute{fill:var(--mute)}
+svg .track{fill:var(--line)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="./"><img src="assets/logo.svg" alt="">HAK AKU</a>
+  <div class="toggle"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ms" aria-pressed="false">BM</button></div>
+</div></header>
+
+<main class="wrap">
+  <h1 data-t="title"></h1>
+  <p><span class="tagline" data-t="pilot"></span></p>
+  <p class="small" id="range"></p>
+  <section id="none"><p data-t="none"></p></section>
+  <div id="charts" hidden>
+    <section><dl>
+      <div><dt data-t="total"></dt><dd id="total"></dd></div>
+      <div><dt data-t="found"></dt><dd id="found"></dd></div>
+      <div><dt data-t="passed"></dt><dd id="passed"></dd></div>
+      <div><dt data-t="helpful"></dt><dd id="helpful"></dd></div>
+    </dl></section>
+    <section><h2 data-t="perDay"></h2><div id="days"></div></section>
+    <section><h2 data-t="areas"></h2><div id="areas"></div></section>
+    <section><h2 data-t="live"></h2><div id="live"></div></section>
+    <section><h2 data-t="helpful"></h2><div id="rate"></div></section>
+    <section><h2 data-t="languages"></h2><div id="languages"></div></section>
+    <section><h2 data-t="actions"></h2><div id="actions"></div></section>
+    <p class="small" data-t="how"></p>
+  </div>
+</main>
+
+<footer><div class="wrap"><a href="./">← HAK AKU</a></div></footer>
+
+<script>
+var T={
+ en:{title:'Impact',pilot:'Pilot data',none:'No figures have been published yet. They are counted once a day.',range:'{from} to {to}',total:'Answers given',found:'Dated deadlines found',passed:'Deadlines already passed',helpful:'Rated helpful',perDay:'Answers per day',areas:'Top topics',live:'Cases with a deadline still open',languages:'Answers by language',actions:'Buttons used',noData:'No data yet.',of:'{n} of {total}',how:'Counts only. Nothing anyone typed is stored or counted. Helpful rate is yes answers out of all yes or no answers.',
+  area:{work:'Work',gig:'Gig work',renting:'Renting',consumer:'Consumer',police:'Police',family:'Family',housing:'Housing',land:'Land',scam:'Scams',privacy:'Personal data',harassment:'Harassment',other:'Other'},
+  act:{letter_pdf:'Letter saved as PDF',calendar_add:'Added to calendar',whatsapp_share:'Shared on WhatsApp',copy_letter:'Letter copied'}},
+ ms:{title:'Impak',pilot:'Data rintis',none:'Belum ada angka diterbitkan. Ia dikira sekali sehari.',range:'{from} hingga {to}',total:'Jawapan diberikan',found:'Tarikh akhir bertarikh dikesan',passed:'Tarikh akhir sudah tamat',helpful:'Dinilai membantu',perDay:'Jawapan sehari',areas:'Topik teratas',live:'Kes dengan tarikh akhir masih terbuka',languages:'Jawapan mengikut bahasa',actions:'Butang digunakan',noData:'Belum ada data.',of:'{n} daripada {total}',how:'Kiraan sahaja. Apa yang ditaip tidak disimpan atau dikira. Kadar membantu ialah jawapan ya daripada semua jawapan ya atau tidak.',
+  area:{work:'Kerja',gig:'Kerja gig',renting:'Sewaan',consumer:'Pengguna',police:'Polis',family:'Keluarga',housing:'Perumahan',land:'Tanah',scam:'Penipuan',privacy:'Data peribadi',harassment:'Gangguan',other:'Lain-lain'},
+  act:{letter_pdf:'Surat disimpan sebagai PDF',calendar_add:'Ditambah ke kalendar',whatsapp_share:'Dikongsi di WhatsApp',copy_letter:'Surat disalin'}}
+};
+var LANGS={en:'English',ms:'Bahasa Malaysia',zh:'中文',ta:'தமிழ்'};
+var lang=location.hash==='#ms'?'ms':'en',data=null;
+function $(i){return document.getElementById(i)}
+function svg(tag,attrs,text){var n=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.keys(attrs).forEach(function(k){n.setAttribute(k,attrs[k])});if(text!==undefined)n.textContent=text;return n}
+// Drawn at the box's own width, so label text stays at its real size on a phone.
+function width(box){return $(box).clientWidth||600}
+function chart(box,height,label){var c=svg('svg',{viewBox:'0 0 '+width(box)+' '+height,role:'img','aria-label':label});$(box).textContent='';$(box).appendChild(c);return c}
+// Horizontal bars, largest first: label above, bar and count below.
+function bars(box,values,names,label){
+ var rows=Object.keys(values).map(function(k){return[names[k]||k,values[k]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,6);
+ if(!rows.length){$(box).textContent=T[lang].noData;return}
+ var max=rows[0][1],W=width(box),c=chart(box,rows.length*44,label+': '+rows.map(function(r){return r[0]+' '+r[1]}).join(', '));
+ rows.forEach(function(r,i){
+  var y=i*44;c.appendChild(svg('text',{x:0,y:y+14},r[0]));
+  c.appendChild(svg('rect',{x:0,y:y+22,width:W-48,height:12,rx:6,'class':'track'}));
+  c.appendChild(svg('rect',{x:0,y:y+22,width:Math.max(4,(W-48)*r[1]/max),height:12,rx:6}));
+  c.appendChild(svg('text',{x:W,y:y+33,'text-anchor':'end'},r[1]));
+ });
+}
+function share(box,n,total,label){
+ if(!total){$(box).textContent=T[lang].noData;return}
+ var pct=Math.round(100*n/total),words=T[lang].of.replace('{n}',n).replace('{total}',total),W=width(box),c=chart(box,52,label+': '+pct+'%, '+words);
+ c.appendChild(svg('rect',{x:0,y:4,width:W,height:16,rx:8,'class':'track'}));
+ if(n)c.appendChild(svg('rect',{x:0,y:4,width:Math.max(8,W*pct/100),height:16,rx:8}));
+ c.appendChild(svg('text',{x:0,y:44},pct+'%'));
+ c.appendChild(svg('text',{x:W,y:44,'text-anchor':'end','class':'mute'},words));
+}
+function columns(box,days,label){
+ var max=Math.max.apply(null,days.map(function(d){return d.n}));
+ if(!max){$(box).textContent=T[lang].noData;return}
+ var W=width(box),c=chart(box,170,label+': '+days.filter(function(d){return d.n}).map(function(d){return d.date+' '+d.n}).join(', ')),step=W/days.length;
+ c.appendChild(svg('text',{x:0,y:14,'class':'mute'},max));
+ days.forEach(function(d,i){
+  var h=120*d.n/max,r=svg('rect',{x:i*step+2,y:145-h,width:Math.max(2,step-3),height:h,rx:2});r.appendChild(svg('title',{},d.date+': '+d.n));c.appendChild(r);
+ });
+ c.appendChild(svg('rect',{x:0,y:145,width:W,height:1,'class':'track'}));
+ c.appendChild(svg('text',{x:0,y:165,'class':'mute'},days[0].date));
+ c.appendChild(svg('text',{x:W,y:165,'text-anchor':'end','class':'mute'},days[days.length-1].date));
+}
+function draw(){
+ var t=T[lang];
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=t[e.getAttribute('data-t')]});
+ document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===lang))});
+ if(!data)return;
+ var f=data.feedback,votes=f.helpful+f.not_helpful;
+ $('none').hidden=true;$('charts').hidden=false;
+ $('range').textContent=t.range.replace('{from}',data.from).replace('{to}',data.to);
+ $('total').textContent=data.total;$('found').textContent=data.deadlines.found;$('passed').textContent=data.deadlines.passed;
+ $('helpful').textContent=votes?Math.round(100*f.helpful/votes)+'%':'–';
+ columns('days',data.by_day,t.perDay);
+ bars('areas',data.by_area,t.area,t.areas);
+ share('live',data.deadlines.live,data.total,t.live);
+ share('rate',f.helpful,votes,t.helpful);
+ bars('languages',data.by_language,LANGS,t.languages);
+ bars('actions',data.actions,t.act,t.actions);
+}
+document.querySelectorAll('[data-lang]').forEach(function(b){b.onclick=function(){lang=b.getAttribute('data-lang');draw()}});
+draw();
+// The numbers come only from the daily stats function. Without its file the page says so.
+fetch('stats.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){data=d;draw()}).catch(function(){});
+</script>
+</body>
+</html>

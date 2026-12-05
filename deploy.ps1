@@ -42,7 +42,7 @@ $out = aws cloudformation describe-stacks --region $Region --stack-name $Stack -
 $o = @{}; $out | ForEach-Object { $o[$_.OutputKey] = $_.OutputValue }
 "window.HAKAKU_API = '$($o.ApiUrl)';`nwindow.HAKAKU_STREAM = '$($o.StreamUrl)';" | Set-Content -Encoding ascii "$Root\frontend\config.js"
 
-aws s3 sync "$Root\frontend" "s3://$($o.BucketName)" --region $Region --delete --cache-control "no-cache"; Check "s3 sync"
+aws s3 sync "$Root\frontend" "s3://$($o.BucketName)" --region $Region --delete --exclude "stats.json" --cache-control "no-cache"; Check "s3 sync"
 # WhatsApp link previews need an absolute image URL, known only after deploy.
 $index = [IO.File]::ReadAllText("$Root\frontend\index.html").Replace('content="assets/og-image.png"', "content=`"$($o.SiteUrl)/assets/og-image.png`"")
 $tmp = Join-Path ([IO.Path]::GetTempPath()) "hakaku-index.html"

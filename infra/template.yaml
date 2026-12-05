@@ -134,6 +134,12 @@ Resources:
             RestApiId: !Ref Api
             Path: /feedback
             Method: post
+        Event:
+          Type: Api
+          Properties:
+            RestApiId: !Ref Api
+            Path: /event
+            Method: post
         Health:
           Type: Api
           Properties:
@@ -145,7 +151,7 @@ Resources:
     Type: AWS::Logs::LogGroup
     Properties:
       LogGroupName: !Sub /aws/lambda/${HakAkuFunction}
-      RetentionInDays: 14
+      RetentionInDays: 30
 
   StreamFunction:
     Type: AWS::Serverless::Function
@@ -201,7 +207,48 @@ Resources:
     Condition: StreamingOn
     Properties:
       LogGroupName: !Sub /aws/lambda/${StreamFunction}
-      RetentionInDays: 14
+      RetentionInDays: 30
+
+  # Counts the last 30 days of log lines once a day and publishes stats.json for impact.html.
+  StatsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../backend/
+      Handler: stats.handler
+      Runtime: python3.12
+      Timeout: 120
+      MemorySize: 256
+      Environment:
+        Variables:
+          LOG_GROUPS: !Join
+            - ','
+            - - !Ref FunctionLogGroup
+              - !If [StreamingOn, !Ref StreamLogGroup, '']
+          SITE_BUCKET: !Ref SiteBucket
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: logs:StartQuery
+              Resource:
+                - !GetAtt FunctionLogGroup.Arn
+                - !If [StreamingOn, !GetAtt StreamLogGroup.Arn, !Ref AWS::NoValue]
+            - Effect: Allow
+              Action: logs:GetQueryResults
+              Resource: '*'
+            - Effect: Allow
+              Action: s3:PutObject
+              Resource: !Sub ${SiteBucket.Arn}/stats.json
+      Events:
+        Daily:
+          Type: Schedule
+          Properties:
+            Schedule: rate(1 day)
+
+  StatsLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${StatsFunction}
+      RetentionInDays: 30
 
   SiteBucket:
     Type: AWS::S3::Bucket

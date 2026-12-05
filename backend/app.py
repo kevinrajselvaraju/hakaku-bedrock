@@ -349,6 +349,7 @@ def prepare(body, now=None):
               + (SIMPLE_WORDS if body.get("simple") is True else ""))
     return {
         "lang": lang, "today": today, "exact": exact, "notice_end_date": body.get("notice_end_date"),
+        "simple_mode": body.get("simple") is True, "has_attachment": body.get("has_attachment") is True,
         "system": system, "user": user_message(situation, area, when, exact.isoformat() if exact else ""),
     }, None
 
@@ -371,7 +372,9 @@ def finish(ctx, data, usage, model_used, t0):
     data["checklist"] = intake.checklist(data["issue_type"], lang)
     data["process_id"] = process_id(data["area"], data["issue_type"])
     print(json.dumps({
-        "event": "analysed", "area": data["area"], "low_confidence": data["low_confidence"], "issue": data["issue_type"], "lang": lang,
+        "event": "analysed", "area": data["area"], "low_confidence": data["low_confidence"], "issue": data["issue_type"], "language": lang,
+        "deadline_kind": deadline["kind"], "deadline_status": deadline["status"],
+        "simple_mode": ctx["simple_mode"], "has_attachment": ctx["has_attachment"],
         "ms": int((time.time() - t0) * 1000), "in": usage.get("inputTokens"), "out": usage.get("outputTokens"),
         "model": model_used,
     }))
@@ -470,6 +473,19 @@ def followup(body, now=None):
     return resp(502, {"error": "model_unavailable", "message": BUSY[lang]})
 
 
+# ---- /event: anonymous counters for buttons pressed on the page. No text is accepted. ----
+ACTIONS = {"letter_pdf", "calendar_add", "whatsapp_share", "copy_letter"}
+
+
+def valid_event(body):
+    """True only for exactly an allowed action and area, each a short string."""
+    if set(body) != {"action", "area"}:
+        return False
+    if not all(isinstance(v, str) and len(v) <= 32 for v in body.values()):
+        return False
+    return body["action"] in ACTIONS and body["area"] in OUT_AREAS
+
+
 def handler(event, context=None, now=None):
     method = (event.get("httpMethod") or "").upper()
     path = event.get("path") or ""
@@ -498,6 +514,12 @@ def handler(event, context=None, now=None):
             return resp(400, {"error": "bad_feedback", "message": "Invalid request."})
         fb_area = body.get("area") if body.get("area") in OUT_AREAS else "other"
         print(json.dumps({"event": "feedback", "helpful": helpful, "area": fb_area}))
+        return resp(200, {"ok": True})
+
+    if path.endswith("/event"):
+        if not valid_event(body):
+            return resp(400, {"error": "bad_event", "message": "Invalid request."})
+        print(json.dumps({"event": "action", "action": body["action"], "area": body["area"]}))
         return resp(200, {"ok": True})
 
     if path.endswith("/extract"):
