@@ -82,6 +82,14 @@ class TestNewTopics(unittest.TestCase):
         self.assertIn("NOT apply to Sarawak", self.v)
 
 
+class TestLand(unittest.TestCase):
+    def test_land_facts_deadlines_from_text(self):
+        v = F.load_verified()
+        self.assertIn("NOT LESS THAN 60 DAYS", v)
+        self.assertIn("21 DAYS", v)
+        self.assertNotIn("30 days", v.split("Native customary rights (NCR)")[1])
+
+
 class TestPrompt(unittest.TestCase):
     def test_prompt_contains_verified_and_sabah_rule(self):
         try:

@@ -35,8 +35,8 @@ with open(os.path.join(os.path.dirname(__file__), "facts_box.md"), encoding="utf
     FACTS_TEMPLATE = re.sub(r"\s*<--.*", "", _f.read())
 VERIFIED_FACTS = factsload.load_verified()
 
-AREAS = {"unsure", "work", "gig", "renting", "consumer", "police", "family", "housing"}
-OUT_AREAS = {"work", "gig", "renting", "consumer", "police", "family", "housing", "other"}
+AREAS = {"unsure", "work", "gig", "renting", "consumer", "police", "family", "housing", "land"}
+OUT_AREAS = {"work", "gig", "renting", "consumer", "police", "family", "housing", "land", "other"}
 ISSUES = {"unfair_dismissal", "wage_claim", "gig_deactivation", "gig_dispute", "deposit", "consumer_claim", "arrest",
           "domestic_violence", "homebuyer_claim", "other"}
 WHENS = {"", "today", "this_week", "this_month", "longer_ago", "unsure"}
@@ -45,7 +45,7 @@ MAX_SITUATION = 2000
 MIN_SITUATION = 10
 
 SCHEMA = """{
- "area": "work|gig|renting|consumer|police|family|housing|other",
+ "area": "work|gig|renting|consumer|police|family|housing|land|other",
  "issue_type": "unfair_dismissal|wage_claim|gig_deactivation|gig_dispute|deposit|consumer_claim|arrest|domestic_violence|homebuyer_claim|other",
  "event_date": "YYYY-MM-DD only if the user states a specific date, else null",
  "urgency": "high|medium|low",
@@ -76,6 +76,7 @@ RULES
 9. Sabah and Sarawak: if the user says they are in Sabah, use the Sabah entries (Labour Ordinance Sabah Cap. 67) and do NOT apply Peninsular Employment Act rules to them. If the user is in Sarawak, use only the Sarawak entries (Labour Ordinance Sarawak Cap. 76): do not apply Peninsular Employment Act section numbers or the Sabah six-year limit to Sarawak, and note that the only verified Sarawak deadline is the 60 days for complaining about a disciplinary decision; for any other Sarawak deadline say none is verified and point to the Sarawak Labour Department and Legal Aid. If the user does not say where they are and the matter is a work issue, mention that Sabah and Sarawak have their own Labour Ordinances.
 10. Sources: when you use a verified fact, put the Act and section in law_refs (for example "Employment Act 1955 s.69"). Prefer the ADDITIONAL VERIFIED FACTS over older general statements if they differ.
 10b. Keep qualifiers exactly as the facts give them: if a fact says "where practicable", "may", "normally" or "within X of Y", never turn it into a guarantee. For example, an emergency protection order is issued "where practicable within two hours", not always within two hours. For law_refs list only Acts and sections, not summaries.
+10d. Land and native customary rights (NCR): use only the Sabah Land Ordinance (Cap. 68) and Sarawak Land Code (Cap. 81) entries, and only for Sabah or Sarawak. Never invent a deadline: tell the user to read the date in their notice (Sabah) or note the Sarawak minimum of 60 days from publication for compensation claims and 21 days from the decision to ask for arbitration. If the land is in Peninsular Malaysia, or the question is not covered by the entries, say it is not covered and point to Legal Aid (Jabatan Bantuan Guaman) and a lawyer. Set issue_type to "other" for land.
 10c. For unfair dismissal with a notice period: say the 60 days run from the end of the notice period if the user gives a notice end date, otherwise from the dismissal date.
 11. Output ONLY one JSON object, no markdown fences, exactly this shape:
 {SCHEMA}
