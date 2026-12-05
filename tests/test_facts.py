@@ -1321,5 +1321,28 @@ class TestComputerCrimes(unittest.TestCase):
         self.assertIn("Computer Crimes Act 1997", p)
 
 
+class TestFoodAct(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_fda_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("FDA-")]
+        self.assertGreaterEqual(len(ids), 14)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("fourteen days", self.idx["FDA-13"]["text"])
+        self.assertIn("seven days", self.idx["FDA-12"]["text"])
+        self.assertIn("adulterated", self.idx["FDA-4"]["text"])
+
+    def test_prompt_rule_10ba(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10ba.", p)
+        self.assertIn("Food Act 1983", p)
+
+
 if __name__ == "__main__":
     unittest.main()
