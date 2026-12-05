@@ -949,5 +949,28 @@ class TestIndustrialRelationsUnions(unittest.TestCase):
         self.assertIn("twenty-one days", p)
 
 
+class TestBusinessRegistration(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_rba_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("RBA-")]
+        self.assertGreaterEqual(len(ids), 15)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("thirty days", self.idx["RBA-4"]["text"])
+        self.assertIn("five years", self.idx["RBA-5"]["text"])
+        self.assertIn("Peninsular Malaysia only", self.idx["RBA-1"]["text"])
+
+    def test_prompt_rule_10ak(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10ak.", p)
+        self.assertIn("do not state fines or fees", p)
+
+
 if __name__ == "__main__":
     unittest.main()
