@@ -476,7 +476,7 @@ def prepare(body, now=None):
     return {
         "lang": lang, "today": today, "exact": exact, "notice_end_date": body.get("notice_end_date"),
         "started": time.time(), "retry_until": begun + RETRY_WINDOW, "smoke": body.get("smoke") is True,
-        "simple_mode": body.get("simple") is True, "has_attachment": body.get("has_attachment") is True,
+        "simple_mode": body.get("simple") is True, "has_attachment": body.get("has_attachment") is True, "consent": body.get("consent") is True,
         "system": system, "user": user_message(situation, area, when, exact.isoformat() if exact else ""),
     }, None
 
@@ -503,6 +503,7 @@ def finish(ctx, data, usage, model_used, t0):
         "event": "analysed_smoke" if ctx.get("smoke") else "analysed", "area": data["area"], "low_confidence": data["low_confidence"], "issue": data["issue_type"], "language": lang,
         "deadline_kind": deadline["kind"], "deadline_status": deadline["status"],
         "simple_mode": ctx["simple_mode"], "has_attachment": ctx["has_attachment"],
+        "consent": ctx.get("consent", False),
         "ms": int((time.time() - t0) * 1000), "in": usage.get("inputTokens"), "out": usage.get("outputTokens"),
         "model": model_used,
     }))
@@ -581,7 +582,8 @@ def extract(body, now=None):
         words = mask.mask(s(found, MASK_INPUT))
     # The words go back only to the person who sent the file. They are never logged.
     out["text"], out["text_cut"] = words[:MAX_DOC_TEXT].strip(), len(words) > MAX_DOC_TEXT
-    print(json.dumps({"event": "extracted", "document_type": out["document_type"]}))
+    print(json.dumps({"event": "extracted", "document_type": out["document_type"],
+                      "consent": body.get("consent") is True}))
     return resp(200, out)
 
 
@@ -630,7 +632,7 @@ def followup(body, now=None):
         except Exception as e:  # noqa: BLE001 - log type only, never user text
             print(json.dumps({"event": "model_error", "model": model_id, "error": type(e).__name__}))
             continue
-        print(json.dumps({"event": "followup", "lang": lang, "model": model_id,
+        print(json.dumps({"event": "followup", "lang": lang, "model": model_id, "consent": body.get("consent") is True,
                           "in": usage.get("inputTokens"), "out": usage.get("outputTokens")}))
         cited = list(dict.fromkeys(i for x in items for i in x["fact_ids"]))
         return resp(200, {"answer": items, "sources": [source(i) for i in cited],
