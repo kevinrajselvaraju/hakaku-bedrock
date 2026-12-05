@@ -31,6 +31,7 @@ TEXT = {
         "gig_rule": "Gig work: you can file a written complaint of dispute with the Conciliator (JPPM) within 60 days. For a deactivation, count from the date of the platform's written explanation of its decision. For other disputes, the 60 days run from the date the dispute arose, the date of the decision, or the 30th day after you lodged a complaint (Gig Workers (Conciliation Proceedings) Regulations 2026, reg. 2).",
         "dv_rule": "Domestic violence: you can ask the Social Welfare Department for an Emergency Protection Order at any time, with no police report needed. It is normally issued within about 2 hours and lasts 7 days (Domestic Violence Act 1994 s.3A). If you are in danger, call 999.",
         "homebuyer_rule": "Homebuyer claim at the Tribunal for Homebuyer Claims: file within 12 months. The 12 months run from the CCC date (late delivery), from the end of the defect liability period (defects), or from the date the sale agreement ended, depending on your claim.",
+        "wage_rule": "Unpaid wages: the time limit depends on where you work. Sabah: no complaint after six years from when the claim arose (Labour Ordinance Sabah s.129B). Peninsular Malaysia and Sarawak: no wage-claim time limit is stated in our verified facts, so act early and keep your payslips.",
         "none": "No filing deadline is stated in our verified facts for this issue. Act early and keep your evidence.",
         "passed": "This deadline has passed. See Legal Aid (Jabatan Bantuan Guaman) immediately.",
         "today": "Today is the last day. Act now.",
@@ -46,6 +47,7 @@ TEXT = {
         "gig_rule": "Kerja gig: anda boleh memfailkan aduan pertikaian bertulis kepada Pendamai (JPPM) dalam tempoh 60 hari. Bagi penyahaktifan, kira dari tarikh penjelasan bertulis platform tentang keputusannya. Bagi pertikaian lain, 60 hari dikira dari tarikh pertikaian berbangkit, tarikh keputusan, atau hari ke-30 selepas aduan dibuat (Peraturan-Peraturan Pekerja Gig (Prosiding Pendamaian) 2026, per. 2).",
         "dv_rule": "Keganasan rumah tangga: anda boleh memohon Perintah Perlindungan Kecemasan daripada Jabatan Kebajikan Masyarakat pada bila-bila masa, tanpa laporan polis. Ia biasanya dikeluarkan dalam masa kira-kira 2 jam dan sah selama 7 hari (Akta Keganasan Rumah Tangga 1994 s.3A). Jika anda dalam bahaya, hubungi 999.",
         "homebuyer_rule": "Tuntutan pembeli rumah di Tribunal Tuntutan Pembeli Rumah: failkan dalam tempoh 12 bulan. Tempoh 12 bulan dikira dari tarikh CCC (lewat penyerahan), dari akhir tempoh tanggungan kecacatan (kecacatan), atau dari tarikh perjanjian jual beli ditamatkan, bergantung pada tuntutan anda.",
+        "wage_rule": "Gaji tertunggak: had masa bergantung pada tempat anda bekerja. Sabah: tiada aduan selepas enam tahun dari tarikh tuntutan timbul (Ordinan Buruh Sabah s.129B). Semenanjung Malaysia dan Sarawak: tiada had masa tuntutan gaji dinyatakan dalam fakta disahkan kami, jadi bertindak awal dan simpan slip gaji anda.",
         "none": "Tiada tarikh akhir pemfailan dinyatakan dalam fakta disahkan kami untuk isu ini. Bertindak awal dan simpan bukti.",
         "passed": "Tarikh akhir ini telah berlalu. Berjumpa Jabatan Bantuan Guaman dengan segera.",
         "today": "Hari ini hari terakhir. Bertindak sekarang.",
@@ -102,6 +104,8 @@ def compute_deadline(issue_type, event_date, today, lang="en", notice_end=None):
         return {"kind": "rule", "status": "urgent", "headline": t["dv_rule"], "rule": t["dv_rule"]}
     if issue_type == "homebuyer_claim":
         return {"kind": "rule", "status": "info", "headline": t["homebuyer_rule"], "rule": t["homebuyer_rule"]}
+    if issue_type == "wage_claim":
+        return {"kind": "rule", "status": "info", "headline": t["wage_rule"], "rule": t["wage_rule"]}
     if issue_type in ("gig_deactivation", "gig_dispute"):
         return {"kind": "rule", "status": "info", "headline": t["gig_rule"], "rule": t["gig_rule"]}
     return {"kind": "none", "status": "info", "headline": t["none"], "rule": t["none"]}

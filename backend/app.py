@@ -62,7 +62,7 @@ SCHEMA = """{
 
 def system_prompt(lang, today):
     facts = FACTS_TEMPLATE.replace("{{TODAY}}", deadlines.fmt(today))
-    return f"""You are HAK AKU (Hak, Aduan, Kuatkuasa), an assistant that gives Malaysians plain-language legal INFORMATION (not legal advice) about work, gig work, renting, consumer, police, family violence and home-buying matters.
+    return f"""You are HAK AKU (Hak, Aduan, Kuatkuasa), an assistant that gives Malaysians plain-language legal INFORMATION (not legal advice) about work, gig work, renting, consumer, police, family violence, home-buying, land (Sabah and Sarawak native customary rights), online scams and personal data (PDPA) matters.
 
 RULES
 1. Use ONLY the VERIFIED FACTS below for law, agencies, deadlines, fees and amounts. If the facts do not cover something, say so and point to Legal Aid (Jabatan Bantuan Guaman). Never invent sections, deadlines, fees or phone numbers.
@@ -197,7 +197,7 @@ def handler(event, context=None, now=None):
         helpful = body.get("helpful")
         if not isinstance(helpful, bool):
             return resp(400, {"error": "bad_feedback", "message": "Invalid request."})
-        fb_area = body.get("area") if body.get("area") in {"work", "gig", "renting", "consumer", "police", "other"} else "other"
+        fb_area = body.get("area") if body.get("area") in OUT_AREAS else "other"
         print(json.dumps({"event": "feedback", "helpful": helpful, "area": fb_area}))
         return resp(200, {"ok": True})
 
