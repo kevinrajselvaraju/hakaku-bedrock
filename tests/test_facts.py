@@ -1890,5 +1890,28 @@ class TestSurvivorshipTissues(unittest.TestCase):
         self.assertIn("Human Tissues Act", p)
 
 
+class TestTownPlanning(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_tcp_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("TCP-")]
+        self.assertGreaterEqual(len(ids), 12)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("twenty-one days", self.idx["TCP-6"]["text"])
+        self.assertIn("one month", self.idx["TCP-8"]["text"])
+        self.assertIn("0.8 metre", self.idx["TCP-12"]["text"])
+
+    def test_prompt_rule_10ca(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10ca.", p)
+        self.assertIn("Town and Country Planning Act", p)
+
+
 if __name__ == "__main__":
     unittest.main()
