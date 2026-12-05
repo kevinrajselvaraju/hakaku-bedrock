@@ -779,5 +779,59 @@ class TestLimitationAct(unittest.TestCase):
         self.assertIn("Never say a debt is", p)
 
 
+class TestPenalCodeFraudDefamation(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_pnl_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("PNL-")]
+        self.assertGreaterEqual(len(ids), 8)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("mere breach of contract", self.idx["PNL-2"]["text"])
+        self.assertIn("dishonestly misappropriates", self.idx["PNL-5"]["text"])
+        self.assertIn("public good", self.idx["PNL-8"]["text"])
+
+    def test_no_punishments_recorded(self):
+        with open(os.path.join(F.FACTS_DIR, "penal_code_fraud_defamation.md"), encoding="utf-8") as f:
+            text = F.strip_unverified(f.read())
+        # the header must not record fines or terms; PNL-4 only says the punishment was not recorded
+        self.assertNotRegex(text, r"RM\s?\d")
+        self.assertNotRegex(text.lower(), r"(\d+|one|ten|five) years")
+        self.assertNotIn("whipping", text.lower())
+
+    def test_prompt_rule_10ad(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10ad.", p)
+        self.assertIn("never say what the punishment is", p)
+
+
+class TestSaleOfGoods(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_sog_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("SOG-")]
+        self.assertGreaterEqual(len(ids), 12)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("Peninsular Malaysia only", self.idx["SOG-1"]["text"])
+        self.assertIn("merchantable quality", self.idx["SOG-6"]["text"])
+        self.assertIn("not bound to return", self.idx["SOG-9"]["text"])
+
+    def test_prompt_rule_10ae(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10ae.", p)
+        self.assertIn("does not apply in Sabah or Sarawak", p)
+
+
 if __name__ == "__main__":
     unittest.main()
