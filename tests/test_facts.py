@@ -90,6 +90,14 @@ class TestLand(unittest.TestCase):
         self.assertNotIn("30 days", v.split("Native customary rights (NCR)")[1])
 
 
+class TestScams(unittest.TestCase):
+    def test_scam_facts(self):
+        v = F.load_verified()
+        self.assertIn("997", v)
+        self.assertIn("6 MONTHS", v)
+        self.assertNotIn("section 420", v.lower())
+
+
 class TestPrompt(unittest.TestCase):
     def test_prompt_contains_verified_and_sabah_rule(self):
         try:
