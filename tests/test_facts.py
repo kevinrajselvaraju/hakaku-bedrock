@@ -98,6 +98,15 @@ class TestScams(unittest.TestCase):
         self.assertNotIn("section 420", v.lower())
 
 
+class TestResolvedItems(unittest.TestCase):
+    def test_resolved_open_items(self):
+        v = F.load_verified()
+        self.assertIn("does not exceed fifty thousand ringgit", v)
+        self.assertNotIn("RM250,000 was", v)
+        self.assertIn("1 January 2018", v)
+        self.assertIn("28 April 2025", v)
+
+
 class TestPrompt(unittest.TestCase):
     def test_prompt_contains_verified_and_sabah_rule(self):
         try:

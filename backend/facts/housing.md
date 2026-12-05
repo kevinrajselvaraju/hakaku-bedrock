@@ -2,7 +2,7 @@
 
 Verified on 5 Dec 2026 from the official FAQ of the Ministry of Housing and Local Government (KPKT), page last updated 2023-01-20 (Malay page, English is a translation):
 https://www.kpkt.gov.my/index.php/pages/view/292?mid=189
-Statute: Housing Development (Control and Licensing) Act 1966 (Act 118), ss.16A to 16Z. The only official reprint read (up to 1 Jan 2006) is OLD and shows RM25,000, so the ministry's current figure is used below.
+Statute: Housing Development (Control and Licensing) Act 1966 (Act 118), ss.16A to 16Z. The official reprint read earlier (up to 1 Jan 2006) is OLD and shows RM25,000. A later copy of Act 118 (an association's reproduction of the Act as at 2007, https://hba.org.my/laws/hda/2007/ACT118(2007).htm, not an official reprint) states in s.16M(1) that the Tribunal can decide claims where the total amount sought "does not exceed fifty thousand ringgit", and s.16O and s.16P refer to the same RM50,000, which matches the ministry FAQ. So RM50,000 is the figure to use.
 
 - The Tribunal hears claims arising from the sale and purchase agreement between a homebuyer and a licensed housing developer. It cannot hear personal injury or death claims (Act 118 s.16N(4)).
 - Maximum claim: RM50,000 per claim (ministry FAQ 8). A claim above RM50,000 can be heard only if buyer and developer agree in writing (FAQ 9; same idea as Act 118 s.16O).
@@ -15,5 +15,5 @@ Statute: Housing Development (Control and Licensing) Act 1966 (Act 118), ss.16A 
 - Claims cannot be split for the same matter against the same party (Act 118 s.16Q, 2006 text).
 
 ## Not yet verified (do NOT use in answers)
-- The current in-force statute text for s.16M (the 2006 reprint says RM25,000; ministry says RM50,000). If the app quotes the limit, cite the ministry FAQ.
+- The latest official reprint of Act 118 (the RM50,000 figure was read in a 2007 reproduction and the ministry FAQ). A proposal to raise the Tribunal limit to RM250,000 was reported in the press, but no enacted change was found, so do NOT mention RM250,000.
 - Counter address, opening hours and any online filing system.
