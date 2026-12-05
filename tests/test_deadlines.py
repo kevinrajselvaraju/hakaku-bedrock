@@ -59,6 +59,30 @@ class TestDeadlines(unittest.TestCase):
         late_utc = dt.datetime(2026, 12, 4, 17, 0, tzinfo=dt.timezone.utc)  # 01:00 on 5 Dec in Malaysia
         self.assertEqual(D.today_myt(late_utc), dt.date(2026, 12, 5))
 
+class TestNoticePeriod(unittest.TestCase):
+    def test_dismissed_with_notice_counts_from_notice_end(self):
+        # dismissed 1 Nov, notice ends 30 Nov -> 60 days after 30 Nov = 29 Jan 2027
+        r = D.compute_deadline("unfair_dismissal", dt.date(2026, 11, 1), TODAY, "en", dt.date(2026, 11, 30))
+        self.assertEqual(r["last_day"], "2027-01-29")
+        self.assertIn("notice", r["rule"].lower())
+
+    def test_notice_end_before_dismissal_is_ignored(self):
+        r = D.compute_deadline("unfair_dismissal", dt.date(2026, 11, 20), TODAY, "en", dt.date(2026, 11, 1))
+        self.assertEqual(r["last_day"], "2027-01-19")
+
+    def test_notice_end_ignored_for_other_issues(self):
+        r = D.compute_deadline("consumer_claim", dt.date(2026, 1, 1), TODAY, "en", dt.date(2026, 11, 30))
+        self.assertEqual(r["last_day"], "2029-01-01")
+
+    def test_parse_notice_end_allows_near_future(self):
+        self.assertEqual(D.parse_notice_end("2026-12-20", TODAY), dt.date(2026, 12, 20))
+        self.assertIsNone(D.parse_notice_end("2030-01-01", TODAY))
+        self.assertIsNone(D.parse_notice_end("garbage", TODAY))
+
+    def test_malay_notice_rule(self):
+        r = D.compute_deadline("unfair_dismissal", dt.date(2026, 11, 1), TODAY, "ms", dt.date(2026, 11, 30))
+        self.assertIn("notis", r["rule"])
+
 
 if __name__ == "__main__":
     unittest.main()
