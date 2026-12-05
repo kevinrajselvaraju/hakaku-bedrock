@@ -1,4 +1,5 @@
 """Regressions from the December 2026 security and architecture review."""
+import datetime
 import json
 import os
 import sys
@@ -86,6 +87,14 @@ class TestRequests(unittest.TestCase):
     def test_verified_sources_survive_the_scrubber(self):
         for fact_id, fact in app.FACT_INDEX.items():
             self.assertEqual(app.SCRUB(fact["text"]), fact["text"], fact_id)
+
+    def test_a_passing_mention_does_not_pull_in_a_rule(self):
+        prompt = app.system_prompt("en", datetime.date(2026, 12, 6), ["legal_aid", "epf_socso"])
+        for absent in ("\n10as. ", "\n10bf. ", "\n10by. "):
+            self.assertNotIn(absent, prompt)
+        relief = app.system_prompt("en", datetime.date(2026, 12, 6), ["legal_aid", "specific_relief"])
+        self.assertNotIn("\n10co. ", relief)  # SPR there means the Election Commission
+        self.assertNotIn("\n10cw. ", app.system_prompt("en", datetime.date(2026, 12, 6), ["legal_aid", "neighbours"]))
 
 
 if __name__ == "__main__":
