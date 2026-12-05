@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 931" width="1000" role="img" aria-label="205 automated tests across 75 areas"><style>text{font-family:Segoe UI,Arial,sans-serif}.t{font-size:20px;font-weight:700;fill:#fff}.s{font-size:12px;fill:#9fb3c8}.l{font-size:12px;fill:#dbe7f3}.a{font-size:12px;font-weight:700;fill:#E8C44A}.n{fill:#9fb3c8;font-weight:400}</style><rect width="1000" height="931" rx="12" fill="#0B1D33"/><text x="20" y="32" class="t">205 automated tests across 75 areas</text><text x="20" y="50" class="s">Each bordered box is one area of the app. Each square is one automated check.</text><rect x="20" y="64" width="12" height="12" rx="3" fill="#2EAD6B"/><text x="38" y="74" class="l">Passed: 133</text><rect x="131" y="64" width="12" height="12" rx="3" fill="#E5484D"/><text x="149" y="74" class="l">Failed: 1</text><rect x="228" y="64" width="12" height="12" rx="3" fill="#6B7A8C"/><text x="246" y="74" class="l">Skipped: 71</text><rect x="12" y="92" width="206" height="91" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 992" width="1000" role="img" aria-label="207 automated tests across 76 areas"><style>text{font-family:Segoe UI,Arial,sans-serif}.t{font-size:20px;font-weight:700;fill:#fff}.s{font-size:12px;fill:#9fb3c8}.l{font-size:12px;fill:#dbe7f3}.a{font-size:12px;font-weight:700;fill:#E8C44A}.n{fill:#9fb3c8;font-weight:400}</style><rect width="1000" height="992" rx="12" fill="#0B1D33"/><text x="20" y="32" class="t">207 automated tests across 76 areas</text><text x="20" y="50" class="s">Each bordered box is one area of the app. Each square is one automated check.</text><rect x="20" y="64" width="12" height="12" rx="3" fill="#2EAD6B"/><text x="38" y="74" class="l">Passed: 134</text><rect x="131" y="64" width="12" height="12" rx="3" fill="#E5484D"/><text x="149" y="74" class="l">Failed: 1</text><rect x="228" y="64" width="12" height="12" rx="3" fill="#6B7A8C"/><text x="246" y="74" class="l">Skipped: 72</text><rect x="12" y="92" width="206" height="91" rx="6" fill="#0f2742" stroke="#2c5282"/>
 <text x="20" y="109" class="a">Deadline calculator <tspan class="n">22</tspan></text>
 <rect x="20" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>consumer three years and leap day</title></rect>
 <rect x="39" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>dismissal last day today</title></rect>
@@ -299,57 +299,61 @@
 <text x="20" y="757" class="a">Specific Relief <tspan class="n">2</tspan></text>
 <rect x="20" y="766" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt rule 10ax</title></rect>
 <rect x="39" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>spr facts citable and exact</title></rect>
-<rect x="179" y="740" width="225" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="187" y="757" class="a">Street Drainage Building <tspan class="n">2</tspan></text>
-<rect x="187" y="766" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt rule 10bc</title></rect>
-<rect x="206" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>sdb facts citable and exact</title></rect>
-<rect x="412" y="740" width="137" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="420" y="757" class="a">Trade Unions <tspan class="n">2</tspan></text>
-<rect x="420" y="766" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt rule 10ai</title></rect>
-<rect x="439" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>tun facts citable and exact</title></rect>
-<rect x="557" y="740" width="181" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="565" y="757" class="a">Tribunal Procedure <tspan class="n">2</tspan></text>
-<rect x="565" y="766" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt rule 10y</title></rect>
-<rect x="584" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>tribunal procedure facts</title></rect>
-<rect x="746" y="740" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="754" y="757" class="a">Attachment Checks <tspan class="n">2</tspan></text>
-<rect x="754" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>accepts jpeg and pdf only</title></rect>
-<rect x="773" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>only fixed fields survive</title></rect>
-<rect x="12" y="801" width="86" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="818" class="a">Needs <tspan class="n">2</tspan></text>
-<rect x="20" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>missing facts</title></rect>
-<rect x="39" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>questions in every language</title></rect>
-<rect x="106" y="801" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="114" y="818" class="a">Stream Deployment <tspan class="n">2</tspan></text>
-<rect x="114" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>start script has unix line endings</title></rect>
-<rect x="133" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>streaming is off by default and limited</title></rect>
-<rect x="288" y="801" width="123" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="296" y="818" class="a">Demo Files <tspan class="n">1</tspan></text>
-<rect x="296" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>every example has a placeholder or a full answer</title></rect>
-<rect x="419" y="801" width="137" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="427" y="818" class="a">Deposit Rule <tspan class="n">1</tspan></text>
-<rect x="427" y="827" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt rule 10l</title></rect>
-<rect x="564" y="801" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="572" y="818" class="a">Gig workers <tspan class="n">1</tspan></text>
-<rect x="572" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>sixty day rule in facts and deadline</title></rect>
-<rect x="702" y="801" width="210" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="710" y="818" class="a">Land and native rights <tspan class="n">1</tspan></text>
-<rect x="710" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>land facts deadlines from text</title></rect>
-<rect x="12" y="862" width="152" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="879" class="a">Privacy (PDPA) <tspan class="n">1</tspan></text>
-<rect x="20" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>pdpa facts</title></rect>
-<rect x="172" y="862" width="137" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="180" y="879" class="a">Police Facts <tspan class="n">1</tspan></text>
-<rect x="180" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>police facts are citable and box has no unsourced law</title></rect>
-<rect x="317" y="862" width="188" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="325" y="879" class="a">Prompt safety rules <tspan class="n">1</tspan></text>
-<rect x="325" y="888" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt contains verified and sabah rule</title></rect>
-<rect x="513" y="862" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="521" y="879" class="a">Law gaps closed <tspan class="n">1</tspan></text>
-<rect x="521" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>resolved open items</title></rect>
-<rect x="680" y="862" width="123" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="688" y="879" class="a">Checklists <tspan class="n">1</tspan></text>
-<rect x="688" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>every issue has items in every language</title></rect>
-<rect x="811" y="862" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="819" y="879" class="a">Template Routes <tspan class="n">1</tspan></text>
-<rect x="819" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>new routes exist and are throttled</title></rect></svg>
+<rect x="179" y="740" width="210" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="187" y="757" class="a">Statutory Declarations <tspan class="n">2</tspan></text>
+<rect x="187" y="766" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt rule 10bh</title></rect>
+<rect x="206" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>sda facts citable and exact</title></rect>
+<rect x="397" y="740" width="225" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="405" y="757" class="a">Street Drainage Building <tspan class="n">2</tspan></text>
+<rect x="405" y="766" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt rule 10bc</title></rect>
+<rect x="424" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>sdb facts citable and exact</title></rect>
+<rect x="630" y="740" width="137" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="638" y="757" class="a">Trade Unions <tspan class="n">2</tspan></text>
+<rect x="638" y="766" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt rule 10ai</title></rect>
+<rect x="657" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>tun facts citable and exact</title></rect>
+<rect x="775" y="740" width="181" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="783" y="757" class="a">Tribunal Procedure <tspan class="n">2</tspan></text>
+<rect x="783" y="766" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt rule 10y</title></rect>
+<rect x="802" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>tribunal procedure facts</title></rect>
+<rect x="12" y="801" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="818" class="a">Attachment Checks <tspan class="n">2</tspan></text>
+<rect x="20" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>accepts jpeg and pdf only</title></rect>
+<rect x="39" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>only fixed fields survive</title></rect>
+<rect x="194" y="801" width="86" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="202" y="818" class="a">Needs <tspan class="n">2</tspan></text>
+<rect x="202" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>missing facts</title></rect>
+<rect x="221" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>questions in every language</title></rect>
+<rect x="288" y="801" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="296" y="818" class="a">Stream Deployment <tspan class="n">2</tspan></text>
+<rect x="296" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>start script has unix line endings</title></rect>
+<rect x="315" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>streaming is off by default and limited</title></rect>
+<rect x="470" y="801" width="123" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="478" y="818" class="a">Demo Files <tspan class="n">1</tspan></text>
+<rect x="478" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>every example has a placeholder or a full answer</title></rect>
+<rect x="601" y="801" width="137" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="609" y="818" class="a">Deposit Rule <tspan class="n">1</tspan></text>
+<rect x="609" y="827" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt rule 10l</title></rect>
+<rect x="746" y="801" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="754" y="818" class="a">Gig workers <tspan class="n">1</tspan></text>
+<rect x="754" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>sixty day rule in facts and deadline</title></rect>
+<rect x="12" y="862" width="210" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="879" class="a">Land and native rights <tspan class="n">1</tspan></text>
+<rect x="20" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>land facts deadlines from text</title></rect>
+<rect x="230" y="862" width="152" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="238" y="879" class="a">Privacy (PDPA) <tspan class="n">1</tspan></text>
+<rect x="238" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>pdpa facts</title></rect>
+<rect x="390" y="862" width="137" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="398" y="879" class="a">Police Facts <tspan class="n">1</tspan></text>
+<rect x="398" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>police facts are citable and box has no unsourced law</title></rect>
+<rect x="535" y="862" width="188" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="543" y="879" class="a">Prompt safety rules <tspan class="n">1</tspan></text>
+<rect x="543" y="888" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt contains verified and sabah rule</title></rect>
+<rect x="731" y="862" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="739" y="879" class="a">Law gaps closed <tspan class="n">1</tspan></text>
+<rect x="739" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>resolved open items</title></rect>
+<rect x="12" y="923" width="123" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="940" class="a">Checklists <tspan class="n">1</tspan></text>
+<rect x="20" y="949" width="16" height="16" rx="3" fill="#2EAD6B"><title>every issue has items in every language</title></rect>
+<rect x="143" y="923" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="151" y="940" class="a">Template Routes <tspan class="n">1</tspan></text>
+<rect x="151" y="949" width="16" height="16" rx="3" fill="#2EAD6B"><title>new routes exist and are throttled</title></rect></svg>
