@@ -14,11 +14,14 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import app
 
 MAX_BODY = 20000
-RIGHT_TEXT = re.compile(r'"text"\s*:\s*"((?:[^"\\]|\\.)*)')
+RIGHT_TEXT = re.compile(r'"text"\s*:\s*"((?:[^"\\]|\\.)*)"')  # only strings whose closing quote has arrived
 
 
 def partial_rights(buf):
-    """Rights text that can already be read from an unfinished tool-input JSON string."""
+    """The finished rights sentences in an unfinished tool-input JSON string, scrubbed as app.clean() does.
+
+    A half-written sentence is held back, so an invented number or link is never shown, even briefly.
+    """
     start = buf.find('"rights"')
     if start < 0:
         return ""
@@ -26,13 +29,14 @@ def partial_rights(buf):
     part = buf[start:]
     end = part.find('"triage"')
     texts = []
-    for raw in RIGHT_TEXT.findall(part if end < 0 else part[:end]):
-        raw = re.sub(r"\\u[0-9a-fA-F]{0,3}$", "", raw)  # drop a half-received escape
+    for raw in RIGHT_TEXT.findall(part if end < 0 else part[:end])[:4]:
         try:
-            texts.append(json.loads('"' + raw + '"'))
+            text = app.s(json.loads('"' + raw + '"'), 400)
         except ValueError:
             break
-    # A lone half of a surrogate pair cannot be sent; wait for the other half.
+        if text:
+            texts.append(app.SCRUB(text))
+    # A lone half of a surrogate pair cannot be sent.
     return re.sub(r"[\ud800-\udfff]", "", " ".join(texts))
 
 

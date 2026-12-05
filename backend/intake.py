@@ -4,9 +4,13 @@ zh and ta strings: machine-translated, pending native review.
 """
 import base64
 import binascii
+import html
+import io
 import json
 import os
 import re
+import zipfile
+import zlib
 
 import deadlines
 
@@ -55,14 +59,41 @@ def needs(area, situation, exact, lang):
 
 
 # ---- attachments ----
+DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+MAX_DOCX_XML = 5_000_000  # unpacked size; a small file can unpack into gigabytes
+DOCX_PARTS = re.compile(r"<w:t(?:\s[^<>]*)?>([^<]*)</w:t>|(</w:p>|<w:br/>|<w:tab/>)")
+
+
+def docx_text(raw):
+    """The words in a Word (.docx) file, or "" when it cannot be read.
+
+    The tags are matched directly instead of parsing the XML, so entity tricks have nothing to expand.
+    """
+    try:
+        with zipfile.ZipFile(io.BytesIO(raw)) as z, z.open("word/document.xml") as f:
+            xml = f.read(MAX_DOCX_XML + 1)
+        if len(xml) > MAX_DOCX_XML:
+            return ""
+        xml = xml.decode("utf-8")
+    except (zipfile.BadZipFile, zlib.error, KeyError, ValueError, OSError, RuntimeError, NotImplementedError, EOFError):
+        return ""
+    text = "".join(words if not gap else " " if gap == "<w:tab/>" else "\n"
+                   for words, gap in DOCX_PARTS.findall(xml))
+    return re.sub(r"\n\s*\n", "\n", html.unescape(text)).strip()
+
+
 KINDS = {  # media type -> (Converse block, format, first bytes, size limit)
     "image/jpeg": ("image", "jpeg", b"\xff\xd8\xff", 3_700_000),
     "application/pdf": ("document", "pdf", b"%PDF-", 2 * 1024 * 1024),
+    DOCX: ("text", "docx", b"PK", 2 * 1024 * 1024),
 }
 
 
 def content_block(attachment):
-    """The Converse content block for a valid attachment, else None."""
+    """The Converse content block for a valid attachment, else None.
+
+    A Word file is unpacked here, so its block holds plain text and the file itself is not sent on.
+    """
     if not isinstance(attachment, dict) or attachment.get("media_type") not in KINDS:
         return None
     block, fmt, magic, limit = KINDS[attachment["media_type"]]
@@ -75,6 +106,9 @@ def content_block(attachment):
         return None
     if len(raw) > limit or not raw.startswith(magic):
         return None
+    if block == "text":
+        text = docx_text(raw)
+        return {"text": text} if text else None
     body = {"format": fmt, "source": {"bytes": raw}}
     if block == "document":
         body["name"] = "attachment"
@@ -86,7 +120,7 @@ DOCUMENT = ["dismissal_letter", "payslip", "tenancy_agreement", "receipt", "noti
 
 
 def clean_fields(d, today):
-    """Only dates, a number and fixed choices come back, so no document text can leak through."""
+    """Dates, a number and fixed choices. Free text is never taken from here."""
     d = d if isinstance(d, dict) else {}
     event = deadlines.parse_date(d.get("event_date"), today)
     notice = deadlines.parse_notice_end(d.get("notice_end_date"), today)

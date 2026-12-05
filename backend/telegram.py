@@ -27,6 +27,9 @@ TEXT = {
                 "/bm before your message: reply in Bahasa Malaysia\n/en: reply in English\n\n"
                 "Your message is sent to an AI on Amazon Bedrock, which may process it outside Malaysia. We do not "
                 "store it. Telegram keeps your chat under its own rules.",
+        "notice": "Run by Team Spark Surge from UTHM. By sending a message you agree that it, including any health, offence or other "
+                  "sensitive details, is sent to Amazon Web Services and the AI on Amazon Bedrock, possibly outside "
+                  "Malaysia. Giving details is your choice. Questions: a@sample.com\nPrivacy notice: ",
         "deadline": "DEADLINE", "actions": "WHAT TO DO", "agency": "WHERE TO GO",
         "more": "More detail, sources and a draft letter: ", "text": "Please send your message as text.",
     },
@@ -39,6 +42,9 @@ TEXT = {
                 "/bm sebelum mesej: jawapan dalam Bahasa Malaysia\n/en: jawapan dalam Bahasa Inggeris\n\n"
                 "Mesej anda dihantar kepada AI di Amazon Bedrock, yang mungkin memprosesnya di luar Malaysia. Kami "
                 "tidak menyimpannya. Telegram menyimpan sembang anda mengikut peraturannya sendiri.",
+        "notice": "Dikendalikan oleh Team Spark Surge from UTHM. Dengan menghantar mesej, anda bersetuju ia, termasuk butiran kesihatan, "
+                  "kesalahan atau butiran sensitif lain, dihantar kepada Amazon Web Services dan AI di Amazon Bedrock, "
+                  "mungkin di luar Malaysia. Memberi butiran ialah pilihan anda. Soalan: a@sample.com\nNotis privasi: ",
         "deadline": "TARIKH AKHIR", "actions": "APA PERLU DIBUAT", "agency": "KE MANA PERLU PERGI",
         "more": "Butiran lanjut, sumber dan draf surat: ", "text": "Sila hantar mesej dalam bentuk teks.",
     },
@@ -94,7 +100,7 @@ def analyse_message(text, lang):
     if error:
         body = json.loads(error["body"])
         return body.get("message") or app.BUSY[lang]
-    data, usage, model_used = app.analyse(ctx["system"], ctx["user"])
+    data, usage, model_used = app.analyse(ctx["system"], ctx["user"], ctx["retry_until"])
     return format_reply(app.finish(ctx, data, usage, model_used, ctx["started"]), lang)
 
 
@@ -106,7 +112,10 @@ def reply_for(message):
     if command in ("/start", "/help") or not rest:
         key = "start" if command == "/start" else "help"
         langs = ("ms",) if lang == "ms" else ("en", "ms")
-        return "\n\n———\n\n".join(f"{TEXT[x][key]}\n\n{app.DISCLAIMER[x]}" for x in langs)
+        page = os.environ.get("SITE_URL", "").rstrip("/") + "/privacy.html"
+        return "\n\n———\n\n".join(
+            f"{TEXT[x][key]}\n\n{TEXT[x]['notice']}{page}{'#ms' if x == 'ms' else ''}\n\n{app.DISCLAIMER[x]}"
+            for x in langs)
     pool = concurrent.futures.ThreadPoolExecutor(max_workers=1)
     try:
         return pool.submit(analyse_message, rest, lang).result(timeout=BUDGET_SECONDS)

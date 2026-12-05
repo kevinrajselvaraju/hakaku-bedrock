@@ -61,6 +61,7 @@ Resources:
   Api:
     Type: AWS::Serverless::Api
     Properties:
+      Name: !Ref AWS::StackName
       StageName: prod
       Cors:
         AllowMethods: "'POST,GET,OPTIONS'"
@@ -92,7 +93,7 @@ Resources:
       CodeUri: ../backend/
       Handler: app.handler
       Runtime: python3.12
-      Timeout: 40
+      Timeout: 29
       MemorySize: 512
       Environment:
         Variables:
@@ -207,6 +208,8 @@ Resources:
               - !Ref AWS::NoValue
             - Effect: Allow
               Action:
+                # InvokeModel is for the file-picking call, which does not stream.
+                - bedrock:InvokeModel
                 - bedrock:InvokeModelWithResponseStream
               Resource:
                 - arn:aws:bedrock:*::foundation-model/anthropic.claude-haiku-4-5-*
@@ -234,6 +237,7 @@ Resources:
             - ','
             - - !Ref FunctionLogGroup
               - !If [StreamingOn, !Ref StreamLogGroup, '']
+              - !Ref TelegramLogGroup
           SITE_BUCKET: !Ref SiteBucket
       Policies:
         - Statement:
@@ -242,6 +246,7 @@ Resources:
               Resource:
                 - !GetAtt FunctionLogGroup.Arn
                 - !If [StreamingOn, !GetAtt StreamLogGroup.Arn, !Ref AWS::NoValue]
+                - !GetAtt TelegramLogGroup.Arn
             - Effect: Allow
               Action: logs:GetQueryResults
               Resource: '*'
@@ -455,6 +460,19 @@ Resources:
       GuardrailIdentifier: !GetAtt Guardrail.GuardrailId
       Description: v1 - change this text to publish a new version after editing the guardrail
 
+  # Where Telegram sends webhooks from: https://core.telegram.org/bots/webhooks (read 6 Dec 2026).
+  # Telegram says the ranges may change. If the bot goes quiet, check that page first.
+  TelegramIpSet:
+    Type: AWS::WAFv2::IPSet
+    Condition: WafOn
+    Properties:
+      Name: !Sub ${AWS::StackName}-telegram
+      Scope: REGIONAL
+      IPAddressVersion: IPV4
+      Addresses:
+        - 149.154.160.0/20
+        - 91.108.4.0/22
+
   WebAcl:
     Type: AWS::WAFv2::WebACL
     Condition: WafOn
@@ -499,6 +517,30 @@ Resources:
             CloudWatchMetricsEnabled: true
             MetricName: aws-common
             SampledRequestsEnabled: false
+        # Stops other senders using up the webhook's small shared throttle.
+        - Name: telegram-source
+          Priority: 2
+          Action:
+            Block: {}
+          Statement:
+            AndStatement:
+              Statements:
+                - ByteMatchStatement:
+                    FieldToMatch:
+                      UriPath: {}
+                    PositionalConstraint: CONTAINS
+                    SearchString: /telegram
+                    TextTransformations:
+                      - Priority: 0
+                        Type: URL_DECODE
+                - NotStatement:
+                    Statement:
+                      IPSetReferenceStatement:
+                        Arn: !GetAtt TelegramIpSet.Arn
+          VisibilityConfig:
+            CloudWatchMetricsEnabled: true
+            MetricName: telegram-source
+            SampledRequestsEnabled: false
 
   WebAclAssociation:
     Type: AWS::WAFv2::WebACLAssociation
@@ -526,6 +568,26 @@ Resources:
       Dimensions:
         - Name: FunctionName
           Value: !Ref HakAkuFunction
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 5
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: !If [HasAlertEmail, [!Ref AlertTopic], !Ref AWS::NoValue]
+
+  # Failures the user sees, including handled model errors (502) and API Gateway timeouts.
+  ApiErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: More than 5 server errors from the API in 5 minutes
+      Namespace: AWS/ApiGateway
+      MetricName: 5XXError
+      Dimensions:
+        - Name: ApiName
+          Value: !Ref AWS::StackName
+        - Name: Stage
+          Value: prod
       Statistic: Sum
       Period: 300
       EvaluationPeriods: 1

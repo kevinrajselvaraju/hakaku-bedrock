@@ -21,8 +21,8 @@ These pages do not say "not supported" in words; the finding is that Malaysia is
 
 ## Size today
 
-284 verified facts, about 101 KB of text. The current approach works at this size, but every request pays for all of it, so cost and latency grow as facts are added.
+1,234 verified facts in 108 files, about 540,000 characters (6 Dec 2026). A request no longer carries all of it: `backend/factpick.py` sends the files for the chosen area plus up to 6 picked by a short model call. The limit to watch is whether the picker finds the right file; check it with `python evals/pick_recall.py`.
 
 ## Check again when
 
-AWS lists ap-southeast-5 for Knowledge Bases, or the cost or latency of the full-facts prompt becomes a problem.
+AWS lists ap-southeast-5 for Knowledge Bases, or the file picker starts missing files or costing too much.
