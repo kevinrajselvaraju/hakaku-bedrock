@@ -31,7 +31,7 @@ jobs:
           python-version: "3.12"
       - run: python -m py_compile backend/*.py
       - run: pip install ruff==0.14.0
-      - run: ruff check backend tests
+      - run: ruff check backend tests scripts
 
   html:
     name: HTML validity

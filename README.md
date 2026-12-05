@@ -4,17 +4,44 @@
 
 Team Spark Surge, UTHM · AWS CendekiAwan 2026 · GovTech & Social Impact
 
+**Live:** https://d19uik703m3ers.cloudfront.net
+
 Type what happened. Get your rights, a deadline countdown, the right agency, a draft letter and a WhatsApp summary, in English or Bahasa Malaysia. No account, nothing stored. Legal information only, not legal advice.
+
+**Three promises the code keeps**
+1. **Only verified law.** Every fact comes from official text (Acts, ministries, tribunals) and carries a source link. Anything not yet checked is kept out of answers.
+2. **Deadlines are computed, never guessed.** Dates come from plain code, not from the AI.
+3. **Honest about gaps.** If a topic is not covered, the app says so and points to Legal Aid (Jabatan Bantuan Guaman).
+
+## Automated tests
+
+![Map of the automated tests: one box per area, one square per test](docs/tests-map.svg)
+
+Regenerate with `python scripts/tests_map.py`. It runs the tests, so a red square means a real failure.
+
+## How much law it knows
+
+![Map of verified legal facts by topic, with unverified and uncovered topics](docs/law-map.svg)
+
+Green facts are used in answers. Gold points were found but are **not** used until checked against the official text. Red topics are not covered yet. Regenerate with `python scripts/law_map.py`.
+
+## Features
+
+![Map of every feature and how far it got](docs/features-map.svg)
+
+Statuses are kept by hand in `scripts/features_map.py`. Regenerate with `python scripts/features_map.py`.
 
 ## Architecture
 Browser → CloudFront + private S3 (OAC) → API Gateway (REST, throttled) → AWS Lambda (Python 3.12) → Amazon Bedrock (Claude Haiku 4.5, fallback Nova 2 Lite), region ap-southeast-5 (Malaysia).
 
-- `backend/app.py` – Lambda handler, prompt, JSON validation, privacy-safe logging
+- `backend/app.py` – Lambda handler, prompt, structured tool output, validation, privacy-safe logging
 - `backend/deadlines.py` – deadlines are computed in plain code, not by the AI
-- `backend/facts_box.md` – verified Malaysian legal facts the model must stick to
-- `frontend/index.html` – mobile-first UI, EN/BM toggle
+- `backend/facts/` – verified Malaysian legal facts, one file per topic, each with an ID and a source link (see `backend/facts/README.md`)
+- `backend/factsload.py` – loads only the verified parts and builds the citation index
+- `frontend/index.html` – mobile-first UI, EN/BM toggle, installable app
 - `infra/template.yaml` – AWS SAM template (everything in one file)
-- `tests/test_deadlines.py` – unit tests for the deadline calculator
+- `tests/` – unit tests for deadlines, facts, citations and the maps
+- `scripts/` – draws the three maps above
 - `deploy.ps1` – package + deploy + upload site
 
 ## Run the tests
@@ -24,6 +51,12 @@ python -m unittest discover -s tests -v
 
 Every pull request also runs these tests, a Python compile check and lint (ruff), an HTML validity check and a secrets scan (gitleaks) (see `.github/workflows/ci.yml`).
 
+## Adding law safely
+1. Read the official text. News and law-firm blogs are only leads.
+2. Add the fact to the right file in `backend/facts/` with an ID, the source URL and the date you verified it.
+3. Put anything unchecked under `## Not yet verified (do NOT use in answers)`.
+4. Add a test, then run `python scripts/law_map.py` to refresh the map.
+
 ## Deploy (AWS Sandbox)
 1. Get an active lease on aws-sandbox.eliteacademy.id and sign in with your SSO login. **Never create IAM users or access keys. Never commit credentials.**
 2. Get short-lived SSO credentials into your shell, then run `./deploy.ps1`.
@@ -31,7 +64,7 @@ Every pull request also runs these tests, a Python compile check and lint (ruff)
 4. After the lease expires, get a new lease and run `deploy.ps1` again (about 20–30 min).
 
 ## API
-- `POST /analyze` – body: `situation`, `language` (en/ms), `area`, `when`, `exact_date`. Returns rights, deadline, plan, letter, WhatsApp summary.
+- `POST /analyze` – body: `situation`, `language` (en/ms), `area`, `when`, `exact_date`. Returns rights (each with a cited fact ID), deadline, plan, letter, WhatsApp summary.
 - `POST /feedback` – body: `helpful` (true/false), `area`. Logs only those two values. No user text is ever stored.
 - `GET /health` – model and region.
 
@@ -42,5 +75,5 @@ fields @timestamp | filter event = "feedback" | stats count() by helpful
 ```
 
 ## Team workflow
-- Work on a branch, open a pull request, one reviewer approves.
+- Work on a branch, open a pull request, one reviewer approves, then merge to `main` and delete the branch.
 - Keep this repo **private** until the programme ends. No keys, passwords or personal data in the repo, video or deck.

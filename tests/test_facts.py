@@ -244,5 +244,28 @@ class TestFactsBoxWording(unittest.TestCase):
         self.assertIn("3. Do NOT calculate or state deadline dates", app.system_prompt("en", TODAY))
 
 
+class TestStrata(unittest.TestCase):
+    def test_entries_present_and_unverified_excluded(self):
+        text = F.load_verified().lower()
+        for needle in ("strata management tribunal", "rm250,000", "limitation act 1953", "e-tps", "peninsular malaysia and the federal territory of labuan"):
+            self.assertIn(needle, text, needle)
+        self.assertNotIn("act 318", text)
+
+    def test_strata_facts_are_citable(self):
+        idx = F.load_index()
+        ids = [k for k in idx if k.startswith("STR-")]
+        self.assertGreaterEqual(len(ids), 14)
+        self.assertTrue(all(idx[k]["source_url"].startswith("https://") for k in ids))
+
+    def test_prompt_rule_10j(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10j.", p)
+        self.assertIn("never Sabah or Sarawak", p)
+
+
 if __name__ == "__main__":
     unittest.main()

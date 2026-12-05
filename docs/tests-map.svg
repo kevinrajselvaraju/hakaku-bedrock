@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 321" width="1000" role="img" aria-label="63 automated tests across 13 areas"><style>text{font-family:Segoe UI,Arial,sans-serif}.t{font-size:20px;font-weight:700;fill:#fff}.s{font-size:12px;fill:#9fb3c8}.l{font-size:12px;fill:#dbe7f3}.a{font-size:12px;font-weight:700;fill:#E8C44A}.n{fill:#9fb3c8;font-weight:400}</style><rect width="1000" height="321" rx="12" fill="#0B1D33"/><text x="20" y="32" class="t">63 automated tests across 13 areas</text><text x="20" y="50" class="s">Each bordered box is one area of the app. Each square is one automated check.</text><rect x="20" y="64" width="12" height="12" rx="3" fill="#2EAD6B"/><text x="38" y="74" class="l">Passed: 63</text><rect x="124" y="64" width="12" height="12" rx="3" fill="#E5484D"/><text x="142" y="74" class="l">Failed: 0</text><rect x="221" y="64" width="12" height="12" rx="3" fill="#6B7A8C"/><text x="239" y="74" class="l">Skipped: 0</text><rect x="12" y="92" width="206" height="91" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="109" class="a">Deadline calculator <tspan class="n">22</tspan></text>
+<rect x="20" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>consumer three years and leap day</title></rect>
+<rect x="39" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>dismissal last day today</title></rect>
+<rect x="58" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>dismissal needs date</title></rect>
+<rect x="77" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>dismissal open</title></rect>
+<rect x="96" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>dismissal passed</title></rect>
+<rect x="115" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>gig never invents filing deadline</title></rect>
+<rect x="134" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>malay text</title></rect>
+<rect x="153" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>parse date rejects future and garbage</title></rect>
+<rect x="172" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>police is urgent rule</title></rect>
+<rect x="191" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>today myt rolls over at utc plus 8</title></rect>
+<rect x="20" y="137" width="16" height="16" rx="3" fill="#2EAD6B"><title>unknown issue has no deadline</title></rect>
+<rect x="39" y="137" width="16" height="16" rx="3" fill="#2EAD6B"><title>dismissed with notice counts from notice end</title></rect>
+<rect x="58" y="137" width="16" height="16" rx="3" fill="#2EAD6B"><title>malay notice rule</title></rect>
+<rect x="77" y="137" width="16" height="16" rx="3" fill="#2EAD6B"><title>notice end before dismissal is ignored</title></rect>
+<rect x="96" y="137" width="16" height="16" rx="3" fill="#2EAD6B"><title>notice end ignored for other issues</title></rect>
+<rect x="115" y="137" width="16" height="16" rx="3" fill="#2EAD6B"><title>parse notice end allows near future</title></rect>
+<rect x="134" y="137" width="16" height="16" rx="3" fill="#2EAD6B"><title>new area cards</title></rect>
+<rect x="153" y="137" width="16" height="16" rx="3" fill="#2EAD6B"><title>domestic violence is urgent with emergency order</title></rect>
+<rect x="172" y="137" width="16" height="16" rx="3" fill="#2EAD6B"><title>homebuyer rule has no invented date</title></rect>
+<rect x="191" y="137" width="16" height="16" rx="3" fill="#2EAD6B"><title>malay versions exist</title></rect>
+<rect x="20" y="156" width="16" height="16" rx="3" fill="#2EAD6B"><title>feedback counts new areas</title></rect>
+<rect x="39" y="156" width="16" height="16" rx="3" fill="#2EAD6B"><title>wage claim card mentions sabah six years</title></rect>
+<rect x="226" y="92" width="206" height="72" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="234" y="109" class="a">Verified facts loader <tspan class="n">11</tspan></text>
+<rect x="234" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>core verified facts present</title></rect>
+<rect x="253" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>every facts file has a source link</title></rect>
+<rect x="272" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>readme not loaded</title></rect>
+<rect x="291" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>strip unverified keeps other sections</title></rect>
+<rect x="310" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>unverified sections removed</title></rect>
+<rect x="329" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>consumer limit matches code</title></rect>
+<rect x="348" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>gig limit matches code</title></rect>
+<rect x="367" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>never asks model to compute dates</title></rect>
+<rect x="386" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>never denies the gig filing deadline</title></rect>
+<rect x="405" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>police limit matches code</title></rect>
+<rect x="234" y="137" width="16" height="16" rx="3" fill="#2EAD6B"><title>unfair dismissal limit matches code</title></rect>
+<rect x="440" y="92" width="203" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="448" y="109" class="a">Citations and sources <tspan class="n">9</tspan></text>
+<rect x="448" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>answer without rights is rejected</title></rect>
+<rect x="467" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>invented or missing citation is dropped and flagged</title></rect>
+<rect x="486" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>reads the tool call</title></rect>
+<rect x="505" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>valid citation returns its source</title></rect>
+<rect x="524" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>every entry has an official link and date</title></rect>
+<rect x="543" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>every source link is listed in its file</title></rect>
+<rect x="562" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt text shows ids but not source comments</title></rect>
+<rect x="581" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>unverified entries have no id</title></rect>
+<rect x="600" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>epf and moneylender facts are in the citation index</title></rect>
+<rect x="651" y="92" width="210" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="659" y="109" class="a">Employment, EPF, SOCSO <tspan class="n">4</tspan></text>
+<rect x="659" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>core entries present</title></rect>
+<rect x="678" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10g</title></rect>
+<rect x="697" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>entries and exclusions</title></rect>
+<rect x="716" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
+<rect x="12" y="191" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="208" class="a">Scams and lending <tspan class="n">3</tspan></text>
+<rect x="20" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>entries present and unverified excluded</title></rect>
+<rect x="39" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10h</title></rect>
+<rect x="58" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>scam facts</title></rect>
+<rect x="194" y="191" width="232" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="202" y="208" class="a">Housing, family, consumer <tspan class="n">3</tspan></text>
+<rect x="202" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>gig facts from act 872</title></rect>
+<rect x="221" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>sarawak has no six year limit</title></rect>
+<rect x="240" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>tenancy facts present and unverified excluded</title></rect>
+<rect x="434" y="191" width="93" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="442" y="208" class="a">Strata <tspan class="n">3</tspan></text>
+<rect x="442" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>entries present and unverified excluded</title></rect>
+<rect x="461" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10j</title></rect>
+<rect x="480" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>strata facts are citable</title></rect>
+<rect x="535" y="191" width="79" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="543" y="208" class="a">Maps <tspan class="n">3</tspan></text>
+<rect x="543" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>features map is valid svg</title></rect>
+<rect x="562" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>features use only known statuses</title></rect>
+<rect x="581" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>law map is valid svg with every verified fact</title></rect>
+<rect x="622" y="191" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="630" y="208" class="a">Gig workers <tspan class="n">1</tspan></text>
+<rect x="630" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>sixty day rule in facts and deadline</title></rect>
+<rect x="760" y="191" width="210" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="768" y="208" class="a">Land and native rights <tspan class="n">1</tspan></text>
+<rect x="768" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>land facts deadlines from text</title></rect>
+<rect x="12" y="252" width="152" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="269" class="a">Privacy (PDPA) <tspan class="n">1</tspan></text>
+<rect x="20" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>pdpa facts</title></rect>
+<rect x="172" y="252" width="188" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="180" y="269" class="a">Prompt safety rules <tspan class="n">1</tspan></text>
+<rect x="180" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt contains verified and sabah rule</title></rect>
+<rect x="368" y="252" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="376" y="269" class="a">Law gaps closed <tspan class="n">1</tspan></text>
+<rect x="376" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>resolved open items</title></rect></svg>
