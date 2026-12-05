@@ -61,6 +61,7 @@ Resources:
   Api:
     Type: AWS::Serverless::Api
     Properties:
+      Name: !Ref AWS::StackName
       StageName: prod
       Cors:
         AllowMethods: "'POST,GET,OPTIONS'"
@@ -567,6 +568,26 @@ Resources:
       Dimensions:
         - Name: FunctionName
           Value: !Ref HakAkuFunction
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 5
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: !If [HasAlertEmail, [!Ref AlertTopic], !Ref AWS::NoValue]
+
+  # Failures the user sees, including handled model errors (502) and API Gateway timeouts.
+  ApiErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: More than 5 server errors from the API in 5 minutes
+      Namespace: AWS/ApiGateway
+      MetricName: 5XXError
+      Dimensions:
+        - Name: ApiName
+          Value: !Ref AWS::StackName
+        - Name: Stage
+          Value: prod
       Statistic: Sum
       Period: 300
       EvaluationPeriods: 1
