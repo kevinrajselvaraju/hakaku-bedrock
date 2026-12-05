@@ -187,5 +187,20 @@ class TestEmploymentCoreRights(unittest.TestCase):
         self.assertIn("RM4,000", p)
 
 
+class TestMoneylenders(unittest.TestCase):
+    def test_entries_present_and_unverified_excluded(self):
+        text = F.load_verified().lower()
+        for needle in ("s.17a", "12% a year", "18% a year", "s.15", "sispaa", "unlicensed moneylender"):
+            self.assertIn(needle, text, needle)
+        self.assertNotIn("i-krediKom".lower(), text)
+
+    def test_prompt_rule_10h(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        self.assertIn("10h.", app.system_prompt("en", TODAY))
+
+
 if __name__ == "__main__":
     unittest.main()
