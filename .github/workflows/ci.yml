@@ -21,6 +21,17 @@ jobs:
       - run: pip install boto3 # provided by Lambda; without it some tests are skipped
       - run: python -m unittest discover -s tests -v
 
+  evals:
+    name: Eval cases
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install boto3
+      - run: python evals/run.py --validate # schema only; the full run calls Bedrock and stays local
+
   lint:
     name: Python lint
     runs-on: ubuntu-latest
@@ -31,7 +42,7 @@ jobs:
           python-version: "3.12"
       - run: python -m py_compile backend/*.py
       - run: pip install ruff==0.14.0
-      - run: ruff check backend tests scripts
+      - run: ruff check backend tests scripts evals
 
   html:
     name: HTML validity

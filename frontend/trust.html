@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAK AKU – How we check ourselves</title>
+<meta name="theme-color" content="#0B1D33">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<style>
+@font-face{font-family:Ubuntu;font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/ubuntu-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Ubuntu;font-style:normal;font-weight:500 900;font-display:swap;src:url(assets/fonts/ubuntu-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--navy:#0B1D33;--gold:#E8C44A;--bg:#f5f7fa;--card:#fff;--ink:#0B1D33;--mute:#51606f;--line:#d8dfe8;--accent:#13406F}
+@media(prefers-color-scheme:dark){:root{--bg:#07121f;--card:#0f2440;--ink:#eef3f9;--mute:#a9b8ca;--line:#24406a;--accent:#E8C44A}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Ubuntu,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:var(--navy);color:#fff;padding:14px 0;border-bottom:3px solid var(--gold)}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+.brand img{width:34px;height:34px}
+.toggle{display:flex;border:1px solid #ffffff55;border-radius:999px;overflow:hidden}
+.toggle button{background:transparent;border:0;color:#fff;min-height:48px;min-width:52px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--gold);color:var(--navy)}
+h1{font-size:1.6rem;margin:22px 0 12px}
+h2{font-size:1.1rem;margin:0 0 8px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+dl{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0}
+dl div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+dt{color:var(--mute);font-size:.82rem}
+dd{margin:2px 0 0;font-size:1.25rem;font-weight:700;overflow-wrap:anywhere}
+dl .wide{grid-column:1/-1}
+dl .wide dd{font-size:.95rem}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:4px}
+a{color:var(--accent)}
+.small{color:var(--mute);font-size:.85rem}
+footer{padding:4px 0 30px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="./"><img src="assets/logo.svg" alt="">HAK AKU</a>
+  <div class="toggle"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ms" aria-pressed="false">BM</button></div>
+</div></header>
+
+<main class="wrap">
+  <div lang="en" data-page="en">
+    <h1>How we check ourselves</h1>
+    <section>
+      <h2>Latest test run</h2>
+      <p class="none">No test run has been published yet.</p>
+      <dl class="numbers" hidden>
+        <div><dt>Test cases passed</dt><dd data-n="pass_rate"></dd></div>
+        <div><dt>Answers with a source, where one was expected</dt><dd data-n="citation_rate"></dd></div>
+        <div><dt>Number of test cases</dt><dd data-n="cases"></dd></div>
+        <div><dt>Average answer time</dt><dd data-n="avg_latency_ms"></dd></div>
+        <div class="wide"><dt>Run date and model</dt><dd data-n="run"></dd></div>
+      </dl>
+      <p class="small">These are automated checks on made-up situations: the problem type, the deadline, phrases that must or must not appear, and sources. They are not a lawyer's review.</p>
+    </section>
+    <section>
+      <h2>What HAK AKU will do</h2>
+      <ul>
+        <li>Give legal information about your situation in plain words.</li>
+        <li>Calculate dated deadlines with code, not with AI.</li>
+        <li>Show the source for points that rest on a verified fact, and tell you when a point has none.</li>
+        <li>Point you to an agency or Legal Aid and help you draft a letter.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>What it will not do</h2>
+      <ul>
+        <li>It is not legal advice and not a lawyer.</li>
+        <li>It does not predict whether you will win.</li>
+        <li>It does not file anything or contact anyone for you.</li>
+        <li>It is not an official government service. The AI can be wrong, so confirm before you act.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>How facts are verified</h2>
+      <ul>
+        <li>Each verified fact has an ID, a source link and the date it was checked, after the text of that source was read.</li>
+        <li>Points that could not be confirmed are set aside and not used as verified facts.</li>
+        <li>The model also receives an older summary without source links. Points resting only on it are shown as having no linked source.</li>
+        <li>No lawyer has reviewed the facts. Laws change, so check the source.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Privacy</h2>
+      <ul>
+        <li>The app does not store what you type or attach. Server logs keep only technical details such as problem type, language, speed and size.</li>
+        <li>Your text and any attachment are sent to Amazon Bedrock to produce the answer. This may be processed outside Malaysia.</li>
+        <li>Your draft stays in this browser tab until you close it or start over.</li>
+        <li>Voice typing uses your browser's speech service, which may send audio to its provider.</li>
+        <li>Feedback records only yes or no and the topic.</li>
+      </ul>
+    </section>
+  </div>
+
+  <div lang="ms" data-page="ms" hidden>
+    <h1>Cara kami menyemak diri</h1>
+    <section>
+      <h2>Ujian terkini</h2>
+      <p class="none">Belum ada ujian yang diterbitkan.</p>
+      <dl class="numbers" hidden>
+        <div><dt>Kes ujian yang lulus</dt><dd data-n="pass_rate"></dd></div>
+        <div><dt>Jawapan bersumber, apabila sumber dijangka</dt><dd data-n="citation_rate"></dd></div>
+        <div><dt>Bilangan kes ujian</dt><dd data-n="cases"></dd></div>
+        <div><dt>Purata masa menjawab</dt><dd data-n="avg_latency_ms"></dd></div>
+        <div class="wide"><dt>Tarikh ujian dan model</dt><dd data-n="run"></dd></div>
+      </dl>
+      <p class="small">Ini semakan automatik ke atas situasi rekaan: jenis masalah, tarikh akhir, frasa yang mesti atau tidak boleh muncul, dan sumber. Ia bukan semakan peguam.</p>
+    </section>
+    <section>
+      <h2>Apa yang HAK AKU lakukan</h2>
+      <ul>
+        <li>Memberi maklumat undang-undang tentang situasi anda dengan bahasa mudah.</li>
+        <li>Mengira tarikh akhir bertarikh menggunakan kod, bukan AI.</li>
+        <li>Menunjukkan sumber bagi perkara yang berdasarkan fakta disahkan, dan memberitahu jika tiada sumber.</li>
+        <li>Menunjukkan agensi atau Bantuan Guaman dan membantu anda mendraf surat.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Apa yang ia tidak lakukan</h2>
+      <ul>
+        <li>Ia bukan nasihat guaman dan bukan peguam.</li>
+        <li>Ia tidak meramal sama ada anda akan menang.</li>
+        <li>Ia tidak memfailkan apa-apa atau menghubungi sesiapa bagi pihak anda.</li>
+        <li>Ia bukan perkhidmatan rasmi kerajaan. AI boleh tersilap, jadi sahkan sebelum bertindak.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Cara fakta disahkan</h2>
+      <ul>
+        <li>Setiap fakta disahkan mempunyai ID, pautan sumber dan tarikh semakan, selepas teks sumber itu dibaca.</li>
+        <li>Perkara yang tidak dapat disahkan diasingkan dan tidak digunakan sebagai fakta disahkan.</li>
+        <li>Model turut menerima ringkasan lama tanpa pautan sumber. Perkara yang hanya berdasarkannya ditunjukkan sebagai tiada sumber berpaut.</li>
+        <li>Tiada peguam menyemak fakta ini. Undang-undang berubah, jadi semak sumbernya.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Privasi</h2>
+      <ul>
+        <li>Aplikasi tidak menyimpan apa yang anda taip atau lampirkan. Log pelayan hanya menyimpan butiran teknikal seperti jenis masalah, bahasa, kelajuan dan saiz.</li>
+        <li>Teks dan lampiran anda dihantar ke Amazon Bedrock untuk menghasilkan jawapan. Ia mungkin diproses di luar Malaysia.</li>
+        <li>Draf anda kekal dalam tab pelayar ini sehingga anda menutupnya atau mula semula.</li>
+        <li>Taipan suara menggunakan perkhidmatan pertuturan pelayar anda, yang mungkin menghantar audio kepada penyedianya.</li>
+        <li>Maklum balas hanya merekod ya atau tidak dan topiknya.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap"><a href="./">← HAK AKU</a></div></footer>
+
+<script>
+function show(lang){
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-page]').forEach(function(e){e.hidden=e.getAttribute('data-page')!==lang});
+ document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===lang))});
+}
+document.querySelectorAll('[data-lang]').forEach(function(b){b.onclick=function(){show(b.getAttribute('data-lang'))}});
+show(location.hash==='#ms'?'ms':'en');
+// The numbers come only from evals/run.py. Without its file the page says there is no run.
+fetch('trust.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+ var values={pass_rate:Math.round(d.pass_rate*100)+'%',citation_rate:Math.round(d.citation_rate*100)+'%',cases:d.cases,avg_latency_ms:(d.avg_latency_ms/1000).toFixed(1)+' s',run:d.run_date+' · '+d.model};
+ document.querySelectorAll('[data-n]').forEach(function(e){e.textContent=values[e.getAttribute('data-n')]});
+ document.querySelectorAll('.numbers').forEach(function(e){e.hidden=false});
+ document.querySelectorAll('.none').forEach(function(e){e.hidden=true});
+}).catch(function(){});
+</script>
+</body>
+</html>
