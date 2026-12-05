@@ -67,7 +67,7 @@ Every pull request also runs these tests, a Python compile check and lint (ruff)
 ## API
 - `POST /analyze` – body: `situation`, `language` (en/ms), `area`, `when`, `exact_date`. Returns rights (each with a cited fact ID), deadline, plan, letter, WhatsApp summary.
 - `POST /feedback` – body: `helpful` (true/false), `area`. Logs only those two values. No user text is ever stored.
-- `GET /health` – model and region.
+- `GET /health` – `{"ok": true}`.
 
 ## Counting feedback
 In CloudWatch Logs Insights, on the Lambda log group, run:

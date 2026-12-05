@@ -1,6 +1,8 @@
 # HAK AKU deploy script (sandbox, ap-southeast-5). Uses short-lived SSO credentials only.
 # Usage:  . <path>\creds.ps1 ; .\deploy.ps1          (add -Streaming to turn on streamed answers)
-param([switch]$Streaming)
+#         -AlertEmail you@example.com  alarm and budget emails (never commit an address)
+#         -NoWaf / -NoGuardrail        if the account does not allow them
+param([switch]$Streaming, [string]$AlertEmail, [switch]$NoWaf, [switch]$NoGuardrail)
 $ErrorActionPreference = "Continue"   # native tools write progress to stderr; we check exit codes ourselves
 $Region = "ap-southeast-5"
 $Stack  = "hakaku"
@@ -19,7 +21,22 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 aws cloudformation package --region $Region --template-file "$Root\infra\template.yaml" --s3-bucket $Artifacts --output-template-file "$Root\infra\packaged.yaml"; Check "package"
-aws cloudformation deploy --region $Region --template-file "$Root\infra\packaged.yaml" --stack-name $Stack --capabilities CAPABILITY_IAM CAPABILITY_AUTO_EXPAND --no-fail-on-empty-changeset --parameter-overrides EnableStreaming=$($Streaming.IsPresent.ToString().ToLower()); Check "deploy"
+$Params = @(
+  "EnableStreaming=$($Streaming.IsPresent.ToString().ToLower())",
+  "EnableWaf=$((-not $NoWaf.IsPresent).ToString().ToLower())",
+  "EnableGuardrail=$((-not $NoGuardrail.IsPresent).ToString().ToLower())"
+)
+if ($AlertEmail) { $Params += "AlertEmail=$AlertEmail" }
+function Deploy($extra) {
+  aws cloudformation deploy --region $Region --template-file "$Root\infra\packaged.yaml" --stack-name $Stack --capabilities CAPABILITY_IAM CAPABILITY_AUTO_EXPAND --no-fail-on-empty-changeset --parameter-overrides ($Params + $extra); Check "deploy"
+}
+function SiteUrl {
+  aws cloudformation describe-stacks --region $Region --stack-name $Stack --query "Stacks[0].Outputs[?OutputKey=='SiteUrl'].OutputValue" --output text 2>$null
+}
+# CORS allows only the site's own address, which exists only after the first deploy.
+$Origin = SiteUrl
+if ($Origin -like "https://*") { Deploy @("AllowedOrigin=$Origin") }
+else { Deploy @(); $Origin = SiteUrl; Check "site url"; Deploy @("AllowedOrigin=$Origin") }
 
 $out = aws cloudformation describe-stacks --region $Region --stack-name $Stack --query "Stacks[0].Outputs" --output json | ConvertFrom-Json; Check "describe-stacks"
 $o = @{}; $out | ForEach-Object { $o[$_.OutputKey] = $_.OutputValue }

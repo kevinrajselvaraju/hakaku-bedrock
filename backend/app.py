@@ -15,6 +15,7 @@ import deadlines
 import factsload
 import intake
 import letters
+import mask
 import scrub
 
 MODEL_ID = os.environ.get("MODEL_ID", "global.anthropic.claude-haiku-4-5-20251001-v1:0")
@@ -223,8 +224,43 @@ def clean(d):
     return out
 
 
+class Blocked(Exception):
+    """The Bedrock Guardrail stopped the request."""
+
+
+BLOCKED = (
+    "We cannot help with this request. If you need help with a legal problem, contact Legal Aid "
+    "(Jabatan Bantuan Guaman). If anyone is in danger, call 999.\n\n"
+    "Kami tidak dapat membantu permintaan ini. Jika anda perlukan bantuan undang-undang, hubungi "
+    "Jabatan Bantuan Guaman. Jika sesiapa dalam bahaya, hubungi 999."
+)
+
+
+def guardrail_args(stream=False):
+    """The guardrailConfig for a Converse call, or nothing when no guardrail is deployed."""
+    guardrail_id = os.environ.get("GUARDRAIL_ID")
+    if not guardrail_id:
+        return {}
+    config = {"guardrailIdentifier": guardrail_id, "guardrailVersion": os.environ.get("GUARDRAIL_VERSION", "DRAFT")}
+    if stream:
+        config["streamProcessingMode"] = "sync"
+    return {"guardrailConfig": config}
+
+
+def tool_input(resp, name="give_answer"):
+    for block in resp["output"]["message"]["content"]:
+        if block.get("toolUse", {}).get("name") == name:
+            return block["toolUse"]["input"]
+    # An intervention that only masked text still returns the tool call; without one, it blocked.
+    if resp.get("stopReason") == "guardrail_intervened":
+        print(json.dumps({"event": "guardrail_blocked"}))
+        raise Blocked()
+    raise ValueError("no tool call")
+
+
 def call_model(model_id, system, user):
     resp = client().converse(
+        **guardrail_args(),
         modelId=model_id,
         system=[{"text": system}],
         messages=[{"role": "user", "content": [{"text": user}]}],
@@ -234,13 +270,6 @@ def call_model(model_id, system, user):
     return tool_input(resp), resp.get("usage", {})
 
 
-def tool_input(resp):
-    for block in resp["output"]["message"]["content"]:
-        if block.get("toolUse", {}).get("name") == "give_answer":
-            return block["toolUse"]["input"]
-    raise ValueError("no tool call")
-
-
 def analyse(system, user):
     last = None
     for model_id, tries in ((MODEL_ID, 2), (FALLBACK_MODEL_ID, 1)):
@@ -248,6 +277,8 @@ def analyse(system, user):
             try:
                 answer, usage = call_model(model_id, system, user)
                 return clean(answer), usage, model_id
+            except Blocked:
+                raise  # another model must not be tried
             except Exception as e:  # noqa: BLE001 - log type only, never user text
                 last = type(e).__name__
                 print(json.dumps({"event": "model_error", "model": model_id, "error": last}))
@@ -256,7 +287,7 @@ def analyse(system, user):
 
 HEADERS = {
     "Content-Type": "application/json; charset=utf-8",
-    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Origin": os.environ.get("ALLOWED_ORIGIN") or "*",
     "Access-Control-Allow-Headers": "Content-Type",
     "Access-Control-Allow-Methods": "POST,GET,OPTIONS",
     "Cache-Control": "no-store",
@@ -275,8 +306,8 @@ def prepare(body, now=None):
     if len(situation) < MIN_SITUATION:
         msg = TOO_SHORT[lang]
         return None, resp(400, {"error": "too_short", "message": msg})
-    if len(situation) > MAX_SITUATION:
-        situation = situation[:MAX_SITUATION]
+    # Mask before cutting, so a number at the limit is not left half visible.
+    situation = mask.mask(situation)[:MAX_SITUATION]
     area = body.get("area") if body.get("area") in AREAS else "unsure"
     when = body.get("when") if body.get("when") in WHENS else ""
 
@@ -340,13 +371,11 @@ EXTRACT_TOOL = {
 
 def converse_tool(model_id, system, content, tool_config, name, max_tokens):
     r = client().converse(
+        **guardrail_args(),
         modelId=model_id, system=[{"text": system}], messages=[{"role": "user", "content": content}],
         inferenceConfig={"maxTokens": max_tokens, "temperature": 0}, toolConfig=tool_config,
     )
-    for block in r["output"]["message"]["content"]:
-        if block.get("toolUse", {}).get("name") == name:
-            return block["toolUse"]["input"], r.get("usage", {})
-    raise ValueError("no tool call")
+    return tool_input(r, name), r.get("usage", {})
 
 
 def extract(body, now=None):
@@ -356,6 +385,8 @@ def extract(body, now=None):
     try:
         fields, _ = converse_tool(MODEL_ID, EXTRACT_PROMPT, [block, {"text": "Record the fields from this document."}],
                                   EXTRACT_TOOL, "record_fields", 300)
+    except Blocked:
+        return resp(422, {"error": "blocked", "message": BLOCKED})
     except Exception as e:  # noqa: BLE001 - log type only, never document content
         print(json.dumps({"event": "extract_error", "error": type(e).__name__}))
         return resp(502, {"error": "model_unavailable", "message": BUSY["en"]})
@@ -381,8 +412,8 @@ FOLLOWUP_RULES = (
 
 def followup(body, now=None):
     lang = body.get("language") if body.get("language") in LANG_NAME else "en"
-    question = s(body.get("question"), 500)
-    summary = s(body.get("previous_answer_summary"), 1500)
+    question = mask.mask(s(body.get("question"), 500))
+    summary = mask.mask(s(body.get("previous_answer_summary"), 1500))
     if len(question) < 5:
         return resp(400, {"error": "too_short", "message": TOO_SHORT[lang]})
     system = system_prompt(lang, deadlines.today_myt(now)) + FOLLOWUP_RULES
@@ -396,6 +427,9 @@ def followup(body, now=None):
                     items.append({"text": SCRUB(s(x.get("text"), 400)), "fact_ids": known_ids(x.get("fact_ids"), 3)})
             if not items:
                 raise ValueError("empty")
+        except Blocked:
+            return resp(200, {"answer": [{"text": BLOCKED, "fact_ids": []}], "sources": [], "low_confidence": False,
+                              "language": lang, "disclaimer": DISCLAIMER[lang]})
         except Exception as e:  # noqa: BLE001 - log type only, never user text
             print(json.dumps({"event": "model_error", "model": model_id, "error": type(e).__name__}))
             continue
@@ -414,7 +448,7 @@ def handler(event, context=None, now=None):
     if method == "OPTIONS":
         return resp(200, {})
     if method == "GET" and path.endswith("/health"):
-        return resp(200, {"ok": True, "model": MODEL_ID, "region": REGION})
+        return resp(200, {"ok": True})
     if method != "POST":
         return resp(405, {"error": "method_not_allowed"})
 
@@ -449,6 +483,8 @@ def handler(event, context=None, now=None):
     t0 = time.time()
     try:
         data, usage, model_used = analyse(ctx["system"], ctx["user"])
+    except Blocked:
+        return resp(422, {"error": "blocked", "message": BLOCKED})
     except Exception:  # noqa: BLE001
         return resp(502, {"error": "model_unavailable", "message": BUSY[ctx["lang"]]})
     return resp(200, finish(ctx, data, usage, model_used, t0))

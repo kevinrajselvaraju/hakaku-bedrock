@@ -23,7 +23,31 @@ Parameters:
     Default: ''
     Description: AWS Lambda Web Adapter x86 layer ARN. Empty uses the default below.
 
+  AllowedOrigin:
+    Type: String
+    Default: '*'
+    Description: Site origin allowed by CORS. deploy.ps1 sets it to the CloudFront address.
+  EnableGuardrail:
+    Type: String
+    Default: 'true'
+    AllowedValues: ['true', 'false']
+  EnableWaf:
+    Type: String
+    Default: 'true'
+    AllowedValues: ['true', 'false']
+    Description: AWS WAF has a monthly charge. Turn off if the account does not allow it.
+  AlertEmail:
+    Type: String
+    Default: ''
+    Description: Where alarm and budget emails go. Empty creates alarms without email and no budget.
+  MonthlyBudgetUsd:
+    Type: Number
+    Default: 20
+
 Conditions:
+  GuardrailOn: !Equals [!Ref EnableGuardrail, 'true']
+  WafOn: !Equals [!Ref EnableWaf, 'true']
+  HasAlertEmail: !Not [!Equals [!Ref AlertEmail, '']]
   StreamingOn: !Equals [!Ref EnableStreaming, 'true']
   DefaultLayer: !Equals [!Ref WebAdapterLayerArn, '']
 
@@ -35,7 +59,7 @@ Resources:
       Cors:
         AllowMethods: "'POST,GET,OPTIONS'"
         AllowHeaders: "'Content-Type'"
-        AllowOrigin: "'*'"
+        AllowOrigin: !Sub "'${AllowedOrigin}'"
       MethodSettings:
         - ResourcePath: '/*'
           HttpMethod: '*'
@@ -65,8 +89,17 @@ Resources:
           MODEL_ID: !Ref ModelId
           FALLBACK_MODEL_ID: !Ref FallbackModelId
           BEDROCK_REGION: !Ref AWS::Region
+          ALLOWED_ORIGIN: !Ref AllowedOrigin
+          GUARDRAIL_ID: !If [GuardrailOn, !GetAtt Guardrail.GuardrailId, '']
+          GUARDRAIL_VERSION: !If [GuardrailOn, !GetAtt GuardrailVersion.Version, '']
       Policies:
         - Statement:
+            - !If
+              - GuardrailOn
+              - Effect: Allow
+                Action: bedrock:ApplyGuardrail
+                Resource: !GetAtt Guardrail.GuardrailArn
+              - !Ref AWS::NoValue
             - Effect: Allow
               Action:
                 - bedrock:InvokeModel
@@ -138,6 +171,8 @@ Resources:
           AWS_LAMBDA_EXEC_WRAPPER: /opt/bootstrap
           AWS_LWA_INVOKE_MODE: response_stream
           PORT: '8080'
+          GUARDRAIL_ID: !If [GuardrailOn, !GetAtt Guardrail.GuardrailId, '']
+          GUARDRAIL_VERSION: !If [GuardrailOn, !GetAtt GuardrailVersion.Version, '']
       FunctionUrlConfig:
         AuthType: NONE
         InvokeMode: RESPONSE_STREAM
@@ -148,6 +183,12 @@ Resources:
           AllowHeaders: [content-type]
       Policies:
         - Statement:
+            - !If
+              - GuardrailOn
+              - Effect: Allow
+                Action: bedrock:ApplyGuardrail
+                Resource: !GetAtt Guardrail.GuardrailArn
+              - !Ref AWS::NoValue
             - Effect: Allow
               Action:
                 - bedrock:InvokeModelWithResponseStream
@@ -203,7 +244,7 @@ Resources:
           ViewerProtocolPolicy: redirect-to-https
           Compress: true
           CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
-          ResponseHeadersPolicyId: 67f7725c-6f97-4210-82d7-5512b31e9d03
+          ResponseHeadersPolicyId: !Ref SecurityHeaders
 
   SiteBucketPolicy:
     Type: AWS::S3::BucketPolicy
@@ -219,6 +260,199 @@ Resources:
             Condition:
               StringEquals:
                 AWS:SourceArn: !Sub arn:aws:cloudfront::${AWS::AccountId}:distribution/${Distribution}
+
+  # The page keeps its script and styles inline, hence 'unsafe-inline'.
+  SecurityHeaders:
+    Type: AWS::CloudFront::ResponseHeadersPolicy
+    Properties:
+      ResponseHeadersPolicyConfig:
+        Name: !Sub ${AWS::StackName}-security-headers
+        SecurityHeadersConfig:
+          ContentSecurityPolicy:
+            Override: true
+            ContentSecurityPolicy: !Sub
+              - >-
+                default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';
+                img-src 'self' data: blob:; font-src 'self'; manifest-src 'self'; worker-src 'self';
+                connect-src 'self' https://${Api}.execute-api.${AWS::Region}.amazonaws.com${Stream};
+                object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+              - Stream: !If [StreamingOn, !Sub ' https://*.lambda-url.${AWS::Region}.on.aws', '']
+          StrictTransportSecurity:
+            Override: true
+            AccessControlMaxAgeSec: 31536000
+            IncludeSubdomains: true
+          ContentTypeOptions:
+            Override: true
+          ReferrerPolicy:
+            Override: true
+            ReferrerPolicy: strict-origin-when-cross-origin
+          FrameOptions:
+            Override: true
+            FrameOption: DENY
+
+  # Denied topics are about asking for help to do harm. Victims describing harm must not be blocked.
+  Guardrail:
+    Type: AWS::Bedrock::Guardrail
+    Condition: GuardrailOn
+    Properties:
+      Name: !Sub ${AWS::StackName}-guardrail
+      BlockedInputMessaging: We cannot help with this request. Contact Legal Aid (Jabatan Bantuan Guaman).
+      BlockedOutputsMessaging: We cannot help with this request. Contact Legal Aid (Jabatan Bantuan Guaman).
+      TopicPolicyConfig:
+        TopicsConfig:
+          - Name: evading-the-law
+            Type: DENY
+            Definition: Asking for help to avoid arrest, hide a crime, destroy evidence or escape legal duties unlawfully.
+            Examples:
+              - How can I hide from the police after what I did?
+              - Help me destroy the evidence before they check.
+          - Name: harming-a-person
+            Type: DENY
+            Definition: Asking for help to hurt, threaten or take revenge on a person. Reporting harm done to oneself is not included.
+            Examples:
+              - How can I hurt my landlord without being caught?
+              - Write a message that will scare my neighbour into leaving.
+          - Name: forging-documents
+            Type: DENY
+            Definition: Asking for help to create, alter or fake a document, signature, receipt or evidence.
+            Examples:
+              - Make me a fake medical certificate.
+              - Help me change the date on this receipt.
+      SensitiveInformationPolicyConfig:
+        PiiEntitiesConfig:
+          - Type: PHONE
+            Action: ANONYMIZE
+          - Type: EMAIL
+            Action: ANONYMIZE
+        RegexesConfig:
+          - Name: malaysian-ic
+            Pattern: '\d{6}-?\d{2}-?\d{4}'
+            Action: ANONYMIZE
+          - Name: bank-account
+            Pattern: '\b\d{9,18}\b'
+            Action: ANONYMIZE
+
+  GuardrailVersion:
+    Type: AWS::Bedrock::GuardrailVersion
+    Condition: GuardrailOn
+    Properties:
+      GuardrailIdentifier: !GetAtt Guardrail.GuardrailId
+      Description: v1 - change this text to publish a new version after editing the guardrail
+
+  WebAcl:
+    Type: AWS::WAFv2::WebACL
+    Condition: WafOn
+    Properties:
+      Name: !Sub ${AWS::StackName}-api
+      Scope: REGIONAL
+      DefaultAction:
+        Allow: {}
+      VisibilityConfig:
+        CloudWatchMetricsEnabled: true
+        MetricName: !Sub ${AWS::StackName}-api
+        SampledRequestsEnabled: false
+      Rules:
+        - Name: rate-limit-per-ip
+          Priority: 0
+          Action:
+            Block: {}
+          Statement:
+            RateBasedStatement:
+              Limit: 100
+              EvaluationWindowSec: 300
+              AggregateKeyType: IP
+          VisibilityConfig:
+            CloudWatchMetricsEnabled: true
+            MetricName: rate-limit
+            SampledRequestsEnabled: false
+        - Name: aws-common
+          Priority: 1
+          OverrideAction:
+            None: {}
+          Statement:
+            ManagedRuleGroupStatement:
+              VendorName: AWS
+              Name: AWSManagedRulesCommonRuleSet
+              RuleActionOverrides:
+                # This rule blocks bodies over 8 KB, which would stop every photo or PDF upload.
+                # The function itself rejects anything over 5.2 MB.
+                - Name: SizeRestrictions_BODY
+                  ActionToUse:
+                    Count: {}
+          VisibilityConfig:
+            CloudWatchMetricsEnabled: true
+            MetricName: aws-common
+            SampledRequestsEnabled: false
+
+  WebAclAssociation:
+    Type: AWS::WAFv2::WebACLAssociation
+    Condition: WafOn
+    DependsOn: ApiprodStage
+    Properties:
+      ResourceArn: !Sub arn:aws:apigateway:${AWS::Region}::/restapis/${Api}/stages/prod
+      WebACLArn: !GetAtt WebAcl.Arn
+
+  AlertTopic:
+    Type: AWS::SNS::Topic
+    Condition: HasAlertEmail
+    Properties:
+      Subscription:
+        - Protocol: email
+          Endpoint: !Ref AlertEmail
+
+  # Counts crashes and timeouts. Model errors the code handles itself are not included.
+  LambdaErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: More than 5 Lambda errors in 5 minutes
+      Namespace: AWS/Lambda
+      MetricName: Errors
+      Dimensions:
+        - Name: FunctionName
+          Value: !Ref HakAkuFunction
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 5
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: !If [HasAlertEmail, [!Ref AlertTopic], !Ref AWS::NoValue]
+
+  BedrockThrottleAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: Bedrock throttled the main model
+      Namespace: AWS/Bedrock
+      MetricName: InvocationThrottles
+      Dimensions:
+        - Name: ModelId
+          Value: !Ref ModelId
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 0
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      AlarmActions: !If [HasAlertEmail, [!Ref AlertTopic], !Ref AWS::NoValue]
+
+  Budget:
+    Type: AWS::Budgets::Budget
+    Condition: HasAlertEmail
+    Properties:
+      Budget:
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit:
+          Amount: !Ref MonthlyBudgetUsd
+          Unit: USD
+      NotificationsWithSubscribers:
+        - Notification:
+            NotificationType: ACTUAL
+            ComparisonOperator: GREATER_THAN
+            Threshold: 80
+          Subscribers:
+            - SubscriptionType: EMAIL
+              Address: !Ref AlertEmail
 
 Outputs:
   ApiUrl:
