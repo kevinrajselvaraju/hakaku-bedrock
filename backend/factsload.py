@@ -28,7 +28,7 @@ def strip_unverified(text):
 
 def load_verified(facts_dir=FACTS_DIR):
     """The text that goes into the prompt: verified sections, without source comments."""
-    return "\n\n".join(_COMMENT.sub("", t).strip() for t in _verified_files(facts_dir))
+    return "\n\n".join(_COMMENT.sub("", t).strip() for _, t in _verified_files(facts_dir))
 
 
 def _verified_files(facts_dir):
@@ -36,13 +36,13 @@ def _verified_files(facts_dir):
         if os.path.basename(path).lower() == "readme.md":
             continue
         with open(path, encoding="utf-8") as f:
-            yield strip_unverified(f.read())
+            yield os.path.basename(path), strip_unverified(f.read())
 
 
 def load_index(facts_dir=FACTS_DIR):
-    """{fact_id: {text, source_url, verified_on, act, section}} for verified facts only."""
+    """{fact_id: {text, source_url, verified_on, act, section, file}} for verified facts only."""
     index = {}
-    for text in _verified_files(facts_dir):
+    for name, text in _verified_files(facts_dir):
         found = _VERIFIED_ON.search(text)
         verified_on = dt.datetime.strptime(found.group(1), "%d %b %Y").date().isoformat() if found else ""
         src, current = None, None
@@ -57,7 +57,7 @@ def load_index(facts_dir=FACTS_DIR):
                 section = _SECTION.search(body)
                 current = index[fact_id] = {
                     "text": body, "act": src[0] if src else "", "source_url": src[1] if src else "",
-                    "section": section.group(0) if section else "", "verified_on": verified_on,
+                    "section": section.group(0) if section else "", "verified_on": verified_on, "file": name,
                 }
             elif current and line.startswith("  "):
                 current["text"] += " " + line.strip().lstrip("- ")
