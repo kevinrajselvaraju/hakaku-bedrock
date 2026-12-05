@@ -609,5 +609,28 @@ class TestOrangAsliLand(unittest.TestCase):
         self.assertIn("never in Sabah or Sarawak", p)
 
 
+class TestIslamicFamily(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_ifl_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("IFL-")]
+        self.assertGreaterEqual(len(ids), 16)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("only to the Federal Territories", self.idx["IFL-1"]["text"])
+        self.assertIn("seven days", self.idx["IFL-7"]["text"])
+        self.assertIn("seven and a girl nine", self.idx["IFL-15"]["text"])
+
+    def test_prompt_rule_10w(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10w.", p)
+        self.assertIn("ONLY to the Federal Territories", p)
+
+
 if __name__ == "__main__":
     unittest.main()
