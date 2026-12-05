@@ -1436,5 +1436,28 @@ class TestChildEmployment(unittest.TestCase):
         self.assertIn("Act 350", p)
 
 
+class TestPensions(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_pen_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("PEN-")]
+        self.assertGreaterEqual(len(ids), 15)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("fifty-six", self.idx["PEN-5"]["text"])
+        self.assertIn("twelve and a half years", self.idx["PEN-9"]["text"])
+        self.assertIn("without probate", self.idx["PEN-15"]["text"])
+
+    def test_prompt_rule_10bf(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10bf.", p)
+        self.assertIn("Pensions Act 1980", p)
+
+
 if __name__ == "__main__":
     unittest.main()
