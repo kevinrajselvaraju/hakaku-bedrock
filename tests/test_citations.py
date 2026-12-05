@@ -52,7 +52,7 @@ class TestFactIndex(unittest.TestCase):
 
     def test_unverified_entries_have_no_id(self):
         for fid, fact in self.index.items():
-            if not fid.startswith(("SCL-", "CHD-")):  # RM5,000 is verified only for small claims and Child Act fines
+            if not fid.startswith(("SCL-", "CHD-")) and fid != "CON-16":  # RM5,000 is verified only for small claims, Child Act fines and the CON-16 daily fine
                 self.assertNotIn("RM5,000", fact["text"], fid)
 
     def test_prompt_text_shows_ids_but_not_source_comments(self):

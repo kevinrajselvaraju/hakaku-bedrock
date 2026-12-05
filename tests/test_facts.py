@@ -656,5 +656,28 @@ class TestHirePurchase(unittest.TestCase):
         self.assertIn("First Schedule", p)
 
 
+class TestTribunalProcedure(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_tribunal_procedure_facts(self):
+        for k in ("CON-8", "CON-9", "CON-10", "CON-11", "CON-12", "CON-13", "CON-14", "CON-15", "CON-16"):
+            self.assertIn(k, self.idx, k)
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("no party may be represented by an advocate", self.idx["CON-12"]["text"])
+        self.assertIn("60 days", self.idx["CON-14"]["text"])
+        self.assertIn("8 percent", self.idx["CON-14"]["text"])
+        self.assertIn("deemed an order of a Magistrate", self.idx["CON-15"]["text"])
+
+    def test_prompt_rule_10y(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10y.", p)
+        self.assertIn("no lawyers at the hearing", p)
+
+
 if __name__ == "__main__":
     unittest.main()
