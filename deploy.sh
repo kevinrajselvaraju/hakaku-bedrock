@@ -74,6 +74,11 @@ aws s3 sync "$ROOT/frontend" "s3://$BUCKET" --region "$REGION" --delete --exclud
 TMP="$(mktemp)"
 sed "s|content=\"assets/og-image.png\"|content=\"$SITE/assets/og-image.png\"|g" "$ROOT/frontend/index.html" > "$TMP"
 aws s3 cp "$TMP" "s3://$BUCKET/index.html" --region "$REGION" --content-type "text/html; charset=utf-8" --cache-control "no-cache"
+# The sitemap needs this stack's own address too.
+for f in sitemap.xml:application/xml robots.txt:text/plain; do
+  sed "s|https://d19uik703m3ers.cloudfront.net|$SITE|g" "$ROOT/frontend/${f%%:*}" > "$TMP"
+  aws s3 cp "$TMP" "s3://$BUCKET/${f%%:*}" --region "$REGION" --content-type "${f#*:}" --cache-control "no-cache"
+done
 rm -f "$TMP"
 aws cloudfront create-invalidation --distribution-id "$DIST" --paths "/*" >/dev/null
 echo "API : $API"

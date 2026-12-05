@@ -1,0 +1,248 @@
+"""Builds frontend/learn/<area>.html, sitemap.xml and robots.txt.
+
+Legal text is copied word for word from the verified sections of backend/facts/*.md and offices from
+backend/data/agencies.json. Nothing here may state law. Run after changing either:
+
+    python tools/build_learn.py            write the pages
+    python tools/build_learn.py --check    fail if the committed pages are out of date (CI)
+"""
+import html
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "backend"))
+
+import factpick  # noqa: E402
+import factsload  # noqa: E402
+
+# deploy.ps1 and deploy.sh replace this with the stack's own address.
+SITE = "https://d19uik703m3ers.cloudfront.net"
+
+# area: (English name, Malay name, agencies in agencies.json, ids of facts that warn against a wrong assumption)
+AREAS = {
+    "work": ("Work", "Kerja", ("jtk", "jppm"), ("SBH-4", "SWK-6")),
+    "gig": ("Gig work", "Kerja gig", ("jppm",), ("GIG-12",)),
+    "renting": ("Renting", "Sewaan", (), ("SCL-2", "SCL-9")),
+    "consumer": ("Consumer", "Pengguna", ("ttpm", "kpdn"), ("CON-4", "CON-10", "SCL-2")),
+    "police": ("Police", "Polis", (), ()),
+    "family": ("Family or domestic violence", "Keluarga atau keganasan rumah tangga", ("jkm",), ()),
+    "housing": ("Buying a home", "Membeli rumah", ("ttpr",), ("HOU-6", "STR-6")),
+    "land": ("Land", "Tanah", (), ("NLC-2", "NLC-10", "LAND-5")),
+    "scam": ("Online scam or bank fraud", "Penipuan dalam talian atau bank", (), ("SCAM-10",)),
+    "privacy": ("Personal data (PDPA)", "Data peribadi (PDPA)", ("pdpc",), ("PDPA-1",)),
+}
+
+STYLE = """@font-face{font-family:Ubuntu;font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/ubuntu-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Ubuntu;font-style:normal;font-weight:500 900;font-display:swap;src:url(../assets/fonts/ubuntu-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--navy:#0B1D33;--gold:#E8C44A;--bg:#f5f7fa;--card:#fff;--ink:#0B1D33;--mute:#51606f;--line:#d8dfe8;--accent:#13406F}
+@media(prefers-color-scheme:dark){:root{--bg:#07121f;--card:#0f2440;--ink:#eef3f9;--mute:#a9b8ca;--line:#24406a;--accent:#E8C44A}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Ubuntu,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;overflow-wrap:anywhere}
+header{background:var(--navy);color:#fff;padding:14px 0;border-bottom:3px solid var(--gold)}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+.brand img{width:34px;height:34px}
+.toggle{display:flex;border:1px solid #ffffff55;border-radius:999px;overflow:hidden}
+.toggle button{background:transparent;border:0;color:#fff;min-height:48px;min-width:52px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--gold);color:var(--navy)}
+h1{font-size:1.6rem;margin:22px 0 8px}
+h2{font-size:1.1rem;margin:0 0 8px}
+h3{font-size:.95rem;margin:14px 0 6px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:10px}
+a{color:var(--accent)}
+.cta{display:flex;align-items:center;justify-content:center;min-height:48px;margin:0 0 12px;padding:10px 16px;background:var(--gold);color:var(--navy);border-radius:12px;font-weight:700;text-decoration:none}
+summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700}
+.small{color:var(--mute);font-size:.85rem}
+.src{display:block;font-size:.85rem}
+footer{padding:4px 0 30px}
+[hidden]{display:none!important}"""
+
+SCRIPT = """function show(lang){
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-t]').forEach(function(e){e.hidden=e.getAttribute('data-t')!==lang});
+ document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===lang))});
+ document.querySelectorAll('[data-area]').forEach(function(a){a.href='../?area='+a.getAttribute('data-area')+(lang==='ms'?'&lang=ms':'')});
+}
+document.querySelectorAll('[data-lang]').forEach(function(b){b.onclick=function(){show(b.getAttribute('data-lang'))}});
+show(location.hash==='#ms'?'ms':'en');"""
+
+esc = html.escape
+
+
+def both(en, ms):
+    return f'<span data-t="en">{esc(en)}</span><span data-t="ms" lang="ms" hidden>{esc(ms)}</span>'
+
+
+def link(url, label):
+    return f'<a href="{esc(url)}" target="_blank" rel="noopener">{label}</a>'
+
+
+def headings(files):
+    """{fact_id: the "## " heading it sits under}."""
+    found = {}
+    for name, text in factsload._verified_files(factsload.FACTS_DIR):
+        if name[:-3] not in files:
+            continue
+        heading = ""
+        for line in text.splitlines():
+            if line.startswith("## "):
+                heading = line[3:].strip()
+            fact = re.match(r"- \[([A-Z]+-\d+)\]", line)
+            if fact:
+                found[fact.group(1)] = heading
+    return found
+
+
+def fact_item(fact_id, fact):
+    if not fact["source_url"].startswith("https://") or not fact["verified_on"]:
+        raise SystemExit(f"{fact_id} has no https source or verified date")
+    return (f'<li data-fact="{fact_id}"><span lang="en">{esc(fact["text"])}</span><span class="src">'
+            f'{link(fact["source_url"], both("Source", "Sumber") + ": " + esc(fact["act"]))} · '
+            f'{both("checked", "disemak")} {fact["verified_on"]}</span></li>')
+
+
+def office(o):
+    parts = [f'<b>{esc(o["state"])}</b>' if o["state"] != "National" else both("National", "Seluruh negara"),
+             both(o["name_en"], o["name_ms"]), f'<span lang="ms">{esc(o["address"])}</span>']
+    if o["phone"]:
+        parts.append(esc(o["phone"]))
+    links = [link(o["source_url"], both("Source", "Sumber")) + f' · {both("checked", "disemak")} {o["verified_on"]}']
+    if o["online_filing_url"]:
+        links.insert(0, link(o["online_filing_url"], both("File online", "Failkan dalam talian")))
+    parts.append(" · ".join(links))
+    return "<li>" + "<br>".join(parts) + "</li>"
+
+
+def page(area, index, titles, offices):
+    name_en, name_ms, agencies, mistakes = AREAS[area]
+    files = factpick.AREA_FILES[area]
+    facts = {i: f for i, f in index.items() if f["file"][:-3] in files}
+    under = headings(files)
+
+    out = [f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAK AKU – {esc(name_en)}: your rights</title>
+<meta name="description" content="{esc(name_en)} rights in Malaysia: verified points with official sources, check dates and where to go. Legal information, not legal advice.">
+<meta name="theme-color" content="#0B1D33">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<style>
+{STYLE}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="../"><img src="../assets/logo.svg" alt="">HAK AKU</a>
+  <div class="toggle"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ms" aria-pressed="false">BM</button></div>
+</div></header>
+
+<main class="wrap">
+<h1>{both(name_en, name_ms)}</h1>
+<p class="small">{both("Each point below is copied from our verified notes, with its official source. This is legal information, not legal advice. No lawyer has reviewed it.",
+                       "Setiap perkara di bawah disalin daripada nota kami yang disahkan, bersama sumber rasminya. Ia maklumat undang-undang, bukan nasihat guaman. Tiada peguam menyemaknya. Nota tersebut dalam Bahasa Inggeris sahaja.")}</p>
+<a class="cta" data-area="{area}" href="../?area={area}">{both("Check my situation", "Semak situasi saya")}</a>
+"""]
+    warn = [i for i in mistakes if i in facts]
+    if len(warn) != len(mistakes):
+        raise SystemExit(f"{area}: a listed warning fact is no longer verified: {set(mistakes) - set(warn)}")
+    if warn:
+        out.append(f'<section>\n<h2>{both("Common mistakes to avoid", "Kesilapan biasa yang perlu dielakkan")}</h2>\n<ul>\n'
+                   + "\n".join(fact_item(i, facts[i]) for i in warn) + "\n</ul>\n</section>\n")
+
+    out.append(f'<section>\n<h2>{both("What the verified facts say", "Apa yang fakta disahkan nyatakan")}</h2>\n')
+    for stem in files:
+        mine = [i for i, f in facts.items() if f["file"] == stem + ".md"]
+        if not mine:
+            continue
+        groups = {}
+        for i in mine:
+            groups.setdefault(under.get(i, ""), []).append(i)
+        out.append(f'<details>\n<summary lang="en">{esc(titles[stem])}</summary>\n')
+        for heading, ids in groups.items():
+            if heading:
+                out.append(f'<h3 lang="en">{esc(heading)}</h3>\n')
+            out.append("<ul>\n" + "\n".join(fact_item(i, facts[i]) for i in ids) + "\n</ul>\n")
+        out.append("</details>\n")
+    out.append("</section>\n")
+
+    out.append(f'<section>\n<h2>{both("Where to go", "Ke mana perlu pergi")}</h2>\n')
+    mine = [o for a in agencies for o in offices if o["agency"] == a]
+    for agency in agencies:
+        group = [o for o in mine if o["agency"] == agency]
+        if group:
+            out.append(f'<details>\n<summary>{both(group[0]["name_en"], group[0]["name_ms"])}</summary>\n<ul>\n'
+                       + "\n".join(office(o) for o in group) + "\n</ul>\n</details>\n")
+    if not mine:
+        out.append(f'<p>{both("We have no verified office details for this topic yet. The sources below may say where to go.", "Belum ada butiran pejabat yang disahkan untuk topik ini. Sumber di bawah mungkin menyatakan ke mana perlu pergi.")}</p>\n')
+    out.append("</section>\n")
+
+    sources = {}
+    for f in facts.values():
+        act, dates = sources.setdefault(f["source_url"], (f["act"], set()))
+        dates.add(f["verified_on"])
+    out.append(f'<section>\n<h2>{both("Official sources", "Sumber rasmi")}</h2>\n<ul>\n' + "\n".join(
+        f'<li>{link(url, esc(act))}<span class="src">{both("checked", "disemak")} {max(dates)}</span></li>'
+        for url, (act, dates) in sources.items()) + "\n</ul>\n</section>\n")
+
+    others = " · ".join(f'<a href="{a}.html">{both(v[0], v[1])}</a>' for a, v in AREAS.items() if a != area)
+    out.append(f"""<p class="small">{others}</p>
+</main>
+
+<footer><div class="wrap"><a href="../">← HAK AKU</a></div></footer>
+
+<script>
+{SCRIPT}
+</script>
+</body>
+</html>
+""")
+    return "".join(out)
+
+
+def build():
+    """{path under frontend/: content}."""
+    index, titles = factsload.load_index(), factsload.load_titles()
+    with open(os.path.join(ROOT, "backend", "data", "agencies.json"), encoding="utf-8") as f:
+        offices = json.load(f)
+    files = {f"learn/{area}.html": page(area, index, titles, offices) for area in AREAS}
+    urls = ["/"] + ["/" + path for path in files]
+    files["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+                            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                            + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+    files["robots.txt"] = f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n"
+    return files
+
+
+def main(argv):
+    stale = []
+    for name, content in build().items():
+        path = os.path.join(ROOT, "frontend", *name.split("/"))
+        if "--check" in argv:
+            try:
+                with open(path, encoding="utf-8") as f:
+                    current = f.read()
+            except FileNotFoundError:
+                current = None
+            if current != content:
+                stale.append(name)
+        else:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", encoding="utf-8", newline="\n") as f:
+                f.write(content)
+    if stale:
+        print("Out of date: " + ", ".join(stale) + "\nRun: python tools/build_learn.py")
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
