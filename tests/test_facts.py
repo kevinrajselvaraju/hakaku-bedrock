@@ -1064,5 +1064,30 @@ class TestSocieties(unittest.TestCase):
         self.assertIn("seven or more", p)
 
 
+class TestImmigration(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_imm_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("IMM-")]
+        self.assertGreaterEqual(len(ids), 10)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("thirty days", self.idx["IMM-6"]["text"])
+        self.assertIn("without a warrant", self.idx["IMM-6"]["text"])
+        self.assertIn("presumed", self.idx["IMM-9"]["text"])
+        for k in ids:
+            self.assertNotIn("whipping", self.idx[k]["text"].lower().replace("whipping amounts", ""), k)
+
+    def test_prompt_rule_10ap(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10ap.", p)
+        self.assertIn("avoid enforcement", p)
+
+
 if __name__ == "__main__":
     unittest.main()
