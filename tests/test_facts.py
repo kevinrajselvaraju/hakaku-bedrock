@@ -2444,5 +2444,28 @@ class TestEducation(unittest.TestCase):
         self.assertIn("Education Act", p)
 
 
+class TestDistress(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_dst_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("DST-")]
+        self.assertGreaterEqual(len(ids), 13)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("necessary wearing apparel", self.idx["DST-4"]["text"])
+        self.assertIn("not less than six days", self.idx["DST-5"]["text"])
+        self.assertIn("thirty days", self.idx["DST-10"]["text"])
+
+    def test_prompt_rule_10cz(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10cz.", p)
+        self.assertIn("Distress Act", p)
+
+
 if __name__ == "__main__":
     unittest.main()
