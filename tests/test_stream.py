@@ -16,7 +16,7 @@ except ModuleNotFoundError:  # boto3 not installed
 
 ANSWER = {
     "area": "work", "issue_type": "unfair_dismissal", "event_date": "", "urgency": "high",
-    "rights": [{"text": 'You can say "no" \u00e9 \u4f60.', "fact_id": ""}, {"text": "Second point.", "fact_id": ""}],
+    "rights": [{"text": 'You can say "no" \u00e9 \u4f60.', "fact_ids": []}, {"text": "Second point.", "fact_ids": []}],
     "triage": "t", "action_plan": [{"step": "s", "detail": "d"}], "agency": {"name": "n", "how": "h"},
     "documents": ["d"], "law_refs": [], "letter": "[NAME]", "whatsapp": "HAK AKU: x",
 }

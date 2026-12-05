@@ -32,6 +32,24 @@ class TestFactIndex(unittest.TestCase):
             for url in re.findall(r"<!--\s*src:[^|]+\|\s*(\S+)\s*-->", text):
                 self.assertIn(url, plain, os.path.basename(path))
 
+    def test_every_fact_under_a_source_marker_has_an_id(self):
+        # Known exceptions: two team notes, and one Sabah and one Sarawak line sourced to news reports that
+        # still need an official source before they can be given an ID.
+        for path in glob.glob(os.path.join(F.FACTS_DIR, "*.md")):
+            with open(path, encoding="utf-8") as f:
+                text = F.strip_unverified(f.read())
+            marked = False
+            for row in text.splitlines():
+                if "<!-- src:" in row:
+                    marked = True
+                elif row.startswith("#"):
+                    marked = False
+                elif marked and row.startswith("- ") and not row.startswith(("- Check before using", "- Do NOT state", "- The 2025 amendments to the Sabah", "- A1754 says")):
+                    self.assertRegex(row, r"^- \[[A-Z]+-\d+\] ", os.path.basename(path))
+
+    def test_every_entry_names_its_file(self):
+        self.assertTrue(all(f["file"].endswith(".md") for f in self.index.values()))
+
     def test_unverified_entries_have_no_id(self):
         for fid, fact in self.index.items():
             if not fid.startswith(("SCL-", "CHD-")):  # RM5,000 is verified only for small claims and Child Act fines
@@ -45,20 +63,35 @@ class TestFactIndex(unittest.TestCase):
 
 @unittest.skipIf(app is None, "boto3 not installed")
 class TestCitations(unittest.TestCase):
-    def answer(self, *ids):
-        return app.clean({"rights": [{"text": "A right.", "fact_id": i} for i in ids],
-                          "action_plan": [{"step": "Do", "detail": "It"}]})
+    def answer(self, *ids, **extra):
+        return app.clean(dict({"rights": [{"text": "A right.", "fact_ids": [i]} for i in ids],
+                               "action_plan": [{"step": "Do", "detail": "It"}]}, **extra))
 
     def test_valid_citation_returns_its_source(self):
-        out = self.answer("CON-1")
+        out = self.answer("CON-1", law_refs=["CON-1", "Made Up Act s.1"])
         self.assertFalse(out["low_confidence"])
-        self.assertEqual(list(out["sources"]), ["CON-1"])
-        self.assertNotIn("text", out["sources"]["CON-1"])
+        self.assertEqual([x["id"] for x in out["sources"]], ["CON-1"])
+        self.assertEqual(set(out["sources"][0]), {"id", "title", "url", "verified_on"})
+        self.assertEqual(out["law_refs"], ["Consumer Protection Act 1999 s.98(1)"])
+        self.assertRegex(out["facts_checked"], r"^2026-\d\d-\d\d$")
 
     def test_invented_or_missing_citation_is_dropped_and_flagged(self):
         out = self.answer("CON-1", "XYZ-99", "")
-        self.assertEqual([r["fact_id"] for r in out["rights"]], ["CON-1", "", ""])
+        self.assertEqual([r["fact_ids"] for r in out["rights"]], [["CON-1"], [], []])
         self.assertTrue(out["low_confidence"])
+
+    def test_invented_phone_numbers_and_links_are_removed(self):
+        out = self.answer("CON-1", triage="Call 03-1234 5678 or 15432, see www.fake-help.com.my.",
+                          letter="Phone 012-345 6789. IC 900101-01-1234. Paid RM1,300 on 2026-11-15.")
+        for invented in ("1234 5678", "fake-help", "012-345"):
+            self.assertNotIn(invented, out["triage"] + out["letter"])
+        for kept in ("900101-01-1234", "RM1,300", "2026-11-15"):
+            self.assertIn(kept, out["letter"])
+
+    def test_numbers_and_links_from_the_facts_are_kept(self):
+        text = "Call 997 or 999 now. See https://lom.agc.gov.my."
+        self.assertEqual(self.answer("CON-1", triage=text)["triage"], text)
+        self.assertEqual(self.answer("CON-1", triage="Hotline 15432.")["triage"], "Hotline ______.")
 
     def test_answer_without_rights_is_rejected(self):
         with self.assertRaises(ValueError):
