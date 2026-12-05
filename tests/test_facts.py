@@ -1682,5 +1682,28 @@ class TestSmallEstates(unittest.TestCase):
         self.assertIn("Small Estates (Distribution) Act", p)
 
 
+class TestCourtsJudicature(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_cja_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("CJA-")]
+        self.assertGreaterEqual(len(ids), 12)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("fourteen days", self.idx["CJA-7"]["text"])
+        self.assertIn("one month", self.idx["CJA-12"]["text"])
+        self.assertIn("in camera", self.idx["CJA-3"]["text"])
+
+    def test_prompt_rule_10bq(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10bq.", p)
+        self.assertIn("Courts of Judicature Act", p)
+
+
 if __name__ == "__main__":
     unittest.main()
