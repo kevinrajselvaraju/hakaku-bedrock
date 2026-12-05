@@ -469,5 +469,67 @@ class TestInsurance(unittest.TestCase):
         self.assertIn("Never say what an insurer must pay", p)
 
 
+class TestNeighbours(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_neighbour_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("NBR-")]
+        self.assertGreaterEqual(len(ids), 9)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("Peninsular Malaysia only", self.idx["NBR-1"]["text"])
+        self.assertIn("between midnight and 6 a.m.", self.idx["NBR-2"]["text"])
+        self.assertIn("Inspector", self.idx["NBR-3"]["text"])
+        self.assertIn("public nuisance", self.idx["NBR-8"]["text"])
+
+    def test_no_fine_amounts_from_old_reprints(self):
+        with open(os.path.join(F.FACTS_DIR, "neighbours.md"), encoding="utf-8") as f:
+            text = F.strip_unverified(f.read())
+        self.assertIsNone(re.search(r"RM\s?\d", text))
+        self.assertIsNone(re.search(r"\b(?:one|two|four|fifty|hundred)\s+(?:hundred\s+)?ringgit", text, re.I))
+
+    def test_prompt_rule_10r(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10r.", p)
+        self.assertIn("Never state a fine or prison amount", p)
+
+
+class TestInheritance(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_inheritance_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("INH-")]
+        self.assertGreaterEqual(len(ids), 12)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        t = self.idx["INH-2"]["text"]
+        for share in ("spouse one-third, children two-thirds", "spouse one-quarter, children one-half, parent(s) one-quarter",
+                      "spouse one-half, parent(s) one-half"):
+            self.assertIn(share, t)
+        self.assertIn("Muslim", self.idx["INH-1"]["text"])
+        self.assertIn("two or more witnesses", self.idx["INH-9"]["text"])
+
+    def test_small_estate_limit_not_recorded(self):
+        with open(os.path.join(F.FACTS_DIR, "inheritance.md"), encoding="utf-8") as f:
+            text = F.strip_unverified(f.read())
+        self.assertNotIn("600,000", text)
+        self.assertNotIn("six hundred thousand", text)
+
+    def test_prompt_rule_10s(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10s.", p)
+        self.assertIn("ONLY for non-Muslims", p)
+
+
 if __name__ == "__main__":
     unittest.main()
