@@ -1963,5 +1963,28 @@ class TestDrugDependants(unittest.TestCase):
         self.assertIn("Drug Dependants (Treatment and Rehabilitation) Act", p)
 
 
+class TestMedicinesAdvertisement(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_mad_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("MAD-")]
+        self.assertGreaterEqual(len(ids), 13)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("Medicine Advertisements Board", self.idx["MAD-8"]["text"])
+        self.assertIn("miscarriage", self.idx["MAD-5"]["text"])
+        self.assertIn("one year", self.idx["MAD-9"]["text"])
+
+    def test_prompt_rule_10ce(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10ce.", p)
+        self.assertIn("Medicines (Advertisement and Sale) Act", p)
+
+
 if __name__ == "__main__":
     unittest.main()
