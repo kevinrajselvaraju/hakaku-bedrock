@@ -147,6 +147,8 @@ html.big{font-size:112.5%}
 .content :focus-visible,footer :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 main:focus{outline:none}
 .readbtn{margin-top:10px}
+#out.streaming>:not(#rightsCard){display:none}
+#out.streaming .readbtn,#out.streaming .readbtn+p{display:none}
 </style>
 </head>
 <body>
@@ -204,7 +206,7 @@ Act before the deadline.</h1>
     <section class="card deadline" id="dl"><div class="step" data-i="hDl">Deadline countdown</div><div class="big" id="dlHead"></div><div class="small" id="dlRule"></div>
       <div class="btns" id="cal" hidden><a class="btn" id="icsLink" href="#" download="hakaku-deadline.ics" data-i="cal">Add to calendar</a>
       <a class="btn" id="gcalLink" href="https://calendar.google.com/" target="_blank" rel="noopener" data-i="gcal">Add to Google Calendar</a></div></section>
-    <section class="card"><h2 data-i="hRights">Your rights in 30 seconds</h2><div id="rights"></div></section>
+    <section class="card" id="rightsCard"><h2 data-i="hRights">Your rights in 30 seconds</h2><div id="rights"></div></section>
     <section class="card"><h2 data-i="hTriage">Triage</h2><div id="tags"></div><div id="triage"></div></section>
     <section class="card"><h2 data-i="hPlan">Your action plan</h2><ol id="plan"></ol>
       <h2 style="margin-top:14px" data-i="hAgency">Where to go</h2><div id="agency"></div>
@@ -242,6 +244,7 @@ Act before the deadline.</h1>
 <script src="config.js"></script>
 <script>
 var API = (window.HAKAKU_API || '').replace(/\/$/, '');
+var STREAM = window.HAKAKU_STREAM || '';  // empty unless deployed with streaming
 var UI = {
  en:{skip:'Skip to content',uiLang:'Language',bigger:'Larger text',simple:'Simple words',read:'Read aloud',stop:'Stop reading',noVoice:'This device has no offline voice for this language.',phone:'Your phone',title:'HAK AKU – Know Your Rights in Malaysia',urg:{high:'High',medium:'Medium',low:'Low'},other:'Other',sample:'Sample answer (offline demo)',tryEx:'Try an example',fail:'We could not prepare an answer just now. Please try again in a moment, or try an example.',source:'Source: ',checked:'checked ',lowc:'Some points above have no linked source. Confirm them with Legal Aid (Jabatan Bantuan Guaman).',hero:'Know your rights.\nAct before the deadline.',more:'More details (optional)',b2:'Nothing you type is stored',b3:'Built on AWS in Malaysia',tag:'Hak · Aduan · Kuatkuasa',notice:'Legal information only, not legal advice. No account needed.',s1:'Step 1 of 3',h1:'What happened? Type it in your own words',ph1:'e.g. I was fired and my employer has not paid my last salary.',try:'Or start from an example',s2:'Step 2 of 3',h2:'Choose language, area and when it happened',lblLang:'Reply language',lblArea:'Area',lblWhen:'When did it happen',lblExact:'Exact date (optional, for the deadline countdown)',s3:'Step 3 of 3',play:'Get my rights',working:'Reading the verified facts and preparing your answer…',hDl:'Deadline countdown',hRights:'Your rights in 30 seconds',hTriage:'Triage',hPlan:'Your action plan',hAgency:'Where to go',hDocs:'Prepare these',hLetter:'Draft letter or complaint',hWa:'WhatsApp summary',copy:'Copy',copied:'Copied ✓',share:'Share on WhatsApp',fill:'Replace the [PLACEHOLDERS] with your own details before sending.',how:'How it works',howTxt:'Your text goes to an AWS Lambda function that asks Amazon Bedrock (Claude Haiku 4.5, Malaysia region) to explain your rights using only a set of verified Malaysian legal facts. The deadline is calculated by code, not by AI, so the countdown is exact. Nothing is stored or logged.',foot:'Estimated cost: under US$0.02 per use. HAK AKU is not an official government service. Sabah and Sarawak may have different rules.',next:'Next',back:'Back',restart:'Start over',mic:'Speak instead of typing',micStop:'Stop listening',micNote:'Voice typing uses your browser\'s speech service, which may send audio to its provider.',stepOf:'Step {n} of 3',lblLoc:'Where did it happen?',locs:{'':'Not sure',Peninsular:'Peninsular',Sabah:'Sabah',Sarawak:'Sarawak'},lblAmount:'Amount in RM (optional)',cal:'Add to calendar',gcal:'Add to Google Calendar',pdf:'Download PDF',private:'What you type here stays on your device and is not saved.',ph:{NAME:'Your name','IC NUMBER':'IC number',ADDRESS:'Address',DATE:'Date','OTHER PARTY':'Other party'},lblNotice:'If you were given notice: the date your notice period ends (optional)',hFb:'Was this helpful?',fbYes:'Yes',fbNo:'No',fbNote:'Anonymous: only your answer is counted, never what you typed.',fbThanks:'Thank you!',tooShort:'Please describe what happened in a few more words.',net:'Could not reach the service. Check your connection and try again.',law:'Law: ',
   areas:{unsure:'Not sure',work:'Work',gig:'Gig work (e-hailing, delivery, freelance)',renting:'Renting',consumer:'Consumer',police:'Police',family:'Family or domestic violence',housing:'Buying a home',land:'Land (Sabah/Sarawak native rights)',scam:'Online scam or bank fraud',privacy:'Personal data (PDPA)'},
@@ -527,22 +530,52 @@ function fallback(s){
   .catch(friendlyError);
 }
 function done(){$('play').disabled=false;$('spin').style.display='none'}
+// Streamed answer: shows the rights text as it arrives. Any problem rejects, and the caller uses /analyze.
+function askStream(payload){
+ var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},45000),text='',finished=false;
+ function reset(){clearTimeout(to);$('out').classList.remove('streaming')}
+ function handle(line){
+  if(!line.trim())return;
+  var ev=JSON.parse(line);
+  if(ev.type==='delta'){
+   if(!text){$('rights').textContent='';$('sample').hidden=true;$('out').classList.add('streaming');$('out').style.display='block';$('spin').style.display='none';$('out').scrollIntoView({block:'start'})}
+   text+=ev.text;$('rights').textContent=text;
+  }else if(ev.type==='final'){finished=true;reset();render(ev.data)}
+  else if(ev.type==='error')throw new Error('stream');
+ }
+ return fetch(STREAM,{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,body:payload}).then(function(r){
+  if(!r.ok||!r.body)throw new Error('no stream');
+  var reader=r.body.getReader(),decoder=new TextDecoder(),buf='';
+  return (function pump(){
+   return reader.read().then(function(x){
+    buf+=decoder.decode(x.value||new Uint8Array(),{stream:!x.done});
+    var lines=buf.split('\n');buf=x.done?'':lines.pop();
+    lines.forEach(handle);
+    if(!x.done)return pump();
+    if(!finished)throw new Error('cut off');
+   });
+  })();
+ }).then(reset,function(e){reset();$('out').style.display='none';$('spin').style.display='block';throw e});
+}
 $('play').onclick=function(){
  var t=UI[cur];$('err').style.display='none';
  var s=$('situation').value.trim();
  if(s.length<10){setStep(1);showErr(t.tooShort);return}
  $('play').disabled=true;$('spin').style.display='block';$('out').style.display='none';
  if(DEMO||!API){Promise.resolve(fallback(s)).then(done);return}
- var ctl=new AbortController();var to=setTimeout(function(){ctl.abort()},45000);
- fetch(API+'/analyze',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,
-  body:JSON.stringify({situation:withDetails(s),language:form.lang,area:form.area,when:form.when,exact_date:$('exact').value,notice_end_date:$('qNotice').hidden?'':$('notice').value,simple:!!form.simple})})
+ var payload=JSON.stringify({situation:withDetails(s),language:form.lang,area:form.area,when:form.when,exact_date:$('exact').value,notice_end_date:$('qNotice').hidden?'':$('notice').value,simple:!!form.simple});
+ (STREAM?askStream(payload).catch(function(){return askPlain(s,payload)}):askPlain(s,payload)).then(done);
+};
+function askPlain(s,payload){
+ var t=UI[cur],ctl=new AbortController();var to=setTimeout(function(){ctl.abort()},45000);
+ return fetch(API+'/analyze',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,body:payload})
  .then(function(r){
   if(r.status>=500)return fallback(s);
   return r.json().then(function(j){if(!r.ok){showErr(j.message||t.net)}else{render(j)}});
  })
  .catch(function(){return fallback(s)})
- .then(function(){clearTimeout(to);done()});
-};
+ .then(function(){clearTimeout(to)});
+}
 function copyFrom(btn,id){$(btn).onclick=function(){var b=$(btn),old=b.textContent;navigator.clipboard.writeText($(id).textContent).then(function(){b.textContent=UI[cur].copied;setTimeout(function(){b.textContent=old},1500)})}}
 copyFrom('copyLetter','letter');copyFrom('copyWa','wa');
 var lastArea='other';

@@ -241,6 +241,52 @@ def resp(code, body):
     return {"statusCode": code, "headers": HEADERS, "body": json.dumps(body, ensure_ascii=False)}
 
 
+def prepare(body, now=None):
+    """Validate a request. Returns (context, None) or (None, error response)."""
+    lang = body.get("language") if body.get("language") in LANG_NAME else "en"
+    situation = body.get("situation")
+    situation = situation.strip() if isinstance(situation, str) else ""
+    if len(situation) < MIN_SITUATION:
+        msg = TOO_SHORT[lang]
+        return None, resp(400, {"error": "too_short", "message": msg})
+    if len(situation) > MAX_SITUATION:
+        situation = situation[:MAX_SITUATION]
+    area = body.get("area") if body.get("area") in AREAS else "unsure"
+    when = body.get("when") if body.get("when") in WHENS else ""
+
+    today = deadlines.today_myt(now)
+    exact = deadlines.parse_date(body.get("exact_date"), today)
+    system = (system_prompt(lang, today) + letters.instruction(area, situation, lang)
+              + (SIMPLE_WORDS if body.get("simple") is True else ""))
+    return {
+        "lang": lang, "today": today, "exact": exact, "notice_end_date": body.get("notice_end_date"),
+        "system": system, "user": user_message(situation, area, when, exact.isoformat() if exact else ""),
+    }, None
+
+
+def finish(ctx, data, usage, model_used, t0):
+    """Add the computed deadline to a cleaned answer and log metadata only."""
+    lang, today, exact = ctx["lang"], ctx["today"], ctx["exact"]
+    event_date = exact or deadlines.parse_date(data.get("event_date"), today)
+    notice_end = deadlines.parse_notice_end(ctx["notice_end_date"], today)
+    # Land, scam and privacy answers use issue_type "other", so pick their deadline card from the area.
+    dl_issue = data["issue_type"]
+    if dl_issue == "other":
+        dl_issue = {"land": "land_ncr", "scam": "scam", "privacy": "privacy_request"}.get(data["area"], "other")
+    deadline = deadlines.compute_deadline(dl_issue, event_date, today, lang, notice_end)
+    data["event_date"] = event_date.isoformat() if event_date else None
+    data["deadline"] = deadline
+    data["today"] = today.isoformat()
+    data["language"] = lang
+    data["disclaimer"] = DISCLAIMER[lang]
+    print(json.dumps({
+        "event": "analysed", "area": data["area"], "low_confidence": data["low_confidence"], "issue": data["issue_type"], "lang": lang,
+        "ms": int((time.time() - t0) * 1000), "in": usage.get("inputTokens"), "out": usage.get("outputTokens"),
+        "model": model_used,
+    }))
+    return data
+
+
 def handler(event, context=None, now=None):
     method = (event.get("httpMethod") or "").upper()
     path = event.get("path") or ""
@@ -267,46 +313,12 @@ def handler(event, context=None, now=None):
         print(json.dumps({"event": "feedback", "helpful": helpful, "area": fb_area}))
         return resp(200, {"ok": True})
 
-    lang = body.get("language") if body.get("language") in LANG_NAME else "en"
-    situation = body.get("situation")
-    situation = situation.strip() if isinstance(situation, str) else ""
-    if len(situation) < MIN_SITUATION:
-        msg = TOO_SHORT[lang]
-        return resp(400, {"error": "too_short", "message": msg})
-    if len(situation) > MAX_SITUATION:
-        situation = situation[:MAX_SITUATION]
-    area = body.get("area") if body.get("area") in AREAS else "unsure"
-    when = body.get("when") if body.get("when") in WHENS else ""
-
-    today = deadlines.today_myt(now)
-    exact = deadlines.parse_date(body.get("exact_date"), today)
-
+    ctx, error = prepare(body, now)
+    if error:
+        return error
     t0 = time.time()
     try:
-        data, usage, model_used = analyse(
-            system_prompt(lang, today) + letters.instruction(area, situation, lang)
-            + (SIMPLE_WORDS if body.get("simple") is True else ""),
-            user_message(situation, area, when, exact.isoformat() if exact else ""),
-        )
+        data, usage, model_used = analyse(ctx["system"], ctx["user"])
     except Exception:  # noqa: BLE001
-        msg = BUSY[lang]
-        return resp(502, {"error": "model_unavailable", "message": msg})
-
-    event_date = exact or deadlines.parse_date(data.get("event_date"), today)
-    notice_end = deadlines.parse_notice_end(body.get("notice_end_date"), today)
-    # Land, scam and privacy answers use issue_type "other", so pick their deadline card from the area.
-    dl_issue = data["issue_type"]
-    if dl_issue == "other":
-        dl_issue = {"land": "land_ncr", "scam": "scam", "privacy": "privacy_request"}.get(data["area"], "other")
-    deadline = deadlines.compute_deadline(dl_issue, event_date, today, lang, notice_end)
-    data["event_date"] = event_date.isoformat() if event_date else None
-    data["deadline"] = deadline
-    data["today"] = today.isoformat()
-    data["language"] = lang
-    data["disclaimer"] = DISCLAIMER[lang]
-    print(json.dumps({
-        "event": "analysed", "area": data["area"], "low_confidence": data["low_confidence"], "issue": data["issue_type"], "lang": lang,
-        "ms": int((time.time() - t0) * 1000), "in": usage.get("inputTokens"), "out": usage.get("outputTokens"),
-        "model": model_used,
-    }))
-    return resp(200, data)
+        return resp(502, {"error": "model_unavailable", "message": BUSY[ctx["lang"]]})
+    return resp(200, finish(ctx, data, usage, model_used, t0))

@@ -1,5 +1,6 @@
 # HAK AKU deploy script (sandbox, ap-southeast-5). Uses short-lived SSO credentials only.
-# Usage:  . <path>\creds.ps1 ; .\deploy.ps1
+# Usage:  . <path>\creds.ps1 ; .\deploy.ps1          (add -Streaming to turn on streamed answers)
+param([switch]$Streaming)
 $ErrorActionPreference = "Continue"   # native tools write progress to stderr; we check exit codes ourselves
 $Region = "ap-southeast-5"
 $Stack  = "hakaku"
@@ -18,11 +19,11 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 aws cloudformation package --region $Region --template-file "$Root\infra\template.yaml" --s3-bucket $Artifacts --output-template-file "$Root\infra\packaged.yaml"; Check "package"
-aws cloudformation deploy --region $Region --template-file "$Root\infra\packaged.yaml" --stack-name $Stack --capabilities CAPABILITY_IAM CAPABILITY_AUTO_EXPAND --no-fail-on-empty-changeset; Check "deploy"
+aws cloudformation deploy --region $Region --template-file "$Root\infra\packaged.yaml" --stack-name $Stack --capabilities CAPABILITY_IAM CAPABILITY_AUTO_EXPAND --no-fail-on-empty-changeset --parameter-overrides EnableStreaming=$($Streaming.IsPresent.ToString().ToLower()); Check "deploy"
 
 $out = aws cloudformation describe-stacks --region $Region --stack-name $Stack --query "Stacks[0].Outputs" --output json | ConvertFrom-Json; Check "describe-stacks"
 $o = @{}; $out | ForEach-Object { $o[$_.OutputKey] = $_.OutputValue }
-"window.HAKAKU_API = '$($o.ApiUrl)';" | Set-Content -Encoding ascii "$Root\frontend\config.js"
+"window.HAKAKU_API = '$($o.ApiUrl)';`nwindow.HAKAKU_STREAM = '$($o.StreamUrl)';" | Set-Content -Encoding ascii "$Root\frontend\config.js"
 
 aws s3 sync "$Root\frontend" "s3://$($o.BucketName)" --region $Region --delete --cache-control "no-cache"; Check "s3 sync"
 # WhatsApp link previews need an absolute image URL, known only after deploy.
