@@ -4,6 +4,8 @@ Verified on 5 Dec 2026 by reading official text on lom.agc.gov.my:
 - Domestic Violence Act 1994 (Act 521), reprint incorporating amendments up to 1 Jan 2006: https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20521.pdf
 - Domestic Violence (Amendment) Act 2017 (Act A1538): https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20170921_A1538_BI_WJW009193%20BI.pdf
 
+Commencement and currency: the official Act 521 reprint as at 1 July 2023 (Commissioner of Law Revision, Ministry of Women, Family and Community Development copy, https://www.kpwkm.gov.my/uploads/content-downloads/file_20250425142936.pdf) says the Act was last amended by Act A1538, which came into force on 1 January 2018, and its list of amendments shows A1414 (20 Feb 2012) and A1538 (1 Jan 2018) only. So the A1538 changes below have been in force since 1 January 2018, and there was no later amendment up to 1 July 2023.
+
 Act 521, s.2 (as originally defined): "domestic violence" means (a) wilfully or knowingly placing, or attempting to place, the victim in fear of physical injury; (b) causing physical injury by an act known or that ought to be known would result in physical injury; (c) compelling the victim by force or threat to do any act, sexual or otherwise, they have a right to refuse; (d) confining or detaining the victim against their will; (e) causing mischief or damage to property intending or knowing it is likely to cause distress or annoyance. It must be against a spouse, former spouse, child, incapacitated adult or other family member.
 Act A1538 added to the definition: (ea) dishonestly misappropriating the victim's property causing distress through financial loss; (eb) threatening the victim so they fear for their safety or property, or the safety of a third person, or suffer distress; (ec) communicating with or about the victim, by any means including electronic, with intent to insult the victim's modesty.
 
@@ -20,6 +22,5 @@ Act A1538 added to the definition: (ea) dishonestly misappropriating the victim'
   - Valid for seven days from issue and enforceable once served (s.3A(8)). The social welfare officer sends a copy to the police within ten hours where practicable, and police serve it within twelve hours where practicable (s.3B).
 
 ## Not yet verified (do NOT use in answers)
-- The date Act A1538 came into force. The Act says the Minister appoints the date by gazette notification, and no commencement notice was read.
-- Whether later amendments after 2017 changed these sections.
+- Amendments after 1 July 2023.
 - Current hotlines and contact details of the Social Welfare Department (JKM).
