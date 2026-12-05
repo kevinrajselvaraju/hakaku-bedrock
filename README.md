@@ -20,6 +20,8 @@ Browser → CloudFront + private S3 (OAC) → API Gateway (REST, throttled) → 
 python -m unittest discover -s tests -v
 ```
 
+Every pull request also runs these tests, a Python lint (ruff) and an HTML validity check (see `.github/workflows/ci.yml`).
+
 ## Deploy (AWS Sandbox)
 1. Get an active lease on aws-sandbox.eliteacademy.id and sign in with your SSO login. **Never create IAM users or access keys. Never commit credentials.**
 2. Get short-lived SSO credentials into your shell, then run `./deploy.ps1`.
