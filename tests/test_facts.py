@@ -229,5 +229,20 @@ class TestEpfFactsAreCitable(unittest.TestCase):
         self.assertTrue(all(idx[k]["source_url"] for k in idx if k.startswith("EPF-")))
 
 
+class TestFactsBoxWording(unittest.TestCase):
+    def test_no_stale_deadline_wording(self):
+        with open(os.path.join(os.path.dirname(F.FACTS_DIR), "facts_box.md"), encoding="utf-8") as f:
+            box = f.read().lower()
+        self.assertNotIn("compute the calendar deadline", box)
+        self.assertNotIn("no filing deadline for gig", box)
+
+    def test_prompt_still_forbids_computing_dates(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        self.assertIn("3. Do NOT calculate or state deadline dates", app.system_prompt("en", TODAY))
+
+
 if __name__ == "__main__":
     unittest.main()
