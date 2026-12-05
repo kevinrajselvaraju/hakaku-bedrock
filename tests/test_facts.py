@@ -145,6 +145,16 @@ class TestWageDeadlineAndFeedback(unittest.TestCase):
         self.assertIn("scam", app.OUT_AREAS)
 
 
+class TestAreaDeadlineCards(unittest.TestCase):
+    def test_new_area_cards(self):
+        for issue, word in (("land_ncr", "60"), ("scam", "997"), ("privacy_request", "21")):
+            for lang in ("en", "ms"):
+                r = D.compute_deadline(issue, None, TODAY, lang)
+                self.assertIn(word, r["headline"])
+                self.assertNotEqual(r["headline"], D.compute_deadline("other", None, TODAY, lang)["headline"])
+        self.assertEqual(D.compute_deadline("scam", None, TODAY, "en")["status"], "urgent")
+
+
 class TestPrompt(unittest.TestCase):
     def test_prompt_contains_verified_and_sabah_rule(self):
         try:
