@@ -488,6 +488,9 @@ var pendingNeeds=[],fileJob=0;
   ['situation','exact','notice','amount'].forEach(function(i){$(i).value=saved[i]||''});
   if(form.step===3)form.step=2;  // the answer itself is not kept
  }
+ var area=/[?&]area=([a-z]+)/.exec(location.search),lang=/[?&]lang=(en|ms)(&|$)/.exec(location.search);
+ if(area&&Object.prototype.hasOwnProperty.call(UI.en.areas,area[1])){form.area=area[1];form.picked=true;form.step=1}
+ if(lang)form.lang=lang[1];
  applyUi(UI[form.lang]?form.lang:'en');upd();
 })();
 
