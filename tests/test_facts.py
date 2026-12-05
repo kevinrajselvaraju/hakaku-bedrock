@@ -63,6 +63,24 @@ class TestNewDeadlineTypes(unittest.TestCase):
             self.assertNotEqual(r["headline"], D.compute_deadline(issue, None, TODAY, "en")["headline"])
 
 
+class TestNewTopics(unittest.TestCase):
+    def setUp(self):
+        self.v = F.load_verified()
+
+    def test_gig_facts_from_act_872(self):
+        self.assertIn("Act 872", self.v)
+        self.assertIn("fourteen days", self.v)
+        self.assertNotIn("per the Bill", self.v)
+
+    def test_tenancy_facts_present_and_unverified_excluded(self):
+        self.assertIn("Distress Act", self.v)
+        self.assertNotIn("RM5,000", self.v)  # small-claims limit is unverified
+
+    def test_sarawak_has_no_six_year_limit(self):
+        self.assertIn("Cap. 76", self.v)
+        self.assertIn("NOT apply to Sarawak", self.v)
+
+
 class TestPrompt(unittest.TestCase):
     def test_prompt_contains_verified_and_sabah_rule(self):
         try:
