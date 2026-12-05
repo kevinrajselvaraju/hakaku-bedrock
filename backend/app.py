@@ -417,6 +417,7 @@ def prepare(body, now=None):
               + (SIMPLE_WORDS if body.get("simple") is True else ""))
     return {
         "lang": lang, "today": today, "exact": exact, "notice_end_date": body.get("notice_end_date"),
+        "started": time.time(),
         "simple_mode": body.get("simple") is True, "has_attachment": body.get("has_attachment") is True,
         "system": system, "user": user_message(situation, area, when, exact.isoformat() if exact else ""),
     }, None

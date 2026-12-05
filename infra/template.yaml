@@ -75,6 +75,10 @@ Resources:
           HttpMethod: POST
           ThrottlingBurstLimit: 5
           ThrottlingRateLimit: 2
+        - ResourcePath: '/~1telegram'
+          HttpMethod: POST
+          ThrottlingBurstLimit: 3
+          ThrottlingRateLimit: 1
 
   HakAkuFunction:
     Type: AWS::Serverless::Function
@@ -248,6 +252,58 @@ Resources:
     Type: AWS::Logs::LogGroup
     Properties:
       LogGroupName: !Sub /aws/lambda/${StatsFunction}
+      RetentionInDays: 30
+
+  # Telegram webhook. Rejects every request until the two parameters in docs/TELEGRAM.md exist.
+  TelegramFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../backend/
+      Handler: telegram.handler
+      Runtime: python3.12
+      Timeout: 28
+      MemorySize: 512
+      Environment:
+        Variables:
+          MODEL_ID: !Ref ModelId
+          FALLBACK_MODEL_ID: !Ref FallbackModelId
+          BEDROCK_REGION: !Ref AWS::Region
+          GUARDRAIL_ID: !If [GuardrailOn, !GetAtt Guardrail.GuardrailId, '']
+          GUARDRAIL_VERSION: !If [GuardrailOn, !GetAtt GuardrailVersion.Version, '']
+          # The site address deploy.ps1 passes in. Referring to Distribution here would be a circular dependency.
+          SITE_URL: !Ref AllowedOrigin
+          TOKEN_PARAM: /hakaku/telegram/bot-token
+          SECRET_PARAM: /hakaku/telegram/webhook-secret
+      Policies:
+        - Statement:
+            - !If
+              - GuardrailOn
+              - Effect: Allow
+                Action: bedrock:ApplyGuardrail
+                Resource: !GetAtt Guardrail.GuardrailArn
+              - !Ref AWS::NoValue
+            - Effect: Allow
+              Action: bedrock:InvokeModel
+              Resource:
+                - arn:aws:bedrock:*::foundation-model/anthropic.claude-haiku-4-5-*
+                - arn:aws:bedrock:*::foundation-model/amazon.nova-2-lite-*
+                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.anthropic.claude-haiku-4-5-*
+                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.amazon.nova-2-lite-*
+            - Effect: Allow
+              Action: ssm:GetParameter
+              Resource: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/hakaku/telegram/*
+      Events:
+        Webhook:
+          Type: Api
+          Properties:
+            RestApiId: !Ref Api
+            Path: /telegram
+            Method: post
+
+  TelegramLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${TelegramFunction}
       RetentionInDays: 30
 
   SiteBucket:
