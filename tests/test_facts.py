@@ -1367,5 +1367,28 @@ class TestPrivateHealthcare(unittest.TestCase):
         self.assertIn("Act 586", p)
 
 
+class TestStreetDrainageBuilding(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_sdb_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("SDB-")]
+        self.assertGreaterEqual(len(ids), 14)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("thirty days", self.idx["SDB-5"]["text"])
+        self.assertIn("Peninsular Malaysia", self.idx["SDB-1"]["text"])
+        self.assertIn("closing order", self.idx["SDB-11"]["text"])
+
+    def test_prompt_rule_10bc(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10bc.", p)
+        self.assertIn("Act 133", p)
+
+
 if __name__ == "__main__":
     unittest.main()
