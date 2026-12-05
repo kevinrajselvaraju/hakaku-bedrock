@@ -21,7 +21,7 @@ These pages do not say "not supported" in words; the finding is that Malaysia is
 
 ## Size today
 
-1,209 verified facts in 106 files, about 528,000 characters (6 Dec 2026). A request no longer carries all of it: `backend/factpick.py` sends the files for the chosen area plus up to 6 picked by a short model call. The limit to watch is whether the picker finds the right file; check it with `python evals/pick_recall.py`.
+1,234 verified facts in 108 files, about 540,000 characters (6 Dec 2026). A request no longer carries all of it: `backend/factpick.py` sends the files for the chosen area plus up to 6 picked by a short model call. The limit to watch is whether the picker finds the right file; check it with `python evals/pick_recall.py`.
 
 ## Check again when
 
