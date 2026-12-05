@@ -1390,5 +1390,28 @@ class TestStreetDrainageBuilding(unittest.TestCase):
         self.assertIn("Act 133", p)
 
 
+class TestLocalGovernment(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_lga_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("LGA-")]
+        self.assertGreaterEqual(len(ids), 13)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("six hours", self.idx["LGA-6"]["text"])
+        self.assertIn("three years", self.idx["LGA-10"]["text"])
+        self.assertIn("Peninsular Malaysia", self.idx["LGA-1"]["text"])
+
+    def test_prompt_rule_10bd(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10bd.", p)
+        self.assertIn("Act 171", p)
+
+
 if __name__ == "__main__":
     unittest.main()
