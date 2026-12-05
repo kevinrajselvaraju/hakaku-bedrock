@@ -2009,5 +2009,72 @@ class TestTradeMarks(unittest.TestCase):
         self.assertIn("Trade Marks Act", p)
 
 
+class TestControlOfSupplies(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_csa_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("CSA-")]
+        self.assertGreaterEqual(len(ids), 12)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("without warrant", self.idx["CSA-5"]["text"])
+        self.assertIn("twenty-five per centum", self.idx["CSA-6"]["text"])
+        self.assertIn("reasonable quantities", self.idx["CSA-9"]["text"])
+
+    def test_prompt_rule_10cg(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10cg.", p)
+        self.assertIn("Control of Supplies Act", p)
+
+
+class TestExtraTerritorial(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_exo_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("EXO-")]
+        self.assertGreaterEqual(len(ids), 4)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("high seas", self.idx["EXO-1"]["text"])
+        self.assertIn("Official Secrets Act", self.idx["EXO-4"]["text"])
+
+    def test_prompt_rule_10ch(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10ch.", p)
+        self.assertIn("Extra-territorial Offences Act", p)
+
+
+class TestNationalLanguage(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_nla_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("NLA-")]
+        self.assertGreaterEqual(len(ids), 6)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("partly in the national language and partly in English", self.idx["NLA-4"]["text"])
+        self.assertIn("Rumi", self.idx["NLA-5"]["text"])
+
+    def test_prompt_rule_10ci(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10ci.", p)
+        self.assertIn("National Language Acts", p)
+
+
 if __name__ == "__main__":
     unittest.main()
