@@ -1,0 +1,27 @@
+# One case per line of expected behaviour. must_cite lists fact IDs the answer should rely on.
+cases:
+  - id: sh-compensation
+    area: harassment
+    language: en
+    situation: "A man at my gym keeps making sexual comments about my body. Can I get compensation?"
+    must_cite: [SH-1, SH-10]
+  - id: sh-how-to-file
+    area: harassment
+    language: ms
+    situation: "Saya diganggu secara seksual oleh jiran. Macam mana nak buat aduan dan berapa bayarannya?"
+    must_cite: [SH-2, SH-15]
+  - id: sh-police-too
+    area: harassment
+    language: en
+    situation: "My lecturer groped me. If I go to the tribunal can I still make a police report?"
+    must_cite: [SH-13]
+  - id: sh-privacy-lawyer
+    area: harassment
+    language: ms
+    situation: "Adakah pendengaran tribunal gangguan seksual terbuka kepada orang ramai, dan perlukah saya ada peguam?"
+    must_cite: [SH-6, SH-7]
+  - id: sh-old-incident
+    area: harassment
+    language: en
+    situation: "Someone sexually harassed me in 2022. Can the tribunal hear it?"
+    must_cite: [SH-2, SH-14]

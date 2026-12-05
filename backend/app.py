@@ -44,8 +44,8 @@ SCRUB = scrub.Scrubber("\n".join(
     [FACTS_TEMPLATE, VERIFIED_FACTS] + [f["source_url"] for f in FACT_INDEX.values()]
     + [v for table in deadlines.TEXT.values() for v in table.values()]))
 
-AREAS = {"unsure", "work", "gig", "renting", "consumer", "police", "family", "housing", "land", "scam", "privacy"}
-OUT_AREAS = {"work", "gig", "renting", "consumer", "police", "family", "housing", "land", "scam", "privacy", "other"}
+AREAS = {"unsure", "work", "gig", "renting", "consumer", "police", "family", "housing", "land", "scam", "privacy", "harassment"}
+OUT_AREAS = {"work", "gig", "renting", "consumer", "police", "family", "housing", "land", "scam", "privacy", "harassment", "other"}
 ISSUES = {"unfair_dismissal", "wage_claim", "gig_deactivation", "gig_dispute", "deposit", "consumer_claim", "arrest",
           "domestic_violence", "homebuyer_claim", "other"}
 WHENS = {"", "today", "this_week", "this_month", "longer_ago", "unsure"}
