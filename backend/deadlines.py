@@ -173,7 +173,7 @@ def parse_date(value, today):
         d = dt.date.fromisoformat(value.strip()[:10])
     except ValueError:
         return None
-    if d > today or d < today.replace(year=today.year - 10):
+    if d > today or d < add_years(today, -10):
         return None
     return d
 
@@ -186,6 +186,6 @@ def parse_notice_end(value, today):
         d = dt.date.fromisoformat(value.strip()[:10])
     except ValueError:
         return None
-    if d < today.replace(year=today.year - 10) or d > add_years(today, 1):
+    if d < add_years(today, -10) or d > add_years(today, 1):
         return None
     return d

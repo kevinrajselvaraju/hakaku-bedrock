@@ -10,6 +10,7 @@ from unittest import mock
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "backend"))
 
+import deadlines  # noqa: E402
 import mask  # noqa: E402
 import scrub  # noqa: E402
 
@@ -34,6 +35,11 @@ class TestPlainCode(unittest.TestCase):
             self.assertNotIn(bad, clean(f"Go to {bad} now."), bad)
         for good in ("https://www.bnm.gov.my/complaints", "bnm.gov.my", "999", "e.g. RM1,000.50 under s.20"):
             self.assertIn(good, clean(f"Go to {good} now."), good)
+
+    def test_dates_on_29_february(self):
+        leap = datetime.date(2028, 2, 29)
+        self.assertEqual(deadlines.parse_date("2028-02-01", leap), datetime.date(2028, 2, 1))
+        self.assertEqual(deadlines.parse_notice_end("2028-03-01", leap), datetime.date(2028, 3, 1))
 
 
 @unittest.skipIf(app is None, "boto3 not installed")
