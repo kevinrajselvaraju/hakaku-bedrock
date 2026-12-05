@@ -126,6 +126,25 @@ class TestResolvedItems(unittest.TestCase):
         self.assertIn("28 April 2025", v)
 
 
+class TestWageDeadlineAndFeedback(unittest.TestCase):
+    def test_wage_claim_card_mentions_sabah_six_years(self):
+        for lang in ("en", "ms"):
+            r = D.compute_deadline("wage_claim", None, TODAY, lang)
+            self.assertIn("Sabah", r["headline"])
+            self.assertTrue("six years" in r["headline"] or "enam tahun" in r["headline"])
+            self.assertNotEqual(r["headline"], D.compute_deadline("other", None, TODAY, lang)["headline"])
+
+    def test_feedback_counts_new_areas(self):
+        try:
+            import app
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        import json
+        ev = {"httpMethod": "POST", "path": "/feedback", "body": json.dumps({"helpful": True, "area": "scam"})}
+        self.assertEqual(app.handler(ev, None)["statusCode"], 200)
+        self.assertIn("scam", app.OUT_AREAS)
+
+
 class TestPrompt(unittest.TestCase):
     def test_prompt_contains_verified_and_sabah_rule(self):
         try:
