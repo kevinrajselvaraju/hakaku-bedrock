@@ -9,11 +9,14 @@ repository, a screenshot, the video or the deck.
 ## Set up once
 
 1. In Telegram, message `@BotFather`, send `/newbot` and follow the questions. It gives you a token.
-2. Deploy the stack (`.\deploy.ps1`) with your usual SSO session. Note the `API` address it prints.
+2. Deploy the stack (`.\deploy.ps1 -Stage prod`) with your usual SSO session. Note the `API` address it prints.
 3. In the AWS console open **Systems Manager > Parameter Store** in `ap-southeast-5` and create two parameters,
    both of type **SecureString** with the default key:
    - `/hakaku/telegram/bot-token`: the token from BotFather.
    - `/hakaku/telegram/webhook-secret`: a long random string you make up (letters, digits, `_` and `-`, 32 or more).
+
+   These names are for production. For staging use `/hakaku-staging/telegram/...` and a second test bot, because
+   a bot can send its messages to only one address.
 4. Tell Telegram where to send messages. In PowerShell, paste each value only when asked, so it is not saved in your
    command history:
 

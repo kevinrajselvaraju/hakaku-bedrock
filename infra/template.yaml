@@ -43,6 +43,12 @@ Parameters:
   MonthlyBudgetUsd:
     Type: Number
     Default: 20
+  # Optional custom domain (see README). Uncomment these two and the lines marked "custom domain" below.
+  # The certificate must be an ACM certificate in us-east-1, whatever region the stack is in.
+  # DomainName:
+  #   Type: String
+  # CertificateArn:
+  #   Type: String
 
 Conditions:
   GuardrailOn: !Equals [!Ref EnableGuardrail, 'true']
@@ -272,8 +278,8 @@ Resources:
           GUARDRAIL_VERSION: !If [GuardrailOn, !GetAtt GuardrailVersion.Version, '']
           # The site address deploy.ps1 passes in. Referring to Distribution here would be a circular dependency.
           SITE_URL: !Ref AllowedOrigin
-          TOKEN_PARAM: /hakaku/telegram/bot-token
-          SECRET_PARAM: /hakaku/telegram/webhook-secret
+          TOKEN_PARAM: !Sub /${AWS::StackName}/telegram/bot-token
+          SECRET_PARAM: !Sub /${AWS::StackName}/telegram/webhook-secret
       Policies:
         - Statement:
             - !If
@@ -291,7 +297,7 @@ Resources:
                 - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.amazon.nova-2-lite-*
             - Effect: Allow
               Action: ssm:GetParameter
-              Resource: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/hakaku/telegram/*
+              Resource: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${AWS::StackName}/telegram/*
       Events:
         Webhook:
           Type: Api
@@ -336,6 +342,13 @@ Resources:
         DefaultRootObject: index.html
         HttpVersion: http2and3
         PriceClass: PriceClass_200
+        # custom domain:
+        # Aliases:
+        #   - !Ref DomainName
+        # ViewerCertificate:
+        #   AcmCertificateArn: !Ref CertificateArn
+        #   SslSupportMethod: sni-only
+        #   MinimumProtocolVersion: TLSv1.2_2021
         Origins:
           - Id: site
             DomainName: !GetAtt SiteBucket.RegionalDomainName
@@ -562,6 +575,7 @@ Outputs:
     Value: !Sub https://${Api}.execute-api.${AWS::Region}.amazonaws.com/prod
   SiteUrl:
     Value: !Sub https://${Distribution.DomainName}
+    # custom domain: use  !Sub https://${DomainName}  so that CORS and link previews use your own address.
   BucketName:
     Value: !Ref SiteBucket
   DistributionId:

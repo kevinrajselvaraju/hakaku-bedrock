@@ -1,17 +1,20 @@
 # HAK AKU deploy script (sandbox, ap-southeast-5). Uses short-lived SSO credentials only.
-# Usage:  . <path>\creds.ps1 ; .\deploy.ps1          (add -Streaming to turn on streamed answers)
+# Usage:  . <path>\creds.ps1 ; .\deploy.ps1 -Stage staging      then, once checked:  .\deploy.ps1 -Stage prod
+#         -Stage staging (default) deploys stack hakaku-staging; -Stage prod deploys stack hakaku
+#         -Streaming to turn on streamed answers
 #         -AlertEmail you@example.com  alarm and budget emails (never commit an address)
 #         -NoWaf / -NoGuardrail        if the account does not allow them
-param([switch]$Streaming, [string]$AlertEmail, [switch]$NoWaf, [switch]$NoGuardrail)
+param([ValidateSet("staging", "prod")][string]$Stage = "staging", [switch]$Streaming, [string]$AlertEmail, [switch]$NoWaf, [switch]$NoGuardrail)
 $ErrorActionPreference = "Continue"   # native tools write progress to stderr; we check exit codes ourselves
 $Region = "ap-southeast-5"
-$Stack  = "hakaku"
+$Stack  = if ($Stage -eq "prod") { "hakaku" } else { "hakaku-staging" }
 $Root   = Split-Path -Parent $MyInvocation.MyCommand.Path
 
 function Check($what) { if ($LASTEXITCODE -ne 0) { Write-Host "FAILED: $what (exit $LASTEXITCODE)"; exit 1 } }
 
 $acct = (aws sts get-caller-identity --query Account --output text); Check "sts"
 Write-Host "Account: $acct"
+Write-Host "Stage: $Stage (stack $Stack)"
 $Artifacts = "hakaku-artifacts-$acct-$Region"
 
 aws s3api head-bucket --bucket $Artifacts *> $null
@@ -52,3 +55,6 @@ aws cloudfront create-invalidation --distribution-id $o.DistributionId --paths "
 Write-Host "API : $($o.ApiUrl)"
 Write-Host "SITE: $($o.SiteUrl)"
 Write-Host "Telegram bot setup (optional): docs/TELEGRAM.md"
+
+Write-Host "Smoke test..."
+python "$Root\tools\smoke.py" $o.ApiUrl; Check "smoke test"
