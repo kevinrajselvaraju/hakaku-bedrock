@@ -199,7 +199,9 @@ class TestMoneylenders(unittest.TestCase):
             import app  # noqa: E402
         except ModuleNotFoundError:
             self.skipTest("boto3 not installed")
-        self.assertIn("10h.", app.system_prompt("en", TODAY))
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10h.", p)
+        self.assertIn("you do not owe", p)
 
 
 if __name__ == "__main__":
