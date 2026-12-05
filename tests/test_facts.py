@@ -1549,5 +1549,49 @@ class TestOaths(unittest.TestCase):
         self.assertIn("Oaths and Affirmations Act", p)
 
 
+class TestNotaries(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_npa_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("NPA-")]
+        self.assertGreaterEqual(len(ids), 8)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("Attorney General", self.idx["NPA-1"]["text"])
+        self.assertIn("outside Malaysia", self.idx["NPA-5"]["text"])
+
+    def test_prompt_rule_10bk(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10bk.", p)
+        self.assertIn("Notaries Public Act", p)
+
+
+class TestPublicOrder(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_pop_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("POP-")]
+        self.assertGreaterEqual(len(ids), 13)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("one month", self.idx["POP-1"]["text"])
+        self.assertIn("five or more", self.idx["POP-4"]["text"])
+
+    def test_prompt_rule_10bl(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10bl.", p)
+        self.assertIn("Public Order (Preservation) Act", p)
+
+
 if __name__ == "__main__":
     unittest.main()
