@@ -1,0 +1,70 @@
+"""Draws docs/law-map.svg: how much verified law the app knows, topic by topic.
+
+Green = a fact checked against official text and used in answers.
+Gold = a point found but NOT yet verified; the app never uses it and says so.
+Red = a topic not covered yet; the app tells the user and points to Legal Aid.
+Regenerate with:  python scripts/law_map.py
+"""
+import glob
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(ROOT, "backend"))
+import factsload  # noqa: E402
+import treemap as T  # noqa: E402
+
+TOPICS = {
+    "employment_peninsular.md": "Work: Peninsular and Labuan", "sabah_labour.md": "Work: Sabah", "sarawak_labour.md": "Work: Sarawak",
+    "epf_socso.md": "EPF and SOCSO", "gig_workers.md": "Gig workers", "tenancy.md": "Renting", "consumer.md": "Consumer",
+    "domestic_violence.md": "Family violence", "housing.md": "Buying a home", "land_sabah_sarawak.md": "Land and native rights",
+    "scams.md": "Online scams", "moneylenders.md": "Moneylenders and Ah Long", "pdpa.md": "Personal data (PDPA)",
+}
+NOT_COVERED = ["Traffic and JPJ", "Strata and neighbours", "Child Act", "Online safety and cyberbullying", "Inheritance and Islamic family law",
+               "Migrant workers", "Insurance", "Peninsular land (National Land Code)", "Orang Asli land", "Small claims (RM5,000)",
+               "Police powers beyond 24 hours", "Employment Insurance System"]
+_NOTE = re.compile(r"\n## Not yet verified.*?(?=\n## |\Z)", re.S | re.I)
+
+
+def short(text, n=110):
+    text = re.sub(r"\s+", " ", text)
+    return text if len(text) <= n else text[: n - 1] + "…"
+
+
+def unverified_items(path):
+    with open(path, encoding="utf-8") as f:
+        block = _NOTE.search("\n" + f.read())
+    return [short(re.sub(r"^- ", "", ln)) for ln in (block.group(0).splitlines() if block else []) if ln.startswith("- ")]
+
+
+def build():
+    index = factsload.load_index()
+    areas, verified, pending = [], 0, 0
+    for path in sorted(glob.glob(os.path.join(ROOT, "backend", "facts", "*.md"))):
+        name = os.path.basename(path)
+        if name not in TOPICS:
+            continue
+        with open(path, encoding="utf-8") as f:
+            ids = re.findall(r"^- \[([A-Z]+-\d+)\]", f.read(), re.M)
+        cells = [("verified", f"{fid}: {short(index[fid]['text'])}") for fid in ids if fid in index]
+        todo = [("partial", "Not verified yet, never used: " + t) for t in unverified_items(path)]
+        verified += len(cells)
+        pending += len(todo)
+        areas.append((TOPICS[name], cells + todo))
+    areas.append(("Not covered yet", [("todo", t) for t in NOT_COVERED]))
+    body, height = T.draw_areas(areas, 1000)
+    legend = [(T.COLOURS["verified"], f"Verified fact: {verified}"), (T.COLOURS["partial"], f"Found, not yet verified: {pending}"),
+              (T.COLOURS["todo"], f"Not covered: {len(NOT_COVERED)}")]
+    title = f"{verified} verified legal facts across {len(areas) - 1} topics"
+    sub = "Every green square was checked against official text and has a source link.."
+    return T.svg_page(title, sub, legend, body, 1000, height)
+
+
+if __name__ == "__main__":
+    os.makedirs(os.path.join(ROOT, "docs"), exist_ok=True)
+    with open(os.path.join(ROOT, "docs", "law-map.svg"), "w", encoding="utf-8") as f:
+        f.write(build())
+    print("wrote docs/law-map.svg")
