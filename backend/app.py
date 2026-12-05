@@ -213,7 +213,8 @@ def handler(event, context=None, now=None):
         return resp(502, {"error": "model_unavailable", "message": msg})
 
     event_date = exact or deadlines.parse_date(data.get("event_date"), today)
-    deadline = deadlines.compute_deadline(data["issue_type"], event_date, today, lang)
+    notice_end = deadlines.parse_notice_end(body.get("notice_end_date"), today)
+    deadline = deadlines.compute_deadline(data["issue_type"], event_date, today, lang, notice_end)
     data["event_date"] = event_date.isoformat() if event_date else None
     data["deadline"] = deadline
     data["today"] = today.isoformat()
