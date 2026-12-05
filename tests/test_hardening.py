@@ -1,4 +1,5 @@
 """Regressions from the December 2026 security and architecture review."""
+import json
 import os
 import sys
 import time
@@ -39,6 +40,16 @@ class TestRequests(unittest.TestCase):
                           "previous_answer_summary": "y" * 1492 + " 900101-01-1234"})
         self.assertTrue(seen)
         self.assertNotIn("900101", seen[0])
+
+    def test_wrong_types_do_not_crash(self):
+        with mock.patch.object(app, "pick_files", return_value=["tenancy"]), \
+                mock.patch.object(app, "analyse", side_effect=RuntimeError("stop")), mock.patch("builtins.print"):
+            for path, body in (("/analyze", {"situation": "My landlord kept my deposit", "language": [],
+                                             "area": {}, "when": []}),
+                               ("/followup", {"question": "What now then?", "language": {}}),
+                               ("/feedback", {"helpful": True, "area": []})):
+                out = app.handler({"httpMethod": "POST", "path": path, "body": json.dumps(body)})
+                self.assertIn(out["statusCode"], (200, 502), path)
 
 
 if __name__ == "__main__":

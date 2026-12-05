@@ -288,6 +288,11 @@ def s(v, n):
     return v.strip()[:n] if isinstance(v, str) else ""
 
 
+def one_of(value, options, default):
+    """value when it is one of the allowed strings. A list or object from a request never raises."""
+    return value if isinstance(value, str) and value in options else default
+
+
 def lst(v, n, m):
     return [s(x, m) for x in v[:n] if isinstance(x, str)] if isinstance(v, list) else []
 
@@ -316,8 +321,8 @@ def clean(d):
         if isinstance(x, dict):
             plan.append({"step": s(x.get("step"), 140), "detail": s(x.get("detail"), 400)})
     ag = d.get("agency") if isinstance(d.get("agency"), dict) else {}
-    area = d.get("area") if d.get("area") in OUT_AREAS else "other"
-    issue = d.get("issue_type") if d.get("issue_type") in ISSUES else "other"
+    area = one_of(d.get("area"), OUT_AREAS, "other")
+    issue = one_of(d.get("issue_type"), ISSUES, "other")
     rights = []
     for x in (d.get("rights") if isinstance(d.get("rights"), list) else [])[:4]:
         if isinstance(x, dict) and s(x.get("text"), 400):
@@ -327,7 +332,7 @@ def clean(d):
     out = {
         "area": area, "issue_type": issue,
         "event_date": d.get("event_date") if isinstance(d.get("event_date"), str) else None,
-        "urgency": d.get("urgency") if d.get("urgency") in {"high", "medium", "low"} else "medium",
+        "urgency": one_of(d.get("urgency"), {"high", "medium", "low"}, "medium"),
         "rights": rights,
         "rights_30s": " ".join(r["text"] for r in rights),
         "low_confidence": any(not r["fact_ids"] for r in rights),
@@ -424,7 +429,7 @@ def resp(code, body):
 
 def prepare(body, now=None):
     """Validate a request. Returns (context, None) or (None, error response)."""
-    lang = body.get("language") if body.get("language") in LANG_NAME else "en"
+    lang = one_of(body.get("language"), LANG_NAME, "en")
     situation = body.get("situation")
     situation = situation.strip() if isinstance(situation, str) else ""
     if len(situation) < MIN_SITUATION:
@@ -432,8 +437,8 @@ def prepare(body, now=None):
         return None, resp(400, {"error": "too_short", "message": msg})
     # Mask before cutting, so a number at the limit is not left half visible.
     situation = mask.mask(situation[:MASK_INPUT])[:MAX_SITUATION]
-    area = body.get("area") if body.get("area") in AREAS else "unsure"
-    when = body.get("when") if body.get("when") in WHENS else ""
+    area = one_of(body.get("area"), AREAS, "unsure")
+    when = one_of(body.get("when"), WHENS, "")
 
     today = deadlines.today_myt(now)
     exact = deadlines.parse_date(body.get("exact_date"), today)
@@ -545,7 +550,7 @@ FOLLOWUP_RULES = (
 
 
 def followup(body, now=None):
-    lang = body.get("language") if body.get("language") in LANG_NAME else "en"
+    lang = one_of(body.get("language"), LANG_NAME, "en")
     # Mask before cutting, as in prepare().
     question = mask.mask(s(body.get("question"), MASK_INPUT))[:500]
     summary = mask.mask(s(body.get("previous_answer_summary"), MASK_INPUT))[:1500]
@@ -619,7 +624,7 @@ def handler(event, context=None, now=None):
         helpful = body.get("helpful")
         if not isinstance(helpful, bool):
             return resp(400, {"error": "bad_feedback", "message": "Invalid request."})
-        fb_area = body.get("area") if body.get("area") in OUT_AREAS else "other"
+        fb_area = one_of(body.get("area"), OUT_AREAS, "other")
         print(json.dumps({"event": "feedback", "helpful": helpful, "area": fb_area}))
         return resp(200, {"ok": True})
 
