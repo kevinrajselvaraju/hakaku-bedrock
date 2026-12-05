@@ -266,10 +266,11 @@ ADDITIONAL VERIFIED FACTS (each entry was checked against the official text, wit
 
 def pick_files(text, area):
     """The law files for this question. text must already be masked."""
+    t0, usage = time.monotonic(), {}
     try:
-        data, _ = converse_tool(MODEL_ID, factpick.catalogue(FILE_TITLES),
-                                [{"text": f"<situation>\n{text}\n</situation>"}],
-                                factpick.tool(FILE_TITLES), "pick_files", 200, PICK_TIMEOUT)
+        data, usage = converse_tool(MODEL_ID, factpick.catalogue(FILE_TITLES),
+                                    [{"text": f"<situation>\n{text}\n</situation>"}],
+                                    factpick.tool(FILE_TITLES), "pick_files", 200, PICK_TIMEOUT)
         picked = data["files"]
         if not isinstance(picked, list):
             raise ValueError("not a list")
@@ -278,7 +279,10 @@ def pick_files(text, area):
     except Exception as e:  # noqa: BLE001 - log type only, never user text
         print(json.dumps({"event": "pick_error", "error": type(e).__name__}))
         picked = None
-    return factpick.choose(area, picked, FILE_TITLES)
+    files = factpick.choose(area, picked, FILE_TITLES)
+    print(json.dumps({"event": "pick", "ms": int((time.monotonic() - t0) * 1000), "files": len(files),
+                      "in": usage.get("inputTokens"), "out": usage.get("outputTokens")}))
+    return files
 
 
 def user_message(situation, area, when, exact):
@@ -380,6 +384,11 @@ def guardrail_args(stream=False):
     return {"guardrailConfig": config}
 
 
+def note_truncated(resp, model_id):
+    if resp.get("stopReason") == "max_tokens":
+        print(json.dumps({"event": "truncated", "model": model_id}))
+
+
 def tool_input(resp, name="give_answer"):
     for block in resp["output"]["message"]["content"]:
         if block.get("toolUse", {}).get("name") == name:
@@ -400,6 +409,7 @@ def call_model(model_id, system, user):
         inferenceConfig={"maxTokens": 2400, "temperature": 0.2},
         toolConfig=TOOL_CONFIG,
     )
+    note_truncated(resp, model_id)
     return tool_input(resp), resp.get("usage", {})
 
 
@@ -523,6 +533,7 @@ def converse_tool(model_id, system, content, tool_config, name, max_tokens, read
         modelId=model_id, system=[{"text": system}], messages=[{"role": "user", "content": content}],
         inferenceConfig={"maxTokens": max_tokens, "temperature": 0}, toolConfig=tool_config,
     )
+    note_truncated(r, model_id)
     return tool_input(r, name), r.get("usage", {})
 
 
