@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAK AKU – Privacy</title>
+<meta name="theme-color" content="#0B1D33">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<style>
+@font-face{font-family:Ubuntu;font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/ubuntu-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Ubuntu;font-style:normal;font-weight:500 900;font-display:swap;src:url(assets/fonts/ubuntu-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--navy:#0B1D33;--gold:#E8C44A;--bg:#f5f7fa;--card:#fff;--ink:#0B1D33;--mute:#51606f;--line:#d8dfe8;--accent:#13406F}
+@media(prefers-color-scheme:dark){:root{--bg:#07121f;--card:#0f2440;--ink:#eef3f9;--mute:#a9b8ca;--line:#24406a;--accent:#E8C44A}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Ubuntu,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:var(--navy);color:#fff;padding:14px 0;border-bottom:3px solid var(--gold)}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+.brand img{width:34px;height:34px}
+.toggle{display:flex;border:1px solid #ffffff55;border-radius:999px;overflow:hidden}
+.toggle button{background:transparent;border:0;color:#fff;min-height:48px;min-width:52px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--gold);color:var(--navy)}
+h1{font-size:1.6rem;margin:22px 0 12px}
+h2{font-size:1.1rem;margin:0 0 8px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+dl{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0}
+dl div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+dt{color:var(--mute);font-size:.82rem}
+dd{margin:2px 0 0;font-size:1.25rem;font-weight:700;overflow-wrap:anywhere}
+dl .wide{grid-column:1/-1}
+dl .wide dd{font-size:.95rem}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:4px}
+a{color:var(--accent)}
+.small{color:var(--mute);font-size:.85rem}
+footer{padding:4px 0 30px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="./"><img src="assets/logo.svg" alt="">HAK AKU</a>
+  <div class="toggle"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ms" aria-pressed="false">BM</button></div>
+</div></header>
+
+<main class="wrap">
+  <div lang="en" data-page="en">
+    <h1>Privacy notice</h1>
+    <section>
+      <h2>What is processed</h2>
+      <ul>
+        <li>The text you type, your choices (topic, dates, place, amount, language) and any photo or PDF you attach.</li>
+        <li>Your follow-up questions, and a short summary of the answer you are asking about.</li>
+        <li>Your IP address, which is used to limit how many requests one connection can send.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Why</h2>
+      <ul>
+        <li>Only to give you legal information, a deadline countdown and a draft letter, and to keep the service working and safe.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Hiding numbers</h2>
+      <ul>
+        <li>Before your typed text goes to the AI, the app replaces identity card numbers, phone numbers, email addresses and bank account numbers it recognises.</li>
+        <li>It may miss some, and it does not hide names or addresses. Photos and PDFs are not masked. Leave out anything you do not need to share.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Where it runs</h2>
+      <ul>
+        <li>The app runs on Amazon Web Services in the Malaysia region.</li>
+        <li>The AI model is reached through Amazon Bedrock and may process your text outside Malaysia. Pages are delivered through a worldwide content network.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>What is kept</h2>
+      <ul>
+        <li>The app does not store what you type or attach.</li>
+        <li>Server logs hold technical details only, such as problem type, language, speed and size, for 14 days.</li>
+        <li>Your draft stays in your browser tab until you close it or start over. The page itself is saved on your device so it opens on a weak signal.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Your choices</h2>
+      <ul>
+        <li>You can use the app without an account and without giving your name.</li>
+        <li>Voice typing is optional. It uses your browser's speech service, which may send audio to its provider.</li>
+        <li>Feedback is optional and records only yes or no and the topic.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Contact</h2>
+      <ul>
+        <li>Questions about your data, including access or correction: [CONTACT EMAIL]</li>
+      </ul>
+    </section>
+  </div>
+
+  <div lang="ms" data-page="ms" hidden>
+    <h1>Notis privasi</h1>
+    <section>
+      <h2>Apa yang diproses</h2>
+      <ul>
+        <li>Teks yang anda taip, pilihan anda (topik, tarikh, tempat, jumlah, bahasa) dan sebarang gambar atau PDF yang dilampirkan.</li>
+        <li>Soalan susulan anda, dan ringkasan pendek jawapan yang anda tanya.</li>
+        <li>Alamat IP anda, yang digunakan untuk mengehadkan bilangan permintaan daripada satu sambungan.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Tujuan</h2>
+      <ul>
+        <li>Hanya untuk memberi maklumat undang-undang, kiraan detik tarikh akhir dan draf surat, serta memastikan perkhidmatan berfungsi dan selamat.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Menyembunyikan nombor</h2>
+      <ul>
+        <li>Sebelum teks yang ditaip dihantar kepada AI, aplikasi menggantikan nombor kad pengenalan, nombor telefon, alamat e-mel dan nombor akaun bank yang dikenalinya.</li>
+        <li>Ia mungkin terlepas sebahagian, dan ia tidak menyembunyikan nama atau alamat. Gambar dan PDF tidak disembunyikan. Jangan kongsi apa yang tidak perlu.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Di mana ia dijalankan</h2>
+      <ul>
+        <li>Aplikasi dijalankan di Amazon Web Services di rantau Malaysia.</li>
+        <li>Model AI dicapai melalui Amazon Bedrock dan mungkin memproses teks anda di luar Malaysia. Halaman dihantar melalui rangkaian kandungan seluruh dunia.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Apa yang disimpan</h2>
+      <ul>
+        <li>Aplikasi tidak menyimpan apa yang anda taip atau lampirkan.</li>
+        <li>Log pelayan hanya menyimpan butiran teknikal seperti jenis masalah, bahasa, kelajuan dan saiz, selama 14 hari.</li>
+        <li>Draf anda kekal dalam tab pelayar sehingga anda menutupnya atau mula semula. Halaman itu sendiri disimpan pada peranti anda supaya boleh dibuka ketika isyarat lemah.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Pilihan anda</h2>
+      <ul>
+        <li>Anda boleh menggunakan aplikasi tanpa akaun dan tanpa memberi nama.</li>
+        <li>Taipan suara adalah pilihan. Ia menggunakan perkhidmatan pertuturan pelayar anda, yang mungkin menghantar audio kepada penyedianya.</li>
+        <li>Maklum balas adalah pilihan dan hanya merekod ya atau tidak serta topiknya.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Hubungi</h2>
+      <ul>
+        <li>Soalan tentang data anda, termasuk akses atau pembetulan: [E-MEL HUBUNGAN]</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap"><a href="./">← HAK AKU</a></div></footer>
+
+<script>
+function show(lang){
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-page]').forEach(function(e){e.hidden=e.getAttribute('data-page')!==lang});
+ document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===lang))});
+}
+document.querySelectorAll('[data-lang]').forEach(function(b){b.onclick=function(){show(b.getAttribute('data-lang'))}});
+show(location.hash==='#ms'?'ms':'en');
+</script>
+</body>
+</html>

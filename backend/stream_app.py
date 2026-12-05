@@ -42,6 +42,7 @@ def events(ctx):
     t0 = time.time()
     try:
         stream = app.client().converse_stream(
+            **app.guardrail_args(stream=True),
             modelId=app.MODEL_ID,
             system=[{"text": ctx["system"]}],
             messages=[{"role": "user", "content": [{"text": ctx["user"]}]}],
