@@ -10,11 +10,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "backend"))
 
 import mask  # noqa: E402
+import scrub  # noqa: E402
 
 try:
     import app
+    import stream_app
 except ImportError:  # boto3 missing
-    app = None
+    app = stream_app = None
 
 
 class TestPlainCode(unittest.TestCase):
@@ -23,6 +25,14 @@ class TestPlainCode(unittest.TestCase):
         for text in ("a" * 200000, "a." * 100000, "acc" + " " * 200000, "a@" * 100000):
             mask.mask(text)
         self.assertLess(time.time() - t0, 10)
+
+    def test_invented_links_and_numbers_are_removed(self):
+        clean = scrub.Scrubber("See https://www.bnm.gov.my/complaints and call 999.")
+        for bad in ("bit.ly/x1", "claim.xyz/pay", "refund-bnm.my", "evil.example/login", "gov.my/other",
+                    "https://bnm.gov.my/comp", "+44 20 7946 0958", "012.345.6789"):
+            self.assertNotIn(bad, clean(f"Go to {bad} now."), bad)
+        for good in ("https://www.bnm.gov.my/complaints", "bnm.gov.my", "999", "e.g. RM1,000.50 under s.20"):
+            self.assertIn(good, clean(f"Go to {good} now."), good)
 
 
 @unittest.skipIf(app is None, "boto3 not installed")
@@ -65,6 +75,17 @@ class TestRequests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 app.analyse("s", "u", time.monotonic() + 60)
             self.assertEqual(len(calls), 4)
+
+    def test_stream_holds_back_half_sentences_and_scrubs(self):
+        half = '{"rights": [{"text": "Call 012-345 6789 or see claim.xyz/pay", "fact_ids": []}, {"text": "See bit.l'
+        shown = stream_app.partial_rights(half)
+        self.assertNotIn("6789", shown)
+        self.assertNotIn("claim.xyz", shown)
+        self.assertNotIn("See", shown.split(scrub.BLANK)[-1])
+
+    def test_verified_sources_survive_the_scrubber(self):
+        for fact_id, fact in app.FACT_INDEX.items():
+            self.assertEqual(app.SCRUB(fact["text"]), fact["text"], fact_id)
 
 
 if __name__ == "__main__":
