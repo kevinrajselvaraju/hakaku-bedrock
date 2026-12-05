@@ -141,7 +141,9 @@ body.print-letter>#printDoc{display:block!important;font-size:11.5pt}
 .skip:focus{top:8px}
 header .wrap{flex-wrap:wrap}
 .tools{display:flex;justify-content:flex-end;width:100%}
-.tools button{min-height:48px;padding:6px 14px;border:1px solid #ffffff66;border-radius:999px;background:transparent;color:#fff;font-size:.85rem;cursor:pointer}
+.tools button{width:48px;height:48px;padding:0;font-weight:700;line-height:1;border:1px solid #ffffff66;border-radius:999px;background:transparent;color:#fff;font-size:1.15rem;cursor:pointer}
+.tools sup{font-size:.7em;color:var(--gold)}
+.tools button[aria-pressed=true] sup{color:inherit}
 .tools button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:700}
 header :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 html.big{font-size:112.5%}
@@ -170,6 +172,31 @@ main:focus{outline:none}
 #process .stage{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:1px solid transparent;border-radius:8px;padding:8px;min-height:44px;cursor:pointer}
 #process .stage[aria-current=step]{border-color:currentColor;font-weight:700}
 #process a{display:inline-block;padding:4px 8px}
+@media(min-width:900px){
+.brand{gap:14px}
+.brand img{width:60px;height:60px}
+.brand b{font-size:1.9rem}
+.brand small{font-size:.9rem}
+}
+/* Decoration in the empty side margins, only where there is room for it. */
+.deco{display:none;position:fixed;top:50%;width:180px;margin-top:-90px;pointer-events:none;color:var(--gold-d);opacity:.75;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.deco.left{left:calc((100% - 760px)/4 - 90px)}
+.deco.right{right:calc((100% - 760px)/4 - 90px)}
+@media(min-width:1160px){.deco{display:block}}
+@media print{.deco{display:none}}
+@media(prefers-reduced-motion:no-preference){
+.beam{transform-origin:90px 40px;animation:tilt 3s ease-in-out infinite alternate}
+.pan-l{animation:pan-l 3s ease-in-out infinite alternate}
+.pan-r{animation:pan-r 3s ease-in-out infinite alternate}
+.gavel{transform-origin:150px 128px;animation:strike 2.8s ease-in-out infinite}
+.knock{animation:knock 2.8s linear infinite}
+}
+.knock{opacity:0}
+@keyframes tilt{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes pan-l{from{transform:translateY(6px)}to{transform:translateY(-6px)}}
+@keyframes pan-r{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
+@keyframes strike{0%,100%{transform:rotate(30deg)}45%{transform:rotate(38deg)}55%,62%{transform:rotate(0)}}
+@keyframes knock{0%,54%,72%,100%{opacity:0}56%,66%{opacity:1}}
 </style>
 </head>
 <body>
@@ -182,8 +209,19 @@ main:focus{outline:none}
   <div class="toggle" id="uiLangs" role="group" aria-label="Language">
     <button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="ms" lang="ms">BM</button><button type="button" data-lang="zh" lang="zh-Hans">中文</button><button type="button" data-lang="ta" lang="ta">தமிழ்</button>
   </div>
-  <div class="tools"><button type="button" id="bigger" aria-pressed="false" data-i="bigger">Larger text</button></div>
+  <div class="tools"><button type="button" id="bigger" aria-pressed="false" aria-label="Larger text" title="Larger text">A<sup>+</sup></button></div>
 </div></header>
+<svg class="deco left" viewBox="0 0 180 180" aria-hidden="true" focusable="false">
+  <path d="M90 40V150M62 162h56M72 150h36"/><circle cx="90" cy="32" r="7"/>
+  <path class="beam" d="M30 40H150"/>
+  <g class="pan-l"><path d="M30 40 12 92M30 40l18 52M8 92h44a22 14 0 0 1-44 0z"/></g>
+  <g class="pan-r"><path d="M150 40l-18 52M150 40l18 52M128 92h44a22 14 0 0 1-44 0z"/></g>
+</svg>
+<svg class="deco right" viewBox="0 0 180 180" aria-hidden="true" focusable="false">
+  <g class="gavel"><rect x="34" y="96" width="32" height="56" rx="6"/><path d="M34 108h32M34 140h32M66 124h84v8H66"/></g>
+  <path d="M24 154h52v10H24zM14 164h72"/>
+  <path class="knock" d="M18 150 6 142M82 150l12-8M22 138l-6-11M78 138l6-11"/>
+</svg>
 <main id="main" tabindex="-1">
 <section class="hero"><div class="wrap">
   <h1 data-i="hero">Know your rights.
@@ -399,6 +437,7 @@ function withDetails(s){
 function applyUi(l){
  cur=l;var t=UI[l];document.documentElement.lang=HTMLLANG[l];document.title=t.title;stopReading();
  $('uiLangs').setAttribute('aria-label',t.uiLang);
+ $('bigger').setAttribute('aria-label',t.bigger);$('bigger').title=t.bigger;
  document.querySelectorAll('[data-i]').forEach(function(e){var k=e.getAttribute('data-i');if(t[k]!==undefined)e.textContent=t[k]});
  $('situation').placeholder=t.ph1;
  $('uiLangs').querySelectorAll('button').forEach(function(b){var on=b.getAttribute('data-lang')===l;b.className=on?'on':'';b.setAttribute('aria-pressed',String(on))});
