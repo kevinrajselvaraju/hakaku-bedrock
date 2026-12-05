@@ -1159,5 +1159,29 @@ class TestCivilLawAct(unittest.TestCase):
         self.assertIn("three years of the death", p)
 
 
+class TestBirthsDeaths(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_bdr_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("BDR-")]
+        self.assertGreaterEqual(len(ids), 15)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("fourteen days", self.idx["BDR-3"]["text"])
+        self.assertIn("forty-two days", self.idx["BDR-7"]["text"])
+        self.assertIn("twelve hours", self.idx["BDR-12"]["text"])
+        self.assertIn("Peninsular Malaysia only", self.idx["BDR-1"]["text"])
+
+    def test_prompt_rule_10at(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10at.", p)
+        self.assertIn("do not give citizenship advice", p)
+
+
 if __name__ == "__main__":
     unittest.main()
