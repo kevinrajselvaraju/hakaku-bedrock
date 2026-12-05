@@ -106,6 +106,17 @@ class TestPdpa(unittest.TestCase):
         self.assertNotIn("72 hours", v.split("Personal data (PDPA)")[1].split("## Not yet verified")[0])
 
 
+class TestGigConciliation(unittest.TestCase):
+    def test_sixty_day_rule_in_facts_and_deadline(self):
+        v = F.load_verified()
+        self.assertIn("SIXTY DAYS", v)
+        self.assertIn("P.U.(A) 146", v)
+        for lang in ("en", "ms"):
+            r = D.compute_deadline("gig_deactivation", None, TODAY, lang)
+            self.assertIn("60", r["rule"])
+            self.assertEqual(r["status"], "info")
+
+
 class TestPrompt(unittest.TestCase):
     def test_prompt_contains_verified_and_sabah_rule(self):
         try:
