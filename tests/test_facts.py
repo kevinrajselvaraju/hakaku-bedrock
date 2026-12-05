@@ -1113,5 +1113,28 @@ class TestPawnbrokers(unittest.TestCase):
         self.assertIn("ar-Rahnu", p)
 
 
+class TestGovernmentProceedings(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_gpa_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("GPA-")]
+        self.assertGreaterEqual(len(ids), 12)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("injunction", self.idx["GPA-9"]["text"])
+        self.assertIn("twenty-one days", self.idx["GPA-11"]["text"])
+        self.assertIn("Government of Malaysia", self.idx["GPA-7"]["text"])
+
+    def test_prompt_rule_10ar(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10ar.", p)
+        self.assertIn("Public Complaints Bureau", p)
+
+
 if __name__ == "__main__":
     unittest.main()
