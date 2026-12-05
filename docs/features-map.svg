@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 241" width="1000" role="img" aria-label="72 features in 9 areas, and how far each one got"><style>text{font-family:Segoe UI,Arial,sans-serif}.t{font-size:20px;font-weight:700;fill:#fff}.s{font-size:12px;fill:#9fb3c8}.l{font-size:12px;fill:#dbe7f3}.a{font-size:12px;font-weight:700;fill:#E8C44A}.n{fill:#9fb3c8;font-weight:400}</style><rect width="1000" height="241" rx="12" fill="#0B1D33"/><text x="20" y="32" class="t">72 features in 9 areas, and how far each one got</text><text x="20" y="50" class="s">Each bordered box is an area of the app. Each square is one feature..</text><rect x="20" y="64" width="12" height="12" rx="3" fill="#2EAD6B"/><text x="38" y="74" class="l">Built, tested, live: 62</text><rect x="215" y="64" width="12" height="12" rx="3" fill="#E8C44A"/><text x="233" y="74" class="l">Built, not fully proven: 2</text><rect x="431" y="64" width="12" height="12" rx="3" fill="#E5484D"/><text x="449" y="74" class="l">Not built yet: 8</text><rect x="12" y="92" width="206" height="72" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="109" class="a">Topics <tspan class="n">13</tspan></text>
+<rect x="20" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Work</title></rect>
+<rect x="39" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Gig work</title></rect>
+<rect x="58" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Renting</title></rect>
+<rect x="77" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Consumer</title></rect>
+<rect x="96" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Police</title></rect>
+<rect x="115" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Family violence</title></rect>
+<rect x="134" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Buying a home</title></rect>
+<rect x="153" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Land and native rights</title></rect>
+<rect x="172" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Online scams</title></rect>
+<rect x="191" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Personal data</title></rect>
+<rect x="20" y="137" width="16" height="16" rx="3" fill="#2EAD6B"><title>Not sure</title></rect>
+<rect x="39" y="137" width="16" height="16" rx="3" fill="#2EAD6B"><title>Moneylenders / Ah Long</title></rect>
+<rect x="58" y="137" width="16" height="16" rx="3" fill="#2EAD6B"><title>EPF and SOCSO</title></rect>
+<rect x="226" y="92" width="187" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="234" y="109" class="a">The answer <tspan class="n">9</tspan></text>
+<rect x="234" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Your rights in 30 seconds</title></rect>
+<rect x="253" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Triage: what kind of case</title></rect>
+<rect x="272" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Action plan</title></rect>
+<rect x="291" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Agency and how to file</title></rect>
+<rect x="310" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Documents to prepare</title></rect>
+<rect x="329" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Draft letter</title></rect>
+<rect x="348" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>WhatsApp summary + share</title></rect>
+<rect x="367" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Cited sources per right</title></rect>
+<rect x="386" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Low-confidence flag</title></rect>
+<rect x="421" y="92" width="225" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="429" y="109" class="a">Deadlines (code, not AI) <tspan class="n">9</tspan></text>
+<rect x="429" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Unfair dismissal 60 days</title></rect>
+<rect x="448" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Police 24 hours</title></rect>
+<rect x="467" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Consumer 3 years</title></rect>
+<rect x="486" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Notice-period end date</title></rect>
+<rect x="505" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Wage claim rule (Sabah six years)</title></rect>
+<rect x="524" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Gig 60-day conciliation rule</title></rect>
+<rect x="543" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Scam: act now</title></rect>
+<rect x="562" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Land: claim period rule</title></rect>
+<rect x="581" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Privacy 21-day rule</title></rect>
+<rect x="654" y="92" width="181" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="662" y="109" class="a">Safety and privacy <tspan class="n">8</tspan></text>
+<rect x="662" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Nothing you type is stored</title></rect>
+<rect x="681" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Anonymous feedback count</title></rect>
+<rect x="700" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Prompt-injection resistance</title></rect>
+<rect x="719" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Unknown topic: says so, refers to Legal Aid</title></rect>
+<rect x="738" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Unverified law never shown</title></rect>
+<rect x="757" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Input length cap</title></rect>
+<rect x="776" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>API throttling</title></rect>
+<rect x="795" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>Validated JSON answer</title></rect>
+<rect x="12" y="172" width="168" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="189" class="a">Platform on AWS <tspan class="n">8</tspan></text>
+<rect x="20" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>Amazon Bedrock Claude Haiku 4.5</title></rect>
+<rect x="39" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>Nova 2 Lite fallback</title></rect>
+<rect x="58" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>Lambda + API Gateway</title></rect>
+<rect x="77" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>CloudFront + private S3</title></rect>
+<rect x="96" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>One-file SAM template</title></rect>
+<rect x="115" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>Region ap-southeast-5 (Malaysia)</title></rect>
+<rect x="134" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>Structured tool output</title></rect>
+<rect x="153" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>CloudWatch logs, 14 days</title></rect>
+<rect x="188" y="172" width="168" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="196" y="189" class="a">Quality <tspan class="n">8</tspan></text>
+<rect x="196" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>Unit tests on every PR</title></rect>
+<rect x="215" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>Python lint on every PR</title></rect>
+<rect x="234" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>HTML validity check</title></rect>
+<rect x="253" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>Live 26-scenario check</title></rect>
+<rect x="272" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>Source URL on every fact</title></rect>
+<rect x="291" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>Citation test</title></rect>
+<rect x="310" y="198" width="16" height="16" rx="3" fill="#E5484D"><title>Load test</title></rect>
+<rect x="329" y="198" width="16" height="16" rx="3" fill="#E5484D"><title>Accessibility audit</title></rect>
+<rect x="364" y="172" width="168" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="372" y="189" class="a">App experience <tspan class="n">8</tspan></text>
+<rect x="372" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>Mobile-first page</title></rect>
+<rect x="391" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>Installable app (PWA)</title></rect>
+<rect x="410" y="198" width="16" height="16" rx="3" fill="#E8C44A"><title>Offline page shell</title></rect>
+<rect x="429" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>Share image for WhatsApp</title></rect>
+<rect x="448" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>Deadline countdown card</title></rect>
+<rect x="467" y="198" width="16" height="16" rx="3" fill="#E5484D"><title>Voice input</title></rect>
+<rect x="486" y="198" width="16" height="16" rx="3" fill="#E5484D"><title>WhatsApp bot</title></rect>
+<rect x="505" y="198" width="16" height="16" rx="3" fill="#E5484D"><title>Lawyer / Legal Aid referral form</title></rect>
+<rect x="540" y="172" width="111" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="548" y="189" class="a">Regions <tspan class="n">5</tspan></text>
+<rect x="548" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>Peninsular Malaysia</title></rect>
+<rect x="567" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>Labuan</title></rect>
+<rect x="586" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>Sabah</title></rect>
+<rect x="605" y="198" width="16" height="16" rx="3" fill="#E8C44A"><title>Sarawak (2025 gazette unread)</title></rect>
+<rect x="624" y="198" width="16" height="16" rx="3" fill="#E5484D"><title>Peninsular land code</title></rect>
+<rect x="659" y="172" width="115" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="667" y="189" class="a">Languages <tspan class="n">4</tspan></text>
+<rect x="667" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>English</title></rect>
+<rect x="686" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>Bahasa Malaysia</title></rect>
+<rect x="705" y="198" width="16" height="16" rx="3" fill="#E5484D"><title>Chinese</title></rect>
+<rect x="724" y="198" width="16" height="16" rx="3" fill="#E5484D"><title>Tamil</title></rect></svg>
