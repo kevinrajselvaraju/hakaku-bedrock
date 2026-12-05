@@ -2076,5 +2076,119 @@ class TestNationalLanguage(unittest.TestCase):
         self.assertIn("National Language Acts", p)
 
 
+class TestHousingDevelopers(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_hda_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("HDA-")]
+        self.assertGreaterEqual(len(ids), 11)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("seventy-five per cent", self.idx["HDA-6"]["text"])
+        self.assertIn("garnished", self.idx["HDA-5"]["text"])
+        self.assertIn("sixty days", self.idx["HDA-10"]["text"])
+
+    def test_prompt_rule_10cj(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10cj.", p)
+        self.assertIn("Housing Development Act", p)
+
+
+class TestPassportsAct(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_ppa_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("PPA-")]
+        self.assertGreaterEqual(len(ids), 11)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("valid visa", self.idx["PPA-1"]["text"])
+        self.assertIn("one calendar month", self.idx["PPA-8"]["text"])
+        self.assertIn("Public Prosecutor", self.idx["PPA-9"]["text"])
+
+    def test_prompt_rule_10ck(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10ck.", p)
+        self.assertIn("Passports Act", p)
+
+
+class TestAnimalsDogs(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_anm_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("ANM-")]
+        self.assertGreaterEqual(len(ids), 5)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("fourteen days", self.idx["ANM-1"]["text"])
+        self.assertIn("Inspector", self.idx["ANM-3"]["text"])
+
+    def test_prompt_rule_10cl(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10cl.", p)
+        self.assertIn("Animals Act", p)
+
+
+class TestFireServices(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_fsa_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("FSA-")]
+        self.assertGreaterEqual(len(ids), 10)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("renewable annually", self.idx["FSA-7"]["text"])
+        self.assertIn("single private dwelling", self.idx["FSA-7"]["text"])
+        self.assertIn("owner of the premises commits an offence", self.idx["FSA-9"]["text"])
+
+    def test_prompt_rule_10cm(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10cm.", p)
+        self.assertIn("Fire Services Act", p)
+
+
+class TestPoisons(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_psn_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("PSN-")]
+        self.assertGreaterEqual(len(ids), 9)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("eighteen years", self.idx["PSN-4"]["text"])
+        self.assertIn("immediate personal supervision", self.idx["PSN-3"]["text"])
+        self.assertIn("Director General of Health", self.idx["PSN-9"]["text"])
+
+    def test_prompt_rule_10cn(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10cn.", p)
+        self.assertIn("Poisons Act", p)
+
+
 if __name__ == "__main__":
     unittest.main()
