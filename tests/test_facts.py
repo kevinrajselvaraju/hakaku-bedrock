@@ -305,5 +305,16 @@ class TestPoliceFacts(unittest.TestCase):
             self.assertNotIn(stale, box, stale)
 
 
+class TestDepositRule(unittest.TestCase):
+    def test_prompt_rule_10l(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10l.", p)
+        self.assertIn("NEVER cite it, or say 'dispossessed', for a deposit", p)
+
+
 if __name__ == "__main__":
     unittest.main()
