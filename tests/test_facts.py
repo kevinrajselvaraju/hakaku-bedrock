@@ -1593,5 +1593,28 @@ class TestPublicOrder(unittest.TestCase):
         self.assertIn("Public Order (Preservation) Act", p)
 
 
+class TestArms(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_arm_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("ARM-")]
+        self.assertGreaterEqual(len(ids), 14)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("30 June", self.idx["ARM-4"]["text"])
+        self.assertIn("fourteen days", self.idx["ARM-7"]["text"])
+        self.assertIn("imitation arm", self.idx["ARM-14"]["text"])
+
+    def test_prompt_rule_10bm(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10bm.", p)
+        self.assertIn("Arms Act", p)
+
+
 if __name__ == "__main__":
     unittest.main()
