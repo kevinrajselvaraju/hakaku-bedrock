@@ -77,6 +77,7 @@ QUESTIONS = {
     "lotteries": ("Our school wants to run a charity raffle.", "Sekolah kami mahu adakan cabutan bertuah amal."),
     "maintenance_non_muslim": ("My husband left and pays nothing for our children. We are not Muslim.", "Suami tinggalkan kami dan tidak beri nafkah anak. Kami bukan Islam."),
     "medicines_advertisement": ("An advertisement claims a pill cures diabetes.", "Iklan mendakwa sejenis pil menyembuhkan kencing manis."),
+    "mental_health": ("My brother has a serious mental illness and may be admitted to hospital against his will.", "Abang saya sakit mental teruk dan mungkin dimasukkan ke hospital tanpa kerelaannya."),
     "migrant_workers": ("I am a foreign worker and my employer keeps my passport.", "Saya pekerja asing dan majikan menyimpan pasport saya."),
     "moneylenders": ("An Ah Long is harassing my family.", "Ah Long mengganggu keluarga saya."),
     "national_language": ("Must this court document be in Bahasa Malaysia?", "Mestikah dokumen mahkamah ini dalam Bahasa Malaysia?"),
