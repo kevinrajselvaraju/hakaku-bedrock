@@ -169,5 +169,23 @@ class TestPrompt(unittest.TestCase):
         self.assertIn("domestic_violence", p)
 
 
+class TestEmploymentCoreRights(unittest.TestCase):
+    def test_core_entries_present(self):
+        text = F.load_verified().lower()
+        for needle in ("s.60a(3)", "1.5 times", "98 consecutive days", "s.60e(1)", "s.60f",
+                       "s.60fa", "s.19(1)", "s.24", "s.60q", "s.81b(1)", "rm4,000",
+                       "peninsular malaysia and labuan only"):
+            self.assertIn(needle, text, needle)
+
+    def test_prompt_rule_10g(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10g.", p)
+        self.assertIn("RM4,000", p)
+
+
 if __name__ == "__main__":
     unittest.main()
