@@ -98,6 +98,14 @@ class TestScams(unittest.TestCase):
         self.assertNotIn("section 420", v.lower())
 
 
+class TestPdpa(unittest.TestCase):
+    def test_pdpa_facts(self):
+        v = F.load_verified()
+        self.assertIn("as soon as practicable", v)
+        self.assertIn("21 days", v)
+        self.assertNotIn("72 hours", v.split("Personal data (PDPA)")[1].split("## Not yet verified")[0])
+
+
 class TestPrompt(unittest.TestCase):
     def test_prompt_contains_verified_and_sabah_rule(self):
         try:
