@@ -1482,5 +1482,27 @@ class TestBillsOfExchange(unittest.TestCase):
         self.assertIn("Act 204", p)
 
 
+class TestStatutoryDeclarations(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_sda_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("SDA-")]
+        self.assertGreaterEqual(len(ids), 5)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("Commissioner for Oaths", self.idx["SDA-1"]["text"])
+        self.assertIn("199 and 200", self.idx["SDA-4"]["text"])
+
+    def test_prompt_rule_10bh(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10bh.", p)
+        self.assertIn("Statutory Declarations Act 1960", p)
+
+
 if __name__ == "__main__":
     unittest.main()
