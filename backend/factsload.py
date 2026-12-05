@@ -3,6 +3,7 @@
 Only the verified parts reach the model. Any section headed "Not yet verified"
 is removed, so unverified claims can never be quoted to a user.
 """
+import datetime as dt
 import glob
 import os
 import re
@@ -12,6 +13,13 @@ _UNVERIFIED = re.compile(r"\n## Not yet verified.*?(?=\n## |\Z)", re.S | re.I)
 _LESSONS = re.compile(r"\n## Lessons.*?(?=\n## |\Z)", re.S | re.I)
 
 
+_COMMENT = re.compile(r"[ \t]*<!--.*?-->\n?", re.S)
+_SRC = re.compile(r"<!--\s*src:\s*(.+?)\s*\|\s*(\S+)\s*-->")
+_FACT = re.compile(r"- \[([A-Z]+-\d+)\] (.*)")
+_SECTION = re.compile(r"\bss?\.\s?\d+[A-Z]*(?:\(\w+\))*")
+_VERIFIED_ON = re.compile(r"Verified[^.\n]*?\b(\d{1,2} [A-Z][a-z]{2} \d{4})")
+
+
 def strip_unverified(text):
     text = _UNVERIFIED.sub("\n", text)
     text = _LESSONS.sub("\n", text)
@@ -19,10 +27,40 @@ def strip_unverified(text):
 
 
 def load_verified(facts_dir=FACTS_DIR):
-    parts = []
+    """The text that goes into the prompt: verified sections, without source comments."""
+    return "\n\n".join(_COMMENT.sub("", t).strip() for t in _verified_files(facts_dir))
+
+
+def _verified_files(facts_dir):
     for path in sorted(glob.glob(os.path.join(facts_dir, "*.md"))):
         if os.path.basename(path).lower() == "readme.md":
             continue
         with open(path, encoding="utf-8") as f:
-            parts.append(strip_unverified(f.read()))
-    return "\n\n".join(parts)
+            yield strip_unverified(f.read())
+
+
+def load_index(facts_dir=FACTS_DIR):
+    """{fact_id: {text, source_url, verified_on, act, section}} for verified facts only."""
+    index = {}
+    for text in _verified_files(facts_dir):
+        found = _VERIFIED_ON.search(text)
+        verified_on = dt.datetime.strptime(found.group(1), "%d %b %Y").date().isoformat() if found else ""
+        src, current = None, None
+        for line in text.splitlines():
+            marker, fact = _SRC.search(line), _FACT.match(line)
+            if marker:
+                src, current = marker.groups(), None
+            elif fact:
+                fact_id, body = fact.groups()
+                if fact_id in index:
+                    raise ValueError(f"duplicate fact id {fact_id}")
+                section = _SECTION.search(body)
+                current = index[fact_id] = {
+                    "text": body, "act": src[0] if src else "", "source_url": src[1] if src else "",
+                    "section": section.group(0) if section else "", "verified_on": verified_on,
+                }
+            elif current and line.startswith("  "):
+                current["text"] += " " + line.strip().lstrip("- ")
+            else:
+                current = None
+    return index

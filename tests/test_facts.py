@@ -166,7 +166,7 @@ class TestPrompt(unittest.TestCase):
         self.assertIn("Sarawak", p)
         self.assertIn("s.129B", p)
         self.assertNotIn("do NOT use", p)
-        self.assertIn("domestic_violence", p)
+        self.assertIn("domestic_violence", app.SCHEMA["properties"]["issue_type"]["enum"])
 
 
 class TestEmploymentCoreRights(unittest.TestCase):

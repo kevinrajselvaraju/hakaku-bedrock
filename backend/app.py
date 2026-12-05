@@ -34,6 +34,7 @@ def client():
 with open(os.path.join(os.path.dirname(__file__), "facts_box.md"), encoding="utf-8") as _f:
     FACTS_TEMPLATE = re.sub(r"\s*<--.*", "", _f.read())
 VERIFIED_FACTS = factsload.load_verified()
+FACT_INDEX = factsload.load_index()
 
 AREAS = {"unsure", "work", "gig", "renting", "consumer", "police", "family", "housing", "land", "scam", "privacy"}
 OUT_AREAS = {"work", "gig", "renting", "consumer", "police", "family", "housing", "land", "scam", "privacy", "other"}
@@ -44,20 +45,42 @@ LANG_NAME = {"en": "English", "ms": "Bahasa Malaysia"}
 MAX_SITUATION = 2000
 MIN_SITUATION = 10
 
-SCHEMA = """{
- "area": "work|gig|renting|consumer|police|family|housing|land|scam|privacy|other",
- "issue_type": "unfair_dismissal|wage_claim|gig_deactivation|gig_dispute|deposit|consumer_claim|arrest|domestic_violence|homebuyer_claim|other",
- "event_date": "YYYY-MM-DD only if the user states a specific date, else null",
- "urgency": "high|medium|low",
- "rights_30s": "max 4 short sentences: the user's key rights",
- "triage": "2 short sentences: what kind of case this is and why",
- "action_plan": [{"step": "short action", "detail": "1-2 sentences"}],
- "agency": {"name": "the right agency from the facts", "how": "how/where to file, from the facts"},
- "documents": ["documents or evidence to prepare"],
- "law_refs": ["Act and section, only if in the facts"],
- "letter": "draft complaint or letter, max 220 words, with placeholders",
- "whatsapp": "plain-text summary, max 90 words, starts with HAK AKU:"
-}"""
+def _text(desc):
+    return {"type": "string", "description": desc}
+
+
+def _list(items, limit):
+    return {"type": "array", "items": items, "maxItems": limit}
+
+
+def _object(**props):
+    return {"type": "object", "properties": props, "required": list(props)}
+
+
+# The model must answer through this tool, so the reply is always structured.
+SCHEMA = _object(
+    area={"type": "string", "enum": sorted(OUT_AREAS)},
+    issue_type={"type": "string", "enum": sorted(ISSUES)},
+    event_date=_text("YYYY-MM-DD only if the user states a specific date, else an empty string"),
+    urgency={"type": "string", "enum": ["high", "medium", "low"]},
+    rights=_list(_object(
+        text=_text("one short sentence about one of the user's key rights"),
+        fact_id=_text("ID of the verified fact that supports it, for example EMP-4; empty string if none does"),
+    ), 4),
+    triage=_text("2 short sentences: what kind of case this is and why"),
+    action_plan=_list(_object(step=_text("short action"), detail=_text("1-2 sentences")), 7),
+    agency=_object(name=_text("the right agency from the facts"), how=_text("how/where to file, from the facts")),
+    documents=_list(_text("document or evidence to prepare"), 8),
+    law_refs=_list(_text("Act and section, only if in the facts"), 6),
+    letter=_text("draft complaint or letter, max 220 words, with placeholders"),
+    whatsapp=_text("plain-text summary, max 90 words, starts with HAK AKU:"),
+)
+TOOL_CONFIG = {
+    "tools": [{"toolSpec": {
+        "name": "give_answer", "description": "Give the answer to the user.", "inputSchema": {"json": SCHEMA},
+    }}],
+    "toolChoice": {"tool": {"name": "give_answer"}},
+}
 
 
 def system_prompt(lang, today):
@@ -76,15 +99,15 @@ RULES
 9. Sabah and Sarawak: if the user says they are in Sabah, use the Sabah entries (Labour Ordinance Sabah Cap. 67) and do NOT apply Peninsular Employment Act rules to them. If the user is in Sarawak, use only the Sarawak entries (Labour Ordinance Sarawak Cap. 76): do not apply Peninsular Employment Act section numbers or the Sabah six-year limit to Sarawak, and note that the only verified Sarawak deadline is the 60 days for complaining about a disciplinary decision; for any other Sarawak deadline say none is verified and point to the Sarawak Labour Department and Legal Aid. If the user does not say where they are and the matter is a work issue, mention that Sabah and Sarawak have their own Labour Ordinances.
 10. Sources: when you use a verified fact, put the Act and section in law_refs (for example "Employment Act 1955 s.69"). Prefer the ADDITIONAL VERIFIED FACTS over older general statements if they differ.
 10b. Keep qualifiers exactly as the facts give them: if a fact says "where practicable", "may", "normally" or "within X of Y", never turn it into a guarantee. For example, an emergency protection order is issued "where practicable within two hours", not always within two hours. For law_refs list only Acts and sections, not summaries.
-10d. Land and native customary rights (NCR): use only the Sabah Land Ordinance (Cap. 68) and Sarawak Land Code (Cap. 81) entries, and only for Sabah or Sarawak. Never invent a deadline: tell the user to read the date in their notice (Sabah) or note the Sarawak minimum of 60 days from publication for compensation claims and 21 days from the decision to ask for arbitration. If the land is in Peninsular Malaysia, or the question is not covered by the entries: the FIRST sentence of rights_30s must say this tool has no verified law on that land topic yet; do NOT describe any legal remedy, claim, court route or damages (none is verified), leave law_refs empty, and limit the action plan to keeping evidence (title, survey, photos, messages) and contacting Legal Aid (Jabatan Bantuan Guaman), the state Land Office and a lawyer. Set issue_type to "other" for land. The agencies for land are the Land and Survey Department or State Land Office, the District Office and Legal Aid: NEVER mention the Labour Department in a land answer.
+10d. Land and native customary rights (NCR): use only the Sabah Land Ordinance (Cap. 68) and Sarawak Land Code (Cap. 81) entries, and only for Sabah or Sarawak. Never invent a deadline: tell the user to read the date in their notice (Sabah) or note the Sarawak minimum of 60 days from publication for compensation claims and 21 days from the decision to ask for arbitration. If the land is in Peninsular Malaysia, or the question is not covered by the entries: the FIRST item of rights must say this tool has no verified law on that land topic yet; do NOT describe any legal remedy, claim, court route or damages (none is verified), leave law_refs empty, and limit the action plan to keeping evidence (title, survey, photos, messages) and contacting Legal Aid (Jabatan Bantuan Guaman), the state Land Office and a lawyer. Set issue_type to "other" for land. The agencies for land are the Land and Survey Department or State Land Office, the District Office and Legal Aid: NEVER mention the Labour Department in a land answer.
 10e. Scams and bank disputes: use only the scams entries. FIRST tell the user to call their bank hotline and 997 immediately AND make a police report (never write "or" between them: they are separate steps, and 997 is not a police report); mention the 24-hour guidance and the 8am-8pm hours exactly as the facts give them, but present 24 hours as the outer limit for the 997 call only (never as a reason to wait): tell the user to act immediately. Then explain the bank complaint and the Financial Markets Ombudsman Service route with its 6-month and 60-day limits. Never promise the money will come back, never name criminal offences, penalties or other laws that are not in the facts, and set issue_type to "other".
 10f. Personal data (PDPA): use only the personal data entries. The Act does not cover federal or state government bodies: say so if the user complains about one. Give the 21-day access and correction periods and the written withdrawal of consent exactly as the facts say, explain the complaint route to the Personal Data Protection Commissioner, and for breaches say the controller must notify the Commissioner "as soon as practicable" (in Malay "secepat yang praktikal", not "immediately" or "dengan segera") (never state 72 hours or any hours figure). Do not state penalties or duties that are not in the facts. Set issue_type to "other".
 10g. Work rights in Peninsular Malaysia and Labuan (hours, overtime, rest day, public holidays, annual and sick leave, maternity and paternity leave, wage payment dates, deductions, flexible working, sexual harassment): use only the Employment Act core rights entries and state the section. The overtime, rest-day and public-holiday pay rules do not apply to someone earning more than RM4,000 a month unless they do manual labour or the other listed job types, so say that when pay or job is unknown. Never apply these entries to Sabah or Sarawak. Never state the overtime hour cap, the maternity allowance rate, termination benefit amounts, fine amounts, EPF or SOCSO rules, or a claim time limit for these rights: say they are not verified and point to the Labour Department (JTK) and Legal Aid. Mention s.69 only for unpaid wages or cash payments; for leave, maternity and other entitlement disputes say 'complain to the Labour Department (JTK)' without naming s.69.
 10h. Moneylenders and Ah Long (use only the moneylender entries; use area scam or consumer): an unlicensed lender's agreement is not enforceable (s.15) and unlicensed lending is an offence (s.5); lawful interest is at most 12% a year secured or 18% a year unsecured (s.17A). Licensed lender complaints: KPKT (SISPAA or Putrajaya office). Unlicensed lender (Ah Long): report to the police, and if anyone is threatened or in danger tell them to call 999 first. Say only that the lender cannot enforce the agreement through the courts (s.15); NEVER write 'you do not owe', 'you do not have to pay', 'the debt is void or cancelled', or 'threats are a crime' or any offence name. Never state penalties for threats or harassment, never give hotline numbers, and say Sabah and Sarawak coverage is not verified.
 10i. EPF and SOCSO (area work): an employer must pay both the employer's and employee's EPF share, by the 15th of the following month (KWSP page); late payment carries a charge. Employee complaint: take payslips, contract and form KWSP 1879 to any EPF office. SOCSO: an employer may not deduct its own share from wages and may not dismiss someone receiving temporary disablement benefit; PERKESO investigates complaints. Never state contribution rates, penalty amounts, hotline numbers or benefit amounts: say they are not verified and point to KWSP, PERKESO and the Labour Department.
 10c. For unfair dismissal with a notice period: say the 60 days run from the end of the notice period if the user gives a notice end date, otherwise from the dismissal date.
-11. Output ONLY one JSON object, no markdown fences, exactly this shape:
-{SCHEMA}
+11. Answer only by calling the give_answer tool.
+12. Citations: each item in rights is one right. Set its fact_id to the ID shown in square brackets before the ADDITIONAL VERIFIED FACTS entry that supports it. Use only IDs that appear there. If no entry supports it, use an empty string. Never write IDs inside any text.
 
 VERIFIED FACTS
 {facts}
@@ -98,13 +121,6 @@ def user_message(situation, area, when, exact):
         f"Area chosen by user: {area}. When it happened (user's choice): {when or 'not given'}. "
         f"Exact date given by user: {exact or 'none'}.\n<situation>\n{situation}\n</situation>"
     )
-
-
-def extract_json(text):
-    start, end = text.find("{"), text.rfind("}")
-    if start == -1 or end <= start:
-        raise ValueError("no json")
-    return json.loads(text[start:end + 1])
 
 
 def s(v, n):
@@ -125,18 +141,29 @@ def clean(d):
     ag = d.get("agency") if isinstance(d.get("agency"), dict) else {}
     area = d.get("area") if d.get("area") in OUT_AREAS else "other"
     issue = d.get("issue_type") if d.get("issue_type") in ISSUES else "other"
+    rights = []
+    for x in (d.get("rights") if isinstance(d.get("rights"), list) else [])[:4]:
+        if isinstance(x, dict) and s(x.get("text"), 400):
+            fact_id = s(x.get("fact_id"), 20).strip("[]")
+            # An ID the model made up is dropped, never shown as a source.
+            rights.append({"text": s(x.get("text"), 400), "fact_id": fact_id if fact_id in FACT_INDEX else ""})
     out = {
         "area": area, "issue_type": issue,
         "event_date": d.get("event_date") if isinstance(d.get("event_date"), str) else None,
         "urgency": d.get("urgency") if d.get("urgency") in {"high", "medium", "low"} else "medium",
-        "rights_30s": s(d.get("rights_30s"), 900), "triage": s(d.get("triage"), 500),
+        "rights": rights,
+        "rights_30s": " ".join(r["text"] for r in rights),
+        "low_confidence": any(not r["fact_id"] for r in rights),
+        "sources": {r["fact_id"]: {k: v for k, v in FACT_INDEX[r["fact_id"]].items() if k != "text"}
+                    for r in rights if r["fact_id"]},
+        "triage": s(d.get("triage"), 500),
         "action_plan": plan,
         "agency": {"name": s(ag.get("name"), 200), "how": s(ag.get("how"), 500)},
         "documents": lst(d.get("documents"), 8, 160),
         "law_refs": lst(d.get("law_refs"), 6, 200),
         "letter": s(d.get("letter"), 2500), "whatsapp": s(d.get("whatsapp"), 700),
     }
-    if not out["rights_30s"] or not out["action_plan"]:
+    if not out["rights"] or not out["action_plan"]:
         raise ValueError("incomplete")
     return out
 
@@ -147,9 +174,16 @@ def call_model(model_id, system, user):
         system=[{"text": system}],
         messages=[{"role": "user", "content": [{"text": user}]}],
         inferenceConfig={"maxTokens": 2400, "temperature": 0.2},
+        toolConfig=TOOL_CONFIG,
     )
-    text = resp["output"]["message"]["content"][0]["text"]
-    return text, resp.get("usage", {})
+    return tool_input(resp), resp.get("usage", {})
+
+
+def tool_input(resp):
+    for block in resp["output"]["message"]["content"]:
+        if block.get("toolUse", {}).get("name") == "give_answer":
+            return block["toolUse"]["input"]
+    raise ValueError("no tool call")
 
 
 def analyse(system, user):
@@ -157,8 +191,8 @@ def analyse(system, user):
     for model_id, tries in ((MODEL_ID, 2), (FALLBACK_MODEL_ID, 1)):
         for _ in range(tries):
             try:
-                text, usage = call_model(model_id, system, user)
-                return clean(extract_json(text)), usage, model_id
+                answer, usage = call_model(model_id, system, user)
+                return clean(answer), usage, model_id
             except Exception as e:  # noqa: BLE001 - log type only, never user text
                 last = type(e).__name__
                 print(json.dumps({"event": "model_error", "model": model_id, "error": last}))
@@ -246,7 +280,7 @@ def handler(event, context=None, now=None):
         "Maklumat undang-undang sahaja, bukan nasihat guaman. Bukan perkhidmatan rasmi kerajaan."
     )
     print(json.dumps({
-        "event": "analysed", "area": data["area"], "issue": data["issue_type"], "lang": lang,
+        "event": "analysed", "area": data["area"], "low_confidence": data["low_confidence"], "issue": data["issue_type"], "lang": lang,
         "ms": int((time.time() - t0) * 1000), "in": usage.get("inputTokens"), "out": usage.get("outputTokens"),
         "model": model_used,
     }))
