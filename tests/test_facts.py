@@ -1089,5 +1089,29 @@ class TestImmigration(unittest.TestCase):
         self.assertIn("avoid enforcement", p)
 
 
+class TestPawnbrokers(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_pwn_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("PWN-")]
+        self.assertGreaterEqual(len(ids), 15)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("six months", self.idx["PWN-5"]["text"])
+        self.assertIn("three months", self.idx["PWN-6"]["text"])
+        self.assertIn("four months", self.idx["PWN-13"]["text"])
+        self.assertIn("one quarter more", self.idx["PWN-9"]["text"])
+
+    def test_prompt_rule_10aq(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10aq.", p)
+        self.assertIn("ar-Rahnu", p)
+
+
 if __name__ == "__main__":
     unittest.main()
