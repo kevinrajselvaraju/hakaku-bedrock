@@ -1549,5 +1549,27 @@ class TestOaths(unittest.TestCase):
         self.assertIn("Oaths and Affirmations Act", p)
 
 
+class TestNotaries(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_npa_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("NPA-")]
+        self.assertGreaterEqual(len(ids), 8)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("Attorney General", self.idx["NPA-1"]["text"])
+        self.assertIn("outside Malaysia", self.idx["NPA-5"]["text"])
+
+    def test_prompt_rule_10bk(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10bk.", p)
+        self.assertIn("Notaries Public Act", p)
+
+
 if __name__ == "__main__":
     unittest.main()
