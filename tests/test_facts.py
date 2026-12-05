@@ -1,0 +1,81 @@
+import datetime as dt
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "backend"))
+import deadlines as D  # noqa: E402
+import factsload as F  # noqa: E402
+
+TODAY = dt.date(2026, 12, 5)
+
+
+class TestFactsLoader(unittest.TestCase):
+    def test_unverified_sections_removed(self):
+        text = F.load_verified()
+        self.assertNotIn("Not yet verified", text)
+        self.assertNotIn("do NOT use", text)
+        self.assertNotIn("Lessons", text)
+
+    def test_readme_not_loaded(self):
+        self.assertNotIn("Rules for every entry", F.load_verified())
+
+    def test_core_verified_facts_present(self):
+        text = F.load_verified()
+        for needle in ("s.129B", "s.69A", "s.99(2)", "emergency protection order", "RM50,000", "sixty days"):
+            self.assertIn(needle.lower(), text.lower(), needle)
+
+    def test_strip_unverified_keeps_other_sections(self):
+        src = "# T\n- a\n\n## Not yet verified\n- bad\n\n## Other\n- keep\n"
+        out = F.strip_unverified(src)
+        self.assertNotIn("bad", out)
+        self.assertIn("keep", out)
+        self.assertIn("- a", out)
+
+    def test_every_facts_file_has_a_source_link(self):
+        d = F.FACTS_DIR
+        for name in os.listdir(d):
+            if name.lower() == "readme.md" or not name.endswith(".md"):
+                continue
+            body = open(os.path.join(d, name), encoding="utf-8").read()
+            self.assertIn("https://", body, name)
+            self.assertIn("Verified", body, name)
+            self.assertIn("2026", body, name)
+
+
+class TestNewDeadlineTypes(unittest.TestCase):
+    def test_domestic_violence_is_urgent_with_emergency_order(self):
+        r = D.compute_deadline("domestic_violence", None, TODAY, "en")
+        self.assertEqual(r["status"], "urgent")
+        self.assertIn("Emergency Protection Order", r["headline"])
+        self.assertIn("999", r["headline"])
+
+    def test_homebuyer_rule_has_no_invented_date(self):
+        r = D.compute_deadline("homebuyer_claim", dt.date(2026, 1, 1), TODAY, "en")
+        self.assertEqual(r["kind"], "rule")
+        self.assertNotIn("last_day", r)
+        self.assertIn("12 months", r["headline"])
+
+    def test_malay_versions_exist(self):
+        for issue in ("domestic_violence", "homebuyer_claim"):
+            r = D.compute_deadline(issue, None, TODAY, "ms")
+            self.assertTrue(r["headline"])
+            self.assertNotEqual(r["headline"], D.compute_deadline(issue, None, TODAY, "en")["headline"])
+
+
+class TestPrompt(unittest.TestCase):
+    def test_prompt_contains_verified_and_sabah_rule(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("ADDITIONAL VERIFIED FACTS", p)
+        self.assertIn("Sarawak", p)
+        self.assertIn("s.129B", p)
+        self.assertNotIn("do NOT use", p)
+        self.assertIn("domestic_violence", p)
+
+
+if __name__ == "__main__":
+    unittest.main()

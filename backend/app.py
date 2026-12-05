@@ -12,6 +12,7 @@ import boto3
 from botocore.config import Config
 
 import deadlines
+import factsload
 
 MODEL_ID = os.environ.get("MODEL_ID", "global.anthropic.claude-haiku-4-5-20251001-v1:0")
 FALLBACK_MODEL_ID = os.environ.get("FALLBACK_MODEL_ID", "global.amazon.nova-2-lite-v1:0")
@@ -32,17 +33,20 @@ def client():
 
 with open(os.path.join(os.path.dirname(__file__), "facts_box.md"), encoding="utf-8") as _f:
     FACTS_TEMPLATE = re.sub(r"\s*<--.*", "", _f.read())
+VERIFIED_FACTS = factsload.load_verified()
 
-AREAS = {"unsure", "work", "gig", "renting", "consumer", "police"}
-ISSUES = {"unfair_dismissal", "wage_claim", "gig_deactivation", "gig_dispute", "deposit", "consumer_claim", "arrest", "other"}
+AREAS = {"unsure", "work", "gig", "renting", "consumer", "police", "family", "housing"}
+OUT_AREAS = {"work", "gig", "renting", "consumer", "police", "family", "housing", "other"}
+ISSUES = {"unfair_dismissal", "wage_claim", "gig_deactivation", "gig_dispute", "deposit", "consumer_claim", "arrest",
+          "domestic_violence", "homebuyer_claim", "other"}
 WHENS = {"", "today", "this_week", "this_month", "longer_ago", "unsure"}
 LANG_NAME = {"en": "English", "ms": "Bahasa Malaysia"}
 MAX_SITUATION = 2000
 MIN_SITUATION = 10
 
 SCHEMA = """{
- "area": "work|gig|renting|consumer|police|other",
- "issue_type": "unfair_dismissal|wage_claim|gig_deactivation|gig_dispute|deposit|consumer_claim|arrest|other",
+ "area": "work|gig|renting|consumer|police|family|housing|other",
+ "issue_type": "unfair_dismissal|wage_claim|gig_deactivation|gig_dispute|deposit|consumer_claim|arrest|domestic_violence|homebuyer_claim|other",
  "event_date": "YYYY-MM-DD only if the user states a specific date, else null",
  "urgency": "high|medium|low",
  "rights_30s": "max 4 short sentences: the user's key rights",
@@ -58,7 +62,7 @@ SCHEMA = """{
 
 def system_prompt(lang, today):
     facts = FACTS_TEMPLATE.replace("{{TODAY}}", deadlines.fmt(today))
-    return f"""You are HAK AKU (Hak, Aduan, Kuatkuasa), an assistant that gives Malaysians plain-language legal INFORMATION (not legal advice) about work, gig work, renting, consumer and police matters.
+    return f"""You are HAK AKU (Hak, Aduan, Kuatkuasa), an assistant that gives Malaysians plain-language legal INFORMATION (not legal advice) about work, gig work, renting, consumer, police, family violence and home-buying matters.
 
 RULES
 1. Use ONLY the VERIFIED FACTS below for law, agencies, deadlines, fees and amounts. If the facts do not cover something, say so and point to Legal Aid (Jabatan Bantuan Guaman). Never invent sections, deadlines, fees or phone numbers.
@@ -68,12 +72,17 @@ RULES
 5. Write every user-facing string in {LANG_NAME[lang]}. In Bahasa Malaysia, use exactly the Malay names listed in the facts. In English, use the English names of Acts and agencies (abbreviations JPPM and JTK are fine) and do not mix Malay Act names into English sentences; the only Malay allowed in English is a quoted useful sentence.
 6. Plain language, short sentences, no jargon, calm and respectful.
 7. The letter must never be empty. For police or arrest cases write a short request letter to Legal Aid (Jabatan Bantuan Guaman) asking for urgent help. In the letter use placeholders [NAME], [IC NUMBER], [ADDRESS], [DATE], [OTHER PARTY]. Never invent personal details. Address it to the correct agency.
-8. If the situation is outside the five areas, set area to other and give general guidance to Legal Aid.
-9. Output ONLY one JSON object, no markdown fences, exactly this shape:
+8. If the situation is outside the areas covered by the facts, set area to other, say plainly that this topic is not covered yet, and refer to Legal Aid (Jabatan Bantuan Guaman). Never answer a legal question from memory.
+9. Sabah and Sarawak: if the user says they are in Sabah, use the Sabah entries (Labour Ordinance Sabah Cap. 67) and do NOT apply Peninsular Employment Act rules to them. If the user is in Sarawak, no verified Sarawak labour deadline is available: say so, point to the Sarawak Labour Department and Legal Aid, and do not state any Sarawak deadline. If the user does not say where they are and the matter is a work issue, mention that Sabah and Sarawak have their own Labour Ordinances.
+10. Sources: when you use a verified fact, put the Act and section in law_refs (for example "Employment Act 1955 s.69"). Prefer the ADDITIONAL VERIFIED FACTS over older general statements if they differ.
+11. Output ONLY one JSON object, no markdown fences, exactly this shape:
 {SCHEMA}
 
 VERIFIED FACTS
-{facts}"""
+{facts}
+
+ADDITIONAL VERIFIED FACTS (each entry was checked against the official text, with its source)
+{VERIFIED_FACTS}"""
 
 
 def user_message(situation, area, when, exact):
@@ -106,7 +115,7 @@ def clean(d):
         if isinstance(x, dict):
             plan.append({"step": s(x.get("step"), 140), "detail": s(x.get("detail"), 400)})
     ag = d.get("agency") if isinstance(d.get("agency"), dict) else {}
-    area = d.get("area") if d.get("area") in {"work", "gig", "renting", "consumer", "police", "other"} else "other"
+    area = d.get("area") if d.get("area") in OUT_AREAS else "other"
     issue = d.get("issue_type") if d.get("issue_type") in ISSUES else "other"
     out = {
         "area": area, "issue_type": issue,
