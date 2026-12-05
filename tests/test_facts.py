@@ -562,5 +562,29 @@ class TestJpjAes(unittest.TestCase):
         self.assertIn("within 7 days to be safe", p)
 
 
+class TestPeninsularLand(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_nlc_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("NLC-")]
+        self.assertGreaterEqual(len(ids), 16)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("without being concerned to enquire", self.idx["NLC-2"]["text"])
+        self.assertIn("six years", self.idx["NLC-7"]["text"])
+        self.assertIn("two months", self.idx["NLC-5"]["text"])
+        self.assertIn("six weeks", self.idx["NLC-15"]["text"])
+
+    def test_prompt_rule_10u(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10u.", p)
+        self.assertIn("NEVER to Sabah or Sarawak", p)
+
+
 if __name__ == "__main__":
     unittest.main()
