@@ -25,6 +25,11 @@ $o = @{}; $out | ForEach-Object { $o[$_.OutputKey] = $_.OutputValue }
 "window.HAKAKU_API = '$($o.ApiUrl)';" | Set-Content -Encoding ascii "$Root\frontend\config.js"
 
 aws s3 sync "$Root\frontend" "s3://$($o.BucketName)" --region $Region --delete --cache-control "no-cache"; Check "s3 sync"
+# WhatsApp link previews need an absolute image URL, known only after deploy.
+$index = [IO.File]::ReadAllText("$Root\frontend\index.html").Replace('content="assets/og.png"', "content=`"$($o.SiteUrl)/assets/og.png`"")
+$tmp = Join-Path ([IO.Path]::GetTempPath()) "hakaku-index.html"
+[IO.File]::WriteAllText($tmp, $index)
+aws s3 cp $tmp "s3://$($o.BucketName)/index.html" --region $Region --content-type "text/html; charset=utf-8" --cache-control "no-cache"; Check "upload index"
 aws cloudfront create-invalidation --distribution-id $o.DistributionId --paths "/*" | Out-Null; Check "invalidation"
 Write-Host "API : $($o.ApiUrl)"
 Write-Host "SITE: $($o.SiteUrl)"
