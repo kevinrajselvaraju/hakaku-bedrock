@@ -1940,5 +1940,28 @@ class TestCollectionsLotteries(unittest.TestCase):
         self.assertIn("Lotteries Act", p)
 
 
+class TestDrugDependants(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_ddt_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("DDT-")]
+        self.assertGreaterEqual(len(ids), 11)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("twenty-four hours", self.idx["DDT-2"]["text"])
+        self.assertIn("fourteen days", self.idx["DDT-3"]["text"])
+        self.assertIn("two years", self.idx["DDT-5"]["text"])
+
+    def test_prompt_rule_10cd(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10cd.", p)
+        self.assertIn("Drug Dependants (Treatment and Rehabilitation) Act", p)
+
+
 if __name__ == "__main__":
     unittest.main()
