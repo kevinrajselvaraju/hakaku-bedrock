@@ -2167,5 +2167,28 @@ class TestFireServices(unittest.TestCase):
         self.assertIn("Fire Services Act", p)
 
 
+class TestPoisons(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_psn_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("PSN-")]
+        self.assertGreaterEqual(len(ids), 9)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("eighteen years", self.idx["PSN-4"]["text"])
+        self.assertIn("immediate personal supervision", self.idx["PSN-3"]["text"])
+        self.assertIn("Director General of Health", self.idx["PSN-9"]["text"])
+
+    def test_prompt_rule_10cn(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10cn.", p)
+        self.assertIn("Poisons Act", p)
+
+
 if __name__ == "__main__":
     unittest.main()
