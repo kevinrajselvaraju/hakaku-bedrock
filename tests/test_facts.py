@@ -702,5 +702,34 @@ class TestLegalAid(unittest.TestCase):
         self.assertIn("within fourteen days", p)
 
 
+class TestDefamation(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_def_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("DEF-")]
+        self.assertGreaterEqual(len(ids), 10)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("offer of amends", self.idx["DEF-6"]["text"])
+        self.assertIn("fair comment", self.idx["DEF-8"]["text"])
+        self.assertIn("apology", self.idx["DEF-9"]["text"])
+
+    def test_no_time_limit_or_damages_figures(self):
+        with open(os.path.join(F.FACTS_DIR, "defamation.md"), encoding="utf-8") as f:
+            text = F.strip_unverified(f.read())
+        self.assertNotRegex(text, r"RM\s?\d")
+        self.assertNotIn("six years", text.lower())
+
+    def test_prompt_rule_10aa(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10aa.", p)
+        self.assertIn("criminal defamation", p)
+
+
 if __name__ == "__main__":
     unittest.main()
