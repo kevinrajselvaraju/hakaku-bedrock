@@ -1660,5 +1660,27 @@ class TestChildCareCentres(unittest.TestCase):
         self.assertIn("Child Care Centre Act", p)
 
 
+class TestSmallEstates(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_sep_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("SEP-")]
+        self.assertGreaterEqual(len(ids), 9)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("baitulmal", self.idx["SEP-6"]["text"])
+        self.assertIn("High Court", self.idx["SEP-9"]["text"])
+
+    def test_prompt_rule_10bp(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10bp.", p)
+        self.assertIn("Small Estates (Distribution) Act", p)
+
+
 if __name__ == "__main__":
     unittest.main()
