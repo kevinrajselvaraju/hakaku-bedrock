@@ -531,5 +531,36 @@ class TestInheritance(unittest.TestCase):
         self.assertIn("ONLY for non-Muslims", p)
 
 
+class TestJpjAes(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_jpj_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("JPJ-")]
+        self.assertGreaterEqual(len(ids), 11)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("registered owner", self.idx["JPJ-1"]["text"])
+        self.assertIn("digitally signed", self.idx["JPJ-2"]["text"])
+        self.assertIn("30 days from the date of service", self.idx["JPJ-4"]["text"])
+        self.assertIn("up to 12 months", self.idx["JPJ-8"]["text"])
+
+    def test_no_points_numbers_or_discounts(self):
+        with open(os.path.join(F.FACTS_DIR, "jpj_aes.md"), encoding="utf-8") as f:
+            text = F.strip_unverified(f.read()).lower()
+        for banned in ("demerit point", "50%", "discount", "mybayar"):
+            self.assertNotIn(banned, text)
+
+    def test_prompt_rules_10k_and_10t_agree_on_deadline(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10t.", p)
+        self.assertIn("always follow the date printed on the notice", p)
+        self.assertIn("within 7 days to be safe", p)
+
+
 if __name__ == "__main__":
     unittest.main()
