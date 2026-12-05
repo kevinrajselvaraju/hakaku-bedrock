@@ -1,0 +1,15 @@
+# Never commit credentials or generated files
+creds.ps1
+*.pem
+*.key
+.env
+.env.*
+.aws/
+infra/packaged.yaml
+frontend/config.js
+__pycache__/
+*.pyc
+.venv/
+venv/
+.kiro/settings/
+*.log

@@ -1,0 +1,104 @@
+"""Deterministic deadline calculator for HAK AKU.
+
+Deadlines are computed in plain code, never by the language model, so the
+countdown the user sees is always arithmetic on a real calendar date.
+Rules come from the verified facts file (facts_box.md).
+"""
+import datetime as dt
+
+MYT = dt.timezone(dt.timedelta(hours=8))  # Malaysia has no daylight saving
+
+
+def today_myt(now=None):
+    now = now or dt.datetime.now(dt.timezone.utc)
+    return now.astimezone(MYT).date()
+
+
+def add_years(d, years):
+    try:
+        return d.replace(year=d.year + years)
+    except ValueError:  # 29 Feb -> 28 Feb
+        return d.replace(year=d.year + years, day=28)
+
+
+TEXT = {
+    "en": {
+        "dismissal_rule": "Unfair dismissal: file a written representation with JPPM within 60 days of the dismissal date (Industrial Relations Act 1967 s.20).",
+        "dismissal_need_date": "Add the exact dismissal date to see your countdown. The limit is 60 days from that date.",
+        "consumer_rule": "Consumer claim at the Tribunal for Consumer Claims (TTPM): claim within 3 years.",
+        "police_rule": "Police can hold a person for up to 24 hours. After that a Magistrate must issue a remand order (CPC s.117). Act now.",
+        "gig_rule": "Gig work: after you file a written complaint, the platform has 30 days to resolve it. No filing deadline is stated in our verified facts.",
+        "none": "No filing deadline is stated in our verified facts for this issue. Act early and keep your evidence.",
+        "passed": "This deadline has passed. See Legal Aid (Jabatan Bantuan Guaman) immediately.",
+        "today": "Today is the last day. Act now.",
+        "left": "{n} day(s) left. Last day: {d}.",
+        "last_day": "Last day",
+    },
+    "ms": {
+        "dismissal_rule": "Pemecatan tidak adil: failkan representasi bertulis kepada JPPM dalam tempoh 60 hari dari tarikh pemecatan (Akta Perhubungan Perusahaan 1967 s.20).",
+        "dismissal_need_date": "Masukkan tarikh tepat pemecatan untuk melihat kiraan detik. Had masa ialah 60 hari dari tarikh itu.",
+        "consumer_rule": "Tuntutan pengguna di Tribunal Tuntutan Pengguna Malaysia (TTPM): tuntut dalam tempoh 3 tahun.",
+        "police_rule": "Polis boleh menahan seseorang sehingga 24 jam. Selepas itu Majistret mesti mengeluarkan perintah reman (KTJ s.117). Bertindak sekarang.",
+        "gig_rule": "Kerja gig: selepas anda memfailkan aduan bertulis, platform mempunyai 30 hari untuk menyelesaikannya. Tiada tarikh akhir pemfailan dinyatakan dalam fakta disahkan kami.",
+        "none": "Tiada tarikh akhir pemfailan dinyatakan dalam fakta disahkan kami untuk isu ini. Bertindak awal dan simpan bukti.",
+        "passed": "Tarikh akhir ini telah berlalu. Berjumpa Jabatan Bantuan Guaman dengan segera.",
+        "today": "Hari ini hari terakhir. Bertindak sekarang.",
+        "left": "{n} hari lagi. Hari terakhir: {d}.",
+        "last_day": "Hari terakhir",
+    },
+}
+
+MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def fmt(d):
+    return f"{d.day} {MONTHS_EN[d.month - 1]} {d.year}"
+
+
+def _dated(rule_key, event_date, today, days=None, years=None, lang="en"):
+    t = TEXT[lang]
+    last = event_date + dt.timedelta(days=days) if days is not None else add_years(event_date, years)
+    left = (last - today).days
+    if left < 0:
+        status, headline = "passed", t["passed"]
+    elif left == 0:
+        status, headline = "today", t["today"]
+    else:
+        status, headline = "open", t["left"].format(n=left, d=fmt(last))
+    return {
+        "kind": "date", "status": status, "headline": headline, "rule": t[rule_key],
+        "last_day": last.isoformat(), "last_day_label": fmt(last), "days_left": left,
+        "event_date": event_date.isoformat(),
+    }
+
+
+def compute_deadline(issue_type, event_date, today, lang="en"):
+    """Return a deadline dict. event_date is a datetime.date or None."""
+    lang = lang if lang in TEXT else "en"
+    t = TEXT[lang]
+    if issue_type == "unfair_dismissal":
+        if event_date is None:
+            return {"kind": "need_date", "status": "unknown", "headline": t["dismissal_need_date"], "rule": t["dismissal_rule"]}
+        return _dated("dismissal_rule", event_date, today, days=60, lang=lang)
+    if issue_type == "consumer_claim":
+        if event_date is None:
+            return {"kind": "rule", "status": "unknown", "headline": t["consumer_rule"], "rule": t["consumer_rule"]}
+        return _dated("consumer_rule", event_date, today, years=3, lang=lang)
+    if issue_type == "arrest":
+        return {"kind": "rule", "status": "urgent", "headline": t["police_rule"], "rule": t["police_rule"]}
+    if issue_type in ("gig_deactivation", "gig_dispute"):
+        return {"kind": "rule", "status": "info", "headline": t["gig_rule"], "rule": t["gig_rule"]}
+    return {"kind": "none", "status": "info", "headline": t["none"], "rule": t["none"]}
+
+
+def parse_date(value, today):
+    """Parse YYYY-MM-DD. Reject future dates and dates older than 10 years."""
+    if not value or not isinstance(value, str):
+        return None
+    try:
+        d = dt.date.fromisoformat(value.strip()[:10])
+    except ValueError:
+        return None
+    if d > today or d < today.replace(year=today.year - 10):
+        return None
+    return d

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAK AKU – Know Your Rights in Malaysia</title>
+<meta name="description" content="Type what happened. Get your rights, deadline countdown, agency and a draft letter in seconds. English and Bahasa Malaysia. No account needed.">
+<style>
+:root{--navy:#0f2a43;--teal:#0f766e;--teal-d:#0b5a54;--bg:#f4f7f6;--card:#fff;--ink:#1b2733;--mute:#5b6b78;--line:#dbe4e1;--warn:#b45309;--bad:#b91c1c;--ok:#15803d}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:var(--navy);color:#fff;padding:14px 16px}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:34px;height:34px}
+.brand b{font-size:1.25rem;letter-spacing:.5px}
+.brand small{display:block;font-size:.75rem;opacity:.8}
+.toggle{display:flex;border:1px solid #ffffff55;border-radius:999px;overflow:hidden}
+.toggle button{background:transparent;border:0;color:#fff;padding:7px 14px;font-weight:600;cursor:pointer;font-size:.9rem}
+.toggle button.on{background:#fff;color:var(--navy)}
+.notice{background:#e6f4f1;border-bottom:1px solid var(--line);font-size:.85rem;padding:8px 0;color:var(--teal-d)}
+main{padding:16px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px;box-shadow:0 1px 2px #0001}
+h2{margin:0 0 8px;font-size:1.05rem}
+.step{color:var(--teal);font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px}
+textarea,select,input[type=date]{width:100%;font:inherit;padding:11px;border:1px solid #b9c7c3;border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+textarea:focus,select:focus,input:focus,button:focus-visible{outline:3px solid #0f766e55;border-color:var(--teal)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+label{display:block;font-size:.85rem;font-weight:600;margin:10px 0 4px}
+.count{font-size:.78rem;color:var(--mute);text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.chip{border:1px solid var(--teal);background:#fff;color:var(--teal-d);border-radius:999px;padding:7px 12px;font-size:.85rem;cursor:pointer;font-weight:600}
+.chip:hover{background:#e6f4f1}
+.play{width:100%;background:var(--teal);color:#fff;border:0;border-radius:12px;padding:15px;font-size:1.1rem;font-weight:700;cursor:pointer}
+.play:hover{background:var(--teal-d)}
+.play:disabled{opacity:.6;cursor:wait}
+.hint{font-size:.82rem;color:var(--mute);margin-top:6px;text-align:center}
+.err{background:#fef2f2;border:1px solid #fecaca;color:var(--bad);border-radius:10px;padding:10px 12px;margin-top:10px;display:none}
+.spin{display:none;text-align:center;padding:18px;color:var(--mute)}
+.spin i{display:inline-block;width:22px;height:22px;border:3px solid #cfe3df;border-top-color:var(--teal);border-radius:50%;animation:r 1s linear infinite;vertical-align:middle;margin-right:8px}
+@keyframes r{to{transform:rotate(360deg)}}
+#out{display:none}
+.deadline{border-width:2px}
+.deadline.open{border-color:var(--ok);background:#f0fdf4}
+.deadline.today,.deadline.urgent{border-color:var(--warn);background:#fffbeb}
+.deadline.passed{border-color:var(--bad);background:#fef2f2}
+.deadline.info,.deadline.unknown{border-color:#94a3b8;background:#f8fafc}
+.big{font-size:1.25rem;font-weight:800;margin:2px 0 6px}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;border-radius:999px;padding:3px 10px;margin:0 6px 6px 0;background:#e2e8f0;color:#334155;text-transform:uppercase}
+.tag.high{background:#fee2e2;color:var(--bad)}.tag.medium{background:#fef3c7;color:var(--warn)}.tag.low{background:#dcfce7;color:var(--ok)}
+ol{padding-left:20px;margin:6px 0}li{margin:0 0 8px}
+li b{display:block}
+.pre{white-space:pre-wrap;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:.92rem}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{border:1px solid var(--teal);background:#fff;color:var(--teal-d);border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;text-decoration:none;font-size:.9rem}
+.btn.wa{background:#16a34a;color:#fff;border-color:#16a34a}
+.small{font-size:.82rem;color:var(--mute)}
+footer{color:var(--mute);font-size:.82rem;padding:0 0 30px}
+footer details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:12px}
+footer summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.arch{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.arch span{background:#e6f4f1;border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-weight:600;color:var(--teal-d)}
+.sr{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="#0f766e" stroke="#fff" stroke-width="2"/><path d="M12 24h16M20 14v10M14 14h12" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>
+    <div><b>HAK AKU</b><small data-i="tag">Know your rights in Malaysia</small></div>
+  </div>
+  <div class="toggle" role="group" aria-label="Language">
+    <button id="uiEn" class="on" type="button">EN</button><button id="uiMs" type="button">BM</button>
+  </div>
+</div></header>
+<div class="notice"><div class="wrap" data-i="notice">Legal information only, not legal advice. Nothing you type is stored. No account needed.</div></div>
+
+<main><div class="wrap">
+  <section class="card">
+    <div class="step" data-i="s1">Step 1 of 3</div>
+    <h2 data-i="h1">What happened? Type it in your own words</h2>
+    <label class="sr" for="situation">Situation</label>
+    <textarea id="situation" maxlength="2000" data-ph="ph1" placeholder="e.g. I was fired and my employer has not paid my last salary."></textarea>
+    <div class="count"><span id="cnt">0</span>/2000</div>
+    <div class="small" data-i="try">Try an example:</div>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="card">
+    <div class="step" data-i="s2">Step 2 of 3</div>
+    <h2 data-i="h2">Choose language, area and when it happened</h2>
+    <div class="row">
+      <div><label for="lang" data-i="lblLang">Reply language</label>
+        <select id="lang"><option value="en">English</option><option value="ms">Bahasa Malaysia</option></select></div>
+      <div><label for="area" data-i="lblArea">Area</label>
+        <select id="area"></select></div>
+      <div><label for="when" data-i="lblWhen">When did it happen</label>
+        <select id="when"></select></div>
+      <div><label for="exact" data-i="lblExact">Exact date (optional, for the deadline countdown)</label>
+        <input type="date" id="exact"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="step" data-i="s3">Step 3 of 3</div>
+    <button class="play" id="play" type="button">▶ <span data-i="play">Get my rights</span></button>
+    <div class="hint" data-i="wait">Takes about 20 seconds. Then scroll down.</div>
+    <div class="err" id="err" role="alert"></div>
+  </section>
+
+  <div class="spin" id="spin" aria-live="polite"><i></i><span data-i="working">Reading the verified facts and preparing your answer…</span></div>
+
+  <div id="out" aria-live="polite">
+    <section class="card deadline" id="dl"><div class="step" data-i="hDl">Deadline countdown</div><div class="big" id="dlHead"></div><div class="small" id="dlRule"></div></section>
+    <section class="card"><h2 data-i="hRights">Your rights in 30 seconds</h2><div id="rights"></div></section>
+    <section class="card"><h2 data-i="hTriage">Triage</h2><div id="tags"></div><div id="triage"></div></section>
+    <section class="card"><h2 data-i="hPlan">Your action plan</h2><ol id="plan"></ol>
+      <h2 style="margin-top:14px" data-i="hAgency">Where to go</h2><div id="agency"></div>
+      <h2 style="margin-top:14px" data-i="hDocs">Prepare these</h2><ul id="docs"></ul>
+      <div class="small" id="laws"></div></section>
+    <section class="card"><h2 data-i="hLetter">Draft letter or complaint</h2><div class="pre" id="letter"></div>
+      <div class="btns"><button class="btn" id="copyLetter" type="button" data-i="copy">Copy</button></div>
+      <div class="small" style="margin-top:6px" data-i="fill">Replace the [PLACEHOLDERS] with your own details before sending.</div></section>
+    <section class="card"><h2 data-i="hWa">WhatsApp summary</h2><div class="pre" id="wa"></div>
+      <div class="btns"><a class="btn wa" id="waShare" target="_blank" rel="noopener" data-i="share">Share on WhatsApp</a>
+      <button class="btn" id="copyWa" type="button" data-i="copy">Copy</button></div></section>
+    <div class="small" id="disc"></div>
+  </div>
+</div></main>
+
+<footer><div class="wrap">
+  <details><summary data-i="how">How it works</summary>
+    <div class="arch"><span>Your phone</span>→<span>CloudFront + S3</span>→<span>API Gateway</span>→<span>AWS Lambda</span>→<span>Amazon Bedrock (Claude Haiku 4.5)</span></div>
+    <p data-i="howTxt"></p></details>
+  <div class="small" data-i="foot"></div>
+</div></footer>
+
+<script src="config.js"></script>
+<script>
+var API = (window.HAKAKU_API || '').replace(/\/$/, '');
+var UI = {
+ en:{tag:'Know your rights in Malaysia',notice:'Legal information only, not legal advice. Nothing you type is stored. No account needed.',s1:'Step 1 of 3',h1:'What happened? Type it in your own words',ph1:'e.g. I was fired and my employer has not paid my last salary.',try:'Try an example:',s2:'Step 2 of 3',h2:'Choose language, area and when it happened',lblLang:'Reply language',lblArea:'Area',lblWhen:'When did it happen',lblExact:'Exact date (optional, for the deadline countdown)',s3:'Step 3 of 3',play:'Get my rights',wait:'Takes about 20 seconds. Then scroll down.',working:'Reading the verified facts and preparing your answer…',hDl:'Deadline countdown',hRights:'Your rights in 30 seconds',hTriage:'Triage',hPlan:'Your action plan',hAgency:'Where to go',hDocs:'Prepare these',hLetter:'Draft letter or complaint',hWa:'WhatsApp summary',copy:'Copy',copied:'Copied ✓',share:'Share on WhatsApp',fill:'Replace the [PLACEHOLDERS] with your own details before sending.',how:'How it works',howTxt:'Your text goes to an AWS Lambda function that asks Amazon Bedrock (Claude Haiku 4.5, Malaysia region) to explain your rights using only a set of verified Malaysian legal facts. The deadline is calculated by code, not by AI, so the countdown is exact. Nothing is stored or logged.',foot:'Estimated cost: under US$0.02 per use. HAK AKU is not an official government service. Sabah and Sarawak may have different rules.',tooShort:'Please describe what happened in a few more words.',net:'Could not reach the service. Check your connection and try again.',law:'Law: ',
+  areas:{unsure:'Not sure',work:'Work',gig:'Gig work (e-hailing, delivery, freelance)',renting:'Renting',consumer:'Consumer',police:'Police'},
+  whens:{'':'Not sure',today:'Today',this_week:'This week',this_month:'This month',longer_ago:'Longer ago'},
+  ex:{work:'Work',gig:'Gig',renting:'Renting',consumer:'Consumer',police:'Police'}},
+ ms:{tag:'Ketahui hak anda di Malaysia',notice:'Maklumat undang-undang sahaja, bukan nasihat guaman. Apa yang anda taip tidak disimpan. Tiada akaun diperlukan.',s1:'Langkah 1 daripada 3',h1:'Apa yang berlaku? Taip dengan perkataan anda sendiri',ph1:'cth. Saya dipecat dan majikan belum bayar gaji terakhir saya.',try:'Cuba contoh:',s2:'Langkah 2 daripada 3',h2:'Pilih bahasa, bidang dan bila ia berlaku',lblLang:'Bahasa jawapan',lblArea:'Bidang',lblWhen:'Bila ia berlaku',lblExact:'Tarikh tepat (pilihan, untuk kiraan detik tarikh akhir)',s3:'Langkah 3 daripada 3',play:'Dapatkan hak saya',wait:'Mengambil masa kira-kira 20 saat. Kemudian tatal ke bawah.',working:'Membaca fakta disahkan dan menyediakan jawapan anda…',hDl:'Kiraan detik tarikh akhir',hRights:'Hak anda dalam 30 saat',hTriage:'Penilaian awal',hPlan:'Pelan tindakan anda',hAgency:'Ke mana perlu pergi',hDocs:'Sediakan perkara ini',hLetter:'Draf surat atau aduan',hWa:'Ringkasan WhatsApp',copy:'Salin',copied:'Disalin ✓',share:'Kongsi di WhatsApp',fill:'Gantikan [RUANG KOSONG] dengan butiran anda sebelum menghantar.',how:'Cara ia berfungsi',howTxt:'Teks anda dihantar ke fungsi AWS Lambda yang meminta Amazon Bedrock (Claude Haiku 4.5, rantau Malaysia) menerangkan hak anda menggunakan hanya set fakta undang-undang Malaysia yang disahkan. Tarikh akhir dikira oleh kod, bukan AI, jadi kiraan detik adalah tepat. Tiada apa-apa disimpan atau dilog.',foot:'Anggaran kos: kurang daripada US$0.02 setiap penggunaan. HAK AKU bukan perkhidmatan rasmi kerajaan. Sabah dan Sarawak mungkin mempunyai peraturan berbeza.',tooShort:'Sila terangkan apa yang berlaku dengan lebih lanjut.',net:'Tidak dapat menghubungi perkhidmatan. Semak sambungan anda dan cuba lagi.',law:'Undang-undang: ',
+  areas:{unsure:'Tidak pasti',work:'Kerja',gig:'Kerja gig (e-hailing, penghantaran, bebas)',renting:'Sewaan',consumer:'Pengguna',police:'Polis'},
+  whens:{'':'Tidak pasti',today:'Hari ini',this_week:'Minggu ini',this_month:'Bulan ini',longer_ago:'Lebih lama dahulu'},
+  ex:{work:'Kerja',gig:'Gig',renting:'Sewaan',consumer:'Pengguna',police:'Polis'}}
+};
+var cur='en';
+function daysAgo(n){var d=new Date();d.setDate(d.getDate()-n);var m=d.getMonth()+1,x=d.getDate();return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(x<10?'0':'')+x}
+var EX={
+ en:{work:['I was fired and my employer has not paid my last salary.','work',20],gig:['My e-hailing account was deactivated for 3 weeks with no explanation and I cannot earn.','gig',0],renting:['I moved out two months ago but my landlord is still keeping my RM1,500 deposit without explaining why.','renting',0],consumer:['I bought a phone online for RM1,200 and it stopped working after 2 weeks. The seller refuses a refund.','consumer',0],police:['My brother was arrested last night and the police will not let us contact him.','police',0]},
+ ms:{work:['Saya dipecat dan majikan belum bayar gaji terakhir saya.','work',20],gig:['Akaun e-hailing saya dinyahaktifkan selama 3 minggu tanpa penjelasan dan saya tidak boleh mencari pendapatan.','gig',0],renting:['Saya sudah berpindah keluar dua bulan lalu tetapi tuan rumah masih menahan deposit RM1,500 saya tanpa penjelasan.','renting',0],consumer:['Saya beli telefon dalam talian RM1,200 dan ia rosak selepas 2 minggu. Penjual enggan memberi bayaran balik.','consumer',0],police:['Abang saya ditangkap malam tadi dan polis tidak benarkan kami menghubunginya.','police',0]}
+};
+function $(id){return document.getElementById(id)}
+function setOpts(sel,map,keep){var v=sel.value;sel.innerHTML='';Object.keys(map).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=map[k];sel.appendChild(o)});if(keep&&map[v]!==undefined)sel.value=v}
+function applyUi(l){
+ cur=l;var t=UI[l];document.documentElement.lang=l==='ms'?'ms':'en';
+ document.querySelectorAll('[data-i]').forEach(function(e){var k=e.getAttribute('data-i');if(t[k]!==undefined)e.textContent=t[k]});
+ $('situation').placeholder=t.ph1;
+ setOpts($('area'),t.areas,true);setOpts($('when'),t.whens,true);
+ $('uiEn').className=l==='en'?'on':'';$('uiMs').className=l==='ms'?'on':'';
+ var c=$('chips');c.innerHTML='';
+ Object.keys(EX[l]).forEach(function(k){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t.ex[k];b.onclick=function(){var x=EX[l][k];$('situation').value=x[0];$('area').value=x[1];$('exact').value=x[2]?daysAgo(x[2]):'';$('lang').value=l;upd()};c.appendChild(b)});
+}
+function upd(){$('cnt').textContent=$('situation').value.length}
+$('situation').addEventListener('input',upd);
+$('uiEn').onclick=function(){$('lang').value='en';applyUi('en')};
+$('uiMs').onclick=function(){$('lang').value='ms';applyUi('ms')};
+applyUi('en');
+
+function fillList(id,items,ordered){var el=$(id);el.innerHTML='';(items||[]).forEach(function(it){var li=document.createElement('li');if(typeof it==='string'){li.textContent=it}else{var b=document.createElement('b');b.textContent=it.step;li.appendChild(b);var p=document.createElement('span');p.textContent=it.detail;li.appendChild(p)}el.appendChild(li)})}
+function showErr(m){var e=$('err');e.textContent=m;e.style.display='block'}
+function render(d){
+ var t=UI[d.language]||UI[cur];
+ var dl=d.deadline||{};$('dl').className='card deadline '+(dl.status||'info');
+ $('dlHead').textContent=dl.headline||'';$('dlRule').textContent=dl.rule&&dl.rule!==dl.headline?dl.rule:'';
+ $('rights').textContent=d.rights_30s;
+ var tg=$('tags');tg.innerHTML='';[[d.area,''],[d.urgency,d.urgency]].forEach(function(x){var s=document.createElement('span');s.className='tag '+x[1];s.textContent=x[0];tg.appendChild(s)});
+ $('triage').textContent=d.triage;
+ fillList('plan',d.action_plan);
+ $('agency').textContent=(d.agency&&d.agency.name?d.agency.name+'. ':'')+(d.agency&&d.agency.how||'');
+ fillList('docs',d.documents);
+ $('laws').textContent=(d.law_refs&&d.law_refs.length)?t.law+d.law_refs.join('; '):'';
+ $('letter').textContent=d.letter;$('wa').textContent=d.whatsapp;
+ $('waShare').href='https://wa.me/?text='+encodeURIComponent(d.whatsapp);
+ $('disc').textContent=d.disclaimer||'';
+ $('out').style.display='block';$('out').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('play').onclick=function(){
+ var t=UI[cur];$('err').style.display='none';
+ var s=$('situation').value.trim();
+ if(s.length<10){showErr(t.tooShort);return}
+ if(!API){showErr('Service address is not configured.');return}
+ $('play').disabled=true;$('spin').style.display='block';$('out').style.display='none';
+ var ctl=new AbortController();var to=setTimeout(function(){ctl.abort()},60000);
+ fetch(API+'/analyze',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,
+  body:JSON.stringify({situation:s,language:$('lang').value,area:$('area').value,when:$('when').value,exact_date:$('exact').value})})
+ .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+ .then(function(x){if(!x.ok){showErr(x.j.message||t.net)}else{render(x.j)}})
+ .catch(function(){showErr(t.net)})
+ .then(function(){clearTimeout(to);$('play').disabled=false;$('spin').style.display='none'});
+};
+function copyFrom(btn,id){$(btn).onclick=function(){var b=$(btn),old=b.textContent;navigator.clipboard.writeText($(id).textContent).then(function(){b.textContent=UI[cur].copied;setTimeout(function(){b.textContent=old},1500)})}}
+copyFrom('copyLetter','letter');copyFrom('copyWa','wa');
+</script>
+</body>
+</html>
