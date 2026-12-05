@@ -1205,5 +1205,28 @@ class TestPublicAuthorities(unittest.TestCase):
         self.assertIn("repealed", p)
 
 
+class TestAdoption(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_ado_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("ADO-")]
+        self.assertGreaterEqual(len(ids), 17)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("twenty-five", self.idx["ADO-4"]["text"])
+        self.assertIn("three consecutive months", self.idx["ADO-6"]["text"])
+        self.assertIn("Peninsular Malaysia only", self.idx["ADO-1"]["text"])
+
+    def test_prompt_rule_10av(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10av.", p)
+        self.assertIn("guardian ad litem", p)
+
+
 if __name__ == "__main__":
     unittest.main()
