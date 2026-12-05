@@ -20,10 +20,10 @@ import treemap as T  # noqa: E402
 TOPICS = {
     "employment_peninsular.md": "Work: Peninsular and Labuan", "sabah_labour.md": "Work: Sabah", "sarawak_labour.md": "Work: Sarawak",
     "epf_socso.md": "EPF and SOCSO", "gig_workers.md": "Gig workers", "tenancy.md": "Renting", "consumer.md": "Consumer",
-    "domestic_violence.md": "Family violence", "housing.md": "Buying a home", "land_sabah_sarawak.md": "Land and native rights",
+    "domestic_violence.md": "Family violence", "housing.md": "Buying a home", "strata.md": "Strata living", "land_sabah_sarawak.md": "Land and native rights",
     "scams.md": "Online scams", "moneylenders.md": "Moneylenders and Ah Long", "pdpa.md": "Personal data (PDPA)",
 }
-NOT_COVERED = ["Traffic and JPJ", "Strata and neighbours", "Child Act", "Online safety and cyberbullying", "Inheritance and Islamic family law",
+NOT_COVERED = ["Traffic and JPJ", "Neighbour disputes and house rules", "Child Act", "Online safety and cyberbullying", "Inheritance and Islamic family law",
                "Migrant workers", "Insurance", "Peninsular land (National Land Code)", "Orang Asli land", "Small claims (RM5,000)",
                "Police powers beyond 24 hours", "Employment Insurance System"]
 _NOTE = re.compile(r"\n## Not yet verified.*?(?=\n## |\Z)", re.S | re.I)
