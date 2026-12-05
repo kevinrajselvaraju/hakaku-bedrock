@@ -1298,5 +1298,28 @@ class TestAntiTrafficking(unittest.TestCase):
         self.assertIn("Act 670", p)
 
 
+class TestComputerCrimes(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_cca_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("CCA-")]
+        self.assertGreaterEqual(len(ids), 10)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("unauthorized", self.idx["CCA-1"]["text"])
+        self.assertIn("password", self.idx["CCA-5"]["text"])
+        self.assertIn("Public Prosecutor", self.idx["CCA-10"]["text"])
+
+    def test_prompt_rule_10az(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10az.", p)
+        self.assertIn("Computer Crimes Act 1997", p)
+
+
 if __name__ == "__main__":
     unittest.main()
