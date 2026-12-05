@@ -347,5 +347,35 @@ class TestSmallClaims(unittest.TestCase):
         self.assertIn("never state a filing fee", p)
 
 
+class TestChildAct(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_child_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("CHD-")]
+        self.assertGreaterEqual(len(ids), 12)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("under 18", self.idx["CHD-1"]["text"])
+        self.assertIn("within 24 hours", self.idx["CHD-12"]["text"])
+        self.assertIn("RM50,000", self.idx["CHD-7"]["text"])
+        self.assertIn("12 hours", self.idx["CHD-3"]["text"])
+
+    def test_no_hotline_in_verified_text(self):
+        with open(os.path.join(F.FACTS_DIR, "child_act.md"), encoding="utf-8") as f:
+            text = F.strip_unverified(f.read())
+        for banned in ("15999", "Talian Kasih", "JKM"):
+            self.assertNotIn(banned, text)
+
+    def test_prompt_rule_10n(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10n.", p)
+        self.assertIn("Never name a hotline", p)
+
+
 if __name__ == "__main__":
     unittest.main()
