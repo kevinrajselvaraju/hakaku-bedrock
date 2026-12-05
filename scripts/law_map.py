@@ -20,7 +20,7 @@ import treemap as T  # noqa: E402
 TOPICS = {
     "employment_peninsular.md": "Work: Peninsular and Labuan", "sabah_labour.md": "Work: Sabah", "sarawak_labour.md": "Work: Sarawak",
     "epf_socso.md": "EPF and SOCSO", "gig_workers.md": "Gig workers", "tenancy.md": "Renting", "consumer.md": "Consumer",
-    "domestic_violence.md": "Family violence", "housing.md": "Buying a home", "strata.md": "Strata living", "traffic.md": "Traffic and summonses", "land_sabah_sarawak.md": "Land and native rights",
+    "domestic_violence.md": "Family violence", "housing.md": "Buying a home", "strata.md": "Strata living", "traffic.md": "Traffic and summonses", "police.md": "Arrest and detention", "land_sabah_sarawak.md": "Land and native rights",
     "scams.md": "Online scams", "moneylenders.md": "Moneylenders and Ah Long", "pdpa.md": "Personal data (PDPA)",
 }
 NOT_COVERED = ["JPJ licences and AES cameras", "Neighbour disputes and house rules", "Child Act", "Online safety and cyberbullying", "Inheritance and Islamic family law",

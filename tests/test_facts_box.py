@@ -11,6 +11,7 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "backend"))
 import deadlines as D  # noqa: E402
+import factsload  # noqa: E402
 
 TODAY = dt.date(2026, 12, 5)
 EVENT = dt.date(2026, 11, 1)
@@ -55,7 +56,9 @@ class TestFactsBox(unittest.TestCase):
     def test_consumer_limit_matches_code(self):
         r = D.compute_deadline("consumer_claim", EVENT, TODAY)
         years = dt.date.fromisoformat(r["last_day"]).year - EVENT.year
-        self.assertIn(f"Claim within {years} years", BOX)
+        # The three-year limit now lives in the cited consumer facts (CON-3), not in the box.
+        words = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
+        self.assertIn(f"within {words[years]} years", factsload.load_index()["CON-3"]["text"])
 
 
 if __name__ == "__main__":
