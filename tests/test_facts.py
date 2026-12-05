@@ -2099,5 +2099,50 @@ class TestHousingDevelopers(unittest.TestCase):
         self.assertIn("Housing Development Act", p)
 
 
+class TestPassportsAct(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_ppa_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("PPA-")]
+        self.assertGreaterEqual(len(ids), 11)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("valid visa", self.idx["PPA-1"]["text"])
+        self.assertIn("one calendar month", self.idx["PPA-8"]["text"])
+        self.assertIn("Public Prosecutor", self.idx["PPA-9"]["text"])
+
+    def test_prompt_rule_10ck(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10ck.", p)
+        self.assertIn("Passports Act", p)
+
+
+class TestAnimalsDogs(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_anm_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("ANM-")]
+        self.assertGreaterEqual(len(ids), 5)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("fourteen days", self.idx["ANM-1"]["text"])
+        self.assertIn("Inspector", self.idx["ANM-3"]["text"])
+
+    def test_prompt_rule_10cl(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10cl.", p)
+        self.assertIn("Animals Act", p)
+
+
 if __name__ == "__main__":
     unittest.main()
