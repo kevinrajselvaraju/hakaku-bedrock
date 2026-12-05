@@ -1527,5 +1527,27 @@ class TestLegalProfession(unittest.TestCase):
         self.assertIn("Legal Profession Act", p)
 
 
+class TestOaths(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_oaa_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("OAA-")]
+        self.assertGreaterEqual(len(ids), 12)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("affirmation", self.idx["OAA-4"]["text"])
+        self.assertIn("does not invalidate", self.idx["OAA-9"]["text"])
+
+    def test_prompt_rule_10bj(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10bj.", p)
+        self.assertIn("Oaths and Affirmations Act", p)
+
+
 if __name__ == "__main__":
     unittest.main()
