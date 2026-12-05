@@ -1413,5 +1413,28 @@ class TestLocalGovernment(unittest.TestCase):
         self.assertIn("Act 171", p)
 
 
+class TestChildEmployment(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_cye_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("CYE-")]
+        self.assertGreaterEqual(len(ids), 13)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("fourteen", self.idx["CYE-1"]["text"])
+        self.assertIn("six hours", self.idx["CYE-7"]["text"])
+        self.assertIn("fourteen days", self.idx["CYE-9"]["text"])
+
+    def test_prompt_rule_10be(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10be.", p)
+        self.assertIn("Act 350", p)
+
+
 if __name__ == "__main__":
     unittest.main()
