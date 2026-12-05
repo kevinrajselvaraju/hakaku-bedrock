@@ -731,5 +731,28 @@ class TestDefamation(unittest.TestCase):
         self.assertIn("criminal defamation", p)
 
 
+class TestContractsAct(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_ctr_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("CTR-")]
+        self.assertGreaterEqual(len(ids), 9)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("void to that extent", self.idx["CTR-7"]["text"])
+        self.assertIn("voidable", self.idx["CTR-6"]["text"])
+        self.assertIn("reasonable compensation", self.idx["CTR-9"]["text"])
+
+    def test_prompt_rule_10ab(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10ab.", p)
+        self.assertIn("non-compete", p)
+
+
 if __name__ == "__main__":
     unittest.main()
