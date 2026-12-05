@@ -204,5 +204,22 @@ class TestMoneylenders(unittest.TestCase):
         self.assertIn("you do not owe", p)
 
 
+class TestEpfSocso(unittest.TestCase):
+    def test_entries_and_exclusions(self):
+        text = F.load_verified().lower()
+        for needle in ("15th", "kwsp 1879", "s.45(1)", "s.94(b)", "s.53", "perkeso"):
+            self.assertIn(needle, text, needle)
+        self.assertNotIn("1300-22-8000", text)
+
+    def test_prompt_rules(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10i.", p)
+        self.assertIn("Mention s.69 only for unpaid wages", p)
+
+
 if __name__ == "__main__":
     unittest.main()
