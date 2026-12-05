@@ -57,6 +57,12 @@ Resources:
             RestApiId: !Ref Api
             Path: /analyze
             Method: post
+        Feedback:
+          Type: Api
+          Properties:
+            RestApiId: !Ref Api
+            Path: /feedback
+            Method: post
         Health:
           Type: Api
           Properties:

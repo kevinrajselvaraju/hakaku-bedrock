@@ -178,6 +178,15 @@ def handler(event, context=None, now=None):
     except ValueError:
         return resp(400, {"error": "bad_json", "message": "Invalid request."})
 
+    if path.endswith("/feedback"):
+        # Anonymous counter: only a yes/no and the area are logged, never any user text.
+        helpful = body.get("helpful")
+        if not isinstance(helpful, bool):
+            return resp(400, {"error": "bad_feedback", "message": "Invalid request."})
+        fb_area = body.get("area") if body.get("area") in {"work", "gig", "renting", "consumer", "police", "other"} else "other"
+        print(json.dumps({"event": "feedback", "helpful": helpful, "area": fb_area}))
+        return resp(200, {"ok": True})
+
     lang = body.get("language") if body.get("language") in LANG_NAME else "en"
     situation = body.get("situation")
     situation = situation.strip() if isinstance(situation, str) else ""
