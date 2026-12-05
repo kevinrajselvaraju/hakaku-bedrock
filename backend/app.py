@@ -14,6 +14,7 @@ from botocore.config import Config
 import deadlines
 import factsload
 import letters
+import scrub
 
 MODEL_ID = os.environ.get("MODEL_ID", "global.anthropic.claude-haiku-4-5-20251001-v1:0")
 FALLBACK_MODEL_ID = os.environ.get("FALLBACK_MODEL_ID", "global.amazon.nova-2-lite-v1:0")
@@ -36,6 +37,11 @@ with open(os.path.join(os.path.dirname(__file__), "facts_box.md"), encoding="utf
     FACTS_TEMPLATE = re.sub(r"\s*<--.*", "", _f.read())
 VERIFIED_FACTS = factsload.load_verified()
 FACT_INDEX = factsload.load_index()
+FACTS_CHECKED = max(f["verified_on"] for f in FACT_INDEX.values())
+# Numbers and links may only come from the facts, the facts box or the deadline texts.
+SCRUB = scrub.Scrubber("\n".join(
+    [FACTS_TEMPLATE, VERIFIED_FACTS] + [f["source_url"] for f in FACT_INDEX.values()]
+    + [v for table in deadlines.TEXT.values() for v in table.values()]))
 
 AREAS = {"unsure", "work", "gig", "renting", "consumer", "police", "family", "housing", "land", "scam", "privacy"}
 OUT_AREAS = {"work", "gig", "renting", "consumer", "police", "family", "housing", "land", "scam", "privacy", "other"}
@@ -82,13 +88,13 @@ SCHEMA = _object(
     urgency={"type": "string", "enum": ["high", "medium", "low"]},
     rights=_list(_object(
         text=_text("one short sentence about one of the user's key rights"),
-        fact_id=_text("ID of the verified fact that supports it, for example EMP-4; empty string if none does"),
+        fact_ids=_list(_text("ID of a verified fact that supports it, for example EMP-4"), 3),
     ), 4),
     triage=_text("2 short sentences: what kind of case this is and why"),
     action_plan=_list(_object(step=_text("short action"), detail=_text("1-2 sentences")), 7),
     agency=_object(name=_text("the right agency from the facts"), how=_text("how/where to file, from the facts")),
     documents=_list(_text("document or evidence to prepare"), 8),
-    law_refs=_list(_text("Act and section, only if in the facts"), 6),
+    law_refs=_list(_text("ID of a verified fact whose law you relied on"), 6),
     letter=_text("draft complaint or letter, max 220 words, with placeholders"),
     whatsapp=_text("plain-text summary, max 90 words, starts with HAK AKU:"),
 )
@@ -114,7 +120,7 @@ RULES
 7. The letter must never be empty. For police or arrest cases write a short request letter to Legal Aid (Jabatan Bantuan Guaman) asking for urgent help. In the letter use placeholders [NAME], [IC NUMBER], [ADDRESS], [DATE], [OTHER PARTY]. Never invent personal details. Address it to the correct agency.
 8. If the situation is outside the areas covered by the facts, set area to other, say plainly that this topic is not covered yet, and refer to Legal Aid (Jabatan Bantuan Guaman). Never answer a legal question from memory.
 9. Sabah and Sarawak: if the user says they are in Sabah, use the Sabah entries (Labour Ordinance Sabah Cap. 67) and do NOT apply Peninsular Employment Act rules to them. If the user is in Sarawak, use only the Sarawak entries (Labour Ordinance Sarawak Cap. 76): do not apply Peninsular Employment Act section numbers or the Sabah six-year limit to Sarawak, and note that the only verified Sarawak deadline is the 60 days for complaining about a disciplinary decision; for any other Sarawak deadline say none is verified and point to the Sarawak Labour Department and Legal Aid. If the user does not say where they are and the matter is a work issue, mention that Sabah and Sarawak have their own Labour Ordinances.
-10. Sources: when you use a verified fact, put the Act and section in law_refs (for example "Employment Act 1955 s.69"). Prefer the ADDITIONAL VERIFIED FACTS over older general statements if they differ.
+10. Sources: when you use a verified fact, put its ID in law_refs (never the Act name). Name the Act and section in the text where it helps. Prefer the ADDITIONAL VERIFIED FACTS over older general statements if they differ.
 10b. Keep qualifiers exactly as the facts give them: if a fact says "where practicable", "may", "normally" or "within X of Y", never turn it into a guarantee. For example, an emergency protection order is issued "where practicable within two hours", not always within two hours. For law_refs list only Acts and sections, not summaries.
 10d. Land and native customary rights (NCR): use only the Sabah Land Ordinance (Cap. 68) and Sarawak Land Code (Cap. 81) entries, and only for Sabah or Sarawak. Never invent a deadline: tell the user to read the date in their notice (Sabah) or note the Sarawak minimum of 60 days from publication for compensation claims and 21 days from the decision to ask for arbitration. If the land is in Peninsular Malaysia, or the question is not covered by the entries: the FIRST item of rights must say this tool has no verified law on that land topic yet; do NOT describe any legal remedy, claim, court route or damages (none is verified), leave law_refs empty, and limit the action plan to keeping evidence (title, survey, photos, messages) and contacting Legal Aid (Jabatan Bantuan Guaman), the state Land Office and a lawyer. Set issue_type to "other" for land. The agencies for land are the Land and Survey Department or State Land Office, the District Office and Legal Aid: NEVER mention the Labour Department in a land answer.
 10e. Scams and bank disputes: use only the scams entries. FIRST tell the user to call their bank hotline and 997 immediately AND make a police report (never write "or" between them: they are separate steps, and 997 is not a police report); mention the 24-hour guidance and the 8am-8pm hours exactly as the facts give them, but present 24 hours as the outer limit for the 997 call only (never as a reason to wait): tell the user to act immediately. Then explain the bank complaint and the Financial Markets Ombudsman Service route with its 6-month and 60-day limits. Never promise the money will come back, never name criminal offences, penalties or other laws that are not in the facts, and set issue_type to "other".
@@ -136,7 +142,7 @@ RULES
 10u. Peninsular land: caveats, title and government land acquisition (area land, housing or unsure): use only the Peninsular land entries (NLC). They apply to the Peninsular states under the National Land Code and the Land Acquisition Act, NEVER to Sabah or Sarawak (use the Sabah and Sarawak land entries there). A private caveat is entered without the Registrar checking whether the claim is valid; it blocks dealings in the land while it lasts and lapses after six years; the landowner can apply to the Registrar for removal (it lapses two months after the Registrar serves notice unless a court extends the time) or ask the Court to remove it, and compensation can be claimed for a wrongful caveat. Registered title is indefeasible except in the cases the entries list, and adverse possession never gives ownership. For government land acquisition, explain the steps in the entries, the six-week or six-month limit to ask for a court reference, and that the notice and award papers state the dates: tell the user to follow the dates on their notice and to act early. Never say a caveat is valid or invalid, never state compensation amounts, valuation methods, fees or the current text of the Land Acquisition Act beyond the entries, and say that land cases need a lawyer: refer to Legal Aid (Jabatan Bantuan Guaman) and the district Land Office.
 10c. For unfair dismissal with a notice period: say the 60 days run from the end of the notice period if the user gives a notice end date, otherwise from the dismissal date.
 11. Answer only by calling the give_answer tool.
-12. Citations: each item in rights is one right. Set its fact_id to the ID shown in square brackets before the ADDITIONAL VERIFIED FACTS entry that supports it. Use only IDs that appear there. If no entry supports it, use an empty string. Never write IDs inside any text.
+12. Citations: each item in rights is one right. Set its fact_ids to the IDs shown in square brackets before the ADDITIONAL VERIFIED FACTS entries that support it. Use only IDs that appear there. If no entry supports it, use an empty list. Never write IDs inside any text.
 
 VERIFIED FACTS
 {facts}
@@ -160,6 +166,22 @@ def lst(v, n, m):
     return [s(x, m) for x in v[:n] if isinstance(x, str)] if isinstance(v, list) else []
 
 
+def known_ids(value, limit):
+    """Only IDs that exist in the verified facts, without repeats. A made-up ID is never shown."""
+    out = []
+    for x in value if isinstance(value, list) else []:
+        fact_id = s(x, 20).strip("[]")
+        if fact_id in FACT_INDEX and fact_id not in out:
+            out.append(fact_id)
+    return out[:limit]
+
+
+def source(fact_id):
+    f = FACT_INDEX[fact_id]
+    return {"id": fact_id, "title": (f["act"] + " " + f["section"]).strip(),
+            "url": f["source_url"], "verified_on": f["verified_on"]}
+
+
 def clean(d):
     if not isinstance(d, dict):
         raise ValueError("not an object")
@@ -173,27 +195,30 @@ def clean(d):
     rights = []
     for x in (d.get("rights") if isinstance(d.get("rights"), list) else [])[:4]:
         if isinstance(x, dict) and s(x.get("text"), 400):
-            fact_id = s(x.get("fact_id"), 20).strip("[]")
-            # An ID the model made up is dropped, never shown as a source.
-            rights.append({"text": s(x.get("text"), 400), "fact_id": fact_id if fact_id in FACT_INDEX else ""})
+            rights.append({"text": s(x.get("text"), 400), "fact_ids": known_ids(x.get("fact_ids"), 3)})
+    cited = list(dict.fromkeys(i for r in rights for i in r["fact_ids"]))
+    refs = known_ids(d.get("law_refs"), 6)
     out = {
         "area": area, "issue_type": issue,
         "event_date": d.get("event_date") if isinstance(d.get("event_date"), str) else None,
         "urgency": d.get("urgency") if d.get("urgency") in {"high", "medium", "low"} else "medium",
         "rights": rights,
         "rights_30s": " ".join(r["text"] for r in rights),
-        "low_confidence": any(not r["fact_id"] for r in rights),
-        "sources": {r["fact_id"]: {k: v for k, v in FACT_INDEX[r["fact_id"]].items() if k != "text"}
-                    for r in rights if r["fact_id"]},
+        "low_confidence": any(not r["fact_ids"] for r in rights),
+        "sources": [source(i) for i in cited],
+        "facts_checked": FACTS_CHECKED,
         "triage": s(d.get("triage"), 500),
         "action_plan": plan,
         "agency": {"name": s(ag.get("name"), 200), "how": s(ag.get("how"), 500)},
         "documents": lst(d.get("documents"), 8, 160),
-        "law_refs": lst(d.get("law_refs"), 6, 200),
+        "law_refs": list(dict.fromkeys(source(i)["title"] for i in refs)),
         "letter": s(d.get("letter"), 2500), "whatsapp": s(d.get("whatsapp"), 700),
     }
     if not out["rights"] or not out["action_plan"]:
         raise ValueError("incomplete")
+    for key in ("rights", "triage", "action_plan", "agency", "documents", "letter", "whatsapp"):
+        out[key] = SCRUB(out[key])
+    out["rights_30s"] = " ".join(r["text"] for r in out["rights"])
     return out
 
 
