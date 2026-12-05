@@ -2076,5 +2076,28 @@ class TestNationalLanguage(unittest.TestCase):
         self.assertIn("National Language Acts", p)
 
 
+class TestHousingDevelopers(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_hda_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("HDA-")]
+        self.assertGreaterEqual(len(ids), 11)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("seventy-five per cent", self.idx["HDA-6"]["text"])
+        self.assertIn("garnished", self.idx["HDA-5"]["text"])
+        self.assertIn("sixty days", self.idx["HDA-10"]["text"])
+
+    def test_prompt_rule_10cj(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10cj.", p)
+        self.assertIn("Housing Development Act", p)
+
+
 if __name__ == "__main__":
     unittest.main()
