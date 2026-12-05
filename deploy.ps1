@@ -53,7 +53,7 @@ $tmp = Join-Path ([IO.Path]::GetTempPath()) "hakaku-index.html"
 aws s3 cp $tmp "s3://$($o.BucketName)/index.html" --region $Region --content-type "text/html; charset=utf-8" --cache-control "no-cache"; Check "upload index"
 # The sitemap needs this stack's own address too.
 foreach ($f in @(@("sitemap.xml", "application/xml"), @("robots.txt", "text/plain"))) {
-  $text = [IO.File]::ReadAllText("$Rootrontend\$($f[0])").Replace("https://d19uik703m3ers.cloudfront.net", $o.SiteUrl)
+  $text = [IO.File]::ReadAllText("$Root\frontend\$($f[0])").Replace("https://d19uik703m3ers.cloudfront.net", $o.SiteUrl)
   $tmp = Join-Path ([IO.Path]::GetTempPath()) "hakaku-$($f[0])"
   [IO.File]::WriteAllText($tmp, $text)
   aws s3 cp $tmp "s3://$($o.BucketName)/$($f[0])" --region $Region --content-type $f[1] --cache-control "no-cache"; Check "upload $($f[0])"
