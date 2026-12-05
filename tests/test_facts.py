@@ -1,5 +1,6 @@
 import datetime as dt
 import os
+import re
 import sys
 import unittest
 
@@ -75,7 +76,8 @@ class TestNewTopics(unittest.TestCase):
 
     def test_tenancy_facts_present_and_unverified_excluded(self):
         self.assertIn("Distress Act", self.v)
-        self.assertNotIn("RM5,000", self.v)  # small-claims limit is unverified
+        with open(os.path.join(F.FACTS_DIR, "tenancy.md"), encoding="utf-8") as f:
+            self.assertNotIn("RM5,000", F.strip_unverified(f.read()))  # tenancy facts hold no small-claims limit
 
     def test_sarawak_has_no_six_year_limit(self):
         self.assertIn("Cap. 76", self.v)
@@ -314,6 +316,35 @@ class TestDepositRule(unittest.TestCase):
         p = app.system_prompt("en", TODAY)
         self.assertIn("10l.", p)
         self.assertIn("NEVER cite it, or say 'dispossessed', for a deposit", p)
+
+
+class TestSmallClaims(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_core_facts_citable(self):
+        for fid in ("SCL-1", "SCL-2", "SCL-4", "SCL-6", "SCL-7", "SCL-9", "SCL-10"):
+            self.assertIn(fid, self.idx)
+            self.assertTrue(self.idx[fid]["source_url"].startswith("https://"))
+        self.assertIn("RM5,000", self.idx["SCL-1"]["text"])
+        self.assertIn("14 days", self.idx["SCL-4"]["text"])
+        self.assertIn("neither party can appeal", self.idx["SCL-6"]["text"])
+        
+
+    def test_unverified_fee_and_set_aside_period_excluded(self):
+        with open(os.path.join(F.FACTS_DIR, "small_claims.md"), encoding="utf-8") as f:
+            text = F.strip_unverified(f.read())
+        for banned in (r"RM10", r"RM20", "21 days", "twenty-one", "filing fee"):
+            self.assertIsNone(re.search(banned, text), banned)
+
+    def test_prompt_rule_10m(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10m.", p)
+        self.assertIn("never state a filing fee", p)
 
 
 if __name__ == "__main__":
