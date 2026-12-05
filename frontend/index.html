@@ -16,7 +16,11 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/ubuntu-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ubuntu-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Ubuntu;font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/ubuntu-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Ubuntu;font-style:normal;font-weight:500 900;font-display:swap;src:url(assets/fonts/ubuntu-latin-700-normal.woff2) format("woff2")}
 :root{color-scheme:light dark;
 --navy:#0B1D33;--navy-2:#13406F;--gold:#E8C44A;--gold-d:#C9A227;--white:#fff;--red:#E5484D;--green:#2EAD6B;
 --bg:#f5f7fa;--card:#fff;--soft:#f1f4f8;--ink:#0B1D33;--mute:#51606f;--line:#d8dfe8;--field:#8795a6;--accent:#13406F;
@@ -24,7 +28,8 @@
 @media(prefers-color-scheme:dark){:root{--bg:#07121f;--card:#0f2440;--soft:#0b1d33;--ink:#eef3f9;--mute:#a9b8ca;--line:#24406a;--field:#5d7597;--accent:#E8C44A;
 --warn:#f2cf6a;--bad:#ff9a9d;--ok:#6fd8a0;--warn-bg:#33290f;--bad-bg:#3a1a24;--ok-bg:#0f3128}}
 *{box-sizing:border-box}
-body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+button,input,select,textarea{font-family:inherit}
+body{margin:0;font-family:Ubuntu,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
 header{background:var(--navy);color:var(--white);padding:14px 16px;border-bottom:3px solid var(--gold)}
 .wrap{max-width:760px;margin:0 auto;padding:0 14px}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0}
@@ -37,13 +42,14 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .toggle button.on{background:var(--gold);color:var(--navy)}
 .notice{font-size:.85rem;color:var(--mute);text-align:center;margin:0 0 18px}
 .hero{background:linear-gradient(160deg,var(--navy),var(--navy-2));color:var(--white);padding:28px 0 30px}
-.hero h1{font-size:clamp(1.7rem,7vw,2.5rem);line-height:1.15;font-weight:800;margin:0 0 18px;text-align:center;text-wrap:balance}
+.hero h1{font-size:clamp(1.7rem,7vw,2.5rem);line-height:1.15;font-weight:800;margin:0 0 18px;text-align:center;text-wrap:balance;white-space:pre-line}
 .hero textarea{background:var(--card);color:var(--ink);border:2px solid transparent;border-radius:14px}
 .hero .count{color:#c8d6e8;margin:4px 0 10px}
 .hero .hint{color:#c8d6e8}
 .hero :focus-visible,.hero textarea:focus{outline:3px solid var(--gold);outline-offset:2px;border-color:var(--gold)}
-.more{margin-top:12px;background:var(--card);color:var(--ink);border-radius:12px;padding:0 14px}
-.more summary{min-height:48px;display:flex;align-items:center;justify-content:center;font-weight:700;cursor:pointer}
+.more{margin-top:4px;border-radius:12px;padding:0 14px}
+.more[open]{margin-top:12px;background:var(--card);color:var(--ink)}
+.more summary{min-height:48px;display:flex;align-items:center;justify-content:center;font-size:.9rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .more .row{padding-bottom:14px}
 .badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;list-style:none;padding:0;margin:0 0 12px}
 .badges li{margin:0;border:1px solid var(--gold-d);border-radius:999px;padding:7px 14px;font-size:.85rem;font-weight:600;background:var(--card)}
@@ -60,7 +66,7 @@ textarea:focus,select:focus,input:focus,button:focus-visible,summary:focus-visib
 label{display:block;font-size:.85rem;font-weight:600;margin:10px 0 4px}
 .count{font-size:.78rem;color:var(--mute);text-align:right}
 .chips{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0 22px}
-@media(max-width:560px){.chips{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.chips{grid-template-columns:repeat(2,1fr)}}
 .chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:84px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 4px;font:inherit;font-size:.82rem;cursor:pointer;font-weight:600}
 .chip:hover{border-color:var(--gold-d)}
 .chip svg{width:28px;height:28px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -111,7 +117,8 @@ footer summary{cursor:pointer;font-weight:700;color:var(--ink)}
 </div></header>
 <main>
 <section class="hero"><div class="wrap">
-  <h1 data-i="hero">Know your rights. Act before the deadline.</h1>
+  <h1 data-i="hero">Know your rights.
+Act before the deadline.</h1>
   <label class="sr" for="situation" data-i="h1">What happened? Type it in your own words</label>
   <textarea id="situation" maxlength="2000" data-ph="ph1" placeholder="e.g. I was fired and my employer has not paid my last salary."></textarea>
   <div class="count"><span id="cnt">0</span>/2000</div>
@@ -135,7 +142,7 @@ footer summary{cursor:pointer;font-weight:700;color:var(--ink)}
 
 <div class="wrap content">
   <ul class="badges"><li data-i="b2">Nothing you type is stored</li><li data-i="b3">Built on AWS in Malaysia</li></ul>
-  <p class="notice" data-i="notice">Legal information only, not legal advice. Nothing you type is stored. No account needed.</p>
+  <p class="notice" data-i="notice">Legal information only, not legal advice. No account needed.</p>
   <h2 data-i="try">Try an example:</h2>
   <div class="chips" id="chips"></div>
 
@@ -173,11 +180,11 @@ footer summary{cursor:pointer;font-weight:700;color:var(--ink)}
 <script>
 var API = (window.HAKAKU_API || '').replace(/\/$/, '');
 var UI = {
- en:{source:'Source: ',checked:'checked ',lowc:'Some points above have no linked source. Confirm them with Legal Aid (Jabatan Bantuan Guaman).',hero:'Know your rights. Act before the deadline.',more:'More details (optional)',b2:'Nothing you type is stored',b3:'Built on AWS in Malaysia',tag:'Know your rights in Malaysia',notice:'Legal information only, not legal advice. Nothing you type is stored. No account needed.',s1:'Step 1 of 3',h1:'What happened? Type it in your own words',ph1:'e.g. I was fired and my employer has not paid my last salary.',try:'Or start from an example',s2:'Step 2 of 3',h2:'Choose language, area and when it happened',lblLang:'Reply language',lblArea:'Area',lblWhen:'When did it happen',lblExact:'Exact date (optional, for the deadline countdown)',s3:'Step 3 of 3',play:'Get my rights',working:'Reading the verified facts and preparing your answer…',hDl:'Deadline countdown',hRights:'Your rights in 30 seconds',hTriage:'Triage',hPlan:'Your action plan',hAgency:'Where to go',hDocs:'Prepare these',hLetter:'Draft letter or complaint',hWa:'WhatsApp summary',copy:'Copy',copied:'Copied ✓',share:'Share on WhatsApp',fill:'Replace the [PLACEHOLDERS] with your own details before sending.',how:'How it works',howTxt:'Your text goes to an AWS Lambda function that asks Amazon Bedrock (Claude Haiku 4.5, Malaysia region) to explain your rights using only a set of verified Malaysian legal facts. The deadline is calculated by code, not by AI, so the countdown is exact. Nothing is stored or logged.',foot:'Estimated cost: under US$0.02 per use. HAK AKU is not an official government service. Sabah and Sarawak may have different rules.',lblNotice:'If you were given notice: the date your notice period ends (optional)',hFb:'Was this helpful?',fbYes:'Yes',fbNo:'No',fbNote:'Anonymous: only your answer is counted, never what you typed.',fbThanks:'Thank you!',tooShort:'Please describe what happened in a few more words.',net:'Could not reach the service. Check your connection and try again.',law:'Law: ',
+ en:{source:'Source: ',checked:'checked ',lowc:'Some points above have no linked source. Confirm them with Legal Aid (Jabatan Bantuan Guaman).',hero:'Know your rights.\nAct before the deadline.',more:'More details (optional)',b2:'Nothing you type is stored',b3:'Built on AWS in Malaysia',tag:'Know your rights in Malaysia',notice:'Legal information only, not legal advice. No account needed.',s1:'Step 1 of 3',h1:'What happened? Type it in your own words',ph1:'e.g. I was fired and my employer has not paid my last salary.',try:'Or start from an example',s2:'Step 2 of 3',h2:'Choose language, area and when it happened',lblLang:'Reply language',lblArea:'Area',lblWhen:'When did it happen',lblExact:'Exact date (optional, for the deadline countdown)',s3:'Step 3 of 3',play:'Get my rights',working:'Reading the verified facts and preparing your answer…',hDl:'Deadline countdown',hRights:'Your rights in 30 seconds',hTriage:'Triage',hPlan:'Your action plan',hAgency:'Where to go',hDocs:'Prepare these',hLetter:'Draft letter or complaint',hWa:'WhatsApp summary',copy:'Copy',copied:'Copied ✓',share:'Share on WhatsApp',fill:'Replace the [PLACEHOLDERS] with your own details before sending.',how:'How it works',howTxt:'Your text goes to an AWS Lambda function that asks Amazon Bedrock (Claude Haiku 4.5, Malaysia region) to explain your rights using only a set of verified Malaysian legal facts. The deadline is calculated by code, not by AI, so the countdown is exact. Nothing is stored or logged.',foot:'Estimated cost: under US$0.02 per use. HAK AKU is not an official government service. Sabah and Sarawak may have different rules.',lblNotice:'If you were given notice: the date your notice period ends (optional)',hFb:'Was this helpful?',fbYes:'Yes',fbNo:'No',fbNote:'Anonymous: only your answer is counted, never what you typed.',fbThanks:'Thank you!',tooShort:'Please describe what happened in a few more words.',net:'Could not reach the service. Check your connection and try again.',law:'Law: ',
   areas:{unsure:'Not sure',work:'Work',gig:'Gig work (e-hailing, delivery, freelance)',renting:'Renting',consumer:'Consumer',police:'Police',family:'Family or domestic violence',housing:'Buying a home',land:'Land (Sabah/Sarawak native rights)',scam:'Online scam or bank fraud',privacy:'Personal data (PDPA)'},
   whens:{'':'Not sure',today:'Today',this_week:'This week',this_month:'This month',longer_ago:'Longer ago'},
   ex:{work:'Work',gig:'Gig',renting:'Renting',consumer:'Consumer',police:'Police',family:'Family',housing:'Home',land:'Land',scam:'Scam',privacy:'Privacy'}},
- ms:{source:'Sumber: ',checked:'disemak ',lowc:'Sebahagian perkara di atas tiada sumber berpaut. Sahkan dengan Jabatan Bantuan Guaman.',hero:'Ketahui hak anda. Bertindak sebelum tarikh akhir.',more:'Butiran lanjut (pilihan)',b2:'Apa yang anda taip tidak disimpan',b3:'Dibina di AWS di Malaysia',tag:'Ketahui hak anda di Malaysia',notice:'Maklumat undang-undang sahaja, bukan nasihat guaman. Apa yang anda taip tidak disimpan. Tiada akaun diperlukan.',s1:'Langkah 1 daripada 3',h1:'Apa yang berlaku? Taip dengan perkataan anda sendiri',ph1:'cth. Saya dipecat dan majikan belum bayar gaji terakhir saya.',try:'Atau mula dengan contoh',s2:'Langkah 2 daripada 3',h2:'Pilih bahasa, bidang dan bila ia berlaku',lblLang:'Bahasa jawapan',lblArea:'Bidang',lblWhen:'Bila ia berlaku',lblExact:'Tarikh tepat (pilihan, untuk kiraan detik tarikh akhir)',s3:'Langkah 3 daripada 3',play:'Dapatkan hak saya',working:'Membaca fakta disahkan dan menyediakan jawapan anda…',hDl:'Kiraan detik tarikh akhir',hRights:'Hak anda dalam 30 saat',hTriage:'Penilaian awal',hPlan:'Pelan tindakan anda',hAgency:'Ke mana perlu pergi',hDocs:'Sediakan perkara ini',hLetter:'Draf surat atau aduan',hWa:'Ringkasan WhatsApp',copy:'Salin',copied:'Disalin ✓',share:'Kongsi di WhatsApp',fill:'Gantikan [RUANG KOSONG] dengan butiran anda sebelum menghantar.',how:'Cara ia berfungsi',howTxt:'Teks anda dihantar ke fungsi AWS Lambda yang meminta Amazon Bedrock (Claude Haiku 4.5, rantau Malaysia) menerangkan hak anda menggunakan hanya set fakta undang-undang Malaysia yang disahkan. Tarikh akhir dikira oleh kod, bukan AI, jadi kiraan detik adalah tepat. Tiada apa-apa disimpan atau dilog.',foot:'Anggaran kos: kurang daripada US$0.02 setiap penggunaan. HAK AKU bukan perkhidmatan rasmi kerajaan. Sabah dan Sarawak mungkin mempunyai peraturan berbeza.',lblNotice:'Jika anda diberi notis: tarikh tempoh notis tamat (pilihan)',hFb:'Adakah ini membantu?',fbYes:'Ya',fbNo:'Tidak',fbNote:'Tanpa nama: hanya jawapan anda dikira, bukan apa yang anda taip.',fbThanks:'Terima kasih!',tooShort:'Sila terangkan apa yang berlaku dengan lebih lanjut.',net:'Tidak dapat menghubungi perkhidmatan. Semak sambungan anda dan cuba lagi.',law:'Undang-undang: ',
+ ms:{source:'Sumber: ',checked:'disemak ',lowc:'Sebahagian perkara di atas tiada sumber berpaut. Sahkan dengan Jabatan Bantuan Guaman.',hero:'Ketahui hak anda.\nBertindak sebelum tarikh akhir.',more:'Butiran lanjut (pilihan)',b2:'Apa yang anda taip tidak disimpan',b3:'Dibina di AWS di Malaysia',tag:'Ketahui hak anda di Malaysia',notice:'Maklumat undang-undang sahaja, bukan nasihat guaman. Tiada akaun diperlukan.',s1:'Langkah 1 daripada 3',h1:'Apa yang berlaku? Taip dengan perkataan anda sendiri',ph1:'cth. Saya dipecat dan majikan belum bayar gaji terakhir saya.',try:'Atau mula dengan contoh',s2:'Langkah 2 daripada 3',h2:'Pilih bahasa, bidang dan bila ia berlaku',lblLang:'Bahasa jawapan',lblArea:'Bidang',lblWhen:'Bila ia berlaku',lblExact:'Tarikh tepat (pilihan, untuk kiraan detik tarikh akhir)',s3:'Langkah 3 daripada 3',play:'Dapatkan hak saya',working:'Membaca fakta disahkan dan menyediakan jawapan anda…',hDl:'Kiraan detik tarikh akhir',hRights:'Hak anda dalam 30 saat',hTriage:'Penilaian awal',hPlan:'Pelan tindakan anda',hAgency:'Ke mana perlu pergi',hDocs:'Sediakan perkara ini',hLetter:'Draf surat atau aduan',hWa:'Ringkasan WhatsApp',copy:'Salin',copied:'Disalin ✓',share:'Kongsi di WhatsApp',fill:'Gantikan [RUANG KOSONG] dengan butiran anda sebelum menghantar.',how:'Cara ia berfungsi',howTxt:'Teks anda dihantar ke fungsi AWS Lambda yang meminta Amazon Bedrock (Claude Haiku 4.5, rantau Malaysia) menerangkan hak anda menggunakan hanya set fakta undang-undang Malaysia yang disahkan. Tarikh akhir dikira oleh kod, bukan AI, jadi kiraan detik adalah tepat. Tiada apa-apa disimpan atau dilog.',foot:'Anggaran kos: kurang daripada US$0.02 setiap penggunaan. HAK AKU bukan perkhidmatan rasmi kerajaan. Sabah dan Sarawak mungkin mempunyai peraturan berbeza.',lblNotice:'Jika anda diberi notis: tarikh tempoh notis tamat (pilihan)',hFb:'Adakah ini membantu?',fbYes:'Ya',fbNo:'Tidak',fbNote:'Tanpa nama: hanya jawapan anda dikira, bukan apa yang anda taip.',fbThanks:'Terima kasih!',tooShort:'Sila terangkan apa yang berlaku dengan lebih lanjut.',net:'Tidak dapat menghubungi perkhidmatan. Semak sambungan anda dan cuba lagi.',law:'Undang-undang: ',
   areas:{unsure:'Tidak pasti',work:'Kerja',gig:'Kerja gig (e-hailing, penghantaran, bebas)',renting:'Sewaan',consumer:'Pengguna',police:'Polis',family:'Keluarga atau keganasan rumah tangga',housing:'Membeli rumah',land:'Tanah (hak adat bumiputera Sabah/Sarawak)',scam:'Penipuan dalam talian atau penipuan bank',privacy:'Data peribadi (PDPA)'},
   whens:{'':'Tidak pasti',today:'Hari ini',this_week:'Minggu ini',this_month:'Bulan ini',longer_ago:'Lebih lama dahulu'},
   ex:{work:'Kerja',gig:'Gig',renting:'Sewaan',consumer:'Pengguna',police:'Polis',family:'Keluarga',housing:'Rumah',land:'Tanah',scam:'Penipuan',privacy:'Privasi'}}
