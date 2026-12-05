@@ -1275,5 +1275,28 @@ class TestSpecificRelief(unittest.TestCase):
         self.assertIn("specific performance", p)
 
 
+class TestAntiTrafficking(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_trf_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("ATP-")]
+        self.assertGreaterEqual(len(ids), 15)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("consented", self.idx["ATP-5"]["text"])
+        self.assertIn("twenty-four hours", self.idx["ATP-9"]["text"])
+        self.assertIn("three months", self.idx["ATP-10"]["text"])
+
+    def test_prompt_rule_10ay(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10ay.", p)
+        self.assertIn("Act 670", p)
+
+
 if __name__ == "__main__":
     unittest.main()
