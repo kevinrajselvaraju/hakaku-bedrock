@@ -30,6 +30,8 @@ def pick(area, situation):
 
 
 def load(name, lang):
+    # Templates exist in English and Malay; other languages follow the English structure.
+    lang = lang if lang in ("en", "ms") else "en"
     with open(os.path.join(TEMPLATE_DIR, f"{name}.{lang}.md"), encoding="utf-8") as f:
         return f.read().strip()
 
@@ -40,7 +42,7 @@ def instruction(area, situation, lang):
         "\n\nLETTER STRUCTURE\n"
         "Use this structure for the letter field. Keep its order and keep every [PLACEHOLDER] exactly as written. "
         "Replace the guidance in (round brackets) with details from the situation, or leave a short blank line "
-        "'______' if unknown. Change the recipient wording or subject only if the facts show this structure does "
+        "'______' if unknown. Write the letter in the answer language. Change the recipient wording or subject only if the facts show this structure does "
         "not fit the case. Do not add any law that is not in the verified facts.\n"
         f"<template>\n{load(pick(area, situation), lang)}\n</template>"
     )
