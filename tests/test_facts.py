@@ -1228,5 +1228,29 @@ class TestAdoption(unittest.TestCase):
         self.assertIn("guardian ad litem", p)
 
 
+class TestLegitimacy(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_leg_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("LEG-")]
+        self.assertGreaterEqual(len(ids), 18)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("domiciled in Malaysia", self.idx["LEG-2"]["text"])
+        self.assertIn("1 January 1972", self.idx["LEG-4"]["text"])
+        self.assertIn("Attorney General", self.idx["LEG-13"]["text"])
+        self.assertIn("one month", self.idx["LEG-13"]["text"])
+
+    def test_prompt_rule_10aw(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10aw.", p)
+        self.assertIn("Legitimacy Act 1961", p)
+
+
 if __name__ == "__main__":
     unittest.main()
