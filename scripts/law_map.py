@@ -21,9 +21,9 @@ TOPICS = {
     "employment_peninsular.md": "Work: Peninsular and Labuan", "sabah_labour.md": "Work: Sabah", "sarawak_labour.md": "Work: Sarawak",
     "epf_socso.md": "EPF and SOCSO", "gig_workers.md": "Gig workers", "tenancy.md": "Renting", "consumer.md": "Consumer",
     "domestic_violence.md": "Family violence", "housing.md": "Buying a home", "strata.md": "Strata living", "traffic.md": "Traffic and summonses", "police.md": "Arrest and detention", "land_sabah_sarawak.md": "Land and native rights",
-    "scams.md": "Online scams", "moneylenders.md": "Moneylenders and Ah Long", "small_claims.md": "Small claims", "child_act.md": "Children (Child Act)", "online_safety.md": "Online safety", "migrant_workers.md": "Migrant workers", "insurance.md": "Insurance disputes", "neighbours.md": "Neighbour disputes", "pdpa.md": "Personal data (PDPA)",
+    "scams.md": "Online scams", "moneylenders.md": "Moneylenders and Ah Long", "small_claims.md": "Small claims", "child_act.md": "Children (Child Act)", "online_safety.md": "Online safety", "migrant_workers.md": "Migrant workers", "insurance.md": "Insurance disputes", "neighbours.md": "Neighbour disputes", "inheritance.md": "Inheritance (non-Muslims)", "pdpa.md": "Personal data (PDPA)",
 }
-NOT_COVERED = ["JPJ licences and AES cameras", "Neighbour civil claims (private nuisance)", "Inheritance and Islamic family law",
+NOT_COVERED = ["JPJ licences and AES cameras", "Neighbour civil claims (private nuisance)", "Islamic inheritance and family law",
                "Peninsular land (National Land Code)", "Orang Asli land",
                "Police powers beyond 24 hours", "Employment Insurance System"]
 _NOTE = re.compile(r"\n## Not yet verified.*?(?=\n## |\Z)", re.S | re.I)

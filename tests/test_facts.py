@@ -499,5 +499,37 @@ class TestNeighbours(unittest.TestCase):
         self.assertIn("Never state a fine or prison amount", p)
 
 
+class TestInheritance(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_inheritance_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("INH-")]
+        self.assertGreaterEqual(len(ids), 12)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        t = self.idx["INH-2"]["text"]
+        for share in ("spouse one-third, children two-thirds", "spouse one-quarter, children one-half, parent(s) one-quarter",
+                      "spouse one-half, parent(s) one-half"):
+            self.assertIn(share, t)
+        self.assertIn("Muslim", self.idx["INH-1"]["text"])
+        self.assertIn("two or more witnesses", self.idx["INH-9"]["text"])
+
+    def test_small_estate_limit_not_recorded(self):
+        with open(os.path.join(F.FACTS_DIR, "inheritance.md"), encoding="utf-8") as f:
+            text = F.strip_unverified(f.read())
+        self.assertNotIn("600,000", text)
+        self.assertNotIn("six hundred thousand", text)
+
+    def test_prompt_rule_10s(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10s.", p)
+        self.assertIn("ONLY for non-Muslims", p)
+
+
 if __name__ == "__main__":
     unittest.main()
