@@ -754,5 +754,30 @@ class TestContractsAct(unittest.TestCase):
         self.assertIn("non-compete", p)
 
 
+class TestLimitationAct(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_lim_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("LIM-")]
+        self.assertGreaterEqual(len(ids), 10)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("six years", self.idx["LIM-1"]["text"])
+        self.assertIn("twelve years", self.idx["LIM-5"]["text"])
+        self.assertIn("one year", self.idx["LIM-4"]["text"])
+        self.assertIn("signed", self.idx["LIM-7"]["text"])
+
+    def test_prompt_rule_10ac_defers_to_specific_deadlines(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10ac.", p)
+        self.assertIn("take priority", p)
+        self.assertIn("Never say a debt is", p)
+
+
 if __name__ == "__main__":
     unittest.main()
