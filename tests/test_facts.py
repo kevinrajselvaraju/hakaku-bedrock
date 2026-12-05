@@ -292,5 +292,18 @@ class TestTraffic(unittest.TestCase):
         self.assertIn("2026 payment scheme", p)
 
 
+class TestPoliceFacts(unittest.TestCase):
+    def test_police_facts_are_citable_and_box_has_no_unsourced_law(self):
+        idx = F.load_index()
+        ids = [k for k in idx if k.startswith("POL-")]
+        self.assertGreaterEqual(len(ids), 8)
+        self.assertIn("24 hours", idx["POL-2"]["text"])
+        self.assertTrue(all(idx[k]["source_url"].startswith("https://") for k in ids))
+        with open(os.path.join(os.path.dirname(F.FACTS_DIR), "facts_box.md"), encoding="utf-8") as f:
+            box = f.read()
+        for stale in ("proven actual loss", "RM5,000", "Article 5", "s.28A", "EIS contributions are mandatory", "very low filing fee"):
+            self.assertNotIn(stale, box, stale)
+
+
 if __name__ == "__main__":
     unittest.main()
