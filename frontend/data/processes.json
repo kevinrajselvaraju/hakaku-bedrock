@@ -1,0 +1,353 @@
+[
+ {
+  "id": "unfair_dismissal",
+  "agency": "jppm",
+  "name_en": "Unfair dismissal",
+  "name_ms": "Buang kerja tanpa sebab adil",
+  "not_states": [],
+  "note_en": "",
+  "note_ms": "",
+  "stages": [
+   {
+    "name_en": "File a written representation within 60 days, at the office nearest your workplace",
+    "name_ms": "Failkan representasi bertulis dalam 60 hari, di pejabat terdekat dengan tempat kerja",
+    "what_to_bring": {
+     "en": [],
+     "ms": []
+    },
+    "source_url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20177.pdf"
+   },
+   {
+    "name_en": "If it is not settled, the Minister may refer it to the Industrial Court",
+    "name_ms": "Jika tidak selesai, Menteri boleh merujuknya ke Mahkamah Perusahaan",
+    "what_to_bring": {
+     "en": [],
+     "ms": []
+    },
+    "source_url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20177.pdf"
+   },
+   {
+    "name_en": "The Industrial Court gives an award",
+    "name_ms": "Mahkamah Perusahaan memberikan award",
+    "what_to_bring": {
+     "en": [],
+     "ms": []
+    },
+    "source_url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20177.pdf"
+   }
+  ]
+ },
+ {
+  "id": "wage_claim",
+  "agency": "jtk",
+  "name_en": "Wage claim (Labour Court)",
+  "name_ms": "Tuntutan gaji (Mahkamah Buruh)",
+  "not_states": [
+   "Sabah",
+   "Sarawak"
+  ],
+  "note_en": "These stages are for Peninsular Malaysia and Labuan.",
+  "note_ms": "Peringkat ini untuk Semenanjung Malaysia dan Labuan.",
+  "stages": [
+   {
+    "name_en": "File in person at the Labour Office and give a statement",
+    "name_ms": "Failkan sendiri di Pejabat Tenaga Kerja untuk diambil keterangan",
+    "what_to_bring": {
+     "en": [
+      "Identity document",
+      "Appointment letter or contract",
+      "Payslips",
+      "Termination letter, if any"
+     ],
+     "ms": [
+      "Dokumen pengenalan diri",
+      "Surat lantikan atau kontrak",
+      "Slip gaji",
+      "Surat penamatan, jika ada"
+     ]
+    },
+    "source_url": "https://jtksm.gov.my/ms/soalan-lazim/soalan-lazim-kes-buruh"
+   },
+   {
+    "name_en": "Mention date: both sides may talk and agree",
+    "name_ms": "Tarikh sebutan: kedua-dua pihak boleh berbincang",
+    "what_to_bring": {
+     "en": [],
+     "ms": []
+    },
+    "source_url": "https://jtksm.gov.my/ms/soalan-lazim/soalan-lazim-kes-buruh"
+   },
+   {
+    "name_en": "If there is no agreement, hearing and decision",
+    "name_ms": "Jika tiada persetujuan, perbicaraan dan keputusan",
+    "what_to_bring": {
+     "en": [],
+     "ms": []
+    },
+    "source_url": "https://jtksm.gov.my/ms/soalan-lazim/soalan-lazim-kes-buruh"
+   },
+   {
+    "name_en": "Appeal to the High Court within 14 days of the order",
+    "name_ms": "Rayuan ke Mahkamah Tinggi dalam 14 hari dari perintah",
+    "what_to_bring": {
+     "en": [],
+     "ms": []
+    },
+    "source_url": "https://jtksm.gov.my/ms/soalan-lazim/soalan-lazim-kes-buruh"
+   }
+  ]
+ },
+ {
+  "id": "consumer_claim",
+  "agency": "ttpm",
+  "name_en": "Consumer claim (Tribunal)",
+  "name_ms": "Tuntutan pengguna (Tribunal)",
+  "not_states": [],
+  "note_en": "",
+  "note_ms": "",
+  "stages": [
+   {
+    "name_en": "File Form 1, at a Tribunal registry or through e-Tribunal",
+    "name_ms": "Failkan Borang 1 di pejabat pendaftaran Tribunal atau melalui e-Tribunal",
+    "what_to_bring": {
+     "en": [],
+     "ms": []
+    },
+    "source_url": "https://ttpm.kpdn.gov.my/soalan-lazim.html"
+   },
+   {
+    "name_en": "Serve Form 1 on the other party",
+    "name_ms": "Serahkan Borang 1 kepada pihak penentang",
+    "what_to_bring": {
+     "en": [],
+     "ms": []
+    },
+    "source_url": "https://ttpm.kpdn.gov.my/soalan-lazim.html"
+   },
+   {
+    "name_en": "Attend the hearing",
+    "name_ms": "Hadir perbicaraan",
+    "what_to_bring": {
+     "en": [
+      "Printed Form 1, 2 and 3 (if any)",
+      "Documents that support your claim",
+      "Witnesses, if any"
+     ],
+     "ms": [
+      "Cetakan Borang 1, 2 dan 3 (jika ada)",
+      "Dokumen sokongan tuntutan",
+      "Saksi, jika ada"
+     ]
+    },
+    "source_url": "https://ttpm.kpdn.gov.my/soalan-lazim.html"
+   },
+   {
+    "name_en": "The Tribunal gives an award",
+    "name_ms": "Tribunal memberikan award",
+    "what_to_bring": {
+     "en": [],
+     "ms": []
+    },
+    "source_url": "https://ttpm.kpdn.gov.my/soalan-lazim.html"
+   }
+  ]
+ },
+ {
+  "id": "homebuyer_claim",
+  "agency": "ttpr",
+  "name_en": "Homebuyer claim (Tribunal)",
+  "name_ms": "Tuntutan pembeli rumah (Tribunal)",
+  "not_states": [
+   "Sabah",
+   "Sarawak"
+  ],
+  "note_en": "This Tribunal covers Peninsular Malaysia and Labuan.",
+  "note_ms": "Tribunal ini meliputi Semenanjung Malaysia dan Labuan.",
+  "stages": [
+   {
+    "name_en": "File Form 1 (4 copies) at the counter or by post",
+    "name_ms": "Failkan Borang 1 (4 salinan) di kaunter atau melalui pos",
+    "what_to_bring": {
+     "en": [
+      "Sale and purchase agreement",
+      "Vacant possession letter",
+      "Certificate of Completion and Compliance (CCC)",
+      "Other related documents"
+     ],
+     "ms": [
+      "Perjanjian jual beli",
+      "Surat penyerahan milikan kosong",
+      "Perakuan siap dan pematuhan (CCC)",
+      "Dokumen lain yang berkaitan"
+     ]
+    },
+    "source_url": "https://www.kpkt.gov.my/index.php/pages/view/292"
+   },
+   {
+    "name_en": "Serve the stamped Form 1 on the developer",
+    "name_ms": "Serahkan Borang 1 yang dimeterai kepada pemaju",
+    "what_to_bring": {
+     "en": [],
+     "ms": []
+    },
+    "source_url": "https://www.kpkt.gov.my/index.php/pages/view/292"
+   },
+   {
+    "name_en": "The developer has 14 days to file a defence",
+    "name_ms": "Pemaju ada 14 hari untuk memfailkan pembelaan",
+    "what_to_bring": {
+     "en": [],
+     "ms": []
+    },
+    "source_url": "https://www.kpkt.gov.my/index.php/pages/view/292"
+   },
+   {
+    "name_en": "Hearing and award",
+    "name_ms": "Perbicaraan dan award",
+    "what_to_bring": {
+     "en": [],
+     "ms": []
+    },
+    "source_url": "https://www.kpkt.gov.my/index.php/pages/view/292"
+   }
+  ]
+ },
+ {
+  "id": "deposit_dispute",
+  "agency": "",
+  "name_en": "Deposit: small claims route",
+  "name_ms": "Deposit: laluan tuntutan kecil",
+  "not_states": [],
+  "note_en": "A possible route for an individual claiming up to RM5,000. It does not say what a landlord may keep.",
+  "note_ms": "Laluan yang mungkin bagi individu yang menuntut sehingga RM5,000. Ia tidak menyatakan apa yang tuan rumah boleh simpan.",
+  "stages": [
+   {
+    "name_en": "File Form 198 at the court registry or online",
+    "name_ms": "Failkan Borang 198 di pendaftaran mahkamah atau dalam talian",
+    "what_to_bring": {
+     "en": [],
+     "ms": []
+    },
+    "source_url": "https://ekss-portal.kehakiman.gov.my/portals/media/attachments/Self-Representative/Small%20Claim.pdf"
+   },
+   {
+    "name_en": "Serve the sealed claim on the other party",
+    "name_ms": "Serahkan writ bermeterai kepada defendan",
+    "what_to_bring": {
+     "en": [],
+     "ms": []
+    },
+    "source_url": "https://ekss-portal.kehakiman.gov.my/portals/media/attachments/Self-Representative/Small%20Claim.pdf"
+   },
+   {
+    "name_en": "The other party has 14 days to file a defence",
+    "name_ms": "Defendan ada 14 hari untuk memfailkan pembelaan",
+    "what_to_bring": {
+     "en": [],
+     "ms": []
+    },
+    "source_url": "https://ekss-portal.kehakiman.gov.my/portals/media/attachments/Self-Representative/Small%20Claim.pdf"
+   },
+   {
+    "name_en": "Hearing before a Magistrate",
+    "name_ms": "Perbicaraan di hadapan Majistret",
+    "what_to_bring": {
+     "en": [
+      "Documents that prove your claim",
+      "Witnesses"
+     ],
+     "ms": [
+      "Dokumen yang membuktikan tuntutan",
+      "Saksi"
+     ]
+    },
+    "source_url": "https://ekss-portal.kehakiman.gov.my/portals/media/attachments/Self-Representative/Small%20Claim.pdf"
+   },
+   {
+    "name_en": "Judgment (final, no appeal)",
+    "name_ms": "Penghakiman (muktamad, tiada rayuan)",
+    "what_to_bring": {
+     "en": [],
+     "ms": []
+    },
+    "source_url": "https://ekss-portal.kehakiman.gov.my/portals/media/attachments/Self-Representative/Small%20Claim.pdf"
+   }
+  ]
+ },
+ {
+  "id": "gig_dispute",
+  "agency": "jppm",
+  "name_en": "Gig work dispute",
+  "name_ms": "Pertikaian kerja gig",
+  "not_states": [],
+  "note_en": "For deactivation, skip the first stage. A 60-day time limit applies to the conciliation complaint.",
+  "note_ms": "Bagi penyahaktifan, langkau peringkat pertama. Aduan perdamaian tertakluk kepada had masa 60 hari.",
+  "stages": [
+   {
+    "name_en": "Internal grievance with the company, where it applies (not for deactivation)",
+    "name_ms": "Aduan dalaman kepada syarikat, jika terpakai (bukan untuk penyahaktifan)",
+    "what_to_bring": {
+     "en": [],
+     "ms": []
+    },
+    "source_url": "https://www.mohr.gov.my/aktapekerjagig2025/assets/documents/Act%20872.pdf"
+   },
+   {
+    "name_en": "Written complaint for conciliation to JPPM",
+    "name_ms": "Aduan bertulis untuk perdamaian kepada JPPM",
+    "what_to_bring": {
+     "en": [],
+     "ms": []
+    },
+    "source_url": "https://www.mohr.gov.my/aktapekerjagig2025/assets/documents/Act%20872.pdf"
+   },
+   {
+    "name_en": "Conciliation",
+    "name_ms": "Prosiding perdamaian",
+    "what_to_bring": {
+     "en": [],
+     "ms": []
+    },
+    "source_url": "https://www.mohr.gov.my/aktapekerjagig2025/assets/documents/Act%20872.pdf"
+   },
+   {
+    "name_en": "If settlement is unlikely, referral to the Gig Workers Tribunal",
+    "name_ms": "Jika tiada kemungkinan penyelesaian, rujukan ke Tribunal Pekerja Gig",
+    "what_to_bring": {
+     "en": [],
+     "ms": []
+    },
+    "source_url": "https://www.mohr.gov.my/aktapekerjagig2025/assets/documents/Act%20872.pdf"
+   }
+  ]
+ },
+ {
+  "id": "pdpa_complaint",
+  "agency": "pdpc",
+  "name_en": "Personal data complaint",
+  "name_ms": "Aduan data peribadi",
+  "not_states": [],
+  "note_en": "",
+  "note_ms": "",
+  "stages": [
+   {
+    "name_en": "Send a written complaint to the Commissioner",
+    "name_ms": "Hantar aduan bertulis kepada Pesuruhjaya",
+    "what_to_bring": {
+     "en": [],
+     "ms": []
+    },
+    "source_url": "https://jknsabah.moh.gov.my/hkm/images/PDPA/pdpa-2010.pdf"
+   },
+   {
+    "name_en": "The Commissioner investigates, subject to the Act",
+    "name_ms": "Pesuruhjaya menyiasat, tertakluk kepada Akta",
+    "what_to_bring": {
+     "en": [],
+     "ms": []
+    },
+    "source_url": "https://jknsabah.moh.gov.my/hkm/images/PDPA/pdpa-2010.pdf"
+   }
+  ]
+ }
+]
