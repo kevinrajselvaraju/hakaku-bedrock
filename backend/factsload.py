@@ -26,9 +26,19 @@ def strip_unverified(text):
     return text.strip()
 
 
-def load_verified(facts_dir=FACTS_DIR):
-    """The text that goes into the prompt: verified sections, without source comments."""
-    return "\n\n".join(_COMMENT.sub("", t).strip() for _, t in _verified_files(facts_dir))
+def load_verified(facts_dir=FACTS_DIR, files=None):
+    """The text that goes into the prompt: verified sections, without source comments.
+
+    files limits it to those file names without ".md"; None means every file.
+    """
+    return "\n\n".join(_COMMENT.sub("", t).strip() for name, t in _verified_files(facts_dir)
+                       if files is None or name[:-3] in files)
+
+
+def load_titles(facts_dir=FACTS_DIR):
+    """{file name without ".md": its heading}."""
+    return {name[:-3]: text.split("\n", 1)[0].lstrip("# ").replace(" - verified entries only", "")
+            .replace(" (verified entries only)", "") for name, text in _verified_files(facts_dir)}
 
 
 def _verified_files(facts_dir):

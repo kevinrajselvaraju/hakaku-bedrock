@@ -51,3 +51,4 @@ aws s3 cp $tmp "s3://$($o.BucketName)/index.html" --region $Region --content-typ
 aws cloudfront create-invalidation --distribution-id $o.DistributionId --paths "/*" | Out-Null; Check "invalidation"
 Write-Host "API : $($o.ApiUrl)"
 Write-Host "SITE: $($o.SiteUrl)"
+Write-Host "Telegram bot setup (optional): docs/TELEGRAM.md"
