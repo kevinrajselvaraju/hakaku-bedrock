@@ -111,6 +111,7 @@ class TestRequests(unittest.TestCase):
         relief = app.system_prompt("en", datetime.date(2026, 12, 6), ["legal_aid", "specific_relief"])
         self.assertNotIn("\n10co. ", relief)  # SPR there means the Election Commission
         self.assertNotIn("\n10cw. ", app.system_prompt("en", datetime.date(2026, 12, 6), ["legal_aid", "neighbours"]))
+        self.assertNotIn("\n10cz. ", app.system_prompt("en", datetime.date(2026, 12, 6), ["legal_aid", "tenancy"]))
 
 
 if __name__ == "__main__":

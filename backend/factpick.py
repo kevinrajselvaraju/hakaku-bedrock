@@ -26,7 +26,7 @@ COMMON = ("employment_peninsular", "consumer", "tenancy", "police", "domestic_vi
 MAX_PICKED = 6
 # Topic rules that name their entries in words, or mention another topic's prefix only in passing.
 RULE_PREFIXES = {"10d": {"LAND"}, "10e": {"SCAM"}, "10g": {"EMP"}, "10h": {"MON"}, "10j": {"STR"}, "10k": {"TRF"},
-                 "10p": {"MIG"}, "10aj": {"IRA"}, "10am": {"OSH"}, "10as": {"CLA"}, "10au": {"PAP", "GPA"}, "10cw": {"MOA"},
+                 "10p": {"MIG"}, "10aj": {"IRA"}, "10am": {"OSH"}, "10as": {"CLA"}, "10au": {"PAP", "GPA"}, "10cw": {"MOA"}, "10cz": {"DST"},
                  "10bf": {"PEN"}, "10by": {"PSA"}, "10co": {"EOA"}}  # in 10co, SPR is the Election Commission
 _RULE = re.compile(r"(10[a-z]*)\. ")
 
