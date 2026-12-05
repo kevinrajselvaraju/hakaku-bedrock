@@ -1,0 +1,27 @@
+# Sandbox lease runbook
+
+The live site and API run on a time-limited AWS sandbox lease. When it ends, both go down.
+
+**Rule: redeploy at least 2 hours before any judging slot.**
+
+## Renew and redeploy (about 20-30 minutes)
+1. Get an active lease on aws-sandbox.eliteacademy.id and sign in with your SSO login.
+2. Put the short-lived SSO credentials into your PowerShell session. Never create IAM users or access keys, and never commit credentials.
+3. Pull the latest `main`.
+4. Run `./deploy.ps1`. It prints the `API` and `SITE` addresses.
+5. A new lease can give new addresses. Update every place that shares the old site link (slides, video description, forms).
+
+## Check it works
+1. Open `<API address>/health`. Expect `"ok": true`.
+2. Open the site, tap one example, press "Get my rights". A real answer has **no** "Sample answer" badge.
+3. Open `<SITE address>/?demo=1` and tap the same example to check the offline samples.
+
+## Offline demo
+The site shows a recorded sample, with a badge, for an unchanged example when the API fails, takes over 45 seconds or returns a server error, or when the address has `?demo=1`. Typed text never gets a sample.
+
+The samples in `frontend/demo/` are **placeholders until the team records them**. Until then an example shows the friendly error instead.
+
+The samples are served by the site itself, so they do not help when the whole site is down. A phone that opened the site earlier may still have it cached.
+
+## Backup if the site is down
+PartyRock Flow: **TODO - paste the link here**
