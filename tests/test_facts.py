@@ -2213,5 +2213,51 @@ class TestElectionOffences(unittest.TestCase):
         self.assertIn("Election Offences Act", p)
 
 
+class TestSedition(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_sed_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("SED-")]
+        self.assertGreaterEqual(len(ids), 9)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("Public Prosecutor", self.idx["SED-6"]["text"])
+        self.assertIn("immediately deliver", self.idx["SED-7"]["text"])
+        self.assertIn("irrelevant", self.idx["SED-3"]["text"])
+
+    def test_prompt_rule_10cp(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10cp.", p)
+        self.assertIn("Sedition Act", p)
+
+
+class TestOfficialSecrets(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_ofs_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("OFS-")]
+        self.assertGreaterEqual(len(ids), 9)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("conclusive evidence", self.idx["OFS-7"]["text"])
+        self.assertIn("Top Secret", self.idx["OFS-1"]["text"])
+        self.assertIn("Public Prosecutor", self.idx["OFS-6"]["text"])
+
+    def test_prompt_rule_10cq(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10cq.", p)
+        self.assertIn("Official Secrets Act", p)
+
+
 if __name__ == "__main__":
     unittest.main()
