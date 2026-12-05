@@ -2397,5 +2397,29 @@ class TestMinorOffences(unittest.TestCase):
         self.assertIn("Minor Offences Act", p)
 
 
+class TestMentalHealth(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_mha_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("MHA-")]
+        self.assertGreaterEqual(len(ids), 15)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("seventy-two hours", self.idx["MHA-3"]["text"])
+        self.assertIn("twenty-four hours", self.idx["MHA-6"]["text"])
+        self.assertIn("fourteen days", self.idx["MHA-10"]["text"])
+        self.assertIn("psychiatrist", self.idx["MHA-5"]["text"])
+
+    def test_prompt_rule_10cx(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10cx.", p)
+        self.assertIn("Mental Health Act", p)
+
+
 if __name__ == "__main__":
     unittest.main()
