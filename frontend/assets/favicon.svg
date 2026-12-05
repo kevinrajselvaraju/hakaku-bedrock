@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <polygon points="32,2 58,17 58,47 32,62 6,47 6,17" fill="#0B1D33" stroke="#E8C44A" stroke-width="3" stroke-linejoin="round"/>
-  <polygon points="32.3,25.7 45.8,39.2 42.2,42.8 28.7,29.3" fill="#FFFFFF"/>
+  <style>.part{fill:#000000}@media(prefers-color-scheme:dark){.part{fill:#FFFFFF}}</style>
+  <polygon points="32,2 58,17 58,47 32,62 6,47 6,17" fill="none" stroke="#E8C44A" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="32.3,25.7 45.8,39.2 42.2,42.8 28.7,29.3" class="part"/>
   <polygon points="31.3,12.7 38.3,19.7 22.7,35.3 15.7,28.3" fill="#E8C44A"/>
-  <polygon points="19,42 37,42 37,46 19,46" fill="#FFFFFF"/>
-  <polygon points="16,46 40,46 40,50 16,50" fill="#E8C44A"/>
+  <polygon points="19,42 37,42 37,46 19,46" class="part"/>
+  <polygon points="16,46 40,46 40,50 16,50" class="part"/>
 </svg>
