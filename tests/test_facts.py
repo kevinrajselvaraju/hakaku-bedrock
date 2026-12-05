@@ -469,5 +469,35 @@ class TestInsurance(unittest.TestCase):
         self.assertIn("Never say what an insurer must pay", p)
 
 
+class TestNeighbours(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_neighbour_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("NBR-")]
+        self.assertGreaterEqual(len(ids), 9)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("Peninsular Malaysia only", self.idx["NBR-1"]["text"])
+        self.assertIn("between midnight and 6 a.m.", self.idx["NBR-2"]["text"])
+        self.assertIn("Inspector", self.idx["NBR-3"]["text"])
+        self.assertIn("public nuisance", self.idx["NBR-8"]["text"])
+
+    def test_no_fine_amounts_from_old_reprints(self):
+        with open(os.path.join(F.FACTS_DIR, "neighbours.md"), encoding="utf-8") as f:
+            text = F.strip_unverified(f.read())
+        self.assertIsNone(re.search(r"RM\s?\d", text))
+        self.assertIsNone(re.search(r"\b(?:one|two|four|fifty|hundred)\s+(?:hundred\s+)?ringgit", text, re.I))
+
+    def test_prompt_rule_10r(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10r.", p)
+        self.assertIn("Never state a fine or prison amount", p)
+
+
 if __name__ == "__main__":
     unittest.main()
