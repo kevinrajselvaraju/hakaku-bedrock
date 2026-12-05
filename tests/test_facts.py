@@ -1841,5 +1841,28 @@ class TestDebtorsAct(unittest.TestCase):
         self.assertIn("Debtors Act", p)
 
 
+class TestDestitutePersons(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_dsp_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("DSP-")]
+        self.assertGreaterEqual(len(ids), 10)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("twenty-four hours", self.idx["DSP-2"]["text"])
+        self.assertIn("three years", self.idx["DSP-4"]["text"])
+        self.assertIn("under eighteen", self.idx["DSP-5"]["text"])
+
+    def test_prompt_rule_10bx(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10bx.", p)
+        self.assertIn("Destitute Persons Act", p)
+
+
 if __name__ == "__main__":
     unittest.main()
