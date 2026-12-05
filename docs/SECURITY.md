@@ -2,10 +2,10 @@
 
 Nothing here has been deployed or tried against AWS yet.
 
-## Masking personal numbers
-`backend/mask.py` replaces IC numbers, phone numbers, email addresses and bank account numbers in typed text
-before the model call, whether or not the guardrail is on. It does not see inside photos or PDFs, and it does
-not hide names or addresses.
+## Masking personal details
+`backend/mask.py` replaces IC, passport, card, bank and phone numbers, email addresses, and names and addresses
+written in recognisable forms, in typed text, Word files and the words read back from a photo or PDF. It is
+pattern matching: other names get through. Photos and PDFs reach the model as they are.
 
 ## Bedrock Guardrail
 AWS lists Guardrails as available in ap-southeast-5
@@ -36,5 +36,8 @@ scripts. The content security policy allows inline script and style because the 
 Lambda errors (more than 5 in 5 minutes), Bedrock throttles on the main model, and a monthly budget.
 Email and budget need `-AlertEmail`; the address is passed at deploy time and never committed.
 
-## To do before judging
-Replace `[CONTACT EMAIL]` / `[E-MEL HUBUNGAN]` in `frontend/privacy.html` with a team address.
+## Personal data (PDPA)
+The page asks for consent before anything is sent, and the Telegram bot states it in `/start` and `/help`. Logs
+record only whether the box was ticked. `frontend/privacy.html` names Team Spark Surge from UTHM with the sample address
+a@sample.com: replace it with a monitored address before real users. Not done: a written breach procedure, and a
+check of the 2013 Regulations on how consent must be recorded.
