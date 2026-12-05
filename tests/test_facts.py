@@ -1459,5 +1459,28 @@ class TestPensions(unittest.TestCase):
         self.assertIn("Pensions Act 1980", p)
 
 
+class TestBillsOfExchange(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_bex_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("BEX-")]
+        self.assertGreaterEqual(len(ids), 17)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("payable on demand", self.idx["BEX-1"]["text"])
+        self.assertIn("post-dated", self.idx["BEX-2"]["text"])
+        self.assertIn("account payee", self.idx["BEX-9"]["text"])
+
+    def test_prompt_rule_10bg(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10bg.", p)
+        self.assertIn("Act 204", p)
+
+
 if __name__ == "__main__":
     unittest.main()
