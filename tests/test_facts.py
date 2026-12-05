@@ -2282,5 +2282,51 @@ class TestCustomsTravellers(unittest.TestCase):
         self.assertIn("Customs Act", p)
 
 
+class TestPrivateEmploymentAgencies(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_pea_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("PEA-")]
+        self.assertGreaterEqual(len(ids), 12)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("twelve months", self.idx["PEA-4"]["text"])
+        self.assertIn("thirty days", self.idx["PEA-11"]["text"])
+        self.assertIn("licence number", self.idx["PEA-8"]["text"])
+
+    def test_prompt_rule_10cs(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10cs.", p)
+        self.assertIn("Private Employment Agencies Act", p)
+
+
+class TestElectronicCommerce(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_eca_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("ECA-")]
+        self.assertGreaterEqual(len(ids), 10)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("electronic message", self.idx["ECA-4"]["text"])
+        self.assertIn("notice of default", self.idx["ECA-8"]["text"])
+        self.assertIn("consent", self.idx["ECA-1"]["text"])
+
+    def test_prompt_rule_10ct(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10ct.", p)
+        self.assertIn("Electronic Commerce Act", p)
+
+
 if __name__ == "__main__":
     unittest.main()
