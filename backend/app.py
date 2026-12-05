@@ -12,6 +12,7 @@ import boto3
 from botocore.config import Config
 
 import deadlines
+import factpick
 import factsload
 import intake
 import letters
@@ -39,6 +40,11 @@ with open(os.path.join(os.path.dirname(__file__), "facts_box.md"), encoding="utf
     FACTS_TEMPLATE = re.sub(r"\s*<--.*", "", _f.read())
 VERIFIED_FACTS = factsload.load_verified()
 FACT_INDEX = factsload.load_index()
+FILE_TITLES = factsload.load_titles()
+FILE_PREFIXES = {}
+for _id, _fact in FACT_INDEX.items():
+    FILE_PREFIXES.setdefault(_fact["file"][:-3], set()).add(_id.split("-")[0])
+KNOWN_PREFIXES = set().union(*FILE_PREFIXES.values())
 FACTS_CHECKED = max(f["verified_on"] for f in FACT_INDEX.values())
 # Numbers and links may only come from the facts, the facts box or the deadline texts.
 SCRUB = scrub.Scrubber("\n".join(
@@ -118,9 +124,11 @@ TOOL_CONFIG = {
 }
 
 
-def system_prompt(lang, today):
+def system_prompt(lang, today, files=None):
+    """files limits the law files and topic rules to those names; None includes everything."""
     facts = FACTS_TEMPLATE.replace("{{TODAY}}", deadlines.fmt(today))
-    return f"""You are HAK AKU (Hak, Aduan, Kuatkuasa), an assistant that gives Malaysians plain-language legal INFORMATION (not legal advice) about work, gig work, renting, consumer, police, family violence, home-buying, land (Sabah and Sarawak native customary rights), online scams and personal data (PDPA) matters.
+    verified = VERIFIED_FACTS if files is None else factsload.load_verified(files=set(files))
+    text = f"""You are HAK AKU (Hak, Aduan, Kuatkuasa), an assistant that gives Malaysians plain-language legal INFORMATION (not legal advice) about work, gig work, renting, consumer, police, family violence, home-buying, land (Sabah and Sarawak native customary rights), online scams and personal data (PDPA) matters.
 
 RULES
 1. Use ONLY the VERIFIED FACTS below for law, agencies, deadlines, fees and amounts. If the facts do not cover something, say so and point to Legal Aid (Jabatan Bantuan Guaman). Never invent sections, deadlines, fees or phone numbers. Never write a street address or a phone number for an office: the app shows verified office details itself.
@@ -208,7 +216,29 @@ VERIFIED FACTS
 {facts}
 
 ADDITIONAL VERIFIED FACTS (each entry was checked against the official text, with its source)
-{VERIFIED_FACTS}"""
+{verified}"""
+    if files is None:
+        return text
+    rules, marker, rest = text.partition("\n\nVERIFIED FACTS\n")
+    prefixes = set().union(*(FILE_PREFIXES.get(f, set()) for f in files))
+    return factpick.filter_rules(rules, prefixes, KNOWN_PREFIXES) + marker + rest
+
+
+def pick_files(text, area):
+    """The law files for this question. text must already be masked."""
+    try:
+        data, _ = converse_tool(MODEL_ID, factpick.catalogue(FILE_TITLES),
+                                [{"text": f"<situation>\n{text}\n</situation>"}],
+                                factpick.tool(FILE_TITLES), "pick_files", 200)
+        picked = data["files"]
+        if not isinstance(picked, list):
+            raise ValueError("not a list")
+    except Blocked:
+        raise  # the guardrail refused the text, so there is nothing to answer
+    except Exception as e:  # noqa: BLE001 - log type only, never user text
+        print(json.dumps({"event": "pick_error", "error": type(e).__name__}))
+        picked = None
+    return factpick.choose(area, picked, FILE_TITLES)
 
 
 def user_message(situation, area, when, exact):
@@ -376,7 +406,11 @@ def prepare(body, now=None):
         questions = intake.needs(area, situation, exact, lang)
         if questions:
             return None, resp(200, {"needs": questions, "language": lang})
-    system = (system_prompt(lang, today) + letters.instruction(area, situation, lang)
+    try:
+        files = pick_files(situation, area)
+    except Blocked:
+        return None, resp(422, {"error": "blocked", "message": BLOCKED})
+    system = (system_prompt(lang, today, files) + letters.instruction(area, situation, lang)
               + (SIMPLE_WORDS if body.get("simple") is True else ""))
     return {
         "lang": lang, "today": today, "exact": exact, "notice_end_date": body.get("notice_end_date"),
@@ -478,10 +512,13 @@ def followup(body, now=None):
     summary = mask.mask(s(body.get("previous_answer_summary"), 1500))
     if len(question) < 5:
         return resp(400, {"error": "too_short", "message": TOO_SHORT[lang]})
-    system = system_prompt(lang, deadlines.today_myt(now)) + FOLLOWUP_RULES
+    system = None
     user = f"<previous_answer>\n{summary}\n</previous_answer>\n<question>\n{question}\n</question>"
     for model_id in (MODEL_ID, FALLBACK_MODEL_ID):
         try:
+            if system is None:
+                files = pick_files(question + "\n" + summary, "unsure")
+                system = system_prompt(lang, deadlines.today_myt(now), files) + FOLLOWUP_RULES
             data, usage = converse_tool(model_id, system, [{"text": user}], FOLLOWUP_TOOL, "give_followup", 800)
             items = []
             for x in (data.get("answer") if isinstance(data.get("answer"), list) else [])[:5]:

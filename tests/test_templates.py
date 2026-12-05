@@ -53,7 +53,7 @@ class TestTemplates(unittest.TestCase):
             raise RuntimeError("stop here")
 
         body = {"situation": "My landlord kept my deposit", "area": "renting", "language": "ms"}
-        with mock.patch.object(app, "analyse", fake):
+        with mock.patch.object(app, "analyse", fake), mock.patch.object(app, "pick_files", return_value=["tenancy"]):
             app.handler({"httpMethod": "POST", "path": "/analyze", "body": json.dumps(body)})
         self.assertIn(L.load("deposit_refund", "ms"), seen["system"])
 
