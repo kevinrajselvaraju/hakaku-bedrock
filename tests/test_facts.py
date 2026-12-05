@@ -1616,5 +1616,27 @@ class TestArms(unittest.TestCase):
         self.assertIn("Arms Act", p)
 
 
+class TestTrusteesIncorporation(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_tia_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("TIA-")]
+        self.assertGreaterEqual(len(ids), 11)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("30 June", self.idx["TIA-9"]["text"])
+        self.assertIn("thirty days", self.idx["TIA-11"]["text"])
+
+    def test_prompt_rule_10bn(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10bn.", p)
+        self.assertIn("Trustees (Incorporation) Act", p)
+
+
 if __name__ == "__main__":
     unittest.main()
