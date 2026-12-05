@@ -377,5 +377,35 @@ class TestChildAct(unittest.TestCase):
         self.assertIn("Never name a hotline", p)
 
 
+class TestOnlineSafety(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_online_safety_facts_citable(self):
+        ids = [k for k in self.idx if k.startswith("OSA-")]
+        self.assertGreaterEqual(len(ids), 10)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://"), k)
+        self.assertIn("1 January 2026", self.idx["OSA-10"]["text"])
+        self.assertIn("private messaging", self.idx["OSA-1"]["text"])
+        self.assertIn("child sexual abuse material and financial fraud", self.idx["OSA-3"]["text"])
+
+    def test_no_invented_periods_or_channels(self):
+        with open(os.path.join(F.FACTS_DIR, "online_safety.md"), encoding="utf-8") as f:
+            text = F.strip_unverified(f.read())
+        self.assertIsNone(re.search(r"\b\d+\s*(days|hours)\b", text))
+        for banned in ("aduan.mcmc", "1-800", "compensation"):
+            self.assertNotIn(banned, text)
+
+    def test_prompt_rule_10o(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10o.", p)
+        self.assertIn("Never state a response time", p)
+
+
 if __name__ == "__main__":
     unittest.main()
