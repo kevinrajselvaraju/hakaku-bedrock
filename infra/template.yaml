@@ -9,6 +9,23 @@ Parameters:
   FallbackModelId:
     Type: String
     Default: global.amazon.nova-2-lite-v1:0
+  EnableStreaming:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['true', 'false']
+    Description: Adds a public function URL that streams answers. It is not behind API Gateway throttling.
+  StreamConcurrency:
+    Type: Number
+    Default: 2
+    Description: Most streaming requests handled at once.
+  WebAdapterLayerArn:
+    Type: String
+    Default: ''
+    Description: AWS Lambda Web Adapter x86 layer ARN. Empty uses the default below.
+
+Conditions:
+  StreamingOn: !Equals [!Ref EnableStreaming, 'true']
+  DefaultLayer: !Equals [!Ref WebAdapterLayerArn, '']
 
 Resources:
   Api:
@@ -74,6 +91,54 @@ Resources:
     Type: AWS::Logs::LogGroup
     Properties:
       LogGroupName: !Sub /aws/lambda/${HakAkuFunction}
+      RetentionInDays: 14
+
+  StreamFunction:
+    Type: AWS::Serverless::Function
+    Condition: StreamingOn
+    Properties:
+      CodeUri: ../backend/
+      Handler: run.bat
+      Runtime: python3.12
+      Architectures: [x86_64]
+      Timeout: 40
+      MemorySize: 512
+      ReservedConcurrentExecutions: !Ref StreamConcurrency
+      Layers:
+        - !If
+          - DefaultLayer
+          - !Sub arn:aws:lambda:${AWS::Region}:753240598075:layer:LambdaAdapterLayerX86:25
+          - !Ref WebAdapterLayerArn
+      Environment:
+        Variables:
+          MODEL_ID: !Ref ModelId
+          FALLBACK_MODEL_ID: !Ref FallbackModelId
+          BEDROCK_REGION: !Ref AWS::Region
+          AWS_LAMBDA_EXEC_WRAPPER: /opt/bootstrap
+          AWS_LWA_INVOKE_MODE: response_stream
+          PORT: '8080'
+      FunctionUrlConfig:
+        AuthType: NONE
+        InvokeMode: RESPONSE_STREAM
+        Cors:
+          AllowOrigins:
+            - !Sub https://${Distribution.DomainName}
+          AllowMethods: [POST]
+          AllowHeaders: [content-type]
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - bedrock:InvokeModelWithResponseStream
+              Resource:
+                - arn:aws:bedrock:*::foundation-model/anthropic.claude-haiku-4-5-*
+                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.anthropic.claude-haiku-4-5-*
+
+  StreamLogGroup:
+    Type: AWS::Logs::LogGroup
+    Condition: StreamingOn
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${StreamFunction}
       RetentionInDays: 14
 
   SiteBucket:
@@ -143,3 +208,6 @@ Outputs:
     Value: !Ref SiteBucket
   DistributionId:
     Value: !Ref Distribution
+  StreamUrl:
+    Condition: StreamingOn
+    Value: !GetAtt StreamFunctionUrl.FunctionUrl

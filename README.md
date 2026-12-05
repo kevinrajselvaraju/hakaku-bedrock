@@ -36,6 +36,7 @@ Browser → CloudFront + private S3 (OAC) → API Gateway (REST, throttled) → 
 
 - `backend/app.py` – Lambda handler, prompt, structured tool output, validation, privacy-safe logging
 - `backend/deadlines.py` – deadlines are computed in plain code, not by the AI
+- `backend/stream_app.py` – optional streamed answers, off unless you run `./deploy.ps1 -Streaming` (see `docs/STREAMING.md`)
 - `backend/facts/` – verified Malaysian legal facts, one file per topic, each with an ID and a source link (see `backend/facts/README.md`)
 - `backend/factsload.py` – loads only the verified parts and builds the citation index
 - `frontend/index.html` – mobile-first UI, EN/BM toggle, installable app

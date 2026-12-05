@@ -1,5 +1,6 @@
 import datetime as dt
 import os
+import re
 import sys
 import unittest
 
@@ -82,6 +83,33 @@ class TestNoticePeriod(unittest.TestCase):
     def test_malay_notice_rule(self):
         r = D.compute_deadline("unfair_dismissal", dt.date(2026, 11, 1), TODAY, "ms", dt.date(2026, 11, 30))
         self.assertIn("notis", r["rule"])
+
+
+class TestChineseAndTamil(unittest.TestCase):
+    ISSUES = ["unfair_dismissal", "consumer_claim", "arrest", "domestic_violence", "homebuyer_claim",
+              "land_ncr", "scam", "privacy_request", "wage_claim", "gig_dispute", "other"]
+
+    def test_every_key_exists_and_keeps_the_same_numbers(self):
+        for lang in ("zh", "ta"):
+            self.assertEqual(set(D.TEXT[lang]), set(D.TEXT["en"]), lang)
+            for key, english in D.TEXT["en"].items():
+                # sets, because a bracketed Act name repeats its year
+                self.assertEqual(set(re.findall(r"\d+", D.TEXT[lang][key])),
+                                 set(re.findall(r"\d+", english)), f"{lang} {key}")
+
+    def test_same_dates_as_english(self):
+        today, event = dt.date(2026, 12, 5), dt.date(2026, 11, 1)
+        for issue in self.ISSUES:
+            en = D.compute_deadline(issue, event, today, "en")
+            for lang in ("zh", "ta"):
+                got = D.compute_deadline(issue, event, today, lang)
+                for key in ("kind", "status", "last_day", "days_left"):
+                    self.assertEqual(got.get(key), en.get(key), f"{lang} {issue} {key}")
+                self.assertEqual(got["rule"], D.TEXT[lang][next(k for k, v in D.TEXT["en"].items() if v == en["rule"])])
+
+    def test_countdown_headline_is_translated(self):
+        got = D.compute_deadline("unfair_dismissal", dt.date(2026, 11, 1), dt.date(2026, 12, 5), "zh")
+        self.assertIn("2026年12月31日", got["headline"])
 
 
 if __name__ == "__main__":
