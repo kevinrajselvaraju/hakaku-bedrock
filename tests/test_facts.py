@@ -2351,5 +2351,28 @@ class TestWorkersHousing(unittest.TestCase):
         self.assertIn("Workers' Minimum Standards of Housing and Amenities Act", p)
 
 
+class TestCommunicationsMultimedia(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_cma_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("CMA-")]
+        self.assertGreaterEqual(len(ids), 8)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("intent to annoy, abuse, threaten or harass", self.idx["CMA-1"]["text"])
+        self.assertIn("without lawful authority", self.idx["CMA-5"]["text"])
+        self.assertIn("arbitration", self.idx["CMA-8"]["text"])
+
+    def test_prompt_rule_10cv(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10cv.", p)
+        self.assertIn("Communications and Multimedia Act", p)
+
+
 if __name__ == "__main__":
     unittest.main()
