@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 992" width="1000" role="img" aria-label="207 automated tests across 76 areas"><style>text{font-family:Segoe UI,Arial,sans-serif}.t{font-size:20px;font-weight:700;fill:#fff}.s{font-size:12px;fill:#9fb3c8}.l{font-size:12px;fill:#dbe7f3}.a{font-size:12px;font-weight:700;fill:#E8C44A}.n{fill:#9fb3c8;font-weight:400}</style><rect width="1000" height="992" rx="12" fill="#0B1D33"/><text x="20" y="32" class="t">207 automated tests across 76 areas</text><text x="20" y="50" class="s">Each bordered box is one area of the app. Each square is one automated check.</text><rect x="20" y="64" width="12" height="12" rx="3" fill="#2EAD6B"/><text x="38" y="74" class="l">Passed: 134</text><rect x="131" y="64" width="12" height="12" rx="3" fill="#E5484D"/><text x="149" y="74" class="l">Failed: 1</text><rect x="228" y="64" width="12" height="12" rx="3" fill="#6B7A8C"/><text x="246" y="74" class="l">Skipped: 72</text><rect x="12" y="92" width="206" height="91" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 992" width="1000" role="img" aria-label="209 automated tests across 77 areas"><style>text{font-family:Segoe UI,Arial,sans-serif}.t{font-size:20px;font-weight:700;fill:#fff}.s{font-size:12px;fill:#9fb3c8}.l{font-size:12px;fill:#dbe7f3}.a{font-size:12px;font-weight:700;fill:#E8C44A}.n{fill:#9fb3c8;font-weight:400}</style><rect width="1000" height="992" rx="12" fill="#0B1D33"/><text x="20" y="32" class="t">209 automated tests across 77 areas</text><text x="20" y="50" class="s">Each bordered box is one area of the app. Each square is one automated check.</text><rect x="20" y="64" width="12" height="12" rx="3" fill="#2EAD6B"/><text x="38" y="74" class="l">Passed: 135</text><rect x="131" y="64" width="12" height="12" rx="3" fill="#E5484D"/><text x="149" y="74" class="l">Failed: 1</text><rect x="228" y="64" width="12" height="12" rx="3" fill="#6B7A8C"/><text x="246" y="74" class="l">Skipped: 73</text><rect x="12" y="92" width="206" height="91" rx="6" fill="#0f2742" stroke="#2c5282"/>
 <text x="20" y="109" class="a">Deadline calculator <tspan class="n">22</tspan></text>
 <rect x="20" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>consumer three years and leap day</title></rect>
 <rect x="39" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>dismissal last day today</title></rect>
@@ -235,46 +235,50 @@
 <text x="180" y="574" class="a">Legal Aid <tspan class="n">2</tspan></text>
 <rect x="180" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>lad facts citable and exact</title></rect>
 <rect x="199" y="583" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt rule 10z</title></rect>
-<rect x="295" y="557" width="123" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="303" y="574" class="a">Legitimacy <tspan class="n">2</tspan></text>
-<rect x="303" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>leg facts citable and exact</title></rect>
-<rect x="322" y="583" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt rule 10aw</title></rect>
-<rect x="426" y="557" width="152" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="434" y="574" class="a">Limitation Act <tspan class="n">2</tspan></text>
-<rect x="434" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>lim facts citable and exact</title></rect>
-<rect x="453" y="583" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt rule 10ac defers to specific deadlines</title></rect>
-<rect x="586" y="557" width="166" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="594" y="574" class="a">Local Government <tspan class="n">2</tspan></text>
-<rect x="594" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>lga facts citable and exact</title></rect>
-<rect x="613" y="583" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt rule 10bd</title></rect>
-<rect x="760" y="557" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="768" y="574" class="a">Maintenance Act <tspan class="n">2</tspan></text>
-<rect x="768" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>mwc facts citable and exact</title></rect>
-<rect x="787" y="583" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt rule 10ag</title></rect>
+<rect x="295" y="557" width="166" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="303" y="574" class="a">Legal Profession <tspan class="n">2</tspan></text>
+<rect x="303" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>lpa facts citable and exact</title></rect>
+<rect x="322" y="583" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt rule 10bi</title></rect>
+<rect x="469" y="557" width="123" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="477" y="574" class="a">Legitimacy <tspan class="n">2</tspan></text>
+<rect x="477" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>leg facts citable and exact</title></rect>
+<rect x="496" y="583" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt rule 10aw</title></rect>
+<rect x="600" y="557" width="152" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="608" y="574" class="a">Limitation Act <tspan class="n">2</tspan></text>
+<rect x="608" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>lim facts citable and exact</title></rect>
+<rect x="627" y="583" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt rule 10ac defers to specific deadlines</title></rect>
+<rect x="760" y="557" width="166" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="768" y="574" class="a">Local Government <tspan class="n">2</tspan></text>
+<rect x="768" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>lga facts citable and exact</title></rect>
+<rect x="787" y="583" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt rule 10bd</title></rect>
 <rect x="12" y="618" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="635" class="a">Orang Asli Land <tspan class="n">2</tspan></text>
-<rect x="20" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>oal facts citable and exact</title></rect>
-<rect x="39" y="644" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt rule 10v</title></rect>
-<rect x="179" y="618" width="79" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="187" y="635" class="a">Osha <tspan class="n">2</tspan></text>
-<rect x="187" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>osh facts citable and exact</title></rect>
-<rect x="206" y="644" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt rule 10am</title></rect>
-<rect x="266" y="618" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="274" y="635" class="a">Partnership <tspan class="n">2</tspan></text>
-<rect x="274" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>par facts citable and exact</title></rect>
-<rect x="293" y="644" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt rule 10an</title></rect>
-<rect x="404" y="618" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="412" y="635" class="a">Pawnbrokers <tspan class="n">2</tspan></text>
-<rect x="412" y="644" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt rule 10aq</title></rect>
-<rect x="431" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>pwn facts citable and exact</title></rect>
-<rect x="542" y="618" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="550" y="635" class="a">Peninsular Land <tspan class="n">2</tspan></text>
-<rect x="550" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>nlc facts citable and exact</title></rect>
-<rect x="569" y="644" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt rule 10u</title></rect>
-<rect x="709" y="618" width="108" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="717" y="635" class="a">Pensions <tspan class="n">2</tspan></text>
-<rect x="717" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>pen facts citable and exact</title></rect>
-<rect x="736" y="644" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt rule 10bf</title></rect>
+<text x="20" y="635" class="a">Maintenance Act <tspan class="n">2</tspan></text>
+<rect x="20" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>mwc facts citable and exact</title></rect>
+<rect x="39" y="644" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt rule 10ag</title></rect>
+<rect x="179" y="618" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="187" y="635" class="a">Orang Asli Land <tspan class="n">2</tspan></text>
+<rect x="187" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>oal facts citable and exact</title></rect>
+<rect x="206" y="644" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt rule 10v</title></rect>
+<rect x="346" y="618" width="79" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="354" y="635" class="a">Osha <tspan class="n">2</tspan></text>
+<rect x="354" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>osh facts citable and exact</title></rect>
+<rect x="373" y="644" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt rule 10am</title></rect>
+<rect x="433" y="618" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="441" y="635" class="a">Partnership <tspan class="n">2</tspan></text>
+<rect x="441" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>par facts citable and exact</title></rect>
+<rect x="460" y="644" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt rule 10an</title></rect>
+<rect x="571" y="618" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="579" y="635" class="a">Pawnbrokers <tspan class="n">2</tspan></text>
+<rect x="579" y="644" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt rule 10aq</title></rect>
+<rect x="598" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>pwn facts citable and exact</title></rect>
+<rect x="709" y="618" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="717" y="635" class="a">Peninsular Land <tspan class="n">2</tspan></text>
+<rect x="717" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>nlc facts citable and exact</title></rect>
+<rect x="736" y="644" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt rule 10u</title></rect>
+<rect x="876" y="618" width="108" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="884" y="635" class="a">Pensions <tspan class="n">2</tspan></text>
+<rect x="884" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>pen facts citable and exact</title></rect>
+<rect x="903" y="644" width="16" height="16" rx="3" fill="#6B7A8C"><title>prompt rule 10bf</title></rect>
 <rect x="12" y="679" width="181" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
 <text x="20" y="696" class="a">Private Healthcare <tspan class="n">2</tspan></text>
 <rect x="20" y="705" width="16" height="16" rx="3" fill="#2EAD6B"><title>phf facts citable and exact</title></rect>

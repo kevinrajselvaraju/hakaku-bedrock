@@ -1504,5 +1504,28 @@ class TestStatutoryDeclarations(unittest.TestCase):
         self.assertIn("Statutory Declarations Act 1960", p)
 
 
+class TestLegalProfession(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_lpa_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("LPA-")]
+        self.assertGreaterEqual(len(ids), 15)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("practising certificate", self.idx["LPA-2"]["text"])
+        self.assertIn("Disciplinary Board", self.idx["LPA-9"]["text"])
+        self.assertIn("six months", self.idx["LPA-14"]["text"])
+
+    def test_prompt_rule_10bi(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10bi.", p)
+        self.assertIn("Legal Profession Act", p)
+
+
 if __name__ == "__main__":
     unittest.main()
