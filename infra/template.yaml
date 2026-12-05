@@ -207,6 +207,8 @@ Resources:
               - !Ref AWS::NoValue
             - Effect: Allow
               Action:
+                # InvokeModel is for the file-picking call, which does not stream.
+                - bedrock:InvokeModel
                 - bedrock:InvokeModelWithResponseStream
               Resource:
                 - arn:aws:bedrock:*::foundation-model/anthropic.claude-haiku-4-5-*
@@ -234,6 +236,7 @@ Resources:
             - ','
             - - !Ref FunctionLogGroup
               - !If [StreamingOn, !Ref StreamLogGroup, '']
+              - !Ref TelegramLogGroup
           SITE_BUCKET: !Ref SiteBucket
       Policies:
         - Statement:
@@ -242,6 +245,7 @@ Resources:
               Resource:
                 - !GetAtt FunctionLogGroup.Arn
                 - !If [StreamingOn, !GetAtt StreamLogGroup.Arn, !Ref AWS::NoValue]
+                - !GetAtt TelegramLogGroup.Arn
             - Effect: Allow
               Action: logs:GetQueryResults
               Resource: '*'

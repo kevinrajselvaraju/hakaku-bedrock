@@ -41,6 +41,15 @@ class TestPlainCode(unittest.TestCase):
         self.assertEqual(deadlines.parse_date("2028-02-01", leap), datetime.date(2028, 2, 1))
         self.assertEqual(deadlines.parse_notice_end("2028-03-01", leap), datetime.date(2028, 3, 1))
 
+    def test_deployment_permissions_and_limits(self):
+        with open(os.path.join(ROOT, "infra", "template.yaml"), encoding="utf-8") as f:
+            t = f.read()
+        stream = t[t.index("  StreamFunction:"):t.index("  StreamLogGroup:")]
+        self.assertIn("- bedrock:InvokeModel\n", stream)
+        stats = t[t.index("  StatsFunction:"):t.index("  StatsLogGroup:")]
+        self.assertIn("!Ref TelegramLogGroup", stats)
+        self.assertIn("!GetAtt TelegramLogGroup.Arn", stats)
+
 
 @unittest.skipIf(app is None, "boto3 not installed")
 class TestRequests(unittest.TestCase):
