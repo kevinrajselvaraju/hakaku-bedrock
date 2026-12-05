@@ -89,7 +89,9 @@ class TestLand(unittest.TestCase):
         v = F.load_verified()
         self.assertIn("NOT LESS THAN 60 DAYS", v)
         self.assertIn("21 DAYS", v)
-        self.assertNotIn("30 days", v.split("Native customary rights (NCR)")[1])
+        with open(os.path.join(F.FACTS_DIR, "land_sabah_sarawak.md"), encoding="utf-8") as f:
+            land = F.strip_unverified(f.read())
+        self.assertNotIn("30 days", land.split("Native customary rights (NCR)")[1])
 
 
 class TestScams(unittest.TestCase):
@@ -405,6 +407,66 @@ class TestOnlineSafety(unittest.TestCase):
         p = app.system_prompt("en", TODAY)
         self.assertIn("10o.", p)
         self.assertIn("Never state a response time", p)
+
+
+class TestMigrantWorkers(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_migrant_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("MIG-")]
+        self.assertGreaterEqual(len(ids), 7)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("RM100,000", self.idx["MIG-2"]["text"])
+        self.assertIn("14 days", self.idx["MIG-3"]["text"])
+        self.assertIn("30 days", self.idx["MIG-4"]["text"])
+        self.assertIn("without lawful authority", self.idx["MIG-7"]["text"])
+        self.assertIn("RM10,000", self.idx["MIG-7"]["text"])
+
+    def test_passport_fact_does_not_accuse_employers(self):
+        text = self.idx["MIG-7"]["text"]
+        self.assertIn("does not define", text)
+        self.assertNotIn("illegal for employers", text)
+
+    def test_prompt_rule_10p(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10p.", p)
+        self.assertIn("NEVER say the employer is definitely breaking the law", p)
+
+
+class TestInsurance(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_insurance_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("INS-")]
+        self.assertGreaterEqual(len(ids), 7)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith(("https://www.fmos.org.my/", "https://www.bnm.gov.my/")), k)
+        self.assertIn("RM250,000", self.idx["INS-1"]["text"])
+        self.assertIn("6 months", self.idx["INS-3"]["text"])
+        self.assertIn("60 days", self.idx["INS-3"]["text"])
+        self.assertIn("third-party bodily injury", self.idx["INS-2"]["text"])
+
+    def test_no_unverified_limits_or_duties(self):
+        with open(os.path.join(F.FACTS_DIR, "insurance.md"), encoding="utf-8") as f:
+            text = F.strip_unverified(f.read())
+        for banned in ("RM10,000", "must pay", "14 days", "PIDM"):
+            self.assertNotIn(banned, text)
+
+    def test_prompt_rule_10q(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10q.", p)
+        self.assertIn("Never say what an insurer must pay", p)
 
 
 if __name__ == "__main__":
