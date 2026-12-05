@@ -71,6 +71,7 @@ class TestNewTopics(unittest.TestCase):
         self.assertIn("Act 872", self.v)
         self.assertIn("fourteen days", self.v)
         self.assertNotIn("per the Bill", self.v)
+        self.assertIn("does NOT apply to disputes about deactivation", self.v)
 
     def test_tenancy_facts_present_and_unverified_excluded(self):
         self.assertIn("Distress Act", self.v)
