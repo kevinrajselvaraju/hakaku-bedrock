@@ -28,7 +28,7 @@ FEATURES = {
     "Topics": [
         (L, "Work"), (L, "Gig work"), (L, "Renting"), (L, "Consumer"), (L, "Police"), (L, "Family violence"), (L, "Buying a home"),
         (L, "Land and native rights"), (L, "Online scams"), (L, "Personal data"), (L, "Not sure"), (L, "Moneylenders / Ah Long"),
-        (L, "EPF and SOCSO"),
+        (L, "EPF and SOCSO"), (L, "Strata living"),
     ],
     "Regions": [(L, "Peninsular Malaysia"), (L, "Labuan"), (L, "Sabah"), (F, "Sarawak (2025 gazette unread)"), (N, "Peninsular land code")],
     "Languages": [(L, "English"), (L, "Bahasa Malaysia"), (N, "Chinese"), (N, "Tamil")],
