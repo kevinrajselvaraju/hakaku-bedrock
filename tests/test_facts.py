@@ -857,5 +857,28 @@ class TestDivorceNonMuslim(unittest.TestCase):
         self.assertIn("NON-MUSLIMS", p)
 
 
+class TestMaintenanceAct(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_mwc_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("MWC-")]
+        self.assertGreaterEqual(len(ids), 9)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("Sarawak", self.idx["MWC-1"]["text"])
+        self.assertIn("illegitimate child", self.idx["MWC-3"]["text"])
+        self.assertIn("one month for each month", self.idx["MWC-5"]["text"])
+
+    def test_prompt_rule_10ag(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10ag.", p)
+        self.assertIn("NOT Sabah", p)
+
+
 if __name__ == "__main__":
     unittest.main()
