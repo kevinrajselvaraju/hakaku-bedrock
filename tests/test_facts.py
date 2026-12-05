@@ -2374,5 +2374,28 @@ class TestCommunicationsMultimedia(unittest.TestCase):
         self.assertIn("Communications and Multimedia Act", p)
 
 
+class TestMinorOffences(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_moa_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("MOA-")]
+        self.assertGreaterEqual(len(ids), 15)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("ten days", self.idx["MOA-10"]["text"])
+        self.assertIn("petition writer", self.idx["MOA-8"]["text"])
+        self.assertIn("vicious propensity", self.idx["MOA-2"]["text"])
+
+    def test_prompt_rule_10cw(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10cw.", p)
+        self.assertIn("Minor Offences Act", p)
+
+
 if __name__ == "__main__":
     unittest.main()
