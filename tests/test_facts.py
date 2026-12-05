@@ -833,5 +833,29 @@ class TestSaleOfGoods(unittest.TestCase):
         self.assertIn("does not apply in Sabah or Sarawak", p)
 
 
+class TestDivorceNonMuslim(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_div_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("DIV-")]
+        self.assertGreaterEqual(len(ids), 11)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("does not apply to a Muslim", self.idx["DIV-1"]["text"])
+        self.assertIn("two years from the date of the marriage", self.idx["DIV-3"]["text"])
+        self.assertIn("three months", self.idx["DIV-7"]["text"])
+        self.assertIn("under seven", self.idx["DIV-11"]["text"])
+
+    def test_prompt_rule_10af(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10af.", p)
+        self.assertIn("NON-MUSLIMS", p)
+
+
 if __name__ == "__main__":
     unittest.main()
