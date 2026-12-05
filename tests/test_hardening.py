@@ -49,6 +49,7 @@ class TestPlainCode(unittest.TestCase):
         stats = t[t.index("  StatsFunction:"):t.index("  StatsLogGroup:")]
         self.assertIn("!Ref TelegramLogGroup", stats)
         self.assertIn("!GetAtt TelegramLogGroup.Arn", stats)
+        self.assertIn("149.154.160.0/20", t)
 
 
 @unittest.skipIf(app is None, "boto3 not installed")

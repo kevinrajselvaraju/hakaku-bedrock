@@ -53,3 +53,7 @@ Invoke-RestMethod -Method Post -Uri "https://api.telegram.org/bot$(Read-Host 'Bo
 ```
 
 Then delete the two parameters.
+
+## Who may call the webhook
+
+With WAF on, requests to `/telegram` are blocked unless they come from Telegram's published ranges (`TelegramIpSet` in `infra/template.yaml`). Telegram says these may change. If the bot goes quiet, compare them with <https://core.telegram.org/bots/webhooks>. A manual test call from your own computer is blocked too.
