@@ -94,7 +94,7 @@ def analyse_message(text, lang):
     if error:
         body = json.loads(error["body"])
         return body.get("message") or app.BUSY[lang]
-    data, usage, model_used = app.analyse(ctx["system"], ctx["user"])
+    data, usage, model_used = app.analyse(ctx["system"], ctx["user"], ctx["retry_until"])
     return format_reply(app.finish(ctx, data, usage, model_used, ctx["started"]), lang)
 
 

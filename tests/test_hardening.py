@@ -51,6 +51,21 @@ class TestRequests(unittest.TestCase):
                 out = app.handler({"httpMethod": "POST", "path": path, "body": json.dumps(body)})
                 self.assertIn(out["statusCode"], (200, 502), path)
 
+    def test_no_second_model_call_once_time_is_short(self):
+        calls = []
+
+        def fail(*args):
+            calls.append(args)
+            raise TimeoutError
+
+        with mock.patch.object(app, "call_model", fail), mock.patch("builtins.print"):
+            with self.assertRaises(RuntimeError):
+                app.analyse("s", "u", time.monotonic() - 1)
+            self.assertEqual(len(calls), 1)
+            with self.assertRaises(RuntimeError):
+                app.analyse("s", "u", time.monotonic() + 60)
+            self.assertEqual(len(calls), 4)
+
 
 if __name__ == "__main__":
     unittest.main()

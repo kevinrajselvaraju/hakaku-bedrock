@@ -23,17 +23,21 @@ MODEL_ID = os.environ.get("MODEL_ID", "global.anthropic.claude-haiku-4-5-2025100
 FALLBACK_MODEL_ID = os.environ.get("FALLBACK_MODEL_ID", "global.amazon.nova-2-lite-v1:0")
 REGION = os.environ.get("BEDROCK_REGION", os.environ.get("AWS_REGION", "ap-southeast-5"))
 
-_client = None
+# API Gateway gives up after 29 seconds, so every wait has to fit inside that.
+READ_TIMEOUT = 19
+PICK_TIMEOUT = 6
+RETRY_WINDOW = 8  # no second model call starts later than this after the request began
+_clients = {}
 
 
-def client():
-    global _client
-    if _client is None:
-        _client = boto3.client(
+def client(read_timeout=READ_TIMEOUT):
+    if read_timeout not in _clients:
+        _clients[read_timeout] = boto3.client(
             "bedrock-runtime", region_name=REGION,
-            config=Config(read_timeout=22, connect_timeout=5, retries={"max_attempts": 1}),
+            # total_max_attempts counts the first call: botocore must not retry behind our back.
+            config=Config(read_timeout=read_timeout, connect_timeout=3, retries={"total_max_attempts": 1}),
         )
-    return _client
+    return _clients[read_timeout]
 
 
 with open(os.path.join(os.path.dirname(__file__), "facts_box.md"), encoding="utf-8") as _f:
@@ -265,7 +269,7 @@ def pick_files(text, area):
     try:
         data, _ = converse_tool(MODEL_ID, factpick.catalogue(FILE_TITLES),
                                 [{"text": f"<situation>\n{text}\n</situation>"}],
-                                factpick.tool(FILE_TITLES), "pick_files", 200)
+                                factpick.tool(FILE_TITLES), "pick_files", 200, PICK_TIMEOUT)
         picked = data["files"]
         if not isinstance(picked, list):
             raise ValueError("not a list")
@@ -399,10 +403,14 @@ def call_model(model_id, system, user):
     return tool_input(resp), resp.get("usage", {})
 
 
-def analyse(system, user):
+def analyse(system, user, retry_until=None):
+    if retry_until is None:
+        retry_until = time.monotonic() + RETRY_WINDOW
     last = None
     for model_id, tries in ((MODEL_ID, 2), (FALLBACK_MODEL_ID, 1)):
         for _ in range(tries):
+            if last and time.monotonic() > retry_until:
+                raise RuntimeError(last)  # another call could not finish before API Gateway gives up
             try:
                 answer, usage = call_model(model_id, system, user)
                 return clean(answer), usage, model_id
@@ -429,6 +437,7 @@ def resp(code, body):
 
 def prepare(body, now=None):
     """Validate a request. Returns (context, None) or (None, error response)."""
+    begun = time.monotonic()
     lang = one_of(body.get("language"), LANG_NAME, "en")
     situation = body.get("situation")
     situation = situation.strip() if isinstance(situation, str) else ""
@@ -455,7 +464,7 @@ def prepare(body, now=None):
               + (SIMPLE_WORDS if body.get("simple") is True else ""))
     return {
         "lang": lang, "today": today, "exact": exact, "notice_end_date": body.get("notice_end_date"),
-        "started": time.time(), "smoke": body.get("smoke") is True,
+        "started": time.time(), "retry_until": begun + RETRY_WINDOW, "smoke": body.get("smoke") is True,
         "simple_mode": body.get("simple") is True, "has_attachment": body.get("has_attachment") is True,
         "system": system, "user": user_message(situation, area, when, exact.isoformat() if exact else ""),
     }, None
@@ -508,8 +517,8 @@ EXTRACT_TOOL = {
 }
 
 
-def converse_tool(model_id, system, content, tool_config, name, max_tokens):
-    r = client().converse(
+def converse_tool(model_id, system, content, tool_config, name, max_tokens, read_timeout=READ_TIMEOUT):
+    r = client(read_timeout).converse(
         **guardrail_args(),
         modelId=model_id, system=[{"text": system}], messages=[{"role": "user", "content": content}],
         inferenceConfig={"maxTokens": max_tokens, "temperature": 0}, toolConfig=tool_config,
@@ -550,6 +559,7 @@ FOLLOWUP_RULES = (
 
 
 def followup(body, now=None):
+    retry_until = time.monotonic() + RETRY_WINDOW
     lang = one_of(body.get("language"), LANG_NAME, "en")
     # Mask before cutting, as in prepare().
     question = mask.mask(s(body.get("question"), MASK_INPUT))[:500]
@@ -558,7 +568,9 @@ def followup(body, now=None):
         return resp(400, {"error": "too_short", "message": TOO_SHORT[lang]})
     system = None
     user = f"<previous_answer>\n{summary}\n</previous_answer>\n<question>\n{question}\n</question>"
-    for model_id in (MODEL_ID, FALLBACK_MODEL_ID):
+    for n, model_id in enumerate((MODEL_ID, FALLBACK_MODEL_ID)):
+        if n and time.monotonic() > retry_until:
+            break
         try:
             if system is None:
                 files = pick_files(question + "\n" + summary, "unsure")
@@ -644,7 +656,7 @@ def handler(event, context=None, now=None):
         return error
     t0 = time.time()
     try:
-        data, usage, model_used = analyse(ctx["system"], ctx["user"])
+        data, usage, model_used = analyse(ctx["system"], ctx["user"], ctx["retry_until"])
     except Blocked:
         return resp(422, {"error": "blocked", "message": BLOCKED})
     except Exception:  # noqa: BLE001

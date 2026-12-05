@@ -92,7 +92,7 @@ Resources:
       CodeUri: ../backend/
       Handler: app.handler
       Runtime: python3.12
-      Timeout: 40
+      Timeout: 29
       MemorySize: 512
       Environment:
         Variables:

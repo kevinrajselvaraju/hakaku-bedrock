@@ -48,7 +48,7 @@ class TestTemplates(unittest.TestCase):
     def test_handler_sends_the_matching_template(self):
         seen = {}
 
-        def fake(system, user):
+        def fake(system, user, retry_until=None):
             seen["system"] = system
             raise RuntimeError("stop here")
 
