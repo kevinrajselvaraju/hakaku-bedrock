@@ -252,5 +252,30 @@ class TestStrata(unittest.TestCase):
         self.assertIn("never Sabah or Sarawak", p)
 
 
+class TestTraffic(unittest.TestCase):
+    def test_entries_present_and_unverified_excluded(self):
+        text = F.load_verified().lower()
+        for needle in ("within 24 hours", "within 7 days", "more you delay", "registered letter", "mybayar pdrm"):
+            self.assertIn(needle, text, needle)
+        mine = F.strip_unverified(open(os.path.join(F.FACTS_DIR, "traffic.md"), encoding="utf-8").read()).lower()
+        self.assertNotIn("demerit", mine)
+        self.assertNotIn("rm300", mine)
+
+    def test_traffic_facts_are_citable(self):
+        idx = F.load_index()
+        ids = [k for k in idx if k.startswith("TRF-")]
+        self.assertGreaterEqual(len(ids), 11)
+        self.assertTrue(all(idx[k]["source_url"].startswith("https://") for k in ids))
+
+    def test_prompt_rule_10k(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10k.", p)
+        self.assertIn("2026 payment scheme", p)
+
+
 if __name__ == "__main__":
     unittest.main()
