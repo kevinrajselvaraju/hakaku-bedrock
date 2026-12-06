@@ -499,3 +499,140 @@ html:not([data-theme=light]) .tabs button:not([aria-selected=true]):hover{box-sh
 @media(prefers-reduced-motion:no-preference){.a-court .w{animation:a-glow 9s ease-in-out infinite alternate}}
 html[data-theme=light] .a-court .w{fill:#ffd978;fill-opacity:.3}
 html[data-theme=light] .a-court{opacity:.4}
+
+/* ================= Light mode as glass: frosted white panels, glass bar and buttons, same motion as dark ================= */
+html[data-theme=light] :is(.badges li,#out .card,main.wrap section,main.wrap>p.small:has(+.cta),#step1,#step2,.hero .panel,.hw-card,.hw-flow,.hw .card,.cards article,.stats div){
+background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.5))!important;border:1px solid rgba(255,255,255,.9)!important;
+box-shadow:0 12px 32px rgba(19,64,111,.14),inset 0 1px 0 #fff,inset 0 0 0 1px rgba(19,64,111,.06)!important;
+-webkit-backdrop-filter:blur(14px) saturate(170%)!important;backdrop-filter:blur(14px) saturate(170%)!important}
+html[data-theme=light] .hero textarea,html[data-theme=light] .hero input[type=text],html[data-theme=light] .hero input[type=date],html[data-theme=light] .hero input[type=number]{background:rgba(255,255,255,.6);border:1.5px solid rgba(19,64,111,.22);box-shadow:inset 0 2px 6px rgba(19,64,111,.08)}
+html[data-theme=light] header{background:rgba(255,255,255,.6)!important;border-bottom:1px solid rgba(255,255,255,.85)!important;box-shadow:0 1px 0 rgba(232,196,74,.7),0 8px 24px rgba(19,64,111,.12)!important;isolation:isolate}
+html[data-theme=light] header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.1))}
+html[data-theme=light]:not(.menu-open) :is(.navlink,.navtour,.themebtn,.menubtn,.has-nav .langsel,.navbar .langsel),
+html[data-theme=light] :is(.chip,.tabs button:not([aria-selected=true])){
+background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.55))!important;border:1px solid rgba(255,255,255,.95)!important;border-radius:999px;
+box-shadow:0 6px 16px rgba(19,64,111,.15),inset 0 1px 0 #fff,inset 0 0 0 1px rgba(19,64,111,.08)!important;-webkit-backdrop-filter:blur(10px) saturate(170%);backdrop-filter:blur(10px) saturate(170%);
+transition:background-color .25s ease,border-color .25s ease,color .25s ease,box-shadow .25s ease,transform .25s cubic-bezier(.2,.8,.2,1)}
+html[data-theme=light] .chip{border-radius:16px!important}
+html[data-theme=light]:not(.menu-open) :is(.navlink,.navtour,.themebtn,.menubtn,.langsel):hover,html[data-theme=light] :is(.chip,.tabs button:not([aria-selected=true])):hover{transform:translateY(-2px);border-color:rgba(201,162,39,.9)!important;box-shadow:0 12px 22px rgba(19,64,111,.2),inset 0 1px 0 #fff,inset 0 0 0 999px rgba(232,196,74,.12)!important}
+html[data-theme=light]:not(.menu-open) :is(.navlink,.navtour,.themebtn,.menubtn,.langsel):active,html[data-theme=light] :is(.chip,.tabs button):active{transform:scale(.96);box-shadow:inset 0 3px 10px rgba(19,64,111,.25)!important}
+html[data-theme=light]:not(.menu-open) .navlink[aria-current=page]{background:linear-gradient(rgba(232,196,74,.28),rgba(232,196,74,.28)),linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.55))!important;border-color:rgba(201,162,39,.9)!important;color:#0B1D33!important}
+html[data-theme=light] .chip svg{stroke:#13406F}
+html[data-theme=light].menu-open .nav{background:linear-gradient(180deg,rgba(244,248,253,1),rgba(228,237,248,1))!important;-webkit-backdrop-filter:blur(40px) saturate(170%)!important;backdrop-filter:blur(40px) saturate(170%)!important}
+html[data-theme=light].menu-open header{background:rgba(255,255,255,.7)!important}
+html[data-theme=light].menu-open :is(.navlink,.navtour){background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.6))!important;border:1px solid rgba(255,255,255,.95)!important;border-radius:18px;box-shadow:0 6px 16px rgba(19,64,111,.14),inset 0 1px 0 #fff!important;color:#0B1D33!important;transition:background-color .25s ease,transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease}
+html[data-theme=light].menu-open .navlink[aria-current=page]{background:linear-gradient(rgba(232,196,74,.3),rgba(232,196,74,.3)),#fff!important}
+html[data-theme=light] .bg{background:radial-gradient(1100px 760px at 4% -10%,rgba(232,196,74,.40),transparent 60%),radial-gradient(1100px 860px at 106% 8%,rgba(46,120,205,.30),transparent 62%),radial-gradient(1000px 760px at 46% 120%,rgba(19,64,111,.22),transparent 65%),linear-gradient(168deg,#f7faff 0%,#dfeaf8 45%,#e9f0fa 70%,#d4e2f4 100%)!important}
+html[data-theme=light] .a-court{opacity:.6}
+html[data-theme=light] footer .wrap{background:linear-gradient(to bottom,rgba(233,240,250,0),rgba(233,240,250,.9) 38%)}
+@media(prefers-reduced-motion:reduce){html[data-theme=light] :is(.navlink,.navtour,.themebtn,.menubtn,.langsel,.chip,.tabs button){transition:none!important}}
+
+/* ================= Laws page: glass chart, search and category chips, cards with a category badge and fact count ================= */
+main.wide .chart svg text{font-size:13px}
+main.wide .chart .trk{fill:currentColor;fill-opacity:.1}
+main.wide .chart .bar{filter:drop-shadow(0 2px 6px rgba(232,196,74,.35));transition:opacity .3s ease,width .3s ease}
+main.wide .chart .v{font-weight:700}
+main.wide .cards article{display:flex;flex-direction:column}
+main.wide .cards .row{margin-top:auto}
+main.wide .cards h2{font-size:1.12rem;line-height:1.3}
+main.wide .cardtop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+main.wide .catbadge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.2px;background:rgba(232,196,74,.16);color:#E8C44A;border:1px solid rgba(232,196,74,.45)}
+main.wide .factn{font-size:.8rem;font-weight:700;color:var(--v-mute)}
+main.wide .cards .meta{font-size:.8rem;padding-top:2px}
+main.wide .cards .acts{margin:0;padding-left:18px;line-height:1.55}
+main.wide .tools input{padding-left:44px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23E8C44A' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:14px center!important}
+html:not([data-theme=light]) :is(main.wide .chart,main.wide .tools input,main.wide .tools select){background:var(--gloss),var(--glass)!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:var(--rim),0 8px 22px rgba(2,10,24,.25)!important;-webkit-backdrop-filter:blur(10px) saturate(190%)!important;backdrop-filter:blur(10px) saturate(190%)!important}
+html:not([data-theme=light]) main.wide .tools input{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23E8C44A' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 14px center,var(--gloss),var(--glass)!important}
+html:not([data-theme=light]) main.wide .chips button:not([aria-pressed=true]){background:var(--gloss),var(--glass)!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:var(--rim),0 4px 12px rgba(2,10,24,.22)!important;-webkit-backdrop-filter:blur(10px) saturate(190%);backdrop-filter:blur(10px) saturate(190%)}
+main.wide .chips button{transition:background-color .25s ease,border-color .25s ease,box-shadow .25s ease,transform .25s cubic-bezier(.2,.8,.2,1)}
+main.wide .chips button:hover{transform:translateY(-2px);border-color:rgba(232,196,74,.7)!important}
+main.wide .chips button:active{transform:scale(.96)}
+html[data-theme=light] main.wide .catbadge{background:rgba(232,196,74,.28);color:#5a4308;border-color:rgba(201,162,39,.7)}
+html[data-theme=light] :is(main.wide .chart,main.wide .tools input,main.wide .tools select){background-color:rgba(255,255,255,.62)!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 12px 32px rgba(19,64,111,.14),inset 0 1px 0 #fff!important;-webkit-backdrop-filter:blur(14px) saturate(170%)!important;backdrop-filter:blur(14px) saturate(170%)!important}
+html[data-theme=light] main.wide .tools input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2313406F' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E")!important}
+html[data-theme=light] main.wide .chips button:not([aria-pressed=true]){background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.55))!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:0 6px 16px rgba(19,64,111,.15),inset 0 1px 0 #fff!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html[data-theme=light] main.wide .chart .bar{filter:drop-shadow(0 2px 5px rgba(201,162,39,.4))}
+@media(prefers-reduced-motion:reduce){main.wide .chips button,main.wide .chart .bar{transition:none}}
+
+/* ---- Every top-bar button behaves the same: no shine sweep on the tour button, no colour flip on Home ---- */
+.navtour::before{display:none!important}
+.navhome,.navhome:hover,.navhome:focus-visible,.navtour:hover{color:var(--v-ink)!important}
+html[data-theme=light] .navtour,html[data-theme=light] .navtour:hover{color:var(--v-ink)!important}
+html:not([data-theme=light]):not(.menu-open) :is(.navhome,.navtour){border:1px solid rgba(255,255,255,.2)!important}
+html[data-theme=light]:not(.menu-open) :is(.navhome,.navtour){border:1px solid rgba(255,255,255,.95)!important}
+html:not([data-theme=light]):not(.menu-open) :is(.navhome,.navtour):hover{border-color:rgba(232,196,74,.7)!important}
+html[data-theme=light]:not(.menu-open) :is(.navhome,.navtour):hover{border-color:rgba(201,162,39,.9)!important}
+
+/* ================= Footer: one glass panel, the notice on top and the links as glass pills ================= */
+html footer .wrap{display:flex!important;flex-direction:column;justify-content:center;gap:14px;margin:28px auto 40px!important;width:calc(100% - 40px);box-sizing:border-box;padding:26px 28px!important;border-radius:24px}
+html footer .wrap .small{margin:0!important;font-size:.92rem;line-height:1.65;color:var(--v-mute)}
+html footer .wrap .small:has(a){display:flex;flex-wrap:wrap;gap:10px;font-size:0;line-height:1}
+html footer .wrap .small a{display:inline-flex;align-items:center;min-height:40px;padding:0 18px!important;border-radius:999px;font-size:.9rem;font-weight:700;text-decoration:none;color:var(--v-ink);
+transition:background-color .25s ease,border-color .25s ease,box-shadow .25s ease,transform .25s cubic-bezier(.2,.8,.2,1)}
+html footer .wrap .small a:hover{transform:translateY(-2px)}
+html footer .wrap .small a:active{transform:scale(.96)}
+html:not([data-theme=light]) footer .wrap{background:var(--gloss),var(--glass)!important;border:1px solid rgba(255,255,255,.22);box-shadow:var(--rim),inset 0 2px 0 rgba(232,196,74,.5),0 12px 32px rgba(2,10,24,.3);-webkit-backdrop-filter:blur(10px) saturate(190%);backdrop-filter:blur(10px) saturate(190%)}
+html:not([data-theme=light]) footer .wrap .small a{background:var(--gloss),var(--glass);border:1px solid rgba(255,255,255,.22);box-shadow:var(--rim)}
+html:not([data-theme=light]) footer .wrap .small a:hover{border-color:rgba(232,196,74,.7);box-shadow:var(--rim),inset 0 0 0 999px rgba(255,255,255,.1)}
+html[data-theme=light] footer .wrap{background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.5))!important;border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 32px rgba(19,64,111,.14),inset 0 1px 0 #fff,inset 0 3px 0 rgba(232,196,74,.7);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%)}
+html[data-theme=light] footer .wrap .small a{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.6));border:1px solid rgba(255,255,255,.95);box-shadow:0 4px 12px rgba(19,64,111,.14)}
+html[data-theme=light] footer .wrap .small a:hover{border-color:rgba(201,162,39,.9);box-shadow:0 8px 18px rgba(19,64,111,.2),inset 0 0 0 999px rgba(232,196,74,.12)}
+@media(max-width:600px){html footer .wrap{padding:20px!important;margin:20px auto 28px!important;width:calc(100% - 24px)}}
+@media(prefers-reduced-motion:reduce){html footer .wrap .small a{transition:none}}
+
+/* ================= How it works: no big outer panel, each step is its own glass card, glass tiles inside ================= */
+html main.wrap>section.hw#how{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important}
+html main.wrap>section.hw#how>h2,html main.wrap>section.hw#how .hw-wrap>h2{font-size:clamp(1.8rem,3.4vw,2.4rem);margin:0 0 6px}
+.hw-step,.hw-arch{border-radius:24px!important;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,border-color .28s ease}
+.hw-step:hover,.hw-arch:hover{transform:translateY(-3px)}
+.hw-step>:first-child{font-size:1.12rem}
+html:not([data-theme=light]) :is(.hw-step,.hw-arch){background:var(--gloss),var(--glass)!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:var(--rim),0 14px 32px rgba(2,10,24,.3)!important;-webkit-backdrop-filter:blur(10px) saturate(190%)!important;backdrop-filter:blur(10px) saturate(190%)!important}
+html:not([data-theme=light]) .hw-step.on{border-color:rgba(232,196,74,.75)!important;box-shadow:var(--rim),0 0 0 1px rgba(232,196,74,.35),0 14px 32px rgba(2,10,24,.3)!important}
+html:not([data-theme=light]) :is(.hw-flow>*,.hw-chip,.hw-box,.hw-card){background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.2)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)!important;border-radius:16px!important}
+html[data-theme=light] :is(.hw-step,.hw-arch){background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.5))!important;border:1px solid rgba(255,255,255,.92)!important;box-shadow:0 14px 32px rgba(19,64,111,.14),inset 0 1px 0 #fff!important;-webkit-backdrop-filter:blur(14px) saturate(170%)!important;backdrop-filter:blur(14px) saturate(170%)!important}
+html[data-theme=light] .hw-step.on{border-color:rgba(201,162,39,.9)!important}
+html[data-theme=light] :is(.hw-flow>*,.hw-chip,.hw-box,.hw-card){background:rgba(255,255,255,.7)!important;border:1px solid rgba(19,64,111,.14)!important;box-shadow:0 4px 12px rgba(19,64,111,.08)!important;border-radius:16px!important}
+.hw-flow>*{font-weight:700}
+.hw-flow li+li:before{color:#E8C44A}
+html[data-theme=light] .hw-flow li+li:before{color:#13406F}
+.hw-chip{transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s ease}
+.hw-chip:hover{border-color:rgba(232,196,74,.7)!important}
+@media(prefers-reduced-motion:reduce){.hw-step,.hw-arch,.hw-chip{transition:none}}
+html .hw-flow,html .hw-arch .hw-flow{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important}
+
+/* ================= Language menu as glass, and every page's content moving in when you change page ================= */
+.langdd{position:relative;flex:none}
+.langdd .langbtn{display:inline-flex!important;align-items:center;justify-content:space-between;gap:8px;font:inherit;font-weight:700;cursor:pointer;padding:0 16px!important;text-align:left}
+.langchev{width:8px;height:8px;flex:none;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.langdd[data-open] .langchev{transform:rotate(-135deg) translateY(-2px)}
+.langmenu{position:absolute;right:0;top:calc(100% + 10px);min-width:150px;margin:0;padding:8px;list-style:none;border-radius:20px;z-index:60;box-sizing:border-box;
+opacity:0;visibility:hidden;transform:translateY(-8px) scale(.97);transform-origin:top right;transition:opacity .22s ease,transform .26s cubic-bezier(.2,.8,.2,1),visibility 0s linear .26s}
+.langdd[data-open] .langmenu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.langopt{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;padding:0 16px;border-radius:12px;font-weight:700;cursor:pointer;color:var(--v-ink);outline:none;transition:background-color .2s ease,transform .2s cubic-bezier(.2,.8,.2,1),color .2s ease}
+.langopt:hover,.langopt:focus-visible{background:rgba(232,196,74,.18);transform:translateX(3px)}
+.langopt[aria-selected=true]::after{content:"";width:6px;height:11px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+html:not([data-theme=light]) .langmenu{background:var(--gloss),rgba(9,26,50,.78);border:1px solid rgba(255,255,255,.24);box-shadow:var(--rim),0 18px 40px rgba(2,10,24,.45);-webkit-backdrop-filter:blur(18px) saturate(190%);backdrop-filter:blur(18px) saturate(190%)}
+html:not([data-theme=light]) .langopt[aria-selected=true]{color:#E8C44A;background:rgba(232,196,74,.12)}
+html[data-theme=light] .langmenu{background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(244,248,253,.82));border:1px solid rgba(255,255,255,.95);box-shadow:0 18px 40px rgba(19,64,111,.22),inset 0 1px 0 #fff;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%)}
+html[data-theme=light] .langopt[aria-selected=true]{background:rgba(232,196,74,.28)}
+@media(prefers-reduced-motion:reduce){.langmenu,.langopt,.langchev{transition:none}}
+@media(prefers-reduced-motion:no-preference){
+main:not(.wrap)>*:not([hidden]),main.wrap>*:not([hidden]){animation:pgIn .65s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--pi,0)*80ms)}
+main.wrap>*:nth-child(1){--pi:0}main.wrap>*:nth-child(2){--pi:1}main.wrap>*:nth-child(3){--pi:2}main.wrap>*:nth-child(4){--pi:3}
+main.wrap>*:nth-child(5){--pi:4}main.wrap>*:nth-child(6){--pi:5}main.wrap>*:nth-child(7){--pi:6}main.wrap>*:nth-child(n+8){--pi:7}
+}
+@keyframes pgIn{from{opacity:0;transform:translateY(24px)}}
+
+/* Tamil labels are longer: a little tighter so the bar never runs into the logo */
+html[lang=ta] .navlink,html[lang=ta] .navtour{padding:0 9px!important;font-size:.82rem!important}
+html[lang=ta] .nav{gap:2px}
+html[lang=ta] .navbar{gap:8px}
+
+/* ================= Home page buttons as glass (the gold Next and Get my rights stay gold) ================= */
+html:not([data-theme=light]) :is(.hero .opt:not([aria-pressed=true]),.hero .link,#restart,#back,#simple:not([aria-pressed=true])){background:var(--gloss),var(--glass)!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:var(--rim),0 4px 12px rgba(2,10,24,.22)!important;-webkit-backdrop-filter:blur(10px) saturate(190%);backdrop-filter:blur(10px) saturate(190%);color:var(--v-ink)!important}
+html:not([data-theme=light]) :is(.hero .opt:not([aria-pressed=true]),.hero .link,#restart,#back):hover{border-color:rgba(232,196,74,.7)!important;box-shadow:var(--rim),inset 0 0 0 999px rgba(255,255,255,.1),0 8px 18px rgba(2,10,24,.3)!important}
+html[data-theme=light] :is(.hero .opt:not([aria-pressed=true]),.hero .link,#restart,#back,#simple:not([aria-pressed=true])){background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,255,255,.55))!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:0 6px 16px rgba(19,64,111,.14),inset 0 1px 0 #fff,inset 0 0 0 1px rgba(19,64,111,.08)!important;-webkit-backdrop-filter:blur(10px) saturate(170%);backdrop-filter:blur(10px) saturate(170%);color:var(--v-ink)!important}
+html[data-theme=light] :is(.hero .opt:not([aria-pressed=true]),.hero .link,#restart,#back):hover{border-color:rgba(201,162,39,.9)!important;box-shadow:0 10px 20px rgba(19,64,111,.2),inset 0 1px 0 #fff,inset 0 0 0 999px rgba(232,196,74,.12)!important}
+/* The crumb on a learn page ("Learn your rights / Work") */
+.homebar .crumb a{color:var(--v-link);text-decoration:none;font-weight:700}
+.homebar .crumb a:hover{text-decoration:underline}
