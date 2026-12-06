@@ -174,11 +174,12 @@ class TestBackground(unittest.TestCase):
         self.assertTrue(os.path.exists(os.path.join(FRONT, "bg.js")))
         self.assertIn("'bg.js'", read("sw.js"))
         self.assertIn('<script src="bg.js"></script>', read("index.html"))
-        self.assertIn("html[data-theme=light] .bg::before,html[data-theme=light] .orb,html[data-theme=light] .bgcv,html[data-theme=light] .gl{display:none!important}", css)
+        self.assertIn("html[data-theme=light] .orb{display:none!important}", css)
         self.assertIn(".sym,.deco,.side,.empty{display:none!important}", css)
         self.assertIn("@keyframes glit", css)
         self.assertIn("'gl'", read("bg.js"))
-        self.assertIn("html[data-theme=light] .bg{background:linear-gradient(180deg,#e6edf7", css)
+        self.assertIn("html[data-theme=light] .bg{background:radial-gradient(1100px 700px", css)
+        self.assertIn("html[data-theme=light] .bg::before{opacity:.10!important", css)
         self.assertIn("radial-gradient(1000px 800px at 104% 12%", read("glass.css"))
 
 
@@ -265,3 +266,10 @@ class TestInstantNavigation(unittest.TestCase):
         self.assertIn("@view-transition{navigation:none}", css)
         self.assertNotIn("setTimeout(function () { location.href", read("motion.js"))
         self.assertNotIn("leaving", read("motion.js"))
+
+class TestLightTextColour(unittest.TestCase):
+    def test_gold_text_is_blue_in_light_mode(self):
+        css = read("v4.css")
+        self.assertIn("html[data-theme=light] .src{color:#13406F!important", css)
+        self.assertIn("html[data-theme=light] .step{color:#13406F!important}", css)
+        self.assertIn("html[data-theme=light] .tag{background:#e3ecf8!important;color:#0B1D33!important}", css)
