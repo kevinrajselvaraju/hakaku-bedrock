@@ -141,6 +141,23 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { pill.style.transition = 'none'; put(now); void pill.offsetWidth; pill.style.transition = ''; });
   }
 
+  // Changing topic: the cards of the page slide away one after another, then the next topic opens.
+  function leaveOnTopicChange() {
+    if (calm || !document.querySelector('nav.side, main.wrap')) return;
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
+      var h = a.getAttribute('href');
+      if (!/^[a-z]+\.html$/.test(h) || !document.querySelector('main.wrap')) return;
+      if (location.pathname.indexOf('/learn/') < 0) return;
+      e.preventDefault();
+      [].forEach.call(document.querySelectorAll('main.wrap>*'), function (el, i) { el.style.setProperty('--o', Math.min(i, 6)); });
+      document.documentElement.classList.add('leaving');
+      setTimeout(function () { location.href = a.href; }, 340);
+    });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) document.documentElement.classList.remove('leaving'); });
+  }
+
   window.motion = {
     reveal: reveal,
     afterRender: function () {
@@ -153,4 +170,5 @@
   scrollReveal();
   watchCounts();
   sidePill();
+  leaveOnTopicChange();
 })();
