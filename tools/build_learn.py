@@ -187,6 +187,7 @@ def page(area, index, titles, offices):
     out = [f"""<!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="expect" href="#pageend" blocking="render">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HAK AKU – {esc(name_en)}: your rights</title>
@@ -269,6 +270,7 @@ def page(area, index, titles, offices):
 <script src="../bg.js"></script>
 <script src="../motion.js"></script>
 <script src="../nav.js"></script>
+<i id="pageend" hidden></i>
 </body>
 </html>
 """)

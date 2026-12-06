@@ -215,7 +215,7 @@ html.theme-vt *{transition:none!important}
 #out [data-tab]{animation:vIn .36s cubic-bezier(.2,.8,.2,1) both}
 @keyframes vIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* Changing page: the header and the background stay put, the content fades and rises gently. */
-@view-transition{navigation:none}
+@view-transition{navigation:auto}
 @keyframes vOut{to{opacity:0}}
 @keyframes vRise{from{opacity:0}}
 .leaving main.wrap>*{transition:opacity .16s ease!important;transform:none!important;transition-delay:0s!important}
@@ -449,3 +449,16 @@ html:not([data-theme=light]) .chip svg{stroke:#E8C44A}
 html:not([data-theme=light]) .chip::after{display:none!important}
 html:not([data-theme=light]) .chip:hover{background:#1b4272!important;border-color:#E8C44A!important}
 html:not([data-theme=light]) .chip:active{background:#0f2a4c!important;filter:none;box-shadow:inset 0 3px 12px rgba(0,0,0,.4)!important}
+
+/* ---- Changing page: no blink. The first paint waits for the header and background (pageend marker), then the page cross-fades while the header and background stay in place. ---- */
+@media(prefers-reduced-motion:no-preference){
+::view-transition-old(root){animation:.18s ease-in both vt-out}
+::view-transition-new(root){animation:.32s ease-out both vt-in}
+::view-transition-group(hdr),::view-transition-group(bg),::view-transition-group(side){animation-duration:0s}
+}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0}}
+/* Footer notice stays readable over the courthouse lines */
+footer .wrap{background:linear-gradient(to bottom,rgba(7,18,31,0),rgba(7,18,31,.88) 38%);border-radius:0}
+html[data-theme=light] footer .wrap{background:linear-gradient(to bottom,rgba(243,246,251,0),rgba(243,246,251,.92) 38%)}
