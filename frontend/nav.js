@@ -46,7 +46,7 @@
     ['hm', up + './', 'hm'],
     ['check', up + (onHome ? '#main' : './'), 'check'],
     ['laws', up + 'laws.html', 'laws'],
-    ['how', up + './#how', 'how'],
+    ['how', up + 'how.html', 'how'],
     ['trust', up + 'trust.html', 'trust']
   ];
   var els = {};
@@ -59,7 +59,7 @@
       a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-5h4v5"/></svg><span></span>';
       if (onHome) a.setAttribute('aria-current', 'page');
     }
-    if (location.pathname.split('/').pop() === x[1].split('#')[0].split('/').pop() && x[0] !== 'check' && x[0] !== 'how' && x[0] !== 'hm') a.setAttribute('aria-current', 'page');
+    if (location.pathname.split('/').pop() === x[1].split('#')[0].split('/').pop() && x[0] !== 'check' && x[0] !== 'hm') a.setAttribute('aria-current', 'page');
     nav.appendChild(a);
     els[x[0]] = a;
   });
