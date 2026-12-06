@@ -3,10 +3,10 @@
 (function () {
   'use strict';
   var T = {
-    en: { home: 'HAK AKU - home', check: 'Check my situation', laws: 'Laws we cover', how: 'How it works', trust: 'Trust', tour: 'Take the tour', menu: 'Menu', close: 'Close menu', lang: 'Language', nav: 'Main', confirm: 'Start a new case? Your current answer will be cleared.' },
-    ms: { home: 'HAK AKU - laman utama', check: 'Semak keadaan saya', laws: 'Undang-undang kami', how: 'Cara ia berfungsi', trust: 'Kepercayaan', tour: 'Ikuti lawatan', menu: 'Menu', close: 'Tutup menu', lang: 'Bahasa', nav: 'Utama', confirm: 'Mula kes baharu? Jawapan semasa anda akan dipadam.' },
-    zh: { home: 'HAK AKU - 首页', check: '查看我的情况', laws: '我们涵盖的法律', how: '运作方式', trust: '可信度', tour: '开始导览', menu: '菜单', close: '关闭菜单', lang: '语言', nav: '主导航', confirm: '开始新案件？您目前的答案将被清除。' },
-    ta: { home: 'HAK AKU - முகப்பு', check: 'என் நிலையைச் சரிபார்', laws: 'நாங்கள் உள்ளடக்கும் சட்டங்கள்', how: 'இது எப்படி இயங்குகிறது', trust: 'நம்பகத்தன்மை', tour: 'சுற்றுலா தொடங்கு', menu: 'பட்டி', close: 'பட்டியை மூடு', lang: 'மொழி', nav: 'முதன்மை', confirm: 'புதிய வழக்கைத் தொடங்கவா? உங்கள் தற்போதைய பதில் அழிக்கப்படும்.' }
+    en: { hm: 'Home', tl: 'Switch to light mode', td: 'Switch to dark mode', home: 'HAK AKU - home', check: 'Check my situation', laws: 'Laws we cover', how: 'How it works', trust: 'Trust', tour: 'Take the tour', menu: 'Menu', close: 'Close menu', lang: 'Language', nav: 'Main', confirm: 'Start a new case? Your current answer will be cleared.' },
+    ms: { hm: 'Utama', tl: 'Tukar ke mod cerah', td: 'Tukar ke mod gelap', home: 'HAK AKU - laman utama', check: 'Semak keadaan saya', laws: 'Undang-undang kami', how: 'Cara ia berfungsi', trust: 'Kepercayaan', tour: 'Ikuti lawatan', menu: 'Menu', close: 'Tutup menu', lang: 'Bahasa', nav: 'Utama', confirm: 'Mula kes baharu? Jawapan semasa anda akan dipadam.' },
+    zh: { hm: '首页', tl: '切换到浅色模式', td: '切换到深色模式', home: 'HAK AKU - 首页', check: '查看我的情况', laws: '我们涵盖的法律', how: '运作方式', trust: '可信度', tour: '开始导览', menu: '菜单', close: '关闭菜单', lang: '语言', nav: '主导航', confirm: '开始新案件？您目前的答案将被清除。' },
+    ta: { hm: 'முகப்பு', tl: 'வெளிர் பயன்முறைக்கு மாறு', td: 'இருண்ட பயன்முறைக்கு மாறு', home: 'HAK AKU - முகப்பு', check: 'என் நிலையைச் சரிபார்', laws: 'நாங்கள் உள்ளடக்கும் சட்டங்கள்', how: 'இது எப்படி இயங்குகிறது', trust: 'நம்பகத்தன்மை', tour: 'சுற்றுலா தொடங்கு', menu: 'பட்டி', close: 'பட்டியை மூடு', lang: 'மொழி', nav: 'முதன்மை', confirm: 'புதிய வழக்கைத் தொடங்கவா? உங்கள் தற்போதைய பதில் அழிக்கப்படும்.' }
   };
   var header = document.querySelector('header');
   var wrap = header && header.querySelector('.wrap');
@@ -37,6 +37,7 @@
   var nav = el('nav', 'nav');
   nav.id = 'mainNav';
   var links = [
+    ['hm', up + './', 'hm'],
     ['check', up + (onHome ? '#main' : './'), 'check'],
     ['laws', up + 'laws.html', 'laws'],
     ['how', up + './#how', 'how'],
@@ -47,7 +48,12 @@
     var a = el('a', 'navlink');
     a.href = x[1];
     a.setAttribute('data-n', x[0]);
-    if (location.pathname.split('/').pop() === x[1].split('#')[0].split('/').pop() && x[0] !== 'check') a.setAttribute('aria-current', 'page');
+    if (x[0] === 'hm') {
+      a.classList.add('navhome');
+      a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-5h4v5"/></svg><span></span>';
+      if (onHome) a.setAttribute('aria-current', 'page');
+    }
+    if (location.pathname.split('/').pop() === x[1].split('#')[0].split('/').pop() && x[0] !== 'check' && x[0] !== 'how' && x[0] !== 'hm') a.setAttribute('aria-current', 'page');
     nav.appendChild(a);
     els[x[0]] = a;
   });
@@ -78,9 +84,19 @@
   menu.setAttribute('aria-expanded', 'false');
   menu.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
 
+  var themeBtn = el('button', 'themebtn');
+  themeBtn.type = 'button';
+  themeBtn.innerHTML = '<svg class="moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>' +
+    '<svg class="sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  themeBtn.onclick = function () {
+    if (window.hakakuTheme) window.hakakuTheme.set(window.hakakuTheme.get() === 'light' ? 'dark' : 'light');
+    label();
+  };
+
   var bar = el('div', 'navbar');
   bar.appendChild(nav);
   if (sel) bar.appendChild(sel);
+  bar.appendChild(themeBtn);
   bar.appendChild(menu);
   wrap.appendChild(bar);
   document.documentElement.classList.add('has-nav');
@@ -92,8 +108,15 @@
       var sm = brand.querySelector('small');
       if (sm) sm.setAttribute('aria-hidden', 'true'); // the visible name is HAK AKU; the tagline is not part of the link name
     }
-    Object.keys(els).forEach(function (k) { els[k].textContent = t[k]; });
+    Object.keys(els).forEach(function (k) {
+      var span = els[k].querySelector('span');
+      (span || els[k]).textContent = t[k];
+    });
     tour.textContent = t.tour;
+    var light = window.hakakuTheme && window.hakakuTheme.get() === 'light';
+    themeBtn.setAttribute('aria-label', light ? t.td : t.tl);
+    themeBtn.setAttribute('aria-pressed', String(!!light));
+    themeBtn.title = light ? t.td : t.tl;
     nav.setAttribute('aria-label', t.nav);
     if (sel) sel.setAttribute('aria-label', t.lang);
     menu.setAttribute('aria-label', menu.getAttribute('aria-expanded') === 'true' ? t.close : t.menu);
@@ -132,6 +155,12 @@
       window.hakakuHome(T[lang()].confirm);
     });
   }
+
+  // Sticky parts below the header (the answer tabs) sit at the header's real height.
+  function hdrH() { document.documentElement.style.setProperty('--hdr', header.offsetHeight + 'px'); }
+  hdrH();
+  if (window.ResizeObserver) new ResizeObserver(hdrH).observe(header);
+  else window.addEventListener('resize', hdrH);
 
   var ticking = false;
   function shrink() {

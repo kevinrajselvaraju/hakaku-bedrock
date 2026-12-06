@@ -68,10 +68,12 @@ footer{padding:4px 0 30px}
 @media(max-width:767px){.stats{grid-template-columns:repeat(2,1fr)}.tools{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.cards article{transition:none}}
 </style>
+<script src="theme.js"></script>
 <link rel="stylesheet" href="glass.css">
+<link rel="stylesheet" href="v4.css">
 </head>
 <body>
-<div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="sym s1"></i><i class="sym s2"></i><i class="sym s3"></i><i class="sym s4"></i><i class="sym s5"></i></div>
+<div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
 <header><div class="wrap wide">
   <a class="brand" href="./"><img src="assets/logo.svg" alt="">HAK AKU</a>
   <div class="toggle"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ms" aria-pressed="false">BM</button></div>
@@ -166,7 +168,6 @@ lang=location.hash==='#ms'?'ms':'en';paint();
 fetch('data/laws.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){D=d;paint()}).catch(function(){$('count').textContent=S[lang].fail});
 </script>
 <script src="motion.js"></script>
-<script src="bg.js"></script>
 <script src="nav.js"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@ import os
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NEW = ("nav.js", "bg.js", "intro.js", "tour.js", "how.js", "layout.js")
+NEW = ("nav.js", "theme.js", "intro.js", "tour.js", "how.js", "layout.js")
 
 
 class TestBudget(unittest.TestCase):
