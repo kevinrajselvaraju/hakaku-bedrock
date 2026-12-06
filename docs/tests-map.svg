@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 424" width="1000" role="img" aria-label="134 automated tests across 33 areas"><style>text{font-family:Segoe UI,Arial,sans-serif}.t{font-size:20px;font-weight:700;fill:#fff}.s{font-size:12px;fill:#9fb3c8}.l{font-size:12px;fill:#dbe7f3}.a{font-size:12px;font-weight:700;fill:#E8C44A}.n{fill:#9fb3c8;font-weight:400}</style><rect width="1000" height="424" rx="12" fill="#0B1D33"/><text x="20" y="32" class="t">134 automated tests across 33 areas</text><text x="20" y="50" class="s">Each bordered box is one area of the app. Each square is one automated check.</text><rect x="20" y="64" width="12" height="12" rx="3" fill="#2EAD6B"/><text x="38" y="74" class="l">Passed: 133</text><rect x="131" y="64" width="12" height="12" rx="3" fill="#E5484D"/><text x="149" y="74" class="l">Failed: 1</text><rect x="228" y="64" width="12" height="12" rx="3" fill="#6B7A8C"/><text x="246" y="74" class="l">Skipped: 0</text><rect x="12" y="92" width="206" height="72" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="109" class="a">Deadline calculator <tspan class="n">16</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1724" width="1000" role="img" aria-label="378 automated tests across 144 areas"><style>text{font-family:Segoe UI,Arial,sans-serif}.t{font-size:20px;font-weight:700;fill:#fff}.s{font-size:12px;fill:#9fb3c8}.l{font-size:12px;fill:#dbe7f3}.a{font-size:12px;font-weight:700;fill:#E8C44A}.n{fill:#9fb3c8;font-weight:400}</style><rect width="1000" height="1724" rx="12" fill="#0B1D33"/><text x="20" y="32" class="t">378 automated tests across 144 areas</text><text x="20" y="50" class="s">Each bordered box is one area of the app. Each square is one automated check.</text><rect x="20" y="64" width="12" height="12" rx="3" fill="#2EAD6B"/><text x="38" y="74" class="l">Passed: 378</text><rect x="131" y="64" width="12" height="12" rx="3" fill="#E5484D"/><text x="149" y="74" class="l">Failed: 0</text><rect x="228" y="64" width="12" height="12" rx="3" fill="#6B7A8C"/><text x="246" y="74" class="l">Skipped: 0</text><rect x="12" y="92" width="206" height="91" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="109" class="a">Deadline calculator <tspan class="n">22</tspan></text>
 <rect x="20" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>consumer three years and leap day</title></rect>
 <rect x="39" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>dismissal last day today</title></rect>
 <rect x="58" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>dismissal needs date</title></rect>
@@ -16,8 +16,14 @@
 <rect x="77" y="137" width="16" height="16" rx="3" fill="#2EAD6B"><title>notice end before dismissal is ignored</title></rect>
 <rect x="96" y="137" width="16" height="16" rx="3" fill="#2EAD6B"><title>notice end ignored for other issues</title></rect>
 <rect x="115" y="137" width="16" height="16" rx="3" fill="#2EAD6B"><title>parse notice end allows near future</title></rect>
+<rect x="134" y="137" width="16" height="16" rx="3" fill="#2EAD6B"><title>new area cards</title></rect>
+<rect x="153" y="137" width="16" height="16" rx="3" fill="#2EAD6B"><title>domestic violence is urgent with emergency order</title></rect>
+<rect x="172" y="137" width="16" height="16" rx="3" fill="#2EAD6B"><title>homebuyer rule has no invented date</title></rect>
+<rect x="191" y="137" width="16" height="16" rx="3" fill="#2EAD6B"><title>malay versions exist</title></rect>
+<rect x="20" y="156" width="16" height="16" rx="3" fill="#2EAD6B"><title>feedback counts new areas</title></rect>
+<rect x="39" y="156" width="16" height="16" rx="3" fill="#2EAD6B"><title>wage claim card mentions sabah six years</title></rect>
 <rect x="226" y="92" width="206" height="72" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="234" y="109" class="a">Citations and sources <tspan class="n">12</tspan></text>
+<text x="234" y="109" class="a">Citations and sources <tspan class="n">13</tspan></text>
 <rect x="234" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>answer without rights is rejected</title></rect>
 <rect x="253" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>invented or missing citation is dropped and flagged</title></rect>
 <rect x="272" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>invented phone numbers and links are removed</title></rect>
@@ -30,171 +36,631 @@
 <rect x="405" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>every source link is listed in its file</title></rect>
 <rect x="234" y="137" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt text shows ids but not source comments</title></rect>
 <rect x="253" y="137" width="16" height="16" rx="3" fill="#2EAD6B"><title>unverified entries have no id</title></rect>
-<rect x="440" y="92" width="187" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="448" y="109" class="a">Requests <tspan class="n">9</tspan></text>
-<rect x="448" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>a passing mention does not pull in a rule</title></rect>
-<rect x="467" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>followup masks before cutting</title></rect>
-<rect x="486" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>no second model call once time is short</title></rect>
-<rect x="505" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>stream holds back half sentences and scrubs</title></rect>
-<rect x="524" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>verified sources survive the scrubber</title></rect>
-<rect x="543" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>wrong types do not crash</title></rect>
-<rect x="562" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>cors header comes from the setting and health says little</title></rect>
-<rect x="581" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>guardrail block returns the calm message without a second model</title></rect>
-<rect x="600" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>ic number never reaches the model</title></rect>
-<rect x="635" y="92" width="149" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="643" y="109" class="a">Pick <tspan class="n">7</tspan></text>
-<rect x="643" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>a failed pick falls back to common files without logging text</title></rect>
-<rect x="662" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>every file has a title and prefix</title></rect>
-<rect x="681" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>every topic rule is tied to a file or is general</title></rect>
-<rect x="700" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>model picks are added and unknown names dropped</title></rect>
-<rect x="719" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>named files exist</title></rect>
-<rect x="738" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt holds only the chosen files</title></rect>
-<rect x="757" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt is much smaller</title></rect>
-<rect x="792" y="92" width="149" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="800" y="109" class="a">Telegram <tspan class="n">7</tspan></text>
-<rect x="800" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>groups are ignored and photos get a hint</title></rect>
-<rect x="819" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>language command</title></rect>
-<rect x="838" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>long reply keeps the link and disclaimer</title></rect>
-<rect x="857" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>slow analysis gives a busy reply</title></rect>
-<rect x="876" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>start and help in both languages with disclaimer</title></rect>
-<rect x="895" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>work example gets deadline three actions agency and link</title></rect>
-<rect x="914" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>wrong or missing secret is rejected</title></rect>
-<rect x="12" y="172" width="203" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="189" class="a">Verified facts loader <tspan class="n">6</tspan></text>
-<rect x="20" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>consumer limit matches code</title></rect>
-<rect x="39" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>gig limit matches code</title></rect>
-<rect x="58" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>never asks model to compute dates</title></rect>
-<rect x="77" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>never denies the gig filing deadline</title></rect>
-<rect x="96" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>police limit matches code</title></rect>
-<rect x="115" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>unfair dismissal limit matches code</title></rect>
-<rect x="223" y="172" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="231" y="189" class="a">Places <tspan class="n">6</tspan></text>
-<rect x="231" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>every stage has a source</title></rect>
-<rect x="250" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>johor dismissal has an office with a source</title></rect>
-<rect x="269" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>offices are sourced and dated</title></rect>
-<rect x="288" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>page copy matches backend</title></rect>
-<rect x="307" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>phone numbers have an allowed format</title></rect>
-<rect x="326" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>process ids exist</title></rect>
-<rect x="361" y="172" width="92" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="369" y="189" class="a">Smoke <tspan class="n">4</tspan></text>
-<rect x="369" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>broken answers fail</title></rect>
-<rect x="388" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>expects the same keys as the demo files</title></rect>
-<rect x="407" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>good answers pass</title></rect>
-<rect x="426" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>unreachable api fails</title></rect>
-<rect x="461" y="172" width="137" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="469" y="189" class="a">Extract Text <tspan class="n">4</tspan></text>
-<rect x="469" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>names and addresses never come back from a file</title></rect>
-<rect x="488" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>photo text is masked and cut to the box</title></rect>
-<rect x="507" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>word file is masked before the model and returned</title></rect>
-<rect x="526" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>wrong type of text from the model is ignored</title></rect>
-<rect x="606" y="172" width="123" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="614" y="189" class="a">Plain Code <tspan class="n">4</tspan></text>
-<rect x="614" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>dates on 29 february</title></rect>
-<rect x="633" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>deployment permissions and limits</title></rect>
-<rect x="652" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>invented links and numbers are removed</title></rect>
-<rect x="671" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>masking long input stays fast</title></rect>
-<rect x="737" y="172" width="92" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="745" y="189" class="a">Stats <tspan class="n">4</tspan></text>
-<rect x="745" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>build</title></rect>
-<rect x="764" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>deploy keeps the published file</title></rect>
-<rect x="783" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>no feedback gives no rate</title></rect>
-<rect x="802" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>query results become counts</title></rect>
-<rect x="837" y="172" width="93" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="845" y="189" class="a">Routes <tspan class="n">4</tspan></text>
-<rect x="845" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>extract validates input and logs no content</title></rect>
-<rect x="864" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>followup uses known facts and logs no text</title></rect>
-<rect x="883" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>oversized request is refused</title></rect>
-<rect x="902" y="198" width="16" height="16" rx="3" fill="#2EAD6B"><title>sabah work case without location asks before calling the model</title></rect>
-<rect x="12" y="233" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="250" class="a">Kept Answer <tspan class="n">4</tspan></text>
-<rect x="20" y="259" width="16" height="16" rx="3" fill="#2EAD6B"><title>every language has the words</title></rect>
-<rect x="39" y="259" width="16" height="16" rx="3" fill="#2EAD6B"><title>it expires after 30 minutes</title></rect>
-<rect x="58" y="259" width="16" height="16" rx="3" fill="#2EAD6B"><title>saving happens only on the button</title></rect>
-<rect x="77" y="259" width="16" height="16" rx="3" fill="#2EAD6B"><title>the key cannot be exported and nothing uses a cookie</title></rect>
-<rect x="150" y="233" width="115" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="158" y="250" class="a">Redaction <tspan class="n">4</tspan></text>
-<rect x="158" y="259" width="16" height="16" rx="3" fill="#2EAD6B"><title>hostile input stays fast</title></rect>
-<rect x="177" y="259" width="16" height="16" rx="3" fill="#2EAD6B"><title>ordinary wording and places survive</title></rect>
-<rect x="196" y="259" width="16" height="16" rx="3" fill="#2EAD6B"><title>personal details are hidden</title></rect>
-<rect x="215" y="259" width="16" height="16" rx="3" fill="#2EAD6B"><title>the eval situations are not changed</title></rect>
-<rect x="273" y="233" width="93" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="281" y="250" class="a">Stream <tspan class="n">4</tspan></text>
-<rect x="281" y="259" width="16" height="16" rx="3" fill="#2EAD6B"><title>deltas build the rights text at any chunk size</title></rect>
-<rect x="300" y="259" width="16" height="16" rx="3" fill="#2EAD6B"><title>final is identical to analyze</title></rect>
-<rect x="319" y="259" width="16" height="16" rx="3" fill="#2EAD6B"><title>model failure sends error event</title></rect>
-<rect x="338" y="259" width="16" height="16" rx="3" fill="#2EAD6B"><title>server streams lines and rejects short text</title></rect>
-<rect x="374" y="233" width="115" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="382" y="250" class="a">Templates <tspan class="n">4</tspan></text>
-<rect x="382" y="259" width="16" height="16" rx="3" fill="#2EAD6B"><title>each template exists in both languages with the same placeholders</title></rect>
-<rect x="401" y="259" width="16" height="16" rx="3" fill="#2EAD6B"><title>handler sends the matching template</title></rect>
-<rect x="420" y="259" width="16" height="16" rx="3" fill="#2EAD6B"><title>pick</title></rect>
-<rect x="439" y="259" width="16" height="16" rx="3" fill="#2EAD6B"><title>templates state no sections limits or amounts</title></rect>
-<rect x="497" y="233" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="505" y="250" class="a">Chinese And Tamil <tspan class="n">3</tspan></text>
-<rect x="505" y="259" width="16" height="16" rx="3" fill="#2EAD6B"><title>countdown headline is translated</title></rect>
-<rect x="524" y="259" width="16" height="16" rx="3" fill="#2EAD6B"><title>every key exists and keeps the same numbers</title></rect>
-<rect x="543" y="259" width="16" height="16" rx="3" fill="#2EAD6B"><title>same dates as english</title></rect>
-<rect x="679" y="233" width="86" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="687" y="250" class="a">Evals <tspan class="n">3</tspan></text>
-<rect x="687" y="259" width="16" height="16" rx="3" fill="#2EAD6B"><title>cases are valid and cover what was asked</title></rect>
-<rect x="706" y="259" width="16" height="16" rx="3" fill="#2EAD6B"><title>scorer passes a good answer and names each failure</title></rect>
-<rect x="725" y="259" width="16" height="16" rx="3" fill="#2EAD6B"><title>summary numbers</title></rect>
-<rect x="773" y="233" width="86" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="781" y="250" class="a">Event <tspan class="n">3</tspan></text>
-<rect x="781" y="259" width="16" height="16" rx="3" fill="#2EAD6B"><title>allowed event logs only action and area</title></rect>
-<rect x="800" y="259" width="16" height="16" rx="3" fill="#2EAD6B"><title>analysed log line holds no user text</title></rect>
-<rect x="819" y="259" width="16" height="16" rx="3" fill="#2EAD6B"><title>rejects unknown keys long strings and other values</title></rect>
-<rect x="867" y="233" width="86" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="875" y="250" class="a">Learn <tspan class="n">3</tspan></text>
-<rect x="875" y="259" width="16" height="16" rx="3" fill="#2EAD6B"><title>committed pages are up to date</title></rect>
-<rect x="894" y="259" width="16" height="16" rx="3" fill="#2EAD6B"><title>every listed fact exists word for word with its source</title></rect>
-<rect x="913" y="259" width="16" height="16" rx="3" fill="#2EAD6B"><title>sitemap lists every page</title></rect>
-<rect x="12" y="294" width="79" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="311" class="a">Maps <tspan class="n">3</tspan></text>
-<rect x="20" y="320" width="16" height="16" rx="3" fill="#2EAD6B"><title>features map is valid svg</title></rect>
-<rect x="39" y="320" width="16" height="16" rx="3" fill="#2EAD6B"><title>features use only known statuses</title></rect>
-<rect x="58" y="320" width="16" height="16" rx="3" fill="#2EAD6B"><title>law map is valid svg with every verified fact</title></rect>
-<rect x="99" y="294" width="101" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="107" y="311" class="a">Backend <tspan class="n">2</tspan></text>
-<rect x="107" y="320" width="16" height="16" rx="3" fill="#2EAD6B"><title>telegram start gives the notice</title></rect>
-<rect x="126" y="320" width="16" height="16" rx="3" fill="#2EAD6B"><title>the log records consent only as yes or no</title></rect>
-<rect x="208" y="294" width="86" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="216" y="311" class="a">Pages <tspan class="n">2</tspan></text>
-<rect x="216" y="320" width="16" height="16" rx="3" fill="#2EAD6B"><title>every way of sending asks for consent first</title></rect>
-<rect x="235" y="320" width="16" height="16" rx="3" fill="#2EAD6B"><title>the notice names the team and a contact in both languages</title></rect>
-<rect x="302" y="294" width="101" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="310" y="311" class="a">Scripts <tspan class="n">2</tspan></text>
-<rect x="310" y="320" width="16" height="16" rx="3" fill="#2EAD6B"><title>both scripts use the same stacks and run the smoke test</title></rect>
-<rect x="329" y="320" width="16" height="16" rx="3" fill="#2EAD6B"><title>stacks do not share telegram parameters</title></rect>
-<rect x="411" y="294" width="123" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="419" y="311" class="a">Word Files <tspan class="n">2</tspan></text>
-<rect x="419" y="320" width="16" height="16" rx="3" fill="#2EAD6B"><title>broken empty or oversized files are refused</title></rect>
-<rect x="438" y="320" width="16" height="16" rx="3" fill="#2EAD6B"><title>words and paragraphs are read</title></rect>
-<rect x="542" y="294" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="550" y="311" class="a">Attachment Checks <tspan class="n">2</tspan></text>
-<rect x="550" y="320" width="16" height="16" rx="3" fill="#2EAD6B"><title>accepts jpeg and pdf only</title></rect>
-<rect x="569" y="320" width="16" height="16" rx="3" fill="#2EAD6B"><title>only fixed fields survive</title></rect>
-<rect x="724" y="294" width="86" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="732" y="311" class="a">Needs <tspan class="n">2</tspan></text>
-<rect x="732" y="320" width="16" height="16" rx="3" fill="#2EAD6B"><title>missing facts</title></rect>
-<rect x="751" y="320" width="16" height="16" rx="3" fill="#2EAD6B"><title>questions in every language</title></rect>
-<rect x="818" y="294" width="79" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="826" y="311" class="a">Mask <tspan class="n">2</tspan></text>
-<rect x="826" y="320" width="16" height="16" rx="3" fill="#2EAD6B"><title>amounts dates and sections are kept</title></rect>
-<rect x="845" y="320" width="16" height="16" rx="3" fill="#2EAD6B"><title>personal numbers are hidden</title></rect>
-<rect x="12" y="355" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="372" class="a">Stream Deployment <tspan class="n">2</tspan></text>
-<rect x="20" y="381" width="16" height="16" rx="3" fill="#2EAD6B"><title>start script has unix line endings</title></rect>
-<rect x="39" y="381" width="16" height="16" rx="3" fill="#2EAD6B"><title>streaming is off by default and limited</title></rect>
-<rect x="194" y="355" width="123" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="202" y="372" class="a">Demo Files <tspan class="n">1</tspan></text>
-<rect x="202" y="381" width="16" height="16" rx="3" fill="#2EAD6B"><title>every example has a placeholder or a full answer</title></rect>
-<rect x="325" y="355" width="108" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="333" y="372" class="a">_ Failed <tspan class="n">1</tspan></text>
-<rect x="333" y="381" width="16" height="16" rx="3" fill="#E5484D"><title>facts</title></rect>
-<rect x="441" y="355" width="123" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="449" y="372" class="a">Checklists <tspan class="n">1</tspan></text>
-<rect x="449" y="381" width="16" height="16" rx="3" fill="#2EAD6B"><title>every issue has items in every language</title></rect>
-<rect x="572" y="355" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="580" y="372" class="a">Template Routes <tspan class="n">1</tspan></text>
-<rect x="580" y="381" width="16" height="16" rx="3" fill="#2EAD6B"><title>new routes exist and are throttled</title></rect></svg>
+<rect x="272" y="137" width="16" height="16" rx="3" fill="#2EAD6B"><title>epf and moneylender facts are in the citation index</title></rect>
+<rect x="440" y="92" width="206" height="72" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="448" y="109" class="a">Verified facts loader <tspan class="n">11</tspan></text>
+<rect x="448" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>core verified facts present</title></rect>
+<rect x="467" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>every facts file has a source link</title></rect>
+<rect x="486" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>readme not loaded</title></rect>
+<rect x="505" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>strip unverified keeps other sections</title></rect>
+<rect x="524" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>unverified sections removed</title></rect>
+<rect x="543" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>consumer limit matches code</title></rect>
+<rect x="562" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>gig limit matches code</title></rect>
+<rect x="581" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>never asks model to compute dates</title></rect>
+<rect x="600" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>never denies the gig filing deadline</title></rect>
+<rect x="619" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>police limit matches code</title></rect>
+<rect x="448" y="137" width="16" height="16" rx="3" fill="#2EAD6B"><title>unfair dismissal limit matches code</title></rect>
+<rect x="654" y="92" width="187" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="662" y="109" class="a">Requests <tspan class="n">9</tspan></text>
+<rect x="662" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>a passing mention does not pull in a rule</title></rect>
+<rect x="681" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>followup masks before cutting</title></rect>
+<rect x="700" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>no second model call once time is short</title></rect>
+<rect x="719" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>stream holds back half sentences and scrubs</title></rect>
+<rect x="738" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>verified sources survive the scrubber</title></rect>
+<rect x="757" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>wrong types do not crash</title></rect>
+<rect x="776" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>cors header comes from the setting and health says little</title></rect>
+<rect x="795" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>guardrail block returns the calm message without a second model</title></rect>
+<rect x="814" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>ic number never reaches the model</title></rect>
+<rect x="12" y="191" width="149" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="208" class="a">Pick <tspan class="n">7</tspan></text>
+<rect x="20" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>a failed pick falls back to common files without logging text</title></rect>
+<rect x="39" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>every file has a title and prefix</title></rect>
+<rect x="58" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>every topic rule is tied to a file or is general</title></rect>
+<rect x="77" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>model picks are added and unknown names dropped</title></rect>
+<rect x="96" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>named files exist</title></rect>
+<rect x="115" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt holds only the chosen files</title></rect>
+<rect x="134" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt is much smaller</title></rect>
+<rect x="169" y="191" width="149" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="177" y="208" class="a">Telegram <tspan class="n">7</tspan></text>
+<rect x="177" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>groups are ignored and photos get a hint</title></rect>
+<rect x="196" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>language command</title></rect>
+<rect x="215" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>long reply keeps the link and disclaimer</title></rect>
+<rect x="234" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>slow analysis gives a busy reply</title></rect>
+<rect x="253" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>start and help in both languages with disclaimer</title></rect>
+<rect x="272" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>work example gets deadline three actions agency and link</title></rect>
+<rect x="291" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>wrong or missing secret is rejected</title></rect>
+<rect x="326" y="191" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="334" y="208" class="a">Places <tspan class="n">6</tspan></text>
+<rect x="334" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>every stage has a source</title></rect>
+<rect x="353" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>johor dismissal has an office with a source</title></rect>
+<rect x="372" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>offices are sourced and dated</title></rect>
+<rect x="391" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>page copy matches backend</title></rect>
+<rect x="410" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>phone numbers have an allowed format</title></rect>
+<rect x="429" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>process ids exist</title></rect>
+<rect x="464" y="191" width="92" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="472" y="208" class="a">Smoke <tspan class="n">4</tspan></text>
+<rect x="472" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>broken answers fail</title></rect>
+<rect x="491" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>expects the same keys as the demo files</title></rect>
+<rect x="510" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>good answers pass</title></rect>
+<rect x="529" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>unreachable api fails</title></rect>
+<rect x="564" y="191" width="137" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="572" y="208" class="a">Extract Text <tspan class="n">4</tspan></text>
+<rect x="572" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>names and addresses never come back from a file</title></rect>
+<rect x="591" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>photo text is masked and cut to the box</title></rect>
+<rect x="610" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>word file is masked before the model and returned</title></rect>
+<rect x="629" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>wrong type of text from the model is ignored</title></rect>
+<rect x="709" y="191" width="210" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="717" y="208" class="a">Employment, EPF, SOCSO <tspan class="n">4</tspan></text>
+<rect x="717" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>core entries present</title></rect>
+<rect x="736" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10g</title></rect>
+<rect x="755" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>entries and exclusions</title></rect>
+<rect x="774" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
+<rect x="12" y="252" width="123" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="269" class="a">Plain Code <tspan class="n">4</tspan></text>
+<rect x="20" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>dates on 29 february</title></rect>
+<rect x="39" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>deployment permissions and limits</title></rect>
+<rect x="58" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>invented links and numbers are removed</title></rect>
+<rect x="77" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>masking long input stays fast</title></rect>
+<rect x="143" y="252" width="92" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="151" y="269" class="a">Stats <tspan class="n">4</tspan></text>
+<rect x="151" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>build</title></rect>
+<rect x="170" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>deploy keeps the published file</title></rect>
+<rect x="189" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>no feedback gives no rate</title></rect>
+<rect x="208" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>query results become counts</title></rect>
+<rect x="243" y="252" width="93" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="251" y="269" class="a">Routes <tspan class="n">4</tspan></text>
+<rect x="251" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>extract validates input and logs no content</title></rect>
+<rect x="270" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>followup uses known facts and logs no text</title></rect>
+<rect x="289" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>oversized request is refused</title></rect>
+<rect x="308" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>sabah work case without location asks before calling the model</title></rect>
+<rect x="344" y="252" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="352" y="269" class="a">Kept Answer <tspan class="n">4</tspan></text>
+<rect x="352" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>every language has the words</title></rect>
+<rect x="371" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>it expires after 30 minutes</title></rect>
+<rect x="390" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>saving happens only on the button</title></rect>
+<rect x="409" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>the key cannot be exported and nothing uses a cookie</title></rect>
+<rect x="482" y="252" width="115" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="490" y="269" class="a">Redaction <tspan class="n">4</tspan></text>
+<rect x="490" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>hostile input stays fast</title></rect>
+<rect x="509" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>ordinary wording and places survive</title></rect>
+<rect x="528" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>personal details are hidden</title></rect>
+<rect x="547" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>the eval situations are not changed</title></rect>
+<rect x="605" y="252" width="93" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="613" y="269" class="a">Stream <tspan class="n">4</tspan></text>
+<rect x="613" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>deltas build the rights text at any chunk size</title></rect>
+<rect x="632" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>final is identical to analyze</title></rect>
+<rect x="651" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>model failure sends error event</title></rect>
+<rect x="670" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>server streams lines and rejects short text</title></rect>
+<rect x="706" y="252" width="115" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="714" y="269" class="a">Templates <tspan class="n">4</tspan></text>
+<rect x="714" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>each template exists in both languages with the same placeholders</title></rect>
+<rect x="733" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>handler sends the matching template</title></rect>
+<rect x="752" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>pick</title></rect>
+<rect x="771" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>templates state no sections limits or amounts</title></rect>
+<rect x="12" y="313" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="330" class="a">Chinese And Tamil <tspan class="n">3</tspan></text>
+<rect x="20" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>countdown headline is translated</title></rect>
+<rect x="39" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>every key exists and keeps the same numbers</title></rect>
+<rect x="58" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>same dates as english</title></rect>
+<rect x="194" y="313" width="86" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="202" y="330" class="a">Evals <tspan class="n">3</tspan></text>
+<rect x="202" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>cases are valid and cover what was asked</title></rect>
+<rect x="221" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>scorer passes a good answer and names each failure</title></rect>
+<rect x="240" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>summary numbers</title></rect>
+<rect x="288" y="313" width="115" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="296" y="330" class="a">Child Act <tspan class="n">3</tspan></text>
+<rect x="296" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>child facts citable and exact</title></rect>
+<rect x="315" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>no hotline in verified text</title></rect>
+<rect x="334" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10n</title></rect>
+<rect x="411" y="313" width="123" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="419" y="330" class="a">Defamation <tspan class="n">3</tspan></text>
+<rect x="419" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>def facts citable and exact</title></rect>
+<rect x="438" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>no time limit or damages figures</title></rect>
+<rect x="457" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10aa</title></rect>
+<rect x="542" y="313" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="550" y="330" class="a">Inheritance <tspan class="n">3</tspan></text>
+<rect x="550" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>inheritance facts citable and exact</title></rect>
+<rect x="569" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10s</title></rect>
+<rect x="588" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>small estate limit not recorded</title></rect>
+<rect x="680" y="313" width="115" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="688" y="330" class="a">Insurance <tspan class="n">3</tspan></text>
+<rect x="688" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>insurance facts citable and exact</title></rect>
+<rect x="707" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>no unverified limits or duties</title></rect>
+<rect x="726" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10q</title></rect>
+<rect x="803" y="313" width="101" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="811" y="330" class="a">Jpj Aes <tspan class="n">3</tspan></text>
+<rect x="811" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>jpj facts citable and exact</title></rect>
+<rect x="830" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>no points numbers or discounts</title></rect>
+<rect x="849" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules 10k and 10t agree on deadline</title></rect>
+<rect x="12" y="374" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="391" class="a">Migrant Workers <tspan class="n">3</tspan></text>
+<rect x="20" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>migrant facts citable and exact</title></rect>
+<rect x="39" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>passport fact does not accuse employers</title></rect>
+<rect x="58" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10p</title></rect>
+<rect x="179" y="374" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="187" y="391" class="a">Scams and lending <tspan class="n">3</tspan></text>
+<rect x="187" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>entries present and unverified excluded</title></rect>
+<rect x="206" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10h</title></rect>
+<rect x="225" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>scam facts</title></rect>
+<rect x="361" y="374" width="123" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="369" y="391" class="a">Neighbours <tspan class="n">3</tspan></text>
+<rect x="369" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>neighbour facts citable and exact</title></rect>
+<rect x="388" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>no fine amounts from old reprints</title></rect>
+<rect x="407" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10r</title></rect>
+<rect x="492" y="374" width="232" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="500" y="391" class="a">Housing, family, consumer <tspan class="n">3</tspan></text>
+<rect x="500" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>gig facts from act 872</title></rect>
+<rect x="519" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>sarawak has no six year limit</title></rect>
+<rect x="538" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>tenancy facts present and unverified excluded</title></rect>
+<rect x="732" y="374" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="740" y="391" class="a">Online Safety <tspan class="n">3</tspan></text>
+<rect x="740" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>no invented periods or channels</title></rect>
+<rect x="759" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>online safety facts citable</title></rect>
+<rect x="778" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10o</title></rect>
+<rect x="12" y="435" width="247" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="452" class="a">Penal Code Fraud Defamation <tspan class="n">3</tspan></text>
+<rect x="20" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>no punishments recorded</title></rect>
+<rect x="39" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>pnl facts citable and exact</title></rect>
+<rect x="58" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ad</title></rect>
+<rect x="267" y="435" width="137" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="275" y="452" class="a">Small Claims <tspan class="n">3</tspan></text>
+<rect x="275" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>core facts citable</title></rect>
+<rect x="294" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10m</title></rect>
+<rect x="313" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>unverified fee and set aside period excluded</title></rect>
+<rect x="412" y="435" width="93" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="420" y="452" class="a">Strata <tspan class="n">3</tspan></text>
+<rect x="420" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>entries present and unverified excluded</title></rect>
+<rect x="439" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10j</title></rect>
+<rect x="458" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>strata facts are citable</title></rect>
+<rect x="513" y="435" width="101" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="521" y="452" class="a">Traffic <tspan class="n">3</tspan></text>
+<rect x="521" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>entries present and unverified excluded</title></rect>
+<rect x="540" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10k</title></rect>
+<rect x="559" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>traffic facts are citable</title></rect>
+<rect x="622" y="435" width="86" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="630" y="452" class="a">Event <tspan class="n">3</tspan></text>
+<rect x="630" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>allowed event logs only action and area</title></rect>
+<rect x="649" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>analysed log line holds no user text</title></rect>
+<rect x="668" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>rejects unknown keys long strings and other values</title></rect>
+<rect x="716" y="435" width="86" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="724" y="452" class="a">Learn <tspan class="n">3</tspan></text>
+<rect x="724" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>committed pages are up to date</title></rect>
+<rect x="743" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>every listed fact exists word for word with its source</title></rect>
+<rect x="762" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>sitemap lists every page</title></rect>
+<rect x="810" y="435" width="79" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="818" y="452" class="a">Maps <tspan class="n">3</tspan></text>
+<rect x="818" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>features map is valid svg</title></rect>
+<rect x="837" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>features use only known statuses</title></rect>
+<rect x="856" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>law map is valid svg with every verified fact</title></rect>
+<rect x="12" y="496" width="101" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="513" class="a">Backend <tspan class="n">2</tspan></text>
+<rect x="20" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>telegram start gives the notice</title></rect>
+<rect x="39" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>the log records consent only as yes or no</title></rect>
+<rect x="121" y="496" width="86" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="129" y="513" class="a">Pages <tspan class="n">2</tspan></text>
+<rect x="129" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>every way of sending asks for consent first</title></rect>
+<rect x="148" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>the notice names the team and a contact in both languages</title></rect>
+<rect x="215" y="496" width="101" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="223" y="513" class="a">Scripts <tspan class="n">2</tspan></text>
+<rect x="223" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>both scripts use the same stacks and run the smoke test</title></rect>
+<rect x="242" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>stacks do not share telegram parameters</title></rect>
+<rect x="324" y="496" width="123" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="332" y="513" class="a">Word Files <tspan class="n">2</tspan></text>
+<rect x="332" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>broken empty or oversized files are refused</title></rect>
+<rect x="351" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>words and paragraphs are read</title></rect>
+<rect x="455" y="496" width="108" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="463" y="513" class="a">Adoption <tspan class="n">2</tspan></text>
+<rect x="463" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>ado facts citable and exact</title></rect>
+<rect x="482" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10av</title></rect>
+<rect x="571" y="496" width="137" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="579" y="513" class="a">Animals Dogs <tspan class="n">2</tspan></text>
+<rect x="579" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>anm facts citable and exact</title></rect>
+<rect x="598" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cl</title></rect>
+<rect x="716" y="496" width="166" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="724" y="513" class="a">Anti Trafficking <tspan class="n">2</tspan></text>
+<rect x="724" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ay</title></rect>
+<rect x="743" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>trf facts citable and exact</title></rect>
+<rect x="890" y="496" width="79" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="898" y="513" class="a">Arms <tspan class="n">2</tspan></text>
+<rect x="898" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>arm facts citable and exact</title></rect>
+<rect x="917" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bm</title></rect>
+<rect x="12" y="557" width="101" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="574" class="a">Betting <tspan class="n">2</tspan></text>
+<rect x="20" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>bta facts citable and exact</title></rect>
+<rect x="39" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10df</title></rect>
+<rect x="121" y="557" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="129" y="574" class="a">Bills Of Exchange <tspan class="n">2</tspan></text>
+<rect x="129" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>bex facts citable and exact</title></rect>
+<rect x="148" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bg</title></rect>
+<rect x="303" y="557" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="311" y="574" class="a">Births Deaths <tspan class="n">2</tspan></text>
+<rect x="311" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>bdr facts citable and exact</title></rect>
+<rect x="330" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10at</title></rect>
+<rect x="455" y="557" width="203" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="463" y="574" class="a">Business Registration <tspan class="n">2</tspan></text>
+<rect x="463" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ak</title></rect>
+<rect x="482" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>rba facts citable and exact</title></rect>
+<rect x="666" y="557" width="181" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="674" y="574" class="a">Child Care Centres <tspan class="n">2</tspan></text>
+<rect x="674" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>ccr facts citable and exact</title></rect>
+<rect x="693" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bo</title></rect>
+<rect x="12" y="618" width="166" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="635" class="a">Child Employment <tspan class="n">2</tspan></text>
+<rect x="20" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>cye facts citable and exact</title></rect>
+<rect x="39" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10be</title></rect>
+<rect x="186" y="618" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="194" y="635" class="a">Civil Law Act <tspan class="n">2</tspan></text>
+<rect x="194" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>cla facts citable and exact</title></rect>
+<rect x="213" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10as</title></rect>
+<rect x="338" y="618" width="203" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="346" y="635" class="a">Collections Lotteries <tspan class="n">2</tspan></text>
+<rect x="346" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>hhc lot facts citable and exact</title></rect>
+<rect x="365" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules 10cb 10cc</title></rect>
+<rect x="549" y="618" width="188" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="557" y="635" class="a">Commissions Enquiry <tspan class="n">2</tspan></text>
+<rect x="557" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>cea facts citable and exact</title></rect>
+<rect x="576" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bv</title></rect>
+<rect x="745" y="618" width="232" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="753" y="635" class="a">Communications Multimedia <tspan class="n">2</tspan></text>
+<rect x="753" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>cma facts citable and exact</title></rect>
+<rect x="772" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cv</title></rect>
+<rect x="12" y="679" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="696" class="a">Computer Crimes <tspan class="n">2</tspan></text>
+<rect x="20" y="705" width="16" height="16" rx="3" fill="#2EAD6B"><title>cca facts citable and exact</title></rect>
+<rect x="39" y="705" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10az</title></rect>
+<rect x="179" y="679" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="187" y="696" class="a">Contracts Act <tspan class="n">2</tspan></text>
+<rect x="187" y="705" width="16" height="16" rx="3" fill="#2EAD6B"><title>ctr facts citable and exact</title></rect>
+<rect x="206" y="705" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ab</title></rect>
+<rect x="331" y="679" width="188" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="339" y="696" class="a">Control Of Supplies <tspan class="n">2</tspan></text>
+<rect x="339" y="705" width="16" height="16" rx="3" fill="#2EAD6B"><title>csa facts citable and exact</title></rect>
+<rect x="358" y="705" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cg</title></rect>
+<rect x="527" y="679" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="535" y="696" class="a">Courts Judicature <tspan class="n">2</tspan></text>
+<rect x="535" y="705" width="16" height="16" rx="3" fill="#2EAD6B"><title>cja facts citable and exact</title></rect>
+<rect x="554" y="705" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bq</title></rect>
+<rect x="709" y="679" width="166" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="717" y="696" class="a">Criminal Records <tspan class="n">2</tspan></text>
+<rect x="717" y="705" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10dg</title></rect>
+<rect x="736" y="705" width="16" height="16" rx="3" fill="#2EAD6B"><title>rca facts citable and exact</title></rect>
+<rect x="12" y="740" width="181" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="757" class="a">Customs Travellers <tspan class="n">2</tspan></text>
+<rect x="20" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>cus facts citable and exact</title></rect>
+<rect x="39" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cr</title></rect>
+<rect x="201" y="740" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="209" y="757" class="a">Dangerous Drugs <tspan class="n">2</tspan></text>
+<rect x="209" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>dda facts citable and exact</title></rect>
+<rect x="228" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bs</title></rect>
+<rect x="368" y="740" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="376" y="757" class="a">Debtors Act <tspan class="n">2</tspan></text>
+<rect x="376" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>dba facts citable and exact</title></rect>
+<rect x="395" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bw</title></rect>
+<rect x="506" y="740" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="514" y="757" class="a">Destitute Persons <tspan class="n">2</tspan></text>
+<rect x="514" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>dsp facts citable and exact</title></rect>
+<rect x="533" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bx</title></rect>
+<rect x="688" y="740" width="108" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="696" y="757" class="a">Distress <tspan class="n">2</tspan></text>
+<rect x="696" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>dst facts citable and exact</title></rect>
+<rect x="715" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cz</title></rect>
+<rect x="804" y="740" width="181" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="812" y="757" class="a">Divorce Non Muslim <tspan class="n">2</tspan></text>
+<rect x="812" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>div facts citable and exact</title></rect>
+<rect x="831" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10af</title></rect>
+<rect x="12" y="801" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="818" class="a">Drug Dependants <tspan class="n">2</tspan></text>
+<rect x="20" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>ddt facts citable and exact</title></rect>
+<rect x="39" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cd</title></rect>
+<rect x="179" y="801" width="115" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="187" y="818" class="a">Education <tspan class="n">2</tspan></text>
+<rect x="187" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>edu facts citable and exact</title></rect>
+<rect x="206" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cy</title></rect>
+<rect x="302" y="801" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="310" y="818" class="a">Election Offences <tspan class="n">2</tspan></text>
+<rect x="310" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>eoa facts citable and exact</title></rect>
+<rect x="329" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10co</title></rect>
+<rect x="484" y="801" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="492" y="818" class="a">Electricity <tspan class="n">2</tspan></text>
+<rect x="492" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>els facts citable and exact</title></rect>
+<rect x="511" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10dh</title></rect>
+<rect x="622" y="801" width="188" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="630" y="818" class="a">Electronic Commerce <tspan class="n">2</tspan></text>
+<rect x="630" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>eca facts citable and exact</title></rect>
+<rect x="649" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ct</title></rect>
+<rect x="12" y="862" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="879" class="a">Extra Territorial <tspan class="n">2</tspan></text>
+<rect x="20" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>exo facts citable and exact</title></rect>
+<rect x="39" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ch</title></rect>
+<rect x="194" y="862" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="202" y="879" class="a">Facts Box Wording <tspan class="n">2</tspan></text>
+<rect x="202" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>no stale deadline wording</title></rect>
+<rect x="221" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt still forbids computing dates</title></rect>
+<rect x="376" y="862" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="384" y="879" class="a">Fire Services <tspan class="n">2</tspan></text>
+<rect x="384" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>fsa facts citable and exact</title></rect>
+<rect x="403" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cm</title></rect>
+<rect x="528" y="862" width="108" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="536" y="879" class="a">Food Act <tspan class="n">2</tspan></text>
+<rect x="536" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>fda facts citable and exact</title></rect>
+<rect x="555" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ba</title></rect>
+<rect x="644" y="862" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="652" y="879" class="a">Gaming Houses <tspan class="n">2</tspan></text>
+<rect x="652" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>gha facts citable and exact</title></rect>
+<rect x="671" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10dd</title></rect>
+<rect x="12" y="923" width="196" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="940" class="a">Government Contracts <tspan class="n">2</tspan></text>
+<rect x="20" y="949" width="16" height="16" rx="3" fill="#2EAD6B"><title>gvc facts citable and exact</title></rect>
+<rect x="39" y="949" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bu</title></rect>
+<rect x="216" y="923" width="210" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="224" y="940" class="a">Government Proceedings <tspan class="n">2</tspan></text>
+<rect x="224" y="949" width="16" height="16" rx="3" fill="#2EAD6B"><title>gpa facts citable and exact</title></rect>
+<rect x="243" y="949" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ar</title></rect>
+<rect x="434" y="923" width="137" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="442" y="940" class="a">Guardianship <tspan class="n">2</tspan></text>
+<rect x="442" y="949" width="16" height="16" rx="3" fill="#2EAD6B"><title>grd facts citable and exact</title></rect>
+<rect x="461" y="949" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ah</title></rect>
+<rect x="579" y="923" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="587" y="940" class="a">Hire Purchase <tspan class="n">2</tspan></text>
+<rect x="587" y="949" width="16" height="16" rx="3" fill="#2EAD6B"><title>hpa facts citable and exact</title></rect>
+<rect x="606" y="949" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10x</title></rect>
+<rect x="731" y="923" width="181" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="739" y="940" class="a">Housing Developers <tspan class="n">2</tspan></text>
+<rect x="739" y="949" width="16" height="16" rx="3" fill="#2EAD6B"><title>hda facts citable and exact</title></rect>
+<rect x="758" y="949" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cj</title></rect>
+<rect x="12" y="984" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="1001" class="a">Immigration <tspan class="n">2</tspan></text>
+<rect x="20" y="1010" width="16" height="16" rx="3" fill="#2EAD6B"><title>imm facts citable and exact</title></rect>
+<rect x="39" y="1010" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ap</title></rect>
+<rect x="150" y="984" width="247" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="158" y="1001" class="a">Industrial Relations Unions <tspan class="n">2</tspan></text>
+<rect x="158" y="1010" width="16" height="16" rx="3" fill="#2EAD6B"><title>ira facts citable and exact</title></rect>
+<rect x="177" y="1010" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10aj</title></rect>
+<rect x="405" y="984" width="152" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="413" y="1001" class="a">Islamic Family <tspan class="n">2</tspan></text>
+<rect x="413" y="1010" width="16" height="16" rx="3" fill="#2EAD6B"><title>ifl facts citable and exact</title></rect>
+<rect x="432" y="1010" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10w</title></rect>
+<rect x="565" y="984" width="115" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="573" y="1001" class="a">Legal Aid <tspan class="n">2</tspan></text>
+<rect x="573" y="1010" width="16" height="16" rx="3" fill="#2EAD6B"><title>lad facts citable and exact</title></rect>
+<rect x="592" y="1010" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10z</title></rect>
+<rect x="688" y="984" width="166" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="696" y="1001" class="a">Legal Profession <tspan class="n">2</tspan></text>
+<rect x="696" y="1010" width="16" height="16" rx="3" fill="#2EAD6B"><title>lpa facts citable and exact</title></rect>
+<rect x="715" y="1010" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bi</title></rect>
+<rect x="862" y="984" width="123" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="870" y="1001" class="a">Legitimacy <tspan class="n">2</tspan></text>
+<rect x="870" y="1010" width="16" height="16" rx="3" fill="#2EAD6B"><title>leg facts citable and exact</title></rect>
+<rect x="889" y="1010" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10aw</title></rect>
+<rect x="12" y="1045" width="152" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="1062" class="a">Limitation Act <tspan class="n">2</tspan></text>
+<rect x="20" y="1071" width="16" height="16" rx="3" fill="#2EAD6B"><title>lim facts citable and exact</title></rect>
+<rect x="39" y="1071" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ac defers to specific deadlines</title></rect>
+<rect x="172" y="1045" width="166" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="180" y="1062" class="a">Local Government <tspan class="n">2</tspan></text>
+<rect x="180" y="1071" width="16" height="16" rx="3" fill="#2EAD6B"><title>lga facts citable and exact</title></rect>
+<rect x="199" y="1071" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bd</title></rect>
+<rect x="346" y="1045" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="354" y="1062" class="a">Maintenance Act <tspan class="n">2</tspan></text>
+<rect x="354" y="1071" width="16" height="16" rx="3" fill="#2EAD6B"><title>mwc facts citable and exact</title></rect>
+<rect x="373" y="1071" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ag</title></rect>
+<rect x="513" y="1045" width="217" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="521" y="1062" class="a">Medicines Advertisement <tspan class="n">2</tspan></text>
+<rect x="521" y="1071" width="16" height="16" rx="3" fill="#2EAD6B"><title>mad facts citable and exact</title></rect>
+<rect x="540" y="1071" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ce</title></rect>
+<rect x="738" y="1045" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="746" y="1062" class="a">Mental Health <tspan class="n">2</tspan></text>
+<rect x="746" y="1071" width="16" height="16" rx="3" fill="#2EAD6B"><title>mha facts citable and exact</title></rect>
+<rect x="765" y="1071" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cx</title></rect>
+<rect x="12" y="1106" width="152" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="1123" class="a">Minor Offences <tspan class="n">2</tspan></text>
+<rect x="20" y="1132" width="16" height="16" rx="3" fill="#2EAD6B"><title>moa facts citable and exact</title></rect>
+<rect x="39" y="1132" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cw</title></rect>
+<rect x="172" y="1106" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="180" y="1123" class="a">National Language <tspan class="n">2</tspan></text>
+<rect x="180" y="1132" width="16" height="16" rx="3" fill="#2EAD6B"><title>nla facts citable and exact</title></rect>
+<rect x="199" y="1132" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ci</title></rect>
+<rect x="354" y="1106" width="108" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="362" y="1123" class="a">Notaries <tspan class="n">2</tspan></text>
+<rect x="362" y="1132" width="16" height="16" rx="3" fill="#2EAD6B"><title>npa facts citable and exact</title></rect>
+<rect x="381" y="1132" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bk</title></rect>
+<rect x="470" y="1106" width="86" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="478" y="1123" class="a">Oaths <tspan class="n">2</tspan></text>
+<rect x="478" y="1132" width="16" height="16" rx="3" fill="#2EAD6B"><title>oaa facts citable and exact</title></rect>
+<rect x="497" y="1132" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bj</title></rect>
+<rect x="564" y="1106" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="572" y="1123" class="a">Offensive Weapons <tspan class="n">2</tspan></text>
+<rect x="572" y="1132" width="16" height="16" rx="3" fill="#2EAD6B"><title>owa facts citable and exact</title></rect>
+<rect x="591" y="1132" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10de</title></rect>
+<rect x="746" y="1106" width="166" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="754" y="1123" class="a">Official Secrets <tspan class="n">2</tspan></text>
+<rect x="754" y="1132" width="16" height="16" rx="3" fill="#2EAD6B"><title>ofs facts citable and exact</title></rect>
+<rect x="773" y="1132" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cq</title></rect>
+<rect x="12" y="1167" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="1184" class="a">Orang Asli Land <tspan class="n">2</tspan></text>
+<rect x="20" y="1193" width="16" height="16" rx="3" fill="#2EAD6B"><title>oal facts citable and exact</title></rect>
+<rect x="39" y="1193" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10v</title></rect>
+<rect x="179" y="1167" width="79" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="187" y="1184" class="a">Osha <tspan class="n">2</tspan></text>
+<rect x="187" y="1193" width="16" height="16" rx="3" fill="#2EAD6B"><title>osh facts citable and exact</title></rect>
+<rect x="206" y="1193" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10am</title></rect>
+<rect x="266" y="1167" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="274" y="1184" class="a">Partnership <tspan class="n">2</tspan></text>
+<rect x="274" y="1193" width="16" height="16" rx="3" fill="#2EAD6B"><title>par facts citable and exact</title></rect>
+<rect x="293" y="1193" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10an</title></rect>
+<rect x="404" y="1167" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="412" y="1184" class="a">Passports Act <tspan class="n">2</tspan></text>
+<rect x="412" y="1193" width="16" height="16" rx="3" fill="#2EAD6B"><title>ppa facts citable and exact</title></rect>
+<rect x="431" y="1193" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ck</title></rect>
+<rect x="556" y="1167" width="101" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="564" y="1184" class="a">Patents <tspan class="n">2</tspan></text>
+<rect x="564" y="1193" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10br</title></rect>
+<rect x="583" y="1193" width="16" height="16" rx="3" fill="#2EAD6B"><title>pta facts citable and exact</title></rect>
+<rect x="665" y="1167" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="673" y="1184" class="a">Pawnbrokers <tspan class="n">2</tspan></text>
+<rect x="673" y="1193" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10aq</title></rect>
+<rect x="692" y="1193" width="16" height="16" rx="3" fill="#2EAD6B"><title>pwn facts citable and exact</title></rect>
+<rect x="803" y="1167" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="811" y="1184" class="a">Peninsular Land <tspan class="n">2</tspan></text>
+<rect x="811" y="1193" width="16" height="16" rx="3" fill="#2EAD6B"><title>nlc facts citable and exact</title></rect>
+<rect x="830" y="1193" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10u</title></rect>
+<rect x="12" y="1228" width="108" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="1245" class="a">Pensions <tspan class="n">2</tspan></text>
+<rect x="20" y="1254" width="16" height="16" rx="3" fill="#2EAD6B"><title>pen facts citable and exact</title></rect>
+<rect x="39" y="1254" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bf</title></rect>
+<rect x="128" y="1228" width="101" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="136" y="1245" class="a">Poisons <tspan class="n">2</tspan></text>
+<rect x="136" y="1254" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cn</title></rect>
+<rect x="155" y="1254" width="16" height="16" rx="3" fill="#2EAD6B"><title>psn facts citable and exact</title></rect>
+<rect x="237" y="1228" width="261" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="245" y="1245" class="a">Prevention Of Crime And Coops <tspan class="n">2</tspan></text>
+<rect x="245" y="1254" width="16" height="16" rx="3" fill="#2EAD6B"><title>pca and cos facts citable and exact</title></rect>
+<rect x="264" y="1254" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules 10da 10db</title></rect>
+<rect x="506" y="1228" width="101" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="514" y="1245" class="a">Prisons <tspan class="n">2</tspan></text>
+<rect x="514" y="1254" width="16" height="16" rx="3" fill="#2EAD6B"><title>prn facts citable and exact</title></rect>
+<rect x="533" y="1254" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10dc</title></rect>
+<rect x="615" y="1228" width="247" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="623" y="1245" class="a">Private Employment Agencies <tspan class="n">2</tspan></text>
+<rect x="623" y="1254" width="16" height="16" rx="3" fill="#2EAD6B"><title>pea facts citable and exact</title></rect>
+<rect x="642" y="1254" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cs</title></rect>
+<rect x="12" y="1289" width="181" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="1306" class="a">Private Healthcare <tspan class="n">2</tspan></text>
+<rect x="20" y="1315" width="16" height="16" rx="3" fill="#2EAD6B"><title>phf facts citable and exact</title></rect>
+<rect x="39" y="1315" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bb</title></rect>
+<rect x="201" y="1289" width="210" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="209" y="1306" class="a">Probate Administration <tspan class="n">2</tspan></text>
+<rect x="209" y="1315" width="16" height="16" rx="3" fill="#2EAD6B"><title>prb facts citable and exact</title></rect>
+<rect x="228" y="1315" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10al</title></rect>
+<rect x="419" y="1289" width="181" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="427" y="1306" class="a">Public Authorities <tspan class="n">2</tspan></text>
+<rect x="427" y="1315" width="16" height="16" rx="3" fill="#2EAD6B"><title>pap facts citable and exact</title></rect>
+<rect x="446" y="1315" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10au</title></rect>
+<rect x="608" y="1289" width="137" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="616" y="1306" class="a">Public Order <tspan class="n">2</tspan></text>
+<rect x="616" y="1315" width="16" height="16" rx="3" fill="#2EAD6B"><title>pop facts citable and exact</title></rect>
+<rect x="635" y="1315" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bl</title></rect>
+<rect x="753" y="1289" width="108" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="761" y="1306" class="a">Railways <tspan class="n">2</tspan></text>
+<rect x="761" y="1315" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
+<rect x="780" y="1315" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule</title></rect>
+<rect x="12" y="1350" width="210" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="1367" class="a">Registration Adoptions <tspan class="n">2</tspan></text>
+<rect x="20" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bt</title></rect>
+<rect x="39" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>rda facts citable and exact</title></rect>
+<rect x="230" y="1350" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="238" y="1367" class="a">Sale Of Goods <tspan class="n">2</tspan></text>
+<rect x="238" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ae</title></rect>
+<rect x="257" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>sog facts citable and exact</title></rect>
+<rect x="382" y="1350" width="108" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="390" y="1367" class="a">Sedition <tspan class="n">2</tspan></text>
+<rect x="390" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cp</title></rect>
+<rect x="409" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>sed facts citable and exact</title></rect>
+<rect x="498" y="1350" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="506" y="1367" class="a">Small Estates <tspan class="n">2</tspan></text>
+<rect x="506" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bp</title></rect>
+<rect x="525" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>sep facts citable and exact</title></rect>
+<rect x="650" y="1350" width="115" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="658" y="1367" class="a">Societies <tspan class="n">2</tspan></text>
+<rect x="658" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ao</title></rect>
+<rect x="677" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>soc facts citable and exact</title></rect>
+<rect x="773" y="1350" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="781" y="1367" class="a">Specific Relief <tspan class="n">2</tspan></text>
+<rect x="781" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ax</title></rect>
+<rect x="800" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>spr facts citable and exact</title></rect>
+<rect x="12" y="1411" width="210" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="1428" class="a">Statutory Declarations <tspan class="n">2</tspan></text>
+<rect x="20" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bh</title></rect>
+<rect x="39" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>sda facts citable and exact</title></rect>
+<rect x="230" y="1411" width="225" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="238" y="1428" class="a">Street Drainage Building <tspan class="n">2</tspan></text>
+<rect x="238" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bc</title></rect>
+<rect x="257" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>sdb facts citable and exact</title></rect>
+<rect x="463" y="1411" width="196" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="471" y="1428" class="a">Survivorship Tissues <tspan class="n">2</tspan></text>
+<rect x="471" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules 10by 10bz</title></rect>
+<rect x="490" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>psa hta facts citable and exact</title></rect>
+<rect x="667" y="1411" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="675" y="1428" class="a">Town Planning <tspan class="n">2</tspan></text>
+<rect x="675" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ca</title></rect>
+<rect x="694" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>tcp facts citable and exact</title></rect>
+<rect x="819" y="1411" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="827" y="1428" class="a">Trade Marks <tspan class="n">2</tspan></text>
+<rect x="827" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cf</title></rect>
+<rect x="846" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>tmk facts citable and exact</title></rect>
+<rect x="12" y="1472" width="137" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="1489" class="a">Trade Unions <tspan class="n">2</tspan></text>
+<rect x="20" y="1498" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ai</title></rect>
+<rect x="39" y="1498" width="16" height="16" rx="3" fill="#2EAD6B"><title>tun facts citable and exact</title></rect>
+<rect x="157" y="1472" width="181" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="165" y="1489" class="a">Tribunal Procedure <tspan class="n">2</tspan></text>
+<rect x="165" y="1498" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10y</title></rect>
+<rect x="184" y="1498" width="16" height="16" rx="3" fill="#2EAD6B"><title>tribunal procedure facts</title></rect>
+<rect x="346" y="1472" width="210" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="354" y="1489" class="a">Trustees Incorporation <tspan class="n">2</tspan></text>
+<rect x="354" y="1498" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bn</title></rect>
+<rect x="373" y="1498" width="16" height="16" rx="3" fill="#2EAD6B"><title>tia facts citable and exact</title></rect>
+<rect x="564" y="1472" width="137" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="572" y="1489" class="a">Water Supply <tspan class="n">2</tspan></text>
+<rect x="572" y="1498" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10di</title></rect>
+<rect x="591" y="1498" width="16" height="16" rx="3" fill="#2EAD6B"><title>wsa facts citable and exact</title></rect>
+<rect x="709" y="1472" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="717" y="1489" class="a">Workers Housing <tspan class="n">2</tspan></text>
+<rect x="717" y="1498" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cu</title></rect>
+<rect x="736" y="1498" width="16" height="16" rx="3" fill="#2EAD6B"><title>wha facts citable and exact</title></rect>
+<rect x="12" y="1533" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="1550" class="a">Attachment Checks <tspan class="n">2</tspan></text>
+<rect x="20" y="1559" width="16" height="16" rx="3" fill="#2EAD6B"><title>accepts jpeg and pdf only</title></rect>
+<rect x="39" y="1559" width="16" height="16" rx="3" fill="#2EAD6B"><title>only fixed fields survive</title></rect>
+<rect x="194" y="1533" width="86" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="202" y="1550" class="a">Needs <tspan class="n">2</tspan></text>
+<rect x="202" y="1559" width="16" height="16" rx="3" fill="#2EAD6B"><title>missing facts</title></rect>
+<rect x="221" y="1559" width="16" height="16" rx="3" fill="#2EAD6B"><title>questions in every language</title></rect>
+<rect x="288" y="1533" width="79" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="296" y="1550" class="a">Mask <tspan class="n">2</tspan></text>
+<rect x="296" y="1559" width="16" height="16" rx="3" fill="#2EAD6B"><title>amounts dates and sections are kept</title></rect>
+<rect x="315" y="1559" width="16" height="16" rx="3" fill="#2EAD6B"><title>personal numbers are hidden</title></rect>
+<rect x="375" y="1533" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="383" y="1550" class="a">Stream Deployment <tspan class="n">2</tspan></text>
+<rect x="383" y="1559" width="16" height="16" rx="3" fill="#2EAD6B"><title>start script has unix line endings</title></rect>
+<rect x="402" y="1559" width="16" height="16" rx="3" fill="#2EAD6B"><title>streaming is off by default and limited</title></rect>
+<rect x="557" y="1533" width="123" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="565" y="1550" class="a">Demo Files <tspan class="n">1</tspan></text>
+<rect x="565" y="1559" width="16" height="16" rx="3" fill="#2EAD6B"><title>every example has a placeholder or a full answer</title></rect>
+<rect x="688" y="1533" width="137" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="696" y="1550" class="a">Deposit Rule <tspan class="n">1</tspan></text>
+<rect x="696" y="1559" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10l</title></rect>
+<rect x="833" y="1533" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="841" y="1550" class="a">Gig workers <tspan class="n">1</tspan></text>
+<rect x="841" y="1559" width="16" height="16" rx="3" fill="#2EAD6B"><title>sixty day rule in facts and deadline</title></rect>
+<rect x="12" y="1594" width="210" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="1611" class="a">Land and native rights <tspan class="n">1</tspan></text>
+<rect x="20" y="1620" width="16" height="16" rx="3" fill="#2EAD6B"><title>land facts deadlines from text</title></rect>
+<rect x="230" y="1594" width="152" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="238" y="1611" class="a">Privacy (PDPA) <tspan class="n">1</tspan></text>
+<rect x="238" y="1620" width="16" height="16" rx="3" fill="#2EAD6B"><title>pdpa facts</title></rect>
+<rect x="390" y="1594" width="137" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="398" y="1611" class="a">Police Facts <tspan class="n">1</tspan></text>
+<rect x="398" y="1620" width="16" height="16" rx="3" fill="#2EAD6B"><title>police facts are citable and box has no unsourced law</title></rect>
+<rect x="535" y="1594" width="188" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="543" y="1611" class="a">Prompt safety rules <tspan class="n">1</tspan></text>
+<rect x="543" y="1620" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt contains verified and sabah rule</title></rect>
+<rect x="731" y="1594" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="739" y="1611" class="a">Law gaps closed <tspan class="n">1</tspan></text>
+<rect x="739" y="1620" width="16" height="16" rx="3" fill="#2EAD6B"><title>resolved open items</title></rect>
+<rect x="12" y="1655" width="123" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="1672" class="a">Checklists <tspan class="n">1</tspan></text>
+<rect x="20" y="1681" width="16" height="16" rx="3" fill="#2EAD6B"><title>every issue has items in every language</title></rect>
+<rect x="143" y="1655" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="151" y="1672" class="a">Template Routes <tspan class="n">1</tspan></text>
+<rect x="151" y="1681" width="16" height="16" rx="3" fill="#2EAD6B"><title>new routes exist and are throttled</title></rect></svg>
