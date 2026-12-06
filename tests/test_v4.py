@@ -169,6 +169,15 @@ class TestSteadyLayout(unittest.TestCase):
         self.assertIn(".chips{grid-auto-rows:auto!important}", css)
 
 
+class TestBackground(unittest.TestCase):
+    def test_dark_mode_keeps_the_original_blue_background_and_light_mode_is_plain(self):
+        css = read("v4.css")
+        self.assertNotIn(".bg::before,.sym,.orb", css)
+        self.assertIn("html[data-theme=light] .bg::before,html[data-theme=light] .orb{display:none!important}", css)
+        self.assertIn("html[data-theme=light] .bg{background:linear-gradient(180deg,#e6edf7", css)
+        self.assertIn("radial-gradient(1000px 800px at 104% 12%", read("glass.css"))
+
+
 class TestMotion(unittest.TestCase):
     def test_theme_switch_is_a_curtain_and_respects_reduced_motion(self):
         js = read("theme.js")

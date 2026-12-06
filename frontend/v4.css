@@ -12,8 +12,9 @@ html[data-theme=light]{color-scheme:light;--v-bg:#f3f6fb;--v-bg2:#e6edf7;--v-sur
 
 /* ---- Background: quiet, no pattern, no floating symbols ---- */
 html{background:var(--v-bg);scrollbar-gutter:stable;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.bg{background:linear-gradient(180deg,var(--v-bg2) 0%,var(--v-bg) 420px)!important}
-.bg::before,.sym,.orb,.bgcv,.deco,.side,.empty{display:none!important}
+/* Dark mode keeps the original blue background (glass.css: gradient, drifting light and gold pattern); light mode is plain. */
+.sym,.bgcv,.deco,.side,.empty{display:none!important}
+html[data-theme=light] .bg::before,html[data-theme=light] .orb{display:none!important}
 html[data-theme=light] .bg{background:linear-gradient(180deg,#e6edf7 0%,#f3f6fb 420px)!important}
 body{color:var(--v-ink)}
 
