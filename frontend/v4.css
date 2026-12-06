@@ -599,3 +599,26 @@ html[data-theme=light] .hw-flow li+li:before{color:#13406F}
 .hw-chip:hover{border-color:rgba(232,196,74,.7)!important}
 @media(prefers-reduced-motion:reduce){.hw-step,.hw-arch,.hw-chip{transition:none}}
 html .hw-flow,html .hw-arch .hw-flow{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important}
+
+/* ================= Language menu as glass, and every page's content moving in when you change page ================= */
+.langdd{position:relative;flex:none}
+.langdd .langbtn{display:inline-flex!important;align-items:center;justify-content:space-between;gap:8px;font:inherit;font-weight:700;cursor:pointer;padding:0 16px!important;text-align:left}
+.langchev{width:8px;height:8px;flex:none;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.langdd[data-open] .langchev{transform:rotate(-135deg) translateY(-2px)}
+.langmenu{position:absolute;right:0;top:calc(100% + 10px);min-width:150px;margin:0;padding:8px;list-style:none;border-radius:20px;z-index:60;box-sizing:border-box;
+opacity:0;visibility:hidden;transform:translateY(-8px) scale(.97);transform-origin:top right;transition:opacity .22s ease,transform .26s cubic-bezier(.2,.8,.2,1),visibility 0s linear .26s}
+.langdd[data-open] .langmenu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.langopt{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:42px;padding:0 16px;border-radius:12px;font-weight:700;cursor:pointer;color:var(--v-ink);outline:none;transition:background-color .2s ease,transform .2s cubic-bezier(.2,.8,.2,1),color .2s ease}
+.langopt:hover,.langopt:focus-visible{background:rgba(232,196,74,.18);transform:translateX(3px)}
+.langopt[aria-selected=true]::after{content:"";width:6px;height:11px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px)}
+html:not([data-theme=light]) .langmenu{background:var(--gloss),rgba(9,26,50,.78);border:1px solid rgba(255,255,255,.24);box-shadow:var(--rim),0 18px 40px rgba(2,10,24,.45);-webkit-backdrop-filter:blur(18px) saturate(190%);backdrop-filter:blur(18px) saturate(190%)}
+html:not([data-theme=light]) .langopt[aria-selected=true]{color:#E8C44A;background:rgba(232,196,74,.12)}
+html[data-theme=light] .langmenu{background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(244,248,253,.82));border:1px solid rgba(255,255,255,.95);box-shadow:0 18px 40px rgba(19,64,111,.22),inset 0 1px 0 #fff;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%)}
+html[data-theme=light] .langopt[aria-selected=true]{background:rgba(232,196,74,.28)}
+@media(prefers-reduced-motion:reduce){.langmenu,.langopt,.langchev{transition:none}}
+@media(prefers-reduced-motion:no-preference){
+main:not(.wrap)>*:not([hidden]),main.wrap>*:not([hidden]){animation:pgIn .65s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--pi,0)*80ms)}
+main.wrap>*:nth-child(1){--pi:0}main.wrap>*:nth-child(2){--pi:1}main.wrap>*:nth-child(3){--pi:2}main.wrap>*:nth-child(4){--pi:3}
+main.wrap>*:nth-child(5){--pi:4}main.wrap>*:nth-child(6){--pi:5}main.wrap>*:nth-child(7){--pi:6}main.wrap>*:nth-child(n+8){--pi:7}
+}
+@keyframes pgIn{from{opacity:0;transform:translateY(24px)}}
