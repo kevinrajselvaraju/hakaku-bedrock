@@ -35,12 +35,14 @@ AREAS = {
     "privacy": ("Personal data (PDPA)", "Data peribadi (PDPA)", ("pdpc",), ("PDPA-1",)),
 }
 
+SONGKET = 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'56\' height=\'56\' viewBox=\'0 0 56 56\'%3E%3Cg fill=\'none\' stroke=\'%23E8C44A\' stroke-width=\'1.2\' stroke-linejoin=\'round\'%3E%3Cpath d=\'M0 56 28 0 56 56Z\'/%3E%3Cpath d=\'M14 56 28 28 42 56\'/%3E%3Cpath d=\'M28 56V28\'/%3E%3C/g%3E%3C/svg%3E")'
+
 STYLE = """@font-face{font-family:Ubuntu;font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/ubuntu-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Ubuntu;font-style:normal;font-weight:500 900;font-display:swap;src:url(../assets/fonts/ubuntu-latin-700-normal.woff2) format("woff2")}
-:root{color-scheme:light dark;--navy:#0B1D33;--gold:#E8C44A;--bg:#f5f7fa;--card:#fff;--ink:#0B1D33;--mute:#51606f;--line:#d8dfe8;--accent:#13406F}
-@media(prefers-color-scheme:dark){:root{--bg:#07121f;--card:#0f2440;--ink:#eef3f9;--mute:#a9b8ca;--line:#24406a;--accent:#E8C44A}}
+:root{color-scheme:dark;--navy:#0B1D33;--gold:#E8C44A;--bg:#07121f;--card:rgba(15,36,64,.58);--ink:#eef3f9;--mute:#a9b8ca;--line:rgba(232,196,74,.28);--accent:#E8C44A}
 *{box-sizing:border-box}
-body{margin:0;font-family:Ubuntu,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;overflow-wrap:anywhere}
+body{margin:0;font-family:Ubuntu,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;overflow-wrap:anywhere;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.07;background:SONGKET 0 0/56px 56px}
 header{background:var(--navy);color:#fff;padding:14px 0;border-bottom:3px solid var(--gold)}
 .wrap{max-width:760px;margin:0 auto;padding:0 14px}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -52,7 +54,8 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 h1{font-size:1.6rem;margin:22px 0 8px}
 h2{font-size:1.1rem;margin:0 0 8px}
 h3{font-size:.95rem;margin:14px 0 6px}
-section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+section{background:var(--card);-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 8px 26px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.07)}
+@media(prefers-reduced-transparency:reduce){section{-webkit-backdrop-filter:none;backdrop-filter:none;background:#0f2440}}
 ul{margin:0;padding-left:20px}
 li{margin-bottom:10px}
 a{color:var(--accent)}
@@ -61,7 +64,15 @@ summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weig
 .small{color:var(--mute);font-size:.85rem}
 .src{display:block;font-size:.85rem}
 footer{padding:4px 0 30px}
-[hidden]{display:none!important}"""
+.side{display:none}
+@media(min-width:1240px){
+.side{display:block;position:fixed;top:110px;left:calc((100% - 760px)/2 - 232px);width:214px;max-height:calc(100vh - 140px);overflow:auto}
+.side h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.7px;color:var(--gold);margin:0 0 8px 6px}
+.side a{display:flex;align-items:center;min-height:46px;margin-bottom:8px;padding:8px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:700}
+.side a:hover,.side a[aria-current=page]{border-color:var(--gold)}
+.side a[aria-current=page]{background:var(--gold);color:var(--navy)}
+}
+[hidden]{display:none!important}""".replace("SONGKET", SONGKET)
 
 SCRIPT = """function show(lang){
  document.documentElement.lang=lang;
@@ -125,6 +136,9 @@ def page(area, index, titles, offices):
     facts = {i: f for i, f in index.items() if f["file"][:-3] in files}
     under = headings(files)
 
+    side = ('<nav class="side" aria-labelledby="sideT"><h2 id="sideT">' + both("Learn your rights", "Ketahui hak anda") + "</h2>"
+            + "".join(f'<a href="{a}.html"' + (' aria-current="page"' if a == area else "") + ">" + both(v[0], v[1]) + "</a>"
+                      for a, v in AREAS.items()) + "</nav>\n")
     out = [f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -145,7 +159,7 @@ def page(area, index, titles, offices):
   <div class="toggle"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ms" aria-pressed="false">BM</button></div>
 </div></header>
 
-<main class="wrap">
+{side}<main class="wrap">
 <h1>{both(name_en, name_ms)}</h1>
 <p class="small">{both("Each point below is copied from our verified notes, with its official source. This is legal information, not legal advice. No lawyer has reviewed it.",
                        "Setiap perkara di bawah disalin daripada nota kami yang disahkan, bersama sumber rasminya. Ia maklumat undang-undang, bukan nasihat guaman. Tiada peguam menyemaknya. Nota tersebut dalam Bahasa Inggeris sahaja.")}</p>
