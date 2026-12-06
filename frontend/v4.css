@@ -474,3 +474,20 @@ html:not([data-theme=light]):not(.menu-open) :is(.navlink,.navtour,.themebtn,.me
 html:not([data-theme=light]):not(.menu-open) :is(.navlink,.navtour,.themebtn,.menubtn,.langsel):active{transform:scale(.95);filter:brightness(.9);box-shadow:inset 0 3px 10px rgba(0,0,0,.4)!important}
 html:not([data-theme=light]):not(.menu-open) .navlink[aria-current=page]{background:linear-gradient(rgba(232,196,74,.2),rgba(232,196,74,.2)),var(--gloss),var(--glass)!important;border-color:rgba(232,196,74,.65)!important}
 @media(prefers-reduced-motion:reduce){html:not([data-theme=light]) :is(.navlink,.navtour,.themebtn,.menubtn,.langsel){transition:none!important}}
+
+/* ---- Side menu (phone and tablet): glass sheet with glass buttons that slide in one by one; the step tabs are glass too (dark mode) ---- */
+html:not([data-theme=light]).menu-open header{background:rgba(9,26,50,.5)!important}
+html:not([data-theme=light]).menu-open .nav{background:linear-gradient(180deg,rgba(9,26,50,.8),rgba(7,18,31,.9))!important;-webkit-backdrop-filter:blur(30px) saturate(190%)!important;backdrop-filter:blur(30px) saturate(190%)!important}
+html:not([data-theme=light]).menu-open :is(.navlink,.navtour){background:var(--gloss),var(--glass)!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:18px;box-shadow:var(--rim),0 6px 16px rgba(2,10,24,.25)!important;-webkit-backdrop-filter:blur(10px) saturate(190%);backdrop-filter:blur(10px) saturate(190%);color:var(--v-ink)!important;
+transition:background-color .25s ease,border-color .25s ease,box-shadow .25s ease,transform .25s cubic-bezier(.2,.8,.2,1),filter .25s ease}
+html:not([data-theme=light]).menu-open :is(.navlink,.navtour):hover{transform:translateX(4px);filter:brightness(1.25);border-color:rgba(232,196,74,.7)!important}
+html:not([data-theme=light]).menu-open :is(.navlink,.navtour):active{transform:scale(.97);filter:brightness(.9);box-shadow:inset 0 3px 10px rgba(0,0,0,.4)!important}
+html:not([data-theme=light]).menu-open .navlink[aria-current=page]{background:linear-gradient(rgba(232,196,74,.2),rgba(232,196,74,.2)),var(--gloss),var(--glass)!important;border-color:rgba(232,196,74,.65)!important;color:#E8C44A!important}
+@media(prefers-reduced-motion:no-preference){
+.menu-open .nav>*{animation:mnIn .45s cubic-bezier(.2,.8,.2,1) backwards}
+.menu-open .nav>*:nth-child(1){animation-delay:.04s}.menu-open .nav>*:nth-child(2){animation-delay:.09s}.menu-open .nav>*:nth-child(3){animation-delay:.14s}
+.menu-open .nav>*:nth-child(4){animation-delay:.19s}.menu-open .nav>*:nth-child(5){animation-delay:.24s}.menu-open .nav>*:nth-child(6){animation-delay:.29s}
+}
+@keyframes mnIn{from{opacity:0;transform:translateX(-24px)}}
+html:not([data-theme=light]) .tabs button:not([aria-selected=true]){background:var(--gloss),var(--glass)!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:var(--rim),0 4px 12px rgba(2,10,24,.22)!important;-webkit-backdrop-filter:blur(10px) saturate(190%);backdrop-filter:blur(10px) saturate(190%)}
+html:not([data-theme=light]) .tabs button:not([aria-selected=true]):hover{filter:brightness(1.25);border-color:rgba(232,196,74,.7)!important;transform:translateY(-2px)}
