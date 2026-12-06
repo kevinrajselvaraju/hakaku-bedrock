@@ -106,7 +106,7 @@ class TestLayout(unittest.TestCase):
     def test_header_has_a_visible_home_button_first(self):
         js = read("nav.js")
         self.assertIn("['hm', up + './', 'hm']", js)
-        self.assertLess(js.index("['hm'"), js.index("['check'"))
+        self.assertLess(js.index("['hm'"), js.index("['laws'"))
         self.assertIn("navhome", read("v4.css"))
 
     def test_every_learn_page_has_a_home_button_at_the_top(self):

@@ -3,10 +3,10 @@
 (function () {
   'use strict';
   var T = {
-    en: { hm: 'Home', tl: 'Switch to light mode', td: 'Switch to dark mode', home: 'HAK AKU - home', check: 'Check my situation', laws: 'Laws we cover', how: 'How it works', trust: 'Trust', tour: 'Take the tour', menu: 'Menu', close: 'Close menu', lang: 'Language', nav: 'Main', confirm: 'Start a new case? Your current answer will be cleared.', ft: 'Estimated cost: under US$0.02 per use. HAK AKU is not an official government service. Sabah and Sarawak may have different rules.', trustL: 'How we check ourselves', privL: 'Privacy' },
-    ms: { hm: 'Utama', tl: 'Tukar ke mod cerah', td: 'Tukar ke mod gelap', home: 'HAK AKU - laman utama', check: 'Semak kes saya', laws: 'Undang-undang', how: 'Cara kerja', trust: 'Kepercayaan', tour: 'Ikuti lawatan', menu: 'Menu', close: 'Tutup menu', lang: 'Bahasa', nav: 'Utama', confirm: 'Mula kes baharu? Jawapan semasa anda akan dipadam.', ft: 'Anggaran kos: kurang daripada US$0.02 setiap penggunaan. HAK AKU bukan perkhidmatan rasmi kerajaan. Sabah dan Sarawak mungkin mempunyai peraturan berbeza.', trustL: 'Cara kami menyemak diri', privL: 'Privasi' },
-    zh: { hm: '首页', tl: '切换到浅色模式', td: '切换到深色模式', home: 'HAK AKU - 首页', check: '查看我的情况', laws: '我们涵盖的法律', how: '运作方式', trust: '可信度', tour: '开始导览', menu: '菜单', close: '关闭菜单', lang: '语言', nav: '主导航', confirm: '开始新案件？您目前的答案将被清除。' },
-    ta: { hm: 'முகப்பு', tl: 'வெளிர் பயன்முறைக்கு மாறு', td: 'இருண்ட பயன்முறைக்கு மாறு', home: 'HAK AKU - முகப்பு', check: 'என் நிலை', laws: 'சட்டங்கள்', how: 'செயல்முறை', trust: 'நம்பகத்தன்மை', tour: 'சுற்றுலா', menu: 'பட்டி', close: 'பட்டியை மூடு', lang: 'மொழி', nav: 'முதன்மை', confirm: 'புதிய வழக்கைத் தொடங்கவா? உங்கள் தற்போதைய பதில் அழிக்கப்படும்.' }
+    en: { hm: 'Home', tl: 'Switch to light mode', td: 'Switch to dark mode', home: 'HAK AKU - home', laws: 'Laws we cover', how: 'How it works', trust: 'Trust', tour: 'Take the tour', menu: 'Menu', close: 'Close menu', lang: 'Language', nav: 'Main', confirm: 'Start a new case? Your current answer will be cleared.', ft: 'Estimated cost: under US$0.02 per use. HAK AKU is not an official government service. Sabah and Sarawak may have different rules.', trustL: 'How we check ourselves', privL: 'Privacy' },
+    ms: { hm: 'Utama', tl: 'Tukar ke mod cerah', td: 'Tukar ke mod gelap', home: 'HAK AKU - laman utama', laws: 'Undang-undang', how: 'Cara kerja', trust: 'Kepercayaan', tour: 'Ikuti lawatan', menu: 'Menu', close: 'Tutup menu', lang: 'Bahasa', nav: 'Utama', confirm: 'Mula kes baharu? Jawapan semasa anda akan dipadam.', ft: 'Anggaran kos: kurang daripada US$0.02 setiap penggunaan. HAK AKU bukan perkhidmatan rasmi kerajaan. Sabah dan Sarawak mungkin mempunyai peraturan berbeza.', trustL: 'Cara kami menyemak diri', privL: 'Privasi' },
+    zh: { hm: '首页', tl: '切换到浅色模式', td: '切换到深色模式', home: 'HAK AKU - 首页', laws: '我们涵盖的法律', how: '运作方式', trust: '可信度', tour: '开始导览', menu: '菜单', close: '关闭菜单', lang: '语言', nav: '主导航', confirm: '开始新案件？您目前的答案将被清除。' },
+    ta: { hm: 'முகப்பு', tl: 'வெளிர் பயன்முறைக்கு மாறு', td: 'இருண்ட பயன்முறைக்கு மாறு', home: 'HAK AKU - முகப்பு', laws: 'சட்டங்கள்', how: 'செயல்முறை', trust: 'நம்பகத்தன்மை', tour: 'சுற்றுலா', menu: 'பட்டி', close: 'பட்டியை மூடு', lang: 'மொழி', nav: 'முதன்மை', confirm: 'புதிய வழக்கைத் தொடங்கவா? உங்கள் தற்போதைய பதில் அழிக்கப்படும்.' }
   };
   var header = document.querySelector('header');
   var wrap = header && header.querySelector('.wrap');
@@ -44,7 +44,6 @@
   nav.id = 'mainNav';
   var links = [
     ['hm', up + './', 'hm'],
-    ['check', up + (onHome ? '#main' : './'), 'check'],
     ['laws', up + 'laws.html', 'laws'],
     ['how', up + 'how.html', 'how'],
     ['trust', up + 'trust.html', 'trust']
@@ -59,7 +58,7 @@
       a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-5h4v5"/></svg><span></span>';
       if (onHome) a.setAttribute('aria-current', 'page');
     }
-    if (location.pathname.split('/').pop() === x[1].split('#')[0].split('/').pop() && x[0] !== 'check' && x[0] !== 'hm') a.setAttribute('aria-current', 'page');
+    if (location.pathname.split('/').pop() === x[1].split('#')[0].split('/').pop() && x[0] !== 'hm') a.setAttribute('aria-current', 'page');
     nav.appendChild(a);
     els[x[0]] = a;
   });
