@@ -153,13 +153,14 @@
       e.preventDefault();
       [].forEach.call(document.querySelectorAll('main.wrap>*'), function (el, i) { el.style.setProperty('--o', Math.min(i, 6)); });
       document.documentElement.classList.add('leaving');
-      setTimeout(function () { location.href = a.href; }, 340);
+      setTimeout(function () { location.href = a.href; }, 170);
     });
     window.addEventListener('pageshow', function (e) { if (e.persisted) document.documentElement.classList.remove('leaving'); });
   }
 
   window.motion = {
     reveal: reveal,
+    count: count,
     afterRender: function () {
       [].forEach.call(document.querySelectorAll('#out h2, #out .big'), reveal);
       lines(document.querySelectorAll('#rights>*, #plan>li, #docs>li'));

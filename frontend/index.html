@@ -286,7 +286,7 @@ body.has-result .hero h1,body.has-result .prog,body.has-result .stepno,body.has-
 <section class="hero"><div class="wrap">
   <div class="herohead"><div><h1 data-i="hero">Know your rights.
 Act before the deadline.</h1>
-  <p class="lawstat" id="lawStat" hidden></p></div><svg class="scales" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path class="sc-line" d="M100 44V166M66 176h68M80 166h40"/><circle class="sc-line" cx="100" cy="34" r="7"/><g class="sc-beam"><path class="sc-line" d="M36 44H164"/><g class="sc-pl"><path class="sc-line" d="M36 44 18 100M36 44l18 56"/><path class="sc-line sc-pan" d="M12 100h48a24 15 0 0 1-48 0z"/></g><g class="sc-pr"><path class="sc-line" d="M164 44l-18 56M164 44l18 56"/><path class="sc-line sc-pan" d="M140 100h48a24 15 0 0 1-48 0z"/></g></g></svg></div>
+  <p class="lawstat" id="lawStat" hidden></p></div></div>
   <ol class="prog" aria-hidden="true"><li class="on"></li><li></li><li></li></ol>
   <p class="stepno" id="stepNo" aria-live="polite">Step 1 of 3</p>
   <div id="step1">
@@ -294,7 +294,7 @@ Act before the deadline.</h1>
     <textarea id="situation" maxlength="1900" data-ph="ph1" placeholder="e.g. I was fired and my employer has not paid my last salary."></textarea>
     <div class="count"><span id="cnt">0</span>/1900</div>
     <div class="consent"><label><input type="checkbox" id="agree"> <span data-i="agree">I agree that what I type or attach, which may include health, offence or other sensitive details, is sent to Amazon Web Services and the AI models on Amazon Bedrock, possibly outside Malaysia, to give me legal information.</span></label>
-      <a id="agreeLink" href="privacy.html" target="_blank" rel="noopener" data-i="readNotice">Read the privacy notice</a></div>
+      <a id="agreeLink" href="privacy.html" data-i="readNotice">Read the privacy notice</a></div>
     <button class="link mic" id="mic" type="button" aria-pressed="false" hidden>Speak instead of typing</button>
     <p class="micnote" id="micNote" data-i="micNote" hidden>Voice typing uses your browser's speech service, which may send audio to its provider.</p>
     <div id="upload" hidden>
@@ -554,6 +554,8 @@ function agreed(){
 function setAgreed(on){$('agree').checked=on;try{sessionStorage.setItem('hakaku-consent',on?'1':'')}catch(e){}}
 $('agree').onchange=function(){setAgreed($('agree').checked);$('err').style.display='none'};
 try{$('agree').checked=sessionStorage.getItem('hakaku-consent')==='1'}catch(e){}
+// Bring the form card to the middle of the space under the header (or to its top, when it is taller than that space).
+function fitCard(c){setTimeout(function(){var r=c.getBoundingClientRect(),hd=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr'))||76,room=window.innerHeight-hd,y=r.height<room-24?r.top-hd-(room-r.height)/2:r.top-hd-16;window.scrollBy({top:y,behavior:CALM?'auto':'smooth'})},140)}
 function setStep(n){hideNeeds();form.step=n;$('err').style.display='none';drawForm();save()}
 function upd(){$('cnt').textContent=$('situation').value.length}
 function typed(){upd();if(!form.picked)form.area=detect($('situation').value);drawForm();save()}
@@ -626,9 +628,9 @@ $('next').onclick=function(){
  if($('situation').value.trim().length<10){showErr(UI[cur].tooShort);return}
  if(!agreed())return;
  if(listening)listening.stop();
- setStep(2);$('stepNo').scrollIntoView({block:'start'});
+ setStep(2);fitCard($('step1').parentNode);
 };
-$('back').onclick=function(){setStep(1)};
+$('back').onclick=function(){setStep(1);fitCard($('step1').parentNode)};
 $('ncTry').onclick=function(){$('restart').onclick();var e=$('examples');if(e){e.hidden=false;e.scrollIntoView({behavior:'smooth',block:'start'})}};
 $('restart').onclick=function(){clearIntake();eraseKept();setAgreed(false);drawForm();$('situation').focus()};
 $('uiLangSel').onchange=function(){var l=$('uiLangSel').value;form.lang=l;applyUi(l);save()};
@@ -637,10 +639,24 @@ $('simple').onclick=function(){form.simple=!form.simple;drawForm();save()};
 // ---- Read aloud, using only voices on the device so no text is sent to a speech server ----
 var synth=window.speechSynthesis&&window.SpeechSynthesisUtterance?window.speechSynthesis:null,answerLang='en',reading=null;
 function stopReading(){if(synth){reading=null;synth.cancel()}}
+// The most natural, female voice that is on this device. Voices that need the internet are not used: they would send the text away.
+function bestVoice(want){
+ var list=synth.getVoices().filter(function(v){return v.localService&&want.test(v.lang)});
+ var female=/(female|woman|zira|hazel|susan|samantha|karen|moira|tessa|serena|fiona|victoria|allison|ava|joelle|nicky|kate|libby|sonia|jenny|aria|ana|emma|huihui|yaoyao|hanhan|tingting|ting-ting|sinji|sin-ji|meijia|mei-jia|yasmin|amira|pallavi|valluvar|veena|lekha|kanya|yuna|zoe|siri)/i;
+ var good=/(natural|neural|premium|enhanced|siri)/i;
+ function score(v){var s=0;if(good.test(v.name))s+=4;if(female.test(v.name))s+=3;if(/(david|mark|james|george|richard|male|osman|kumar|ravi|rishi|daniel|alex|fred|thomas|ravi)/i.test(v.name)&&!female.test(v.name))s-=3;return s}
+ list.sort(function(a,b){return score(b)-score(a)});
+ return list[0];
+}
 function drawRead(){document.querySelectorAll('.readbtn').forEach(function(b){b.textContent=UI[cur][reading===b?'stop':'read']})}
 function cardText(card){
  var c=card.cloneNode(true);c.querySelectorAll('button,a,input,label,.fields,.btns,.readbtn,.step,.small[data-i]').forEach(function(e){e.remove()});
- return Array.prototype.map.call(c.querySelectorAll('h2,p,li,div,span,b'),function(e){return e.children.length?'':e.textContent.trim()}).filter(Boolean).join('. ');
+ var out='';
+ Array.prototype.forEach.call(c.querySelectorAll('h2,p,li,div,span,b'),function(e){
+  var s=e.children.length?'':e.textContent.trim();if(!s)return;
+  out+=s+(/[.!?]$/.test(s)?' ':(e.tagName==='H2'?', ':'. '));
+ });
+ return out;
 }
 // One "Read aloud" for the whole answer, in the action bar (not one per card).
 if(synth){
@@ -649,12 +665,18 @@ if(synth){
   var was=reading===rb;stopReading();rnote.textContent='';
   if(!was){
    var want=answerLang==='zh'?/^zh[-_](CN|SG)/i:new RegExp('^'+answerLang,'i');
-   var voice=synth.getVoices().filter(function(v){return v.localService&&want.test(v.lang)})[0];
+   var voice=bestVoice(want);
    if(!voice){rnote.textContent=UI[cur].noVoice}else{
     var text=[].map.call(document.querySelectorAll('#out .card:not(#fb):not(.noread):not(#keepBox):not(#nc)'),function(c){return c.offsetParent===null?'':cardText(c)}).filter(Boolean).join('. ');
-    var u=new SpeechSynthesisUtterance(text);u.voice=voice;u.lang=CODE[answerLang];
-    u.onend=u.onerror=function(){if(reading===rb){reading=null;drawRead()}};
-    reading=rb;synth.speak(u);
+    // Short sentences are spoken one after the other: the voice starts at once and the pace stays even.
+    var parts=(text.replace(/\s+/g,' ').match(/[^.!?。！？]+[.!?。！？]*/g)||[text]),chunks=[],cur2='';
+    parts.forEach(function(p){if((cur2+p).length>200&&cur2){chunks.push(cur2);cur2=p}else cur2+=p});if(cur2)chunks.push(cur2);
+    reading=rb;
+    chunks.forEach(function(c,i){
+     var u=new SpeechSynthesisUtterance(c.trim());u.voice=voice;u.lang=CODE[answerLang];u.rate=0.97;u.pitch=1.04;
+     if(i===chunks.length-1)u.onend=u.onerror=function(){if(reading===rb){reading=null;drawRead()}};
+     synth.speak(u);
+    });
    }
   }
   drawRead();
@@ -977,7 +999,10 @@ function drawFirst(d){
  box.hidden=!step;$('firstCall').hidden=true;if(!step)return;
  $('firstStep').textContent=step.step;$('firstDetail').textContent=step.detail;
 }
-$('firstGo').onclick=function(){$('agency').scrollIntoView({behavior:CALM?'auto':'smooth',block:'center'})};
+$('firstGo').onclick=function(){
+ if(window.hakakuSelectTab)window.hakakuSelectTab('where');
+ setTimeout(function(){$('agency').scrollIntoView({behavior:CALM?'auto':'smooth',block:'start'})},60);
+};
 function enter(){
  var out=$('out');out.classList.remove('in');
  [].forEach.call(out.querySelectorAll(':scope>section,:scope>.top>section'),function(c,i){c.style.setProperty('--i',Math.min(i,8))});

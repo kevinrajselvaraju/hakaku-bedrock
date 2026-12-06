@@ -34,7 +34,7 @@ Deployed with `infra/template.yaml` via `deploy.ps1` using short-lived SSO crede
 - No credentials, keys, account IDs or personal data in the repo. The repo stays private until the programme ends.
 
 ### Languages
-- Every user-facing string exists in `en`, `ms`, `zh` and `ta` (`tests/test_zh_ta.py` checks the page, backend messages, checklists, office processes and Telegram). zh and ta are machine-translated until a native speaker has reviewed them. Still English and Malay only: `privacy.html`, `trust.html`, `impact.html`, the generated `frontend/learn/*.html` pages, and office names (zh and ta show the official Malay name).
+- Every user-facing string exists in `en`, `ms`, `zh` and `ta` (`tests/test_zh_ta.py` checks the page, backend messages, checklists, office processes and Telegram). zh and ta are machine-translated until a native speaker has reviewed them. `trust.html` has all four languages. Still English and Malay only: `privacy.html`, `impact.html`, the generated `frontend/learn/*.html` pages, and office names (zh and ta show the official Malay name).
 
 ## Checks
 Run before every commit; all tests must pass (install boto3, or some tests are skipped):

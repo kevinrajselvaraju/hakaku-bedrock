@@ -48,7 +48,7 @@ footer{padding:4px 0 30px}
 <div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
 <header><div class="wrap">
   <a class="brand" href="./"><img src="assets/logo.svg" alt="">HAK AKU</a>
-  <div class="toggle"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ms" aria-pressed="false">BM</button></div>
+  <div class="toggle"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ms" aria-pressed="false">BM</button><button type="button" data-lang="zh" aria-pressed="false">中文</button><button type="button" data-lang="ta" aria-pressed="false">தமிழ்</button></div>
 </div></header>
 
 <main class="wrap">
@@ -142,7 +142,7 @@ footer{padding:4px 0 30px}
       <ul>
         <li>Setiap fakta disahkan mempunyai ID, pautan sumber dan tarikh semakan, selepas teks sumber itu dibaca.</li>
         <li>Perkara yang tidak dapat disahkan diasingkan dan tidak digunakan sebagai fakta disahkan.</li>
-        <li>Model turut menerima ringkasan lama tanpa pautan sumber. Perkara yang hanya berdasarkannya ditunjukkan sebagai tiada sumber berpaut.</li>
+        <li>Model menerima fakta disahkan beserta ID, tarikh hari ini dan senarai nama rasmi Melayu. Tiada ringkasan undang-undang lain dihantar kepadanya.</li>
         <li>Tiada peguam menyemak fakta ini. Undang-undang berubah, jadi semak sumbernya.</li>
       </ul>
     </section>
@@ -157,6 +157,112 @@ footer{padding:4px 0 30px}
       </ul>
     </section>
   </div>
+
+  <div lang="zh" data-page="zh" hidden>
+    <h1>我们如何自我检查</h1>
+    <section>
+      <h2>最新测试结果</h2>
+      <p class="none">尚未发布测试结果。</p>
+      <dl class="numbers" hidden>
+        <div><dt>通过的测试案例</dt><dd data-count data-n="pass_rate"></dd></div>
+        <div><dt>应有来源时附有来源的答案</dt><dd data-count data-n="citation_rate"></dd></div>
+        <div><dt>测试案例数量</dt><dd data-count data-n="cases"></dd></div>
+        <div><dt>平均回答时间</dt><dd data-count data-n="avg_latency_ms"></dd></div>
+        <div class="wide"><dt>测试日期与模型</dt><dd data-n="run"></dd></div>
+      </dl>
+      <p class="small">这些是对虚构情境进行的自动检查：问题类型、期限、必须或不得出现的用语，以及来源。它们不是律师的审查。</p>
+    </section>
+    <section>
+      <h2>HAK AKU 会做什么</h2>
+      <ul>
+        <li>用通俗的语言提供与您情况相关的法律资讯。</li>
+        <li>用程序代码而非 AI 计算有日期的期限。</li>
+        <li>对基于已核实事实的内容显示来源；若某一点没有来源，会告诉您。</li>
+        <li>指引您前往相关机构或法律援助，并协助您起草信函。</li>
+      </ul>
+    </section>
+    <section>
+      <h2>它不会做什么</h2>
+      <ul>
+        <li>它不是法律意见，也不是律师。</li>
+        <li>它不会预测您是否会胜诉。</li>
+        <li>它不会代您提交任何文件或联系任何人。</li>
+        <li>它不是政府官方服务。AI 可能出错，行动前请先确认。</li>
+      </ul>
+    </section>
+    <section>
+      <h2>事实如何核实</h2>
+      <ul>
+        <li>每项已核实的事实都有编号、来源链接和核查日期，且在阅读来源文本之后才记录。</li>
+        <li>无法确认的内容会被搁置，不会当作已核实的事实使用。</li>
+        <li>模型只会收到带编号的已核实事实、今天的日期和官方马来文名称列表，不会收到其他法律摘要。</li>
+        <li>没有律师审查过这些事实。法律会变动，请查看来源。</li>
+      </ul>
+    </section>
+    <section>
+      <h2>隐私</h2>
+      <ul>
+        <li>本应用不会保存您输入或附加的内容。服务器日志只记录技术细节，例如问题类型、语言、速度和大小。</li>
+        <li>您的文字和附件会发送到 Amazon Bedrock 以生成答案，可能在马来西亚境外处理。</li>
+        <li>您的草稿只保留在此浏览器标签页中，直到您关闭或重新开始。</li>
+        <li>语音输入使用您浏览器的语音服务，该服务可能把音频发送给其提供者。</li>
+        <li>反馈只记录“是”或“否”以及主题。</li>
+      </ul>
+    </section>
+  </div>
+
+  <div lang="ta" data-page="ta" hidden>
+    <h1>நாங்கள் எங்களை எப்படிச் சரிபார்க்கிறோம்</h1>
+    <section>
+      <h2>சமீபத்திய சோதனை முடிவு</h2>
+      <p class="none">இன்னும் சோதனை முடிவு வெளியிடப்படவில்லை.</p>
+      <dl class="numbers" hidden>
+        <div><dt>தேர்ச்சி பெற்ற சோதனை வழக்குகள்</dt><dd data-count data-n="pass_rate"></dd></div>
+        <div><dt>மூலம் எதிர்பார்க்கப்பட்ட இடத்தில் மூலத்துடன் உள்ள பதில்கள்</dt><dd data-count data-n="citation_rate"></dd></div>
+        <div><dt>சோதனை வழக்குகளின் எண்ணிக்கை</dt><dd data-count data-n="cases"></dd></div>
+        <div><dt>சராசரி பதில் நேரம்</dt><dd data-count data-n="avg_latency_ms"></dd></div>
+        <div class="wide"><dt>சோதனை தேதி மற்றும் மாதிரி</dt><dd data-n="run"></dd></div>
+      </dl>
+      <p class="small">இவை கற்பனையான சூழ்நிலைகளின் மீது நடத்தப்படும் தானியங்கிச் சோதனைகள்: பிரச்சினை வகை, காலக்கெடு, இடம்பெற வேண்டிய அல்லது கூடாத சொற்றொடர்கள், மற்றும் மூலங்கள். இவை வழக்கறிஞரின் மதிப்பாய்வு அல்ல.</p>
+    </section>
+    <section>
+      <h2>HAK AKU என்ன செய்யும்</h2>
+      <ul>
+        <li>உங்கள் சூழ்நிலை குறித்த சட்டத் தகவலை எளிய சொற்களில் தரும்.</li>
+        <li>தேதியுடன் கூடிய காலக்கெடுக்களை AI அல்ல, நிரல் மூலம் கணக்கிடும்.</li>
+        <li>சரிபார்க்கப்பட்ட உண்மையின் அடிப்படையிலான கருத்துகளுக்கு மூலத்தைக் காட்டும்; மூலம் இல்லையெனில் அதையும் சொல்லும்.</li>
+        <li>உங்களை உரிய அமைப்பு அல்லது சட்ட உதவிக்கு வழிகாட்டி, கடிதம் வரைய உதவும்.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>அது என்ன செய்யாது</h2>
+      <ul>
+        <li>இது சட்ட ஆலோசனை அல்ல; வழக்கறிஞரும் அல்ல.</li>
+        <li>நீங்கள் வெல்வீர்களா என்று கணிக்காது.</li>
+        <li>உங்கள் சார்பில் எதையும் தாக்கல் செய்யாது; யாரையும் தொடர்புகொள்ளாது.</li>
+        <li>இது அதிகாரப்பூர்வ அரசு சேவை அல்ல. AI தவறாக இருக்கலாம்; செயல்படும் முன் உறுதிசெய்யுங்கள்.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>உண்மைகள் எப்படிச் சரிபார்க்கப்படுகின்றன</h2>
+      <ul>
+        <li>சரிபார்க்கப்பட்ட ஒவ்வொரு உண்மைக்கும் ஓர் அடையாள எண், மூல இணைப்பு, மற்றும் அந்த மூலத்தின் உரையைப் படித்த பிறகு சரிபார்த்த தேதி உள்ளது.</li>
+        <li>உறுதிப்படுத்த முடியாதவை ஒதுக்கி வைக்கப்படும்; அவை சரிபார்க்கப்பட்ட உண்மைகளாகப் பயன்படுத்தப்படாது.</li>
+        <li>மாதிரிக்கு அடையாள எண்களுடன் சரிபார்க்கப்பட்ட உண்மைகள், இன்றைய தேதி, அதிகாரப்பூர்வ மலாய் பெயர்களின் பட்டியல் மட்டுமே அனுப்பப்படும். சட்டத்தின் வேறு சுருக்கம் எதுவும் அனுப்பப்படாது.</li>
+        <li>எந்த வழக்கறிஞரும் இந்த உண்மைகளை மதிப்பாய்வு செய்யவில்லை. சட்டங்கள் மாறும்; மூலத்தைப் பாருங்கள்.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>தனியுரிமை</h2>
+      <ul>
+        <li>நீங்கள் தட்டச்சு செய்வதையோ இணைப்பதையோ இந்தச் செயலி சேமிக்காது. சேவையகப் பதிவுகளில் பிரச்சினை வகை, மொழி, வேகம், அளவு போன்ற தொழில்நுட்ப விவரங்கள் மட்டுமே இருக்கும்.</li>
+        <li>உங்கள் உரையும் இணைப்பும் பதிலை உருவாக்க Amazon Bedrock-க்கு அனுப்பப்படுகின்றன. இது மலேசியாவுக்கு வெளியே செயலாக்கப்படலாம்.</li>
+        <li>நீங்கள் மூடும் வரை அல்லது புதிதாகத் தொடங்கும் வரை உங்கள் வரைவு இந்த உலாவித் தாவலிலேயே இருக்கும்.</li>
+        <li>குரல் தட்டச்சு உங்கள் உலாவியின் பேச்சு சேவையைப் பயன்படுத்துகிறது; அது ஒலியை அதன் வழங்குநருக்கு அனுப்பக்கூடும்.</li>
+        <li>கருத்துப் பதிவு ஆம் அல்லது இல்லை, மற்றும் தலைப்பை மட்டுமே பதிவு செய்கிறது.</li>
+      </ul>
+    </section>
+  </div>
 </main>
 
 <footer><div class="wrap"><a href="./">← HAK AKU</a></div></footer>
@@ -168,7 +274,8 @@ function show(lang){
  document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===lang))});
 }
 document.querySelectorAll('[data-lang]').forEach(function(b){b.onclick=function(){show(b.getAttribute('data-lang'))}});
-show(location.hash==='#ms'?'ms':'en');
+var hashLang=location.hash.slice(1);
+show(['en','ms','zh','ta'].indexOf(hashLang)>-1?hashLang:'en');
 // The numbers come only from evals/run.py. Without its file the page says there is no run.
 fetch('trust.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
  var values={pass_rate:Math.round(d.pass_rate*100)+'%',citation_rate:Math.round(d.citation_rate*100)+'%',cases:d.cases,avg_latency_ms:(d.avg_latency_ms/1000).toFixed(1)+' s',run:d.run_date+' · '+d.model};

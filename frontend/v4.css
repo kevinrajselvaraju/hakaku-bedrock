@@ -5,13 +5,13 @@
 
 /* ---- Tokens ---- */
 :root{--v-bg:#0a1a2e;--v-bg2:#0e2442;--v-surface:#10294a;--v-surface2:#16365f;--v-line:#2c4c7c;--v-ink:#eef3f9;--v-mute:#bccadb;
---v-gold:#E8C44A;--v-link:#E8C44A;--v-head:#0f2442;--v-shadow:0 10px 30px rgba(2,10,24,.35);--v-scale:#E8C44A;--hdr:68px}
+--v-gold:#E8C44A;--v-link:#E8C44A;--v-head:#0f2442;--v-shadow:0 10px 30px rgba(2,10,24,.35);--v-scale:#E8C44A;--hdr:76px;--g1:#fff3c4;--g2:#e8c44a;--g3:#a8821c;--g4:#5a4308;--sh:rgba(0,0,0,.45)}
 html[data-theme=light]{color-scheme:light;--v-bg:#f3f6fb;--v-bg2:#e6edf7;--v-surface:#ffffff;--v-surface2:#eaf0f8;--v-line:#c3d2e5;--v-ink:#0B1D33;--v-mute:#43556b;
---v-gold:#0B1D33;--v-link:#0b4f9c;--v-head:#ffffff;--v-shadow:0 8px 24px rgba(20,50,90,.12);--v-scale:#13406F;
+--g1:#f6e2a0;--g2:#c79a22;--g3:#8a6a12;--g4:#3f2f06;--sh:rgba(20,40,70,.28);--v-gold:#0B1D33;--v-link:#0b4f9c;--v-head:#ffffff;--v-shadow:0 8px 24px rgba(20,50,90,.12);--v-scale:#13406F;
 --bg:#f3f6fb;--card:#ffffff;--glass:#ffffff;--soft:#eaf0f8;--ink:#0B1D33;--mute:#43556b;--line:#c3d2e5;--field:#6b7f99;--accent:#0B1D33}
 
 /* ---- Background: quiet, no pattern, no floating symbols ---- */
-html{background:var(--v-bg)}
+html{background:var(--v-bg);scrollbar-gutter:stable;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .bg{background:linear-gradient(180deg,var(--v-bg2) 0%,var(--v-bg) 420px)!important}
 .bg::before,.sym,.orb,.bgcv,.deco,.side,.empty{display:none!important}
 html[data-theme=light] .bg{background:linear-gradient(180deg,#e6edf7 0%,#f3f6fb 420px)!important}
@@ -19,7 +19,7 @@ body{color:var(--v-ink)}
 
 /* ---- Flat surfaces ---- */
 .chip,.badges li,footer details,#out .card,main.wrap section,.cta,main.wrap>p.small:has(+.cta),#step1,#step2,.hero .panel,.hw-card,.hw-flow,.hw .card{
-background:var(--v-surface)!important;background-image:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+background:color-mix(in srgb,var(--v-surface) 95%,transparent)!important;background-image:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
 border:1px solid var(--v-line)!important;box-shadow:var(--v-shadow)!important;color:var(--v-ink)}
 .chip::after,#out .card::after,main.wrap section::after{display:none!important}
 html[data-theme=light] .chip,html[data-theme=light] #out .card{color:var(--v-ink)}
@@ -50,7 +50,15 @@ html[data-theme=light] .themebtn .sun{display:block}html[data-theme=light] .them
 .has-nav .langsel,.navbar .langsel{background:transparent!important;color:var(--v-ink)!important;border-color:var(--v-line)!important}
 .has-nav .langsel option{background:var(--v-surface);color:var(--v-ink)}
 .menubtn{display:none}
-@media(max-width:767px){.menubtn{display:inline-flex}}
+/* One breakpoint for every language: the long labels never wrap, the menu button appears instead. */
+@media(max-width:1279px){
+.menubtn{display:inline-flex}
+.nav{display:none}
+.menu-open .nav{display:flex;position:fixed;inset:0;z-index:-1;flex-direction:column;align-items:stretch;gap:10px;padding:92px 20px 24px;overflow:auto}
+.menu-open .navlink,.menu-open .navtour{min-height:56px;font-size:1.1rem;margin:0;justify-content:flex-start;padding:0 18px}
+.menu-open .navtour{border-color:#E8C44A}
+.menu-open{overflow:hidden}
+}
 
 /* ---- Home: one column ---- */
 main#main{display:block!important;max-width:860px!important;margin:0 auto!important;padding:0 20px 56px!important}
@@ -58,22 +66,10 @@ main#main>.hero{position:static!important;padding:28px 0 8px!important}
 main#main .hero .wrap{max-width:none!important;padding:0!important}
 main#main>.content{display:block!important;padding:0!important;max-width:none!important}
 .content>*{grid-column:auto!important;grid-row:auto!important}
-.herohead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center;margin:0 0 22px}
+.herohead{margin:0 0 22px}
 .herohead h1{margin:0;text-align:left!important;font-size:clamp(2rem,5.2vw,3.1rem);line-height:1.1;color:var(--v-ink)}
 .herohead .lawstat{text-align:left!important;margin:14px 0 0!important;font-size:.9rem}
-.scales{width:170px;height:170px;flex:none}
-.scales .sc-line{fill:none;stroke:var(--v-scale);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-.scales .sc-pan{fill:rgba(232,196,74,.18)}
-html[data-theme=light] .scales .sc-pan{fill:rgba(19,64,111,.12)}
-.scales .sc-beam{transform-origin:100px 44px}.scales .sc-pl{transform-origin:36px 44px}.scales .sc-pr{transform-origin:164px 44px}
-@media(prefers-reduced-motion:no-preference){
-.scales .sc-beam{animation:scBeam 7s ease-in-out infinite alternate}
-.scales .sc-pl,.scales .sc-pr{animation:scPan 7s ease-in-out infinite alternate}
-@keyframes scBeam{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
-@keyframes scPan{from{transform:rotate(5deg)}to{transform:rotate(-5deg)}}
-}
-@media(max-width:600px){.herohead{grid-template-columns:1fr;text-align:center;gap:10px}.scales{order:-1;width:104px;height:104px;margin:0 auto}
-.herohead h1,.herohead .lawstat{text-align:center!important}}
+@media(max-width:600px){.herohead h1,.herohead .lawstat{text-align:center!important}}
 #step1,#step2,.hero .panel{padding:22px;border-radius:22px}
 @media(max-width:560px){#step1,#step2,.hero .panel{padding:16px;border-radius:18px}}
 .prog li{background:var(--v-line)}.prog li.on{background:#E8C44A}
@@ -154,10 +150,10 @@ html[data-theme=light] .tr-card,html[data-theme=light] .tour-card{background:#ff
 .hw-step p,.hw-box,.hw-card{color:var(--v-ink)}
 
 /* ---- Scrolling to the answer lands below the sticky header and tabs ---- */
-#dlT,#ncT,#out .card{scroll-margin-top:calc(var(--hdr) + 92px)}
+#dlT,#ncT,#out .card{scroll-margin-top:calc(var(--hdr) + 20px)}
 
 /* ---- Phone menu sheet follows the theme ---- */
-@media(max-width:767px){
+@media(max-width:1279px){
 .menu-open .nav{background:var(--v-head)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .menu-open .navlink,.menu-open .navtour{border:1px solid var(--v-line)!important;background:var(--v-surface)!important;color:var(--v-ink)!important}
 .menu-open .navhome{border-color:#E8C44A!important}
@@ -168,3 +164,194 @@ html[data-theme=light] .tr-card,html[data-theme=light] .tour-card{background:#ff
 .hw-step p,.hw-step .hw-box,.hw-step .hw-cnt,.hw-flow>*,.hw-card,.hw-chip{color:var(--v-ink)!important}
 .hw-cnt{color:var(--v-link)!important}
 .hw>p,.hw>.hw-sub,.hw .wrap>p{color:var(--v-mute)!important}
+
+/* ================= v4.1: steady layout, footer, logo, smooth motion, 3D scales ================= */
+
+/* ---- Header: the same size on every page and in every language ---- */
+header{padding:0!important;height:76px;box-sizing:border-box}
+header.shrunk{padding:0!important}
+header .wrap{max-width:1200px!important;height:76px;padding:0 20px!important;display:flex!important;flex-wrap:nowrap!important;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box}
+header .brand{flex:none;display:flex;align-items:center;gap:12px;min-height:48px;font-size:1rem}
+header .brand img,header.shrunk .brand img{width:44px!important;height:44px!important}
+header .brand b{display:block;font-size:1.3rem!important;line-height:1.15;letter-spacing:.5px}
+header .brand small{display:block;font-size:.74rem!important;line-height:1.2;white-space:nowrap;opacity:1}
+.navbar{flex:1 1 auto;min-width:0;justify-content:flex-end}
+.navlink,.navtour{white-space:nowrap;font-size:.9rem!important;padding:0 12px!important}
+.has-nav .langsel,.navbar .langsel{width:92px!important;flex:none}
+.themebtn,.menubtn{flex:none}
+@media(max-width:520px){
+header .wrap{padding:0 12px!important;gap:8px}
+header .brand{gap:8px}
+header .brand img{width:38px!important;height:38px!important}
+header .brand b{font-size:1.15rem!important}
+header .brand small{display:none}
+.has-nav .langsel,.navbar .langsel{width:72px!important;padding:0 8px!important}
+.themebtn,.menubtn{width:44px;height:44px}
+.navbar{gap:6px}
+}
+
+/* ---- Every page has the same content width and the same footer ---- */
+main.wrap{max-width:860px!important;margin-left:auto!important;margin-right:auto!important;padding-left:20px!important;padding-right:20px!important;box-sizing:border-box}
+footer{padding:0!important}
+footer .wrap{max-width:860px!important;margin:0 auto;padding:28px 20px 44px!important;min-height:184px;box-sizing:border-box;display:block}
+footer details{display:none}
+footer .small{margin:0 0 10px}
+footer a{padding:6px 0}
+
+/* ---- Learn tiles and "How it works" ---- */
+.chips{grid-auto-rows:auto!important}
+.hw-chips{height:auto!important;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.hw-chip{position:static!important;top:auto!important;left:auto!important;max-width:100%!important}
+.hw-flow,.hw-arch .hw-flow{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+@media(min-width:900px){.hw-flow{gap:30px!important}.hw-flow li+li:before{left:-24px!important}}
+
+/* ---- Smooth movement ---- */
+@media(prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+a,button,select,summary,.chip,.opt,.tabs button,.navlink,.navtour,.themebtn,.menubtn,.cta,.play,.homebtn,textarea,input{transition:background-color .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease,transform .22s cubic-bezier(.2,.8,.2,1),opacity .22s ease}
+html.theme-vt *{transition:none!important}
+.chip:hover,.opt:hover,.cta:hover,.homebtn:hover{transform:translateY(-2px)}
+.chip:active,.opt:active,.cta:active,.play:active,.homebtn:active,.tabs button:active{transform:scale(.97)}
+#out [data-tab]{animation:vIn .36s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* Changing page: the header and the background stay put, the content fades and rises gently. */
+::view-transition-old(root){animation:.12s ease both vOut}
+::view-transition-new(root){animation:.22s ease-out both vRise}
+@keyframes vOut{to{opacity:0}}
+@keyframes vRise{from{opacity:0}}
+.leaving main.wrap>*{transition:opacity .16s ease!important;transform:none!important;transition-delay:0s!important}
+/* Light and dark: the old colours part from the middle like a curtain and the new ones are underneath. */
+html.theme-vt header,html.theme-vt .bg{view-transition-name:none}
+html.theme-vt::view-transition-old(root),html.theme-vt::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.theme-vt::view-transition-new(root){z-index:1}
+html.theme-vt::view-transition-old(root){z-index:2;animation:.85s cubic-bezier(.65,0,.3,1) both curtain}
+@keyframes curtain{
+from{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,50% 0,50% 0,50% 100%,50% 100%,50% 0)}
+to{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,0 0,100% 0,100% 100%,0 100%,0 0)}}
+}
+
+.bg{z-index:-2!important}
+/* Headlines keep a steady size whatever the language: Tamil and Chinese letters are taller, so they get a little less. */
+.herohead h1{font-size:clamp(1.9rem,4.4vw,2.7rem)}
+html[lang=ta] .herohead h1{font-size:clamp(1.55rem,3.3vw,2.05rem);line-height:1.25}
+html[lang=zh] .herohead h1{font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.2}
+.hw-arch p,.hw-arch p *{color:var(--v-mute)!important}
+.hw-flow li{display:flex;align-items:center;justify-content:center;text-align:center}
+
+/* ================= v4.2 ================= */
+
+/* ---- Same logo in both themes: on light pages it sits on a navy badge so its white strokes stay visible ---- */
+html[data-theme=light] header .brand img{background:#0B1D33;border-radius:10px;outline:4px solid #0B1D33}
+
+/* ---- Laws page: even bento spacing (16 px everywhere) ---- */
+main.wide .stats{gap:16px!important;margin:0 0 16px!important}
+main.wide .stats div,main.wide .chart,main.wide .cards article,main.wide .tools input,main.wide .tools select,main.wide .chips button{background:var(--v-surface)!important;border:1px solid var(--v-line)!important;color:var(--v-ink)!important}
+main.wide .stats b{color:var(--v-link)}
+main.wide .stats span,main.wide .cards .meta,main.wide .cards .acts{color:var(--v-mute)}
+main.wide .chart{margin:0 0 16px!important;padding:18px!important}
+main.wide .tools{gap:16px!important;margin:0 0 16px!important}
+main.wide .chips{gap:12px!important;margin:0 0 16px!important;min-height:0!important}
+main.wide .chips button[aria-pressed=true]{background:#E8C44A!important;color:#0B1D33!important;border-color:#E8C44A!important}
+main.wide #count{margin:0 0 12px}
+main.wide .cards{gap:16px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;min-height:0!important}
+main.wide .cards article{padding:18px!important;gap:10px}
+main.wide .cards .row{gap:12px;padding-top:12px}
+main.wide .btn{border:1.5px solid var(--v-link);color:var(--v-link);background:transparent;transition:background-color .2s,color .2s}
+main.wide .btn.gold{background:#E8C44A;color:#0B1D33;border-color:#E8C44A}
+main.wide .btn::after{content:"\2192";margin-left:8px;font-weight:700}
+main.wide .btn:hover{background:#E8C44A;color:#0B1D33;border-color:#E8C44A}
+@media(max-width:640px){main.wide .cards{grid-template-columns:minmax(0,1fr)!important}}
+
+/* ---- Home: examples are small "+" pills, Learn is a grid of tiles with an arrow ---- */
+#chips{display:flex!important;flex-wrap:wrap;gap:10px}
+#chips .chip,#chips .chip:first-child,#chips .chip:last-child{flex:none;min-height:42px;padding:6px 16px!important;font-size:.92rem;border-style:dashed!important}
+#chips .chip svg,#chips .chip:first-child svg{display:none!important}
+#chips .chip::before{content:"+";color:var(--v-link);font-weight:700;font-size:1.1rem;margin-right:2px}
+#learnList .chip{position:relative;padding-bottom:30px!important}
+#learnList .chip::after{content:"\2192"!important;display:block!important;position:absolute!important;inset:auto 14px 8px auto!important;width:auto!important;height:auto!important;background:none!important;color:var(--v-link);font-weight:700;font-size:1.05rem;z-index:auto!important;transition:transform .2s}
+#learnList .chip:hover::after{transform:translateX(4px)}
+
+/* ---- Learn pages: numbered parts joined by arrows, and folds that look like they open ---- */
+main.wrap:has(>.homebar){counter-reset:st;grid-template-columns:minmax(0,1fr)!important;row-gap:26px!important}
+main.wrap:has(>.homebar)>section{position:relative;counter-increment:st}
+main.wrap:has(>.homebar)>section>h2:first-child{display:flex;align-items:center;gap:12px}
+main.wrap:has(>.homebar)>section>h2:first-child::before{content:counter(st);flex:none;width:34px;height:34px;border-radius:50%;background:#E8C44A;color:#0B1D33;display:grid;place-items:center;font-weight:700;font-size:1rem}
+main.wrap:has(>.homebar)>section+section::before{content:"\2193";position:absolute;left:50%;top:-26px;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;background:var(--v-surface2);border:1.5px solid #E8C44A;color:var(--v-link);display:grid;place-items:center;font-weight:700;font-size:.95rem;z-index:2}
+.cta::after{content:"\2192";margin-left:10px}
+details>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;min-height:44px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"";flex:none;width:10px;height:10px;border-right:2.5px solid var(--v-link);border-bottom:2.5px solid var(--v-link);transform:rotate(45deg);margin-right:4px;transition:transform .25s}
+details[open]>summary::after{transform:rotate(-135deg)}
+main.wrap details{border-top:1px solid var(--v-line)}
+main.wrap details:first-of-type{border-top:0}
+
+/* ---- Answer: numbered tabs and a Next button ---- */
+.tabs{counter-reset:tabn}
+.tabs button::before{counter-increment:tabn;content:counter(tabn);display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border-radius:50%;background:var(--v-line);color:var(--v-ink);font-size:.8rem}
+.tabs button[aria-selected=true]::before{background:#0B1D33;color:#E8C44A}
+.nextrow{grid-column:1/-1;display:flex;justify-content:flex-end;margin:18px 0 6px}
+.nextbtn{min-height:52px;padding:0 24px;border-radius:999px;border:0;background:#E8C44A;color:#0B1D33;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(201,162,39,.35)}
+.nextbtn:hover{filter:brightness(1.06)}
+@media(max-width:560px){.nextrow{justify-content:stretch}.nextbtn{width:100%}}
+@media print{.nextrow{display:none}}
+main.wrap:has(>.homebar)>.cta,main.wrap:has(>.homebar)>p.small:has(+.cta){grid-column:1/-1!important}
+main.wrap:has(>.homebar)>.cta{justify-self:start;display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;text-decoration:none;font-weight:700}
+
+/* ---- v4.3: tabs fit without cropping, the print copy is the letter only, Where to go lands below the header ---- */
+.tabs{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));overflow:visible!important;gap:8px}
+.tabs button{padding:0 10px!important;min-height:44px!important;display:flex;align-items:center;justify-content:center;font-size:.9rem;white-space:nowrap}
+@media(max-width:700px){.tabs{position:static!important}}
+#agency,#dlT,#ncT{scroll-margin-top:calc(var(--hdr) + 20px)}
+html body.print-letter>*:not(#printDoc){display:none!important}
+html body.print-letter>#printDoc{display:block!important}
+
+/* ---- v4.4: calm tabs (no dark strip), Back and Next, steady logo ---- */
+.tabs{position:static!important;background:transparent!important;border:0!important;padding:0!important;margin:0 0 14px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.tabs button::before{flex:none;min-width:22px}
+.nextrow{justify-content:space-between;gap:12px;flex-wrap:wrap}
+.nextrow .nextbtn:only-child,.nextrow [hidden]~.nextbtn{margin-left:auto}
+.backbtn{min-height:52px;padding:0 22px;border-radius:999px;border:1.5px solid var(--v-link);background:transparent;color:var(--v-link);font:inherit;font-weight:700;cursor:pointer}
+.backbtn:hover{background:#E8C44A;color:#0B1D33;border-color:#E8C44A}
+.nextrow [hidden]{display:none!important}
+@media(max-width:560px){.nextrow{flex-direction:column-reverse}.nextrow button{width:100%}}
+
+/* ---- v4.5 motion: every block of every page enters with a short, staggered rise; bars grow; numbers pop ---- */
+@media(prefers-reduced-motion:no-preference){
+@keyframes vCard{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes vBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes vPop{0%{opacity:0;transform:translateY(10px) scale(.9)}70%{transform:translateY(-2px) scale(1.03)}100%{opacity:1;transform:none}}
+@keyframes vLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes vSheen{from{transform:translateX(-120%)}to{transform:translateX(220%)}}
+.cards>*,.chips>*,.stats>*,#chips>*,#learnList>*,.hw-chip,.tabs>*{animation:vCard .55s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*45ms)}
+.cards>*:nth-child(1),.chips>*:nth-child(1),.stats>*:nth-child(1),#chips>*:nth-child(1),.tabs>*:nth-child(1){--i:0}
+.cards>*:nth-child(2),.chips>*:nth-child(2),.stats>*:nth-child(2),#chips>*:nth-child(2),.tabs>*:nth-child(2){--i:1}
+.cards>*:nth-child(3),.chips>*:nth-child(3),.stats>*:nth-child(3),#chips>*:nth-child(3),.tabs>*:nth-child(3){--i:2}
+.cards>*:nth-child(4),.chips>*:nth-child(4),.stats>*:nth-child(4),#chips>*:nth-child(4),.tabs>*:nth-child(4){--i:3}
+.cards>*:nth-child(5),.chips>*:nth-child(5),#chips>*:nth-child(5),.tabs>*:nth-child(5){--i:4}
+.cards>*:nth-child(6),.chips>*:nth-child(6),#chips>*:nth-child(6),.tabs>*:nth-child(6){--i:5}
+.cards>*:nth-child(n+7),.chips>*:nth-child(n+7),#chips>*:nth-child(n+7){--i:6}
+.cards>*:nth-child(n+10){--i:7}
+.stats>*{animation-name:vPop}
+#chart svg rect{transform-box:fill-box;transform-origin:0 50%;animation:vBar .9s cubic-bezier(.2,.8,.2,1) both}
+#chart svg rect:nth-of-type(2){animation-delay:.05s}#chart svg rect:nth-of-type(3){animation-delay:.1s}#chart svg rect:nth-of-type(4){animation-delay:.15s}#chart svg rect:nth-of-type(5){animation-delay:.2s}#chart svg rect:nth-of-type(n+6){animation-delay:.28s}
+main h1{position:relative}
+main h1::after{content:"";display:block;width:64px;height:3px;border-radius:3px;margin-top:10px;background:var(--v-link);transform-origin:0 50%;animation:vLine .7s .15s cubic-bezier(.2,.8,.2,1) both}
+.cards article,.hw-chip,#chips .chip,#learnList .chip{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
+.cards article:hover,.hw-chip:hover,#chips .chip:hover,#learnList .chip:hover{transform:translateY(-3px)}
+.cards article .btn.gold,.nextbtn,.btn.gold{position:relative;overflow:hidden}
+.cards article .btn.gold::after,.nextbtn::after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-120%);pointer-events:none}
+.cards article:hover .btn.gold::after,.nextbtn:hover::after{animation:vSheen .8s ease}
+}
+
+/* ---- v4.6: light-mode controls, even text rhythm ---- */
+html[data-theme=light] #out .btn:not(.gold),html[data-theme=light] #out select,html[data-theme=light] #out input:not([type=checkbox]):not([type=radio]),html[data-theme=light] #out textarea{background:#fff!important;color:#0B1D33!important;border:1px solid #9fb3cc!important;box-shadow:none!important}
+html[data-theme=light] #out .btn:not(.gold):hover{border-color:#0b4f9c!important;color:#0b4f9c!important}
+html[data-theme=light] #out input::placeholder{color:#5a6c82}
+html[data-theme=light] input[type=checkbox]{appearance:auto;accent-color:#0b4f9c;background:#fff}
+input[type=checkbox]{accent-color:#E8C44A}
+#out h2,#out .card>h2:first-child{margin:0 0 10px}
+#out .pane>h2:first-child{margin-top:0}
+main.wrap>h1{margin:0 0 6px}
+main h1::after{margin:10px 0 14px}
+main.wrap>h1+p.small,main.wrap>p.small#intro{margin:0 0 18px}
+.stats{margin-top:0}

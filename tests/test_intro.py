@@ -1,4 +1,4 @@
-"""The scales-of-justice intro: once per session, skippable, short, silent and free of third-party code."""
+"""The gavel intro: once per session, skippable, short, quiet by default and free of third-party code."""
 import os
 import re
 import unittest
@@ -25,24 +25,26 @@ class TestIntro(unittest.TestCase):
         for other in ("trust.html", "laws.html", "impact.html", "privacy.html"):
             self.assertNotIn("intro.js", read(other))
 
-    def test_total_time_is_under_3_2_seconds(self):
-        total = int(re.search(r"var TOTAL = (\d+);", self.js).group(1))
-        self.assertLess(total, 3200)
-        self.assertIn("at(TOTAL,", self.js)
+    def test_total_time_is_under_4_seconds(self):
+        fly = int(re.search(r"at\((\d+), fly\)", self.js).group(1))
+        end = fly + int(re.search(r"at\((\d+), function \(\) \{ finish\(false\)", self.js).group(1))
+        self.assertLess(end, 4000)
 
-    def test_can_be_skipped_by_button_key_and_tap(self):
-        for needle in ("in-skip", "'Escape'", "'Enter'", "root.addEventListener('click'", "t.skip"):
+    def test_can_be_skipped_by_key_and_tap_and_shows_no_buttons(self):
+        for needle in ("'Escape'", "'Enter'", "root.addEventListener('click'"):
             self.assertIn(needle, self.js)
-
-    def test_reduced_motion_and_low_end_get_a_short_fade(self):
-        for needle in ("prefers-reduced-motion: reduce", "deviceMemory", "saveData", "duration: fast === false ? 300"):
-            self.assertIn(needle, self.js)
-
-    def test_it_is_the_scales_only_and_silent(self):
-        for needle in ("in-beam", "in-pan-l", "in-pan-r"):
-            self.assertIn(needle, self.js)
-        for gone in ("knock", "AudioContext", "in-hex", "in-mote", "burst"):
+        for gone in ("<button", "in-skip", "in-snd"):
             self.assertNotIn(gone, self.js)
+
+    def test_reduced_motion_and_low_end_get_a_300ms_fade(self):
+        for needle in ("prefers-reduced-motion: reduce", "deviceMemory", "saveData", "duration: 300"):
+            self.assertIn(needle, self.js)
+
+    def test_no_sound(self):
+        self.assertNotIn("AudioContext", self.js)
+
+    def test_the_impact_point_is_the_centre_of_the_logo(self):
+        self.assertIn("in-gp{left:0;top:0;width:100%;height:100%;transform:translate(19%,-33%)}", self.js)
 
     def test_four_languages(self):
         for lang in ("en:", "ms:", "zh:", "ta:"):
@@ -56,6 +58,7 @@ class TestIntro(unittest.TestCase):
 
     def test_cached_for_offline_use(self):
         self.assertIn("'intro.js'", read("sw.js"))
+        self.assertIn("assets/logo.svg", self.js)
 
 
 if __name__ == "__main__":
