@@ -22,7 +22,7 @@ Say: "I typed it the way a person would say it. Nothing I type is stored." Point
 3. **Your action plan** and **Where to go:** choose a state in **Your state**. "Verified office details, and the steps at that office."
 4. **Draft letter or complaint:** "Placeholders in brackets, for the person to fill in." Mention **Download PDF** and **Share on WhatsApp**.
 
-**1:50 Language and access (25 s).** Switch the language buttons (EN, BM, 中文, தமிழ்). Show **Larger text**, **Simple words** and **Read aloud**. Say: "Chinese and Tamil are machine-translated and still need review by native speakers."
+**1:50 Language and access (25 s).** Switch the language buttons (EN, BM, 中文, தமிழ்). Show **Simple words** and **Read aloud**. Say: "Chinese and Tamil are machine-translated and still need review by native speakers."
 
 **2:15 Honesty (30 s).** Type something we do not cover, for example "Can my university expel me without a hearing?". Show the "not covered" answer and the pointer to Legal Aid (Jabatan Bantuan Guaman). If a point has no source, show the line "Some points above have no linked source." Say: "When we do not know, it says so."
 

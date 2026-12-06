@@ -71,6 +71,11 @@ class TestPages(unittest.TestCase):
             line = next(x for x in page.splitlines() if x.startswith(" %s:{" % lang))
             self.assertIn("chk:'", line, lang)
             self.assertIn("imp:'", line, lang)
+        # The three strings must not be mixed up (the note about processing is not a link label).
+        en = next(x for x in page.splitlines() if x.startswith(" en:{"))
+        self.assertIn("chk:'How we check our answers'", en)
+        self.assertIn("imp:'Impact figures'", en)
+        self.assertIn("b3n:'The AI step may be processed outside Malaysia.'", en)
         self.assertIn("How we check our answers", page)
 
 

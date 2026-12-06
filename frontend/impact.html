@@ -61,10 +61,10 @@ svg .track{fill:var(--line)}
   <section id="none"><p data-t="none"></p><p id="since" hidden></p></section>
   <div id="charts" hidden>
     <section><dl>
-      <div><dt data-t="total"></dt><dd id="total"></dd></div>
-      <div><dt data-t="found"></dt><dd id="found"></dd></div>
-      <div><dt data-t="passed"></dt><dd id="passed"></dd></div>
-      <div><dt data-t="helpful"></dt><dd id="helpful"></dd></div>
+      <div><dt data-t="total"></dt><dd data-count id="total"></dd></div>
+      <div><dt data-t="found"></dt><dd data-count id="found"></dd></div>
+      <div><dt data-t="passed"></dt><dd data-count id="passed"></dd></div>
+      <div><dt data-t="helpful"></dt><dd data-count id="helpful"></dd></div>
     </dl></section>
     <section><h2 data-t="perDay"></h2><div id="days"></div></section>
     <section><h2 data-t="areas"></h2><div id="areas"></div></section>
@@ -152,5 +152,6 @@ draw();
 // The numbers come only from the daily stats function. Without its file the page says so.
 fetch('stats.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){data=d;draw()}).catch(function(){});
 </script>
+<script src="motion.js"></script>
 </body>
 </html>
