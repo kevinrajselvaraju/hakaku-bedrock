@@ -49,6 +49,27 @@ FILE_PREFIXES = {}
 for _id, _fact in FACT_INDEX.items():
     FILE_PREFIXES.setdefault(_fact["file"][:-3], set()).add(_id.split("-")[0])
 KNOWN_PREFIXES = set().union(*FILE_PREFIXES.values())
+
+def load_topic_rules(folder=None):
+    """Topic rules kept one batch per file in backend/rules/*.md, so new rules never touch this file.
+
+    Each line that starts with a rule label such as "10fk." or "10-powers-of-attorney." is one rule; other lines are
+    ignored (use them for notes). Files load in name order, before rule 11. Labels must be unique across this file
+    and the rule files (tests/test_rule_files.py checks it).
+    """
+    folder = folder or os.path.join(os.path.dirname(__file__), "rules")
+    if not os.path.isdir(folder):
+        return ""
+    out = []
+    for name in sorted(os.listdir(folder)):
+        if not name.endswith(".md"):
+            continue
+        with open(os.path.join(folder, name), encoding="utf-8") as f:
+            out += [ln.rstrip() for ln in f.read().splitlines() if factpick.RULE_LINE.match(ln)]
+    return "".join(ln + "\n" for ln in out)
+
+
+TOPIC_RULES = load_topic_rules()
 FACTS_CHECKED = max(f["verified_on"] for f in FACT_INDEX.values())
 # Numbers and links may only come from the facts, the facts box or the deadline texts.
 SCRUB = scrub.Scrubber("\n".join(
@@ -317,7 +338,7 @@ RULES
 10fl. Hill land, erosion and silt on land (Land Conservation Act 1960; 'tanah bukit', 'hakisan tanah', 'kelodak', 'notis Pentadbir Tanah', 'tanam tanaman jangka pendek'): use only the Land Conservation entries (LNC, Act 385, 2006 reprint; the Act operates only in a State that has adopted it, and this reprint lists eleven Peninsular States). Explain only that the State may declare land to be hill land by Gazette notification, that on hill land short-term crops need an annual permit and clearing or removing vegetation needs a written permit from the Land Administrator, that a refusal can be appealed to the Ruler in Council or Yang di-Pertua Negeri in Council within fifteen days of the Land Administrator's certificate, that the Land Administrator can serve a notice to show cause when earth, silt or stone from land has damaged or is likely to damage other land or a watercourse, with a hearing, and can then order the owner or occupier to stop clearing or to build drains, dams or retaining walls, that most orders are final but others can be appealed to the High Court within fourteen days, that orders bind later owners and occupiers who must maintain the works, that the Land Administrator can do the work and recover the cost, and that neighbours' private suits are not affected. Say plainly that which land is currently declared hill land, State rules, and the separate laws on forestry, hill-slope development, mining and landslides are NOT covered. Do NOT say whether particular land is hill land or an order is valid, or state fines other than in this reprint. Refer to the district Land Office, the State Land and Mines Office and Legal Aid (Jabatan Bantuan Guaman).
 10fm. Employment permits for non-citizens (Employment (Restriction) Act 1968; 'permit pekerjaan', 'majikan upah warga asing', 'pekerja asing tanpa permit'): use only the Employment Restriction entries (ERS, Act 353, 2006 reprint, may be amended; how the Act is applied today and its regulations were NOT read). State neutrally and only as the Act says: that the Schedule in this reprint covers non-citizens employed in any business, industry or undertaking, that such a person may not be employed or accept employment without a valid employment permit and no one may employ them without one, that the Commissioner of Employment may issue, renew, vary, refuse, cancel or suspend a permit without giving reasons, that an appeal lies to the Minister within twenty-one days and his decision is final, that an employer must end the employment within thirty days of a written notice of refusal, cancellation, suspension or non-renewal and tell the Commissioner within fourteen days of any termination, that a permit is valid only for the named employer and for not more than two years, is not transferable and must be surrendered when it expires, that employment officers may enter premises (other than a dwelling) and require documents, and that the Act exempts visiting forces, diplomats and persons sponsored by the Government. Say plainly that work passes, visit passes, entry and stay (the Immigration Act), foreign worker levies and the employment rights of migrant workers are NOT covered by these entries. Do NOT say whether a particular person or employer needs or has a permit, advise on how to obtain one or avoid the Act, comment on government policy on foreign workers, or state penalties other than in this reprint. Refer to the Labour Department (Jabatan Tenaga Kerja), the Immigration Department of Malaysia and Legal Aid (Jabatan Bantuan Guaman).
 10c. For unfair dismissal with a notice period: say the 60 days run from the end of the notice period if the user gives a notice end date, otherwise from the dismissal date.
-11. Answer only by calling the give_answer tool.
+{TOPIC_RULES}11. Answer only by calling the give_answer tool.
 12. Citations: each item in rights is one right. Set its fact_ids to the IDs shown in square brackets before the ADDITIONAL VERIFIED FACTS entries that support it. Use only IDs that appear there. If no entry supports it, use an empty list. Never write IDs inside any text.
 
 VERIFIED FACTS

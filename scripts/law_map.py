@@ -45,15 +45,21 @@ def build():
     areas, verified, pending = [], 0, 0
     for path in sorted(glob.glob(os.path.join(ROOT, "backend", "facts", "*.md"))):
         name = os.path.basename(path)
-        if name not in TOPICS:
-            continue
         with open(path, encoding="utf-8") as f:
-            ids = re.findall(r"^- \[([A-Z]+-\d+)\]", f.read(), re.M)
+            body = f.read()
+        if name not in TOPICS:
+            heading = re.match(r"#\s*(.+?)(?:\s+-\s+verified entries only)?\s*$", body.splitlines()[0]) if body.strip() else None
+            if not heading or not any(re.match(r"- \[[A-Z]+-\d+\]", ln) for ln in body.splitlines()):
+                continue  # not a verified-facts file
+            topic = heading.group(1)
+        else:
+            topic = TOPICS[name]
+        ids = re.findall(r"^- \[([A-Z]+-\d+)\]", body, re.M)
         cells = [("verified", f"{fid}: {short(index[fid]['text'])}") for fid in ids if fid in index]
         todo = [("partial", "Not verified yet, never used: " + t) for t in unverified_items(path)]
         verified += len(cells)
         pending += len(todo)
-        areas.append((TOPICS[name], cells + todo))
+        areas.append((topic, cells + todo))
     areas.append(("Not covered yet", [("todo", t) for t in NOT_COVERED]))
     body, height = T.draw_areas(areas, 1000)
     legend = [(T.COLOURS["verified"], f"Verified fact: {verified}"), (T.COLOURS["partial"], f"Found, not yet verified: {pending}"),
