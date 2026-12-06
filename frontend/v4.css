@@ -361,3 +361,16 @@ html[data-theme=light] .tag{background:#e3ecf8!important;color:#0B1D33!important
 html[data-theme=light] .tag.high{background:#fde4e4!important;color:#a31d22!important}
 html[data-theme=light] .tag.medium{background:#fdf0d5!important;color:#7a4b00!important}
 html[data-theme=light] .tag.low{background:#dff4e8!important;color:#13663c!important}
+
+/* ---- Dark mode: clear glass is back on the cards and panels (light mode stays flat) ----
+   Big surfaces blur what is behind them; the many small tiles get the same tint and bright edge without a blur, to stay fast. */
+html:not([data-theme=light]) :is(footer details,#out .card,main.wrap section,main.wrap>p.small:has(+.cta),#step1,#step2,.hero .panel,.hw-card,.hw-flow,.hw .card){
+background:var(--gloss),var(--glass)!important;
+-webkit-backdrop-filter:blur(10px) saturate(190%) brightness(1.08)!important;backdrop-filter:blur(10px) saturate(190%) brightness(1.08)!important;
+border:1px solid rgba(255,255,255,.22)!important;
+box-shadow:0 14px 34px rgba(2,10,24,.32),0 1px 3px rgba(2,10,24,.2),var(--rim)!important}
+html:not([data-theme=light]) .badges li{background:var(--gloss),var(--glass)!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:0 8px 20px rgba(2,10,24,.26),var(--rim)!important}
+html:not([data-theme=light]) .chip{background:var(--gloss),var(--glass);border-color:rgba(255,255,255,.22);box-shadow:0 10px 24px rgba(2,10,24,.3),var(--rim)}
+html:not([data-theme=light]) :is(#out .card,main.wrap section)::after{display:block!important}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+html:not([data-theme=light]) :is(footer details,#out .card,main.wrap section,#step1,#step2,.hero .panel){background:#0f2440!important}}
