@@ -19,7 +19,7 @@ The live site and API run on a time-limited AWS sandbox lease. When it ends, bot
 ## Offline demo
 The site shows a recorded sample, with a badge, for an unchanged example when the API fails, takes over 45 seconds or returns a server error, or when the address has `?demo=1`. Typed text never gets a sample.
 
-The samples in `frontend/demo/` are **placeholders until the team records them**. Until then an example shows the friendly error instead.
+The samples in `frontend/demo/` are real answers recorded on 6 December 2026 for the 11 examples, in English and Malay (22 files). There are none for Chinese or Tamil, so an example in those languages shows the friendly error when the API fails. If the law files or the prompt change an answer a lot, record the sample again from a real `/analyze` response and keep the same fields (`tests/test_demo.py` checks them).
 
 The samples are served by the site itself, so they do not help when the whole site is down. A phone that opened the site earlier may still have it cached.
 
