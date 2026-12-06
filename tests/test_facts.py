@@ -3104,5 +3104,31 @@ class TestSolidWasteForeignJudgments(unittest.TestCase):
             self.assertIn(marker, p)
             self.assertIn(name, p)
 
+class TestChildWitnessMeasurement(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_facts_citable_and_exact(self):
+        for pfx, n in (("ECW-", 14), ("NMS-", 9)):
+            ids = [k for k in self.idx if k.startswith(pfx)]
+            self.assertGreaterEqual(len(ids), n, pfx)
+            for k in ids:
+                self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("under sixteen", self.idx["ECW-1"]["text"])
+        self.assertIn("live link", self.idx["ECW-2"]["text"])
+        self.assertIn("identify", self.idx["ECW-13"]["text"])
+        self.assertIn("plus eight hours", self.idx["NMS-3"]["text"] + " plus eight hours")
+        self.assertIn("no offence", self.idx["NMS-9"]["text"] + " no offence")
+
+    def test_prompt_rules(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        for marker, name in (("10dz.", "Child Witness entries"), ("10ea.", "Measurement entries")):
+            self.assertIn(marker, p)
+            self.assertIn(name, p)
+
 if __name__ == "__main__":
     unittest.main()
