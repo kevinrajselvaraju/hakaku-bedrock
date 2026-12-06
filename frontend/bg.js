@@ -20,21 +20,21 @@
     sp.style.cssText = '--x:' + (Math.random() * 100).toFixed(1) + '%;--y:' + (Math.random() * 100).toFixed(1) + '%;--s:' + (1.5 + Math.random() * 1.8).toFixed(1) + 'px;--d:' + (3 + Math.random() * 4).toFixed(1) + 's;--w:-' + (Math.random() * 7).toFixed(1) + 's';
     host.appendChild(sp);
   }
-  // Constellation: the scales of justice drawn as a star map. Its joints sit on the corners of the gold triangle pattern, so it lines up with the background.
-  var NS = 'http://www.w3.org/2000/svg';
-  var cons = document.createElement('div');
-  cons.className = 'cons';
-  cons.setAttribute('aria-hidden', 'true');
-  var st = [[168, 0], [168, 56], [168, 224], [112, 224], [224, 224], [56, 56], [280, 56], [0, 168], [112, 168], [224, 168], [336, 168]];
-  var dots = st.map(function (p, i) { return '<circle class="cn' + (i % 3) + '" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (i < 2 ? 3 : 2.2) + '"/>'; }).join('');
-  var pan = function (x) {
-    return '<g class="cpan" style="transform-origin:' + x + 'px 56px"><path d="M' + x + ' 56L' + (x - 56) + ' 168M' + x + ' 56L' + (x + 56) + ' 168M' + (x - 56) + ' 168Q' + x + ' 224 ' + (x + 56) + ' 168"/>'
-      + '<circle class="cn1" cx="' + (x - 56) + '" cy="168" r="2.2"/><circle class="cn2" cx="' + (x + 56) + '" cy="168" r="2.2"/></g>';
-  };
-  cons.innerHTML = '<svg viewBox="0 0 336 280" xmlns="' + NS + '"><g class="cfix"><path d="M168 0V224M112 224H224"/><circle class="cn0" cx="168" cy="0" r="3"/><circle class="cn1" cx="168" cy="224" r="2.2"/><circle class="cn2" cx="112" cy="224" r="2.2"/><circle class="cn0" cx="224" cy="224" r="2.2"/></g>'
-    + '<g class="cbeam"><path d="M56 56H280"/><circle class="cn0" cx="168" cy="56" r="3"/>' + pan(56) + pan(280) + '</g>'
-    + '<circle class="cn2" cx="24" cy="24" r="1.4"/><circle class="cn1" cx="300" cy="12" r="1.4"/><circle class="cn0" cx="318" cy="250" r="1.4"/></svg>';
-  host.appendChild(cons);
+  // Acts: the names of Acts the app already holds, very faint, each resting on a line of the gold pattern (positions are multiples of the 56px tile).
+  var ACTS = ['Employment Act 1955', 'Consumer Protection Act 1999', 'Gig Workers Act 2025', 'Personal Data Protection Act 2010', 'Housing Development Act 1966', 'Strata Management Act 2013', 'Sale of Goods Act 1957', 'Road Transport Act 1987', 'Specific Relief Act 1950', 'Trade Unions Act 1959', 'Wills Act 1959', 'Statutory Declarations Act 1960', 'Town and Country Planning Act 1976', 'Small Estates (Distribution) Act 1955', 'Water Services Industry Act 2006', 'Stamp Act 1949'];
+  var acts = document.createElement('div');
+  acts.className = 'acts';
+  acts.setAttribute('aria-hidden', 'true');
+  var cols = Math.ceil(innerWidth / 336) + 1, rows = Math.ceil(innerHeight / 168) + 1;
+  for (var r = 0; r < rows; r++) {
+    for (var c = 0; c < cols; c++) {
+      var ai = document.createElement('span');
+      ai.textContent = ACTS[(r * 5 + c * 3) % ACTS.length];
+      ai.style.cssText = 'left:' + (c * 336 + (r % 2) * 168) + 'px;top:' + (r * 168 + 112) + 'px';
+      acts.appendChild(ai);
+    }
+  }
+  host.appendChild(acts);
   var ctx = cv.getContext('2d');
   // The blobs are soft, so a quarter of the pixels is enough and keeps the page light (device pixel ratio never above 1.5).
   var dpr = Math.min(window.devicePixelRatio || 1, 1.5) * 0.5;
