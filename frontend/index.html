@@ -347,7 +347,7 @@ Act before the deadline.</h1>
   <div class="chips" id="chips"></div></div>
   <section class="learn" aria-labelledby="learnT"><h2 id="learnT" data-i="learnTitle">Learn your rights</h2><div class="chips" id="learnList"></div></section>
 
-  <div class="spin" id="spin" aria-live="polite"><i></i><span data-i="working">Reading the verified facts and preparing your answer…</span></div>
+  <div class="spin" id="spin" aria-live="polite"><i></i><span data-i="working">Reading the verified facts and preparing your answer…</span><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div></div>
 
   <div id="out" aria-live="polite">
     <p class="sample" id="sample" data-i="sample" hidden>Sample answer (offline demo)</p>
@@ -920,6 +920,7 @@ function enter(){
  var out=$('out');out.classList.remove('in');
  [].forEach.call(out.querySelectorAll(':scope>section,:scope>.top>section'),function(c,i){c.style.setProperty('--i',Math.min(i,8))});
  void out.offsetWidth;out.classList.add('in');
+ if(window.motion)motion.afterRender();
 }
 // ---- Keep one answer on this device for 30 minutes, only when asked. Nothing goes to a server and no cookie is used ----
 // The key cannot be exported from the browser. Someone using this same browser can still open the answer.
@@ -1056,5 +1057,6 @@ function sendFb(v){
 $('fbYes').onclick=function(){sendFb(true)};$('fbNo').onclick=function(){sendFb(false)};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 </script>
+<script src="motion.js"></script>
 </body>
 </html>
