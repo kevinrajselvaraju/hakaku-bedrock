@@ -390,16 +390,13 @@ html:not([data-theme=light]) .howbtn{background:var(--gloss),var(--glass);border
 
 /* ---- Background: one still courthouse, no moving symbols ---- */
 .art{position:absolute;inset:0;overflow:hidden;color:#f1d77a;pointer-events:none}
-.a-court{position:absolute;left:0;bottom:0;width:100%;height:64vh;display:block;opacity:.3}
-.a-court .f{fill:currentColor;fill-opacity:.05}
-.a-court .w{fill:#ffd978;fill-opacity:.1;stroke:currentColor}
+.a-court{position:absolute;left:0;bottom:0;width:100%;height:64vh;display:block;opacity:.5}
 @media(prefers-reduced-motion:no-preference){.a-court .w{animation:a-glow 9s ease-in-out infinite alternate}}
 @keyframes a-glow{from{fill-opacity:.05}to{fill-opacity:.2}}
 .gl,.sym{display:none!important}
 .bg::before{animation:none!important}
 html[data-theme=light] .art{color:#13406F}
 html[data-theme=light] .a-court{opacity:.2}
-html[data-theme=light] .a-court .w{fill:#ffd978;fill-opacity:.22}
 @media(max-width:760px){.a-court{height:52vh}}
 @media print{.art{display:none}}
 
@@ -469,9 +466,9 @@ html:not([data-theme=light]) header::before{content:"";position:absolute;inset:0
 html:not([data-theme=light]):not(.menu-open) :is(.navlink,.navtour,.themebtn,.menubtn,.has-nav .langsel,.navbar .langsel){
 background:var(--gloss),var(--glass)!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:999px;box-shadow:var(--rim),0 4px 12px rgba(2,10,24,.22)!important;
 -webkit-backdrop-filter:blur(10px) saturate(190%);backdrop-filter:blur(10px) saturate(190%);
-transition:background-color .25s ease,border-color .25s ease,color .25s ease,box-shadow .25s ease,transform .25s cubic-bezier(.2,.8,.2,1),filter .25s ease}
-html:not([data-theme=light]):not(.menu-open) :is(.navlink,.navtour,.themebtn,.menubtn,.langsel):hover{transform:translateY(-2px);filter:brightness(1.25);border-color:rgba(232,196,74,.7)!important;box-shadow:var(--rim),0 8px 18px rgba(2,10,24,.32)!important}
-html:not([data-theme=light]):not(.menu-open) :is(.navlink,.navtour,.themebtn,.menubtn,.langsel):active{transform:scale(.95);filter:brightness(.9);box-shadow:inset 0 3px 10px rgba(0,0,0,.4)!important}
+transition:background-color .25s ease,border-color .25s ease,color .25s ease,box-shadow .25s ease,transform .25s cubic-bezier(.2,.8,.2,1)}
+html:not([data-theme=light]):not(.menu-open) :is(.navlink,.navtour,.themebtn,.menubtn,.langsel):hover{transform:translateY(-2px);border-color:rgba(232,196,74,.7)!important;box-shadow:var(--rim),inset 0 0 0 999px rgba(255,255,255,.1),0 8px 18px rgba(2,10,24,.32)!important}
+html:not([data-theme=light]):not(.menu-open) :is(.navlink,.navtour,.themebtn,.menubtn,.langsel):active{transform:scale(.95);box-shadow:inset 0 3px 10px rgba(0,0,0,.4)!important}
 html:not([data-theme=light]):not(.menu-open) .navlink[aria-current=page]{background:linear-gradient(rgba(232,196,74,.2),rgba(232,196,74,.2)),var(--gloss),var(--glass)!important;border-color:rgba(232,196,74,.65)!important}
 @media(prefers-reduced-motion:reduce){html:not([data-theme=light]) :is(.navlink,.navtour,.themebtn,.menubtn,.langsel){transition:none!important}}
 
@@ -479,9 +476,9 @@ html:not([data-theme=light]):not(.menu-open) .navlink[aria-current=page]{backgro
 html:not([data-theme=light]).menu-open header{background:rgba(9,26,50,.5)!important}
 html:not([data-theme=light]).menu-open .nav{background:linear-gradient(180deg,rgba(9,26,50,.8),rgba(7,18,31,.9))!important;-webkit-backdrop-filter:blur(30px) saturate(190%)!important;backdrop-filter:blur(30px) saturate(190%)!important}
 html:not([data-theme=light]).menu-open :is(.navlink,.navtour){background:var(--gloss),var(--glass)!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:18px;box-shadow:var(--rim),0 6px 16px rgba(2,10,24,.25)!important;-webkit-backdrop-filter:blur(10px) saturate(190%);backdrop-filter:blur(10px) saturate(190%);color:var(--v-ink)!important;
-transition:background-color .25s ease,border-color .25s ease,box-shadow .25s ease,transform .25s cubic-bezier(.2,.8,.2,1),filter .25s ease}
-html:not([data-theme=light]).menu-open :is(.navlink,.navtour):hover{transform:translateX(4px);filter:brightness(1.25);border-color:rgba(232,196,74,.7)!important}
-html:not([data-theme=light]).menu-open :is(.navlink,.navtour):active{transform:scale(.97);filter:brightness(.9);box-shadow:inset 0 3px 10px rgba(0,0,0,.4)!important}
+transition:background-color .25s ease,border-color .25s ease,box-shadow .25s ease,transform .25s cubic-bezier(.2,.8,.2,1)}
+html:not([data-theme=light]).menu-open :is(.navlink,.navtour):hover{transform:translateX(4px);border-color:rgba(232,196,74,.7)!important;box-shadow:var(--rim),inset 0 0 0 999px rgba(255,255,255,.1),0 6px 16px rgba(2,10,24,.25)!important}
+html:not([data-theme=light]).menu-open :is(.navlink,.navtour):active{transform:scale(.97);box-shadow:inset 0 3px 10px rgba(0,0,0,.4)!important}
 html:not([data-theme=light]).menu-open .navlink[aria-current=page]{background:linear-gradient(rgba(232,196,74,.2),rgba(232,196,74,.2)),var(--gloss),var(--glass)!important;border-color:rgba(232,196,74,.65)!important;color:#E8C44A!important}
 @media(prefers-reduced-motion:no-preference){
 .menu-open .nav>*{animation:mnIn .45s cubic-bezier(.2,.8,.2,1) backwards}
@@ -490,4 +487,15 @@ html:not([data-theme=light]).menu-open .navlink[aria-current=page]{background:li
 }
 @keyframes mnIn{from{opacity:0;transform:translateX(-24px)}}
 html:not([data-theme=light]) .tabs button:not([aria-selected=true]){background:var(--gloss),var(--glass)!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:var(--rim),0 4px 12px rgba(2,10,24,.22)!important;-webkit-backdrop-filter:blur(10px) saturate(190%);backdrop-filter:blur(10px) saturate(190%)}
-html:not([data-theme=light]) .tabs button:not([aria-selected=true]):hover{filter:brightness(1.25);border-color:rgba(232,196,74,.7)!important;transform:translateY(-2px)}
+html:not([data-theme=light]) .tabs button:not([aria-selected=true]):hover{box-shadow:var(--rim),inset 0 0 0 999px rgba(255,255,255,.1)!important;border-color:rgba(232,196,74,.7)!important;transform:translateY(-2px)}
+
+/* Courthouse picture: lit stone built from gradients, thin edge lines, a window glow that breathes */
+.a-court *{vector-effect:non-scaling-stroke;stroke:currentColor;stroke-width:1px;stroke-opacity:.5}
+.a-court .st{fill:url(#as)}.a-court .wl{fill:url(#aw);stroke:none}.a-court .col{fill:url(#ac)}.a-court .sh{fill:url(#ash);stroke:none}.a-court .tm{fill:url(#aw)}
+.a-court .dn{fill:currentColor;fill-opacity:.2;stroke-opacity:.3}.a-court .vo{fill:currentColor;fill-opacity:.18}
+.a-court .cs{stroke-opacity:.14}.a-court .fl{stroke-opacity:.28}.a-court .ln{stroke-opacity:.4}.a-court .sc{stroke-opacity:.7;stroke-width:1.4px;fill:currentColor;fill-opacity:.15}
+.a-court .w{fill:#ffd978;fill-opacity:.16;stroke-opacity:.55}
+.a-court ellipse{stroke:none}
+@media(prefers-reduced-motion:no-preference){.a-court .w{animation:a-glow 9s ease-in-out infinite alternate}}
+html[data-theme=light] .a-court .w{fill:#ffd978;fill-opacity:.3}
+html[data-theme=light] .a-court{opacity:.4}

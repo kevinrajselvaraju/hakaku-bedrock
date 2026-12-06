@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <link rel="expect" href="#pageend" blocking="render">
+<link rel="preload" href="../assets/fonts/ubuntu-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ubuntu-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HAK AKU – Consumer: your rights</title>
@@ -10,8 +12,8 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
 <style>
-@font-face{font-family:Ubuntu;font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/ubuntu-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Ubuntu;font-style:normal;font-weight:500 900;font-display:swap;src:url(../assets/fonts/ubuntu-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Ubuntu;font-style:normal;font-weight:400;font-display:block;src:url(../assets/fonts/ubuntu-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Ubuntu;font-style:normal;font-weight:500 900;font-display:block;src:url(../assets/fonts/ubuntu-latin-700-normal.woff2) format("woff2")}
 :root{color-scheme:dark;--navy:#0B1D33;--gold:#E8C44A;--bg:#07121f;--card:rgba(15,36,64,.58);--ink:#eef3f9;--mute:#a9b8ca;--line:rgba(232,196,74,.28);--accent:#E8C44A}
 *{box-sizing:border-box}
 body{margin:0;font-family:Ubuntu,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;overflow-wrap:anywhere;position:relative}

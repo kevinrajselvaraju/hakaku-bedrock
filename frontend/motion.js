@@ -141,45 +141,94 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { pill.style.transition = 'none'; put(now); void pill.offsetWidth; pill.style.transition = ''; });
   }
 
-  // The background carries one still picture: a neoclassical courthouse. It is drawn in SVG; only the window light breathes, and not at all when motion is reduced.
+  // The background carries one still picture: a neoclassical courthouse, built from exact symmetric measurements about x = 800 and shaded like lit stone (light from the upper left). Only the window light breathes, and not at all when motion is reduced.
   function bgArt() {
     var host = document.querySelector('.bg');
     if (!host || host.querySelector('.art')) return;
-    var o = '';
-    function p(d, f) { o += '<path d="' + d + '"' + (f ? ' class="' + f + '"' : '') + '/>'; }
-    var i, x;
-    // steps and base
-    for (i = 0; i < 6; i++) p('M' + (350 - i * 30) + ' ' + (470 + i * 13) + 'h' + (900 + i * 60) + 'v13h-' + (900 + i * 60) + 'z', 'f');
-    p('M330 456h940v14H330z', 'f');
-    // pediment: raking cornice, tympanum and the scales of justice
-    p('M290 108 800 12l510 96z', 'f'); p('M330 100 800 34l470 66z');
-    p('M800 52v36M780 88h40M800 60h-34M800 60h34M766 60l-12 22h24zM834 60l-12 22h24z');
-    p('M800 6l-8 10h16zM288 112l-10 6h22zM1312 112l10 6h-22z');
-    // entablature: cornice, dentils, frieze with triglyphs, architrave
-    p('M306 106h988v14H306z', 'f'); for (x = 322; x < 1280; x += 14) p('M' + x + ' 120h8v9h-8z');
-    p('M330 129h940v34H330z', 'f'); for (x = 350; x < 1260; x += 46) p('M' + x + ' 133v26M' + (x + 8) + ' 133v26M' + (x + 16) + ' 133v26');
-    p('M336 163h928v26H336z', 'f'); p('M336 176h928');
-    // eight fluted columns with capitals and bases
+    var o = '', C = 800;
+    function f(n) { return Math.round(n * 10) / 10; }
+    function el(tag, a, cls) { var s = '<' + tag; for (var k in a) s += ' ' + k + '="' + f2(a[k]) + '"'; o += s + (cls ? ' class="' + cls + '"' : '') + '/>'; }
+    function f2(v) { return typeof v === 'number' ? f(v) : v; }
+    function r(x, y, w, h, cls) { el('rect', { x: x, y: y, width: w, height: h }, cls); }
+    function p(d, cls) { el('path', { d: d }, cls); }
+    function mir(x) { return 2 * C - x; }
+    var i, k, x;
+
+    // ground glow behind the building and the stone steps (five, centred)
+    o += '<ellipse cx="800" cy="470" rx="760" ry="250" fill="url(#ag)"/>';
+    var L = 391, R = 1209;            // outer edges of the portico wall
+    for (i = 0; i < 5; i++) r(L - 20 - i * 24, 452 + i * 12, (R - L) + 40 + i * 48, 12, 'st');
+
+    // wings: wall with stone courses, blocking course, cornice, arched windows
+    function wing(cx, dir) {
+      var x0 = cx - 130.5;
+      r(x0, 236, 261, 216, 'wl'); for (k = 258; k < 452; k += 22) p('M' + x0 + ' ' + k + 'h261', 'cs');
+      r(x0 + 6, 212, 249, 12, 'st'); r(x0 - 4, 224, 269, 12, 'st'); p('M' + (x0 - 4) + ' 236h269', 'ln');
+      for (k = 0; k < 3; k++) {
+        var wx = cx + (k - 1) * 76;
+        p('M' + (wx - 19) + ' 408v-76a19 19 0 0 1 38 0v76z', 'w');
+        p('M' + wx + ' 313v95M' + (wx - 19) + ' 360h38', 'ln');
+        r(wx - 24, 408, 48, 6, 'st'); p('M' + (wx - 4) + ' 306h8l-4 -9z', 'ln');
+      }
+      r(x0 - 6, 452, 273, 10, 'st');
+    }
+    wing(L - 130.5, -1); wing(R + 130.5, 1);
+
+    // portico wall behind the columns, with coursing, tall windows and the doorway
+    r(L, 196, R - L, 256, 'wl'); for (k = 218; k < 452; k += 22) p('M' + L + ' ' + k + 'h' + (R - L), 'cs');
+    var cols = [], bay = 104;
+    for (i = 0; i < 8; i++) cols.push(C + (i - 3.5) * bay);
+    for (i = 0; i < 7; i++) {
+      if (i === 3) continue;
+      var b = (cols[i] + cols[i + 1]) / 2;
+      r(b - 17, 296, 34, 108, 'w'); p('M' + b + ' 296v108M' + (b - 17) + ' 350h34', 'ln');
+      r(b - 23, 286, 46, 10, 'st'); r(b - 22, 404, 44, 6, 'st');
+    }
+    // doorway: panelled door, architrave and a small cornice
+    r(C - 40, 330, 80, 122, 'st'); r(C - 30, 340, 60, 112, 'w'); p('M' + C + ' 340v112M' + (C - 30) + ' 372h60M' + (C - 30) + ' 410h60', 'ln');
+    r(C - 48, 318, 96, 12, 'st'); p('M' + (C - 52) + ' 318h104l-6 -8h-92z', 'st');
+
+    // eight fluted columns: curved shaft (slight swelling), flutes, base and Ionic capital
     for (i = 0; i < 8; i++) {
-      var c = 410 + i * 111.4;
-      p('M' + (c - 36) + ' 189h72v12h-72z', 'f');
-      p('M' + (c - 28) + ' 201q28 15 56 0v7h-56z');
-      p('M' + (c - 26) + ' 208h52v232h-52z', 'f');
-      p('M' + (c - 15) + ' 214v220M' + (c - 5) + ' 214v220M' + (c + 5) + ' 214v220M' + (c + 15) + ' 214v220');
-      p('M' + (c - 30) + ' 440h60v8h-60zM' + (c - 35) + ' 448h70v8h-70z', 'f');
+      var c = cols[i];
+      p('M' + (c - 25) + ' 442Q' + (c - 26.5) + ' 330 ' + (c - 21) + ' 212H' + (c + 21) + 'Q' + (c + 26.5) + ' 330 ' + (c + 25) + ' 442z', 'col');
+      for (k = -4; k <= 4; k += 2) p('M' + (c + k * 5.6) + ' 440L' + (c + k * 4.5) + ' 216', 'fl');
+      r(c - 31, 442, 62, 6, 'st'); r(c - 34, 448, 68, 6, 'st'); r(c - 36, 454, 72, 4, 'st');
+      r(c - 33, 196, 66, 7, 'st');
+      p('M' + (c - 24) + ' 203q24 9 48 0v9h-48z', 'st');
+      el('circle', { cx: c - 26, cy: 207, r: 6 }, 'vo'); el('circle', { cx: c + 26, cy: 207, r: 6 }, 'vo');
+      el('circle', { cx: c - 26, cy: 207, r: 2.2 }, 'ln'); el('circle', { cx: c + 26, cy: 207, r: 2.2 }, 'ln');
     }
-    // wings: cornice, dentils, arched windows with lit glass
-    function wing(x0) {
-      p('M' + x0 + ' 262h250v14H' + x0 + 'z', 'f'); p('M' + (x0 + 8) + ' 276h234v180H' + (x0 + 8) + 'z', 'f');
-      for (var k = 0; k < 3; k++) { var wx = x0 + 34 + k * 68; p('M' + wx + ' 410v-78a18 18 0 0 1 36 0v78z', 'w'); p('M' + (wx + 18) + ' 314v96M' + wx + ' 352h36'); }
-      p('M' + (x0 - 6) + ' 456h262v14H' + (x0 - 6) + 'z', 'f');
-    }
-    wing(40); wing(1310);
-    // doorway between the middle columns
-    p('M770 456v-96a30 30 0 0 1 60 0v96z', 'w'); p('M800 330v126M785 400h-0M815 400h0M770 380h60');
-    p('M726 456v-60M874 456v-60');
-    var s = '<div class="art" aria-hidden="true"><svg class="a-court" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMax slice" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + o + '</svg></div>';
+
+    // entablature: architrave (three fasciae), frieze, dentils and the projecting cornice
+    r(L - 2, 168, R - L + 4, 28, 'st'); p('M' + (L - 2) + ' 177h' + (R - L + 4) + 'M' + (L - 2) + ' 186h' + (R - L + 4), 'ln');
+    r(L - 2, 140, R - L + 4, 28, 'st');
+    var nd = 63, step = (R - L + 4) / nd; for (k = 0; k < nd; k++) r(L - 2 + k * step + 1.5, 128, step - 3, 10, 'dn');
+    r(L - 16, 114, R - L + 32, 14, 'st'); p('M' + (L - 16) + ' 128h' + (R - L + 32), 'ln');
+    r(L - 16, 140, R - L + 32, 14, 'sh');
+
+    // pediment: raking cornice and tympanum, the scales of justice in the middle, acroteria on the corners and apex
+    var PL = L - 16, PR = R + 16, PY = 114, PA = 34;
+    p('M' + (PL - 8) + ' ' + PY + 'L' + C + ' ' + PA + 'L' + (PR + 8) + ' ' + PY + 'z', 'st');
+    p('M' + (PL + 30) + ' ' + (PY - 6) + 'L' + C + ' ' + (PA + 20) + 'L' + (PR - 30) + ' ' + (PY - 6) + 'z', 'tm');
+    p('M' + C + ' 70v34M' + (C - 22) + ' 104h44M' + C + ' 76h-28M' + C + ' 76h28M' + (C - 28) + ' 76l-9 18h18zM' + (C + 28) + ' 76l-9 18h18z', 'sc');
+    el('circle', { cx: C, cy: 68, r: 3.5 }, 'sc');
+    p('M' + C + ' ' + (PA - 14) + 'q-9 7 -9 14h18q0 -7 -9 -14z', 'st');
+    p('M' + (PL - 8) + ' ' + (PY - 10) + 'q-8 4 -6 12h16z', 'st'); p('M' + (PR + 8) + ' ' + (PY - 10) + 'q8 4 6 12h-16z', 'st');
+
+    var defs = '<defs>' +
+      '<linearGradient id="as" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".30"/><stop offset="1" stop-color="currentColor" stop-opacity=".12"/></linearGradient>' +
+      '<linearGradient id="aw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".16"/><stop offset="1" stop-color="currentColor" stop-opacity=".05"/></linearGradient>' +
+      '<linearGradient id="ac" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="currentColor" stop-opacity=".06"/><stop offset=".22" stop-color="currentColor" stop-opacity=".42"/><stop offset=".5" stop-color="currentColor" stop-opacity=".22"/><stop offset=".82" stop-color="currentColor" stop-opacity=".08"/><stop offset="1" stop-color="currentColor" stop-opacity=".02"/></linearGradient>' +
+      '<linearGradient id="ash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#020a14" stop-opacity=".55"/><stop offset="1" stop-color="#020a14" stop-opacity="0"/></linearGradient>' +
+      '<radialGradient id="ag"><stop offset="0" stop-color="currentColor" stop-opacity=".16"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>' +
+      '</defs>';
+    var s = '<div class="art" aria-hidden="true"><svg class="a-court" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMax slice" fill="none" stroke-linecap="round" stroke-linejoin="round">' + defs + o + '</svg></div>';
     host.insertAdjacentHTML('beforeend', s);
+    // On a narrow screen show the whole portico, centred, instead of cropping it.
+    var svg = host.querySelector('.a-court');
+    function fit() { var n = window.innerWidth < 760; svg.setAttribute('viewBox', n ? '340 0 920 560' : '0 0 1600 560'); svg.setAttribute('preserveAspectRatio', n ? 'xMidYMax meet' : 'xMidYMax slice'); }
+    fit(); window.addEventListener('resize', fit);
   }
 
   bgArt();
