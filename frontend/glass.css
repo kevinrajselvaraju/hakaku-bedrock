@@ -121,8 +121,6 @@ main.wrap:has(.numbers)>[data-page]>section:first-of-type{grid-column:1/-1}
 .bg{view-transition-name:bg}
 header{view-transition-name:hdr}
 .side{view-transition-name:side}
-.side a[aria-current=page]{view-transition-name:pill}
-::view-transition-group(pill){animation-duration:.55s;animation-timing-function:cubic-bezier(.2,.9,.25,1)}
 ::view-transition-old(root){animation:.28s cubic-bezier(.4,0,1,1) both app-out}
 ::view-transition-new(root){animation:.55s cubic-bezier(.16,1,.3,1) both app-in}
 }
@@ -154,6 +152,17 @@ transition:transform .45s cubic-bezier(.2,.9,.25,1),width .45s cubic-bezier(.2,.
 .opts.has-slide .opt{position:relative;z-index:1;transition:color .3s}
 .opts.has-slide .opt[aria-pressed=true]{background:transparent!important;border-color:transparent;box-shadow:none}
 @media(prefers-reduced-motion:reduce){.opts .slide{transition:none}}
+
+/* ---- The menu highlight glides between topics ---- */
+.sidepill{position:absolute;left:0;top:0;width:0;height:0;border-radius:16px;pointer-events:none;z-index:0;opacity:0;
+background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0) 55%),var(--gold);
+box-shadow:0 8px 20px rgba(232,196,74,.32),inset 0 1.5px 0 rgba(255,255,255,.6);
+transition:transform .45s cubic-bezier(.2,.9,.25,1),width .45s cubic-bezier(.2,.9,.25,1),height .45s cubic-bezier(.2,.9,.25,1),opacity .25s}
+.side.has-pill a{position:relative;z-index:1;transform:none!important}
+.side.has-pill a.on{background:transparent!important;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--navy)}
+.side.has-pill .chip.on svg{stroke:var(--navy)}
+.side.has-pill a.on::after{display:none}
+@media(prefers-reduced-motion:reduce){.sidepill{transition:none}}
 
 /* ---- Words, lines and tiles arrive one after another ---- */
 @media(prefers-reduced-motion:no-preference){
