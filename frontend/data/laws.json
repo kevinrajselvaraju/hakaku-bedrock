@@ -1,0 +1,2007 @@
+{
+ "totals": {
+  "topics": 174,
+  "facts": 1976,
+  "acts": 204,
+  "last_verified": "2026-12-06"
+ },
+ "categories": [
+  {
+   "name": "Work and employment",
+   "topics": 15,
+   "facts": 195
+  },
+  {
+   "name": "Family and children",
+   "topics": 20,
+   "facts": 240
+  },
+  {
+   "name": "Home, land and property",
+   "topics": 18,
+   "facts": 215
+  },
+  {
+   "name": "Money, consumer and business",
+   "topics": 27,
+   "facts": 333
+  },
+  {
+   "name": "Police, crime and courts",
+   "topics": 41,
+   "facts": 441
+  },
+  {
+   "name": "Government and public services",
+   "topics": 16,
+   "facts": 141
+  },
+  {
+   "name": "Health and safety",
+   "topics": 13,
+   "facts": 145
+  },
+  {
+   "name": "Transport and travel",
+   "topics": 7,
+   "facts": 77
+  },
+  {
+   "name": "Online and data",
+   "topics": 7,
+   "facts": 79
+  },
+  {
+   "name": "Community and culture",
+   "topics": 10,
+   "facts": 110
+  }
+ ],
+ "topics": [
+  {
+   "slug": "witness_intimidation",
+   "title": "Abduction and intimidation of witnesses (Peninsular Malaysia)",
+   "category": "Police, crime and courts",
+   "facts": 7,
+   "acts": [
+    "Abduction and Criminal Intimidation of Witnesses Act 1947 (Act 191)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "adoption",
+   "title": "Adopting a child (Adoption Act 1952)",
+   "category": "Family and children",
+   "facts": 17,
+   "acts": [
+    "Adoption Act 1952 (Act 257), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "sexual_harassment",
+   "title": "Anti-Sexual Harassment Act 2022 (Act 840)",
+   "category": "Online and data",
+   "facts": 19,
+   "acts": [
+    "Anti-Sexual Harassment Act 2022 (Act 840)",
+    "Anti-Sexual Harassment (Tribunal for Anti-Sexual Harassment) Regulations 2024 (P.U. (A) 80/2024)",
+    "Commencement notices P.U. (B) 113/2023 and P.U. (B) 77/2024"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": "learn/harassment.html"
+  },
+  {
+   "slug": "arbitration",
+   "title": "Arbitration clauses and awards",
+   "category": "Money, consumer and business",
+   "facts": 13,
+   "acts": [
+    "Arbitration Act 2005 (Act 646)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "police",
+   "title": "Arrest and police detention",
+   "category": "Police, crime and courts",
+   "facts": 8,
+   "acts": [
+    "Criminal Procedure Code (Act 593)"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": "learn/police.html"
+  },
+  {
+   "slug": "aviation_offences",
+   "title": "Aviation offences: hijacking, safety of aircraft and the commander's powers",
+   "category": "Police, crime and courts",
+   "facts": 10,
+   "acts": [
+    "Aviation Offences Act 1984 (Act 307), as amended to 2005"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "betting",
+   "title": "Betting on horse races and sports: betting houses, bookmakers and exemptions",
+   "category": "Police, crime and courts",
+   "facts": 11,
+   "acts": [
+    "Betting Act 1953 (Act 495), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "bills_of_sale",
+   "title": "Bills of sale: security over personal goods (Peninsular Malaysia)",
+   "category": "Money, consumer and business",
+   "facts": 10,
+   "acts": [
+    "Bills of Sale Act 1950 (Act 268)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "land_surveyors",
+   "title": "Boundary surveys and licensed land surveyors",
+   "category": "Home, land and property",
+   "facts": 13,
+   "acts": [
+    "Licensed Land Surveyors Act 1958 (Act 458)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "street_drainage_building",
+   "title": "Building without approval, dangerous buildings and nuisances (Street, Drainage and Building Act 1974)",
+   "category": "Home, land and property",
+   "facts": 14,
+   "acts": [
+    "Street, Drainage and Building Act 1974 (Act 133), updated text"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "housing",
+   "title": "Buying a home from a developer: Tribunal for Homebuyer Claims (TTPR)",
+   "category": "Home, land and property",
+   "facts": 6,
+   "acts": [
+    "KPKT FAQ on the Tribunal for Homebuyer Claims",
+    "Housing Development Act 1966 (2007 reproduction)"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": "learn/housing.html"
+  },
+  {
+   "slug": "bills_of_exchange",
+   "title": "Cheques, bills of exchange and promissory notes (Bills of Exchange Act 1949)",
+   "category": "Money, consumer and business",
+   "facts": 17,
+   "acts": [
+    "Bills of Exchange Act 1949 (Act 204), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "child_act",
+   "title": "Child Act 2001 (Act 611)",
+   "category": "Family and children",
+   "facts": 12,
+   "acts": [
+    "Child Act 2001"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": "learn/family.html"
+  },
+  {
+   "slug": "child_care_centres",
+   "title": "Child care centres (Child Care Centre Act 1984)",
+   "category": "Family and children",
+   "facts": 12,
+   "acts": [
+    "Child Care Centre Act 1984 (Act 308), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "child_witness",
+   "title": "Child witnesses in court: how a child may give evidence",
+   "category": "Family and children",
+   "facts": 14,
+   "acts": [
+    "Evidence of Child Witness Act 2007 (Act 676)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "civil_defence",
+   "title": "Civil Defence: forces, call-out and disaster relief",
+   "category": "Government and public services",
+   "facts": 7,
+   "acts": [
+    "Civil Defence Act 1951 (Act 221)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "cooperatives",
+   "title": "Co-operative societies (koperasi): membership, meetings, board duties and disputes",
+   "category": "Money, consumer and business",
+   "facts": 15,
+   "acts": [
+    "Co-operative Societies Act 1993 (Act 502), reprint to 1 June 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "commissions_enquiry",
+   "title": "Commissions of enquiry and witnesses (Commissions of Enquiry Act 1950)",
+   "category": "Government and public services",
+   "facts": 11,
+   "acts": [
+    "Commissions of Enquiry Act 1950 (Act 119), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "communications_multimedia",
+   "title": "Communications and Multimedia Act 1998 - offensive online messages, interception and consumer codes",
+   "category": "Online and data",
+   "facts": 8,
+   "acts": [
+    "Communications and Multimedia Act 1998 (Act 588), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "consumer",
+   "title": "Consumer law",
+   "category": "Money, consumer and business",
+   "facts": 16,
+   "acts": [
+    "Consumer Protection Act 1999",
+    "Tribunal Tuntutan Pengguna Malaysia e-Tribunal"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": "learn/consumer.html"
+  },
+  {
+   "slug": "contracts",
+   "title": "Contracts (everyday agreements, pressure, penalty and non-compete clauses)",
+   "category": "Money, consumer and business",
+   "facts": 9,
+   "acts": [
+    "Contracts Act 1950 (Act 136), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": ""
+  },
+  {
+   "slug": "government_contracts",
+   "title": "Contracts with the Government (Government Contracts Act 1949)",
+   "category": "Government and public services",
+   "facts": 7,
+   "acts": [
+    "Government Contracts Act 1949 (Act 120), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "control_of_supplies",
+   "title": "Control of Supplies - controlled and rationed articles",
+   "category": "Money, consumer and business",
+   "facts": 12,
+   "acts": [
+    "Control of Supplies Act 1961 (Act 122)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "counsellors",
+   "title": "Counsellors: registration and complaints",
+   "category": "Health and safety",
+   "facts": 17,
+   "acts": [
+    "Counsellors Act 1998 (Act 580), reprint 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "courts_judicature",
+   "title": "Court appeals and open courts (Courts of Judicature Act 1964)",
+   "category": "Police, crime and courts",
+   "facts": 12,
+   "acts": [
+    "Courts of Judicature Act 1964 (Act 91), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "specific_relief",
+   "title": "Court orders to enforce a contract or stop a wrong (Specific Relief Act 1950)",
+   "category": "Money, consumer and business",
+   "facts": 17,
+   "acts": [
+    "Specific Relief Act 1950 (Act 137), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "criminal_records",
+   "title": "Criminal records: fingerprints, photographs and the register of criminals",
+   "category": "Police, crime and courts",
+   "facts": 8,
+   "acts": [
+    "Registration of Criminals and Undesirable Persons Act 1969 (Act 7), reprint 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "customs_travellers",
+   "title": "Customs: declaring goods, baggage, personal searches and seizure",
+   "category": "Government and public services",
+   "facts": 8,
+   "acts": [
+    "Customs Act 1967 (Act 235), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "dangerous_drugs",
+   "title": "Dangerous drugs: arrest, statements, bail and presumptions (Dangerous Drugs Act 1952)",
+   "category": "Police, crime and courts",
+   "facts": 13,
+   "acts": [
+    "Dangerous Drugs Act 1952 (Act 234), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "civil_law",
+   "title": "Death claims, shared fault, frustrated contracts and injury damages (Civil Law Act 1956)",
+   "category": "Police, crime and courts",
+   "facts": 14,
+   "acts": [
+    "Civil Law Act 1956 (Act 67), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "presumption_survivorship",
+   "title": "Deaths where the order is uncertain (Presumption of Survivorship Act 1950)",
+   "category": "Family and children",
+   "facts": 2,
+   "acts": [
+    "Presumption of Survivorship Act 1950 (Act 205), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "defamation",
+   "title": "Defamation (civil libel and slander)",
+   "category": "Police, crime and courts",
+   "facts": 10,
+   "acts": [
+    "Defamation Act 1957 (Act 286), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": ""
+  },
+  {
+   "slug": "statistics_act",
+   "title": "Department of Statistics: notices to give particulars and confidentiality",
+   "category": "Government and public services",
+   "facts": 7,
+   "acts": [
+    "Statistics Act 1965 (Act 415)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "destitute_persons",
+   "title": "Destitute persons, begging and welfare homes (Destitute Persons Act 1977)",
+   "category": "Community and culture",
+   "facts": 10,
+   "acts": [
+    "Destitute Persons Act 1977 (Act 183), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "national_emblems",
+   "title": "Displaying foreign and political emblems in public (not the Malaysian flag)",
+   "category": "Government and public services",
+   "facts": 6,
+   "acts": [
+    "National Emblems (Control of Display) Act 1949 (Act 193)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "distress",
+   "title": "Distress for rent: what a landlord may and may not seize",
+   "category": "Home, land and property",
+   "facts": 13,
+   "acts": [
+    "Distress Act 1951 (Act 255), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "divorce_non_muslim",
+   "title": "Divorce, matrimonial assets, maintenance and custody for non-Muslims",
+   "category": "Family and children",
+   "facts": 11,
+   "acts": [
+    "Law Reform (Marriage and Divorce) Act 1976 (Act 164), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": ""
+  },
+  {
+   "slug": "animals_dogs",
+   "title": "Dogs and animals in Peninsular Malaysia - licensing, bites and rabies orders",
+   "category": "Health and safety",
+   "facts": 5,
+   "acts": [
+    "Animals Act 1953 (Act 647), reprint to 1 November 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "domestic_violence",
+   "title": "Domestic violence",
+   "category": "Family and children",
+   "facts": 4,
+   "acts": [
+    "Domestic Violence Act 1994",
+    "Domestic Violence (Amendment) Act 2017"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": "learn/family.html"
+  },
+  {
+   "slug": "drainage_works",
+   "title": "Drainage areas, drainage rates and blocked drains (Peninsular Malaysia)",
+   "category": "Home, land and property",
+   "facts": 14,
+   "acts": [
+    "Drainage Works Act 1954 (Act 354), reprint 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "drug_dependants",
+   "title": "Drug dependants: tests, treatment and rehabilitation (Drug Dependants (Treatment and Rehabilitation) Act 1983)",
+   "category": "Police, crime and courts",
+   "facts": 11,
+   "acts": [
+    "Drug Dependants (Treatment and Rehabilitation) Act 1983 (Act 283), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "education",
+   "title": "Education: compulsory primary school, kindergartens, religious teaching and registration",
+   "category": "Family and children",
+   "facts": 12,
+   "acts": [
+    "Education Act 1996 (Act 550)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "election_offences",
+   "title": "Elections: corrupt practices, voting secrecy and election petitions",
+   "category": "Police, crime and courts",
+   "facts": 10,
+   "acts": [
+    "Election Offences Act 1954 (Act 5), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "electricity",
+   "title": "Electricity supply: connection, deposits, meters, disputes and disconnection",
+   "category": "Home, land and property",
+   "facts": 12,
+   "acts": [
+    "Electricity Supply Act 1990 (Act 447), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "electronic_commerce",
+   "title": "Electronic commerce - are online contracts, e-signatures and electronic notices valid?",
+   "category": "Online and data",
+   "facts": 10,
+   "acts": [
+    "Electronic Commerce Act 2006 (Act 658)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "employment_peninsular",
+   "title": "Employment law, Peninsular Malaysia and Labuan",
+   "category": "Work and employment",
+   "facts": 31,
+   "acts": [
+    "Employment Act 1955",
+    "Industrial Relations Act 1967"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": "learn/work.html"
+  },
+  {
+   "slug": "employment_restriction",
+   "title": "Employment of non-citizens: the employment permit under the Employment (Restriction) Act",
+   "category": "Work and employment",
+   "facts": 13,
+   "acts": [
+    "Employment (Restriction) Act 1968 (Act 353)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "foreign_judgments",
+   "title": "Enforcing a foreign court judgment in Malaysia (and a Malaysian one abroad): reciprocating countries",
+   "category": "Police, crime and courts",
+   "facts": 11,
+   "acts": [
+    "Reciprocal Enforcement of Judgments Act 1958 (Act 99)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "maintenance_enforcement",
+   "title": "Enforcing maintenance orders: attachment of earnings (Peninsular Malaysia)",
+   "category": "Family and children",
+   "facts": 9,
+   "acts": [
+    "Married Women and Children (Enforcement of Maintenance) Act 1968 (Act 356)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "engineers",
+   "title": "Engineers: who may use the title \"Ir.\", sign off plans and recover fees",
+   "category": "Health and safety",
+   "facts": 7,
+   "acts": [
+    "Registration of Engineers Act 1967 (Act 138)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "epf_socso",
+   "title": "EPF (KWSP) and SOCSO (PERKESO) employer contributions",
+   "category": "Work and employment",
+   "facts": 15,
+   "acts": [
+    "Employees' Social Security Act 1969 (Act 4)",
+    "KWSP (EPF) official website",
+    "Employees Provident Fund Act 1991 (Act 452)",
+    "PERKESO official website"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": "learn/work.html"
+  },
+  {
+   "slug": "explosives",
+   "title": "Explosives, fireworks and firecrackers",
+   "category": "Police, crime and courts",
+   "facts": 13,
+   "acts": [
+    "Explosives Act 1957 (Act 207), reprint 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "extraterritorial_offences",
+   "title": "Extra-territorial Offences Act - certain offences committed outside Malaysia",
+   "category": "Police, crime and courts",
+   "facts": 4,
+   "acts": [
+    "Extra-territorial Offences Act 1976 (Act 163)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "film_censorship",
+   "title": "Films, videos and film posters: censorship rules",
+   "category": "Community and culture",
+   "facts": 16,
+   "acts": [
+    "Film Censorship Act 2002 (Act 620), reprint 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "fire_services",
+   "title": "Fire safety: fire certificates, hazard notices and fire officers",
+   "category": "Health and safety",
+   "facts": 10,
+   "acts": [
+    "Fire Services Act 1988 (Act 341), reprint to 1 October 2009"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "arms",
+   "title": "Firearms, ammunition and imitation arms (Arms Act 1960)",
+   "category": "Police, crime and courts",
+   "facts": 14,
+   "acts": [
+    "Arms Act 1960 (Act 206), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "fisheries",
+   "title": "Fishing in Malaysian waters: licences, banned methods, marine parks and compounding",
+   "category": "Community and culture",
+   "facts": 8,
+   "acts": [
+    "Fisheries Act 1985 (Act 317)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "food_act",
+   "title": "Food safety, labelling and food premises (Food Act 1983)",
+   "category": "Health and safety",
+   "facts": 14,
+   "acts": [
+    "Food Act 1983 (Act 281), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "migrant_workers",
+   "title": "Foreign (migrant) workers",
+   "category": "Work and employment",
+   "facts": 7,
+   "acts": [
+    "Employment Act 1955, Part XIIB",
+    "Passports Act 1966, s.12"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": ""
+  },
+  {
+   "slug": "criminal_justice_1953",
+   "title": "Forms of imprisonment and whipping under the Criminal Justice Act 1953",
+   "category": "Police, crime and courts",
+   "facts": 4,
+   "acts": [
+    "Criminal Justice Act 1953 (Act 345)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "franchise",
+   "title": "Franchises: buying a franchise, the agreement and termination",
+   "category": "Money, consumer and business",
+   "facts": 22,
+   "acts": [
+    "Franchise Act 1998 (Act 590), reprint 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "street_collections",
+   "title": "Fund-raising by house-to-house and street collections (House to House and Street Collections Act 1947)",
+   "category": "Community and culture",
+   "facts": 8,
+   "acts": [
+    "House to House and Street Collections Act 1947 (Act 200), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "gaming_houses",
+   "title": "Gambling: common gaming houses, public gaming and lotteries (Peninsular Malaysia)",
+   "category": "Police, crime and courts",
+   "facts": 13,
+   "acts": [
+    "Common Gaming Houses Act 1953 (Act 289), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "gig_workers",
+   "title": "Gig work",
+   "category": "Work and employment",
+   "facts": 15,
+   "acts": [
+    "Gig Workers Act 2025",
+    "Gig Workers (Conciliation Proceedings) Regulations 2026"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": "learn/gig.html"
+  },
+  {
+   "slug": "pensions",
+   "title": "Government pensions (Pensions Act 1980)",
+   "category": "Work and employment",
+   "facts": 15,
+   "acts": [
+    "Pensions Act 1980 (Act 227), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "guardianship",
+   "title": "Guardianship of children (Guardianship of Infants Act 1961)",
+   "category": "Family and children",
+   "facts": 14,
+   "acts": [
+    "Guardianship of Infants Act 1961 (Act 351), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "computer_crimes",
+   "title": "Hacking and computer misuse (Computer Crimes Act 1997)",
+   "category": "Police, crime and courts",
+   "facts": 10,
+   "acts": [
+    "Computer Crimes Act 1997 (Act 563), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "land_conservation",
+   "title": "Hill land, erosion and silt control",
+   "category": "Home, land and property",
+   "facts": 14,
+   "acts": [
+    "Land Conservation Act 1960 (Act 385)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "hire_purchase",
+   "title": "Hire purchase (car loans and instalment goods)",
+   "category": "Money, consumer and business",
+   "facts": 10,
+   "acts": [
+    "Hire-Purchase Act 1967 (Act 212)"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": ""
+  },
+  {
+   "slug": "innkeepers",
+   "title": "Hotel and guesthouse keepers: guests' goods, lien and liability (Peninsular Malaysia)",
+   "category": "Money, consumer and business",
+   "facts": 6,
+   "acts": [
+    "Innkeepers Act 1952 (Act 248)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "kl_hotels",
+   "title": "Hotels in Kuala Lumpur: licensing, inspection and closure",
+   "category": "Transport and travel",
+   "facts": 16,
+   "acts": [
+    "Hotels (Federal Territory of Kuala Lumpur) Act 2003 (Act 626), reprint 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "housing_developers",
+   "title": "Housing developers: licensing, buyers' money and the Tribunal's powers",
+   "category": "Home, land and property",
+   "facts": 11,
+   "acts": [
+    "Housing Development (Control and Licensing) Act 1966 (Act 118), official reprint"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "interpretation",
+   "title": "How Malaysian laws are read: counting days, age, postal service, \"month\" and \"year\"",
+   "category": "Government and public services",
+   "facts": 14,
+   "acts": [
+    "Interpretation Acts 1948 and 1967 (Act 388)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "suhakam",
+   "title": "Human Rights Commission of Malaysia (SUHAKAM): complaints and visits to detention places",
+   "category": "Police, crime and courts",
+   "facts": 13,
+   "acts": [
+    "Human Rights Commission of Malaysia Act 1999 (Act 597)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "anti_trafficking",
+   "title": "Human trafficking and migrant smuggling (Act 670)",
+   "category": "Police, crime and courts",
+   "facts": 15,
+   "acts": [
+    "Anti-Trafficking in Persons and Anti-Smuggling of Migrants Act 2007 (Act 670)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "trustees_incorporation",
+   "title": "Incorporated trustees of societies, temples and charities (Trustees (Incorporation) Act 1952)",
+   "category": "Money, consumer and business",
+   "facts": 11,
+   "acts": [
+    "Trustees (Incorporation) Act 1952 (Act 258), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "indecent_advertisements",
+   "title": "Indecent advertisements and venereal disease advertisements (Peninsular Malaysia)",
+   "category": "Online and data",
+   "facts": 6,
+   "acts": [
+    "Indecent Advertisements Act 1953 (Act 259)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "infectious_diseases",
+   "title": "Infectious diseases: notification, isolation, infected areas and officers' powers",
+   "category": "Health and safety",
+   "facts": 14,
+   "acts": [
+    "Prevention and Control of Infectious Diseases Act 1988 (Act 342)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "inheritance",
+   "title": "Inheritance for non-Muslims: intestacy, wills, small estates",
+   "category": "Family and children",
+   "facts": 12,
+   "acts": [
+    "Distribution Act 1958",
+    "Small Estates (Distribution) Act 1955",
+    "Wills Act 1959"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": ""
+  },
+  {
+   "slug": "insurance",
+   "title": "Insurance and takaful disputes (FMOS)",
+   "category": "Money, consumer and business",
+   "facts": 7,
+   "acts": [
+    "Bank Negara Malaysia, FMOS launch press release (17 Jan 2025)",
+    "FMOS, How to File a Dispute",
+    "FMOS, Our Scope",
+    "FMOS, Who Can File A Dispute"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": ""
+  },
+  {
+   "slug": "islamic_family",
+   "title": "Islamic family law - Federal Territories only",
+   "category": "Family and children",
+   "facts": 16,
+   "acts": [
+    "Islamic Family Law (Federal Territories) Act 1984 (Act 303), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": ""
+  },
+  {
+   "slug": "jpj_aes",
+   "title": "JPJ, camera (AES) notices, licence points and suspension",
+   "category": "Transport and travel",
+   "facts": 11,
+   "acts": [
+    "Road Transport Act 1987 (updated text"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": ""
+  },
+  {
+   "slug": "debtors_act",
+   "title": "Judgment debts, execution and civil imprisonment (Debtors Act 1957)",
+   "category": "Money, consumer and business",
+   "facts": 12,
+   "acts": [
+    "Debtors Act 1957 (Act 256), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "kidnapping",
+   "title": "Kidnapping for ransom: duty to report and ransom offences",
+   "category": "Police, crime and courts",
+   "facts": 11,
+   "acts": [
+    "Kidnapping Act 1961 (Act 365)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "legal_profession",
+   "title": "Lawyers: who may act, complaints and bills (Legal Profession Act 1976)",
+   "category": "Police, crime and courts",
+   "facts": 15,
+   "acts": [
+    "Legal Profession Act 1976 (Act 166)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "legal_aid",
+   "title": "Legal aid (Jabatan Bantuan Guaman)",
+   "category": "Police, crime and courts",
+   "facts": 8,
+   "acts": [
+    "Legal Aid Act 1971 (Act 26), updated text"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": ""
+  },
+  {
+   "slug": "library_deposit",
+   "title": "Legal deposit of published material with the National Library",
+   "category": "Government and public services",
+   "facts": 6,
+   "acts": [
+    "Deposit of Library Material Act 1986 (Act 331)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "legitimacy",
+   "title": "Legitimation of children by their parents' marriage (Legitimacy Act 1961)",
+   "category": "Family and children",
+   "facts": 18,
+   "acts": [
+    "Legitimacy Act 1961 (Act 60), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "local_government",
+   "title": "Local councils: licences, public places, filthy premises and by-laws (Local Government Act 1976)",
+   "category": "Government and public services",
+   "facts": 13,
+   "acts": [
+    "Local Government Act 1976 (Act 171), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "maintenance_non_muslim",
+   "title": "Maintenance for a wife and children (Married Women and Children (Maintenance) Act 1950)",
+   "category": "Family and children",
+   "facts": 9,
+   "acts": [
+    "Married Women and Children (Maintenance) Act 1950 (Act 263), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": ""
+  },
+  {
+   "slug": "married_women",
+   "title": "Married women: property and legal capacity",
+   "category": "Family and children",
+   "facts": 14,
+   "acts": [
+    "Married Women Act 1957 (Act 450), reprint 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "martial_arts",
+   "title": "Martial arts societies, instructors and classes (silat, karate, taekwondo and others)",
+   "category": "Community and culture",
+   "facts": 13,
+   "acts": [
+    "Martial Arts Societies Act 1976 (Act 170)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "medicines_advertisement",
+   "title": "Medicines advertisements and labelling",
+   "category": "Health and safety",
+   "facts": 13,
+   "acts": [
+    "Medicines (Advertisement and Sale) Act 1956 (Act 290)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "mental_health",
+   "title": "Mental health: admission to a psychiatric hospital, detention, discharge and consent",
+   "category": "Health and safety",
+   "facts": 15,
+   "acts": [
+    "Mental Health Act 2001 (Act 615), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "military_manoeuvres",
+   "title": "Military manoeuvres, firing grounds and compensation",
+   "category": "Government and public services",
+   "facts": 8,
+   "acts": [
+    "Military Manoeuvres Act 1983 (Act 295)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "minor_offences",
+   "title": "Minor Offences Act 1955 - everyday public offences (other than noise, fireworks and dogs)",
+   "category": "Police, crime and courts",
+   "facts": 15,
+   "acts": [
+    "Minor Offences Act 1955 (Act 336), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "moneylenders",
+   "title": "Moneylenders and \"Ah Long\" loans",
+   "category": "Money, consumer and business",
+   "facts": 9,
+   "acts": [
+    "Moneylenders Act 1951",
+    "KPKT FAQ on moneylenders"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": ""
+  },
+  {
+   "slug": "national_anthem",
+   "title": "National Anthem: when it is played, standing, and showing disrespect",
+   "category": "Government and public services",
+   "facts": 6,
+   "acts": [
+    "National Anthem Act 1968 (Act 390)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "national_language",
+   "title": "National Language Acts - official use of Bahasa Malaysia and court language",
+   "category": "Government and public services",
+   "facts": 6,
+   "acts": [
+    "National Language Acts 1963/67 (Act 32), reprint 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "national_parks",
+   "title": "National Parks (outside Taman Negara and Sabah and Sarawak): establishment, entry and mining",
+   "category": "Community and culture",
+   "facts": 8,
+   "acts": [
+    "National Parks Act 1980 (Act 226)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "national_registration",
+   "title": "National Registration (MyKad / identity card) - framework Act only, verified entries only",
+   "category": "Government and public services",
+   "facts": 9,
+   "acts": [
+    "National Registration Act 1959 (Act 78), reprint 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "land_sabah_sarawak",
+   "title": "Native customary rights (NCR) and land in Sabah and Sarawak",
+   "category": "Home, land and property",
+   "facts": 13,
+   "acts": [
+    "Sarawak Land Code (Cap. 81)",
+    "Sabah Land Ordinance (Cap. 68)"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": "learn/land.html"
+  },
+  {
+   "slug": "neighbours",
+   "title": "Neighbour disputes: noise, nuisance, dogs, threats",
+   "category": "Home, land and property",
+   "facts": 9,
+   "acts": [
+    "Minor Offences Act 1955",
+    "Penal Code (Act 574)"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": ""
+  },
+  {
+   "slug": "notaries",
+   "title": "Notaries public (Notaries Public Act 1959)",
+   "category": "Police, crime and courts",
+   "facts": 8,
+   "acts": [
+    "Notaries Public Act 1959 (Act 115), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "oaths",
+   "title": "Oaths and affirmations (Oaths and Affirmations Act 1949)",
+   "category": "Police, crime and courts",
+   "facts": 12,
+   "acts": [
+    "Oaths and Affirmations Act 1949 (Act 194), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "offensive_weapons",
+   "title": "Offensive weapons, acids and explosives: carrying, possession and police search powers",
+   "category": "Police, crime and courts",
+   "facts": 9,
+   "acts": [
+    "Corrosive and Explosive Substances and Offensive Weapons Act 1958 (Act 357), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "official_secrets",
+   "title": "Official Secrets Act 1972 - what counts as an official secret and key rules",
+   "category": "Police, crime and courts",
+   "facts": 9,
+   "acts": [
+    "Official Secrets Act 1972 (Act 88)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "scams",
+   "title": "Online financial scams and bank disputes",
+   "category": "Police, crime and courts",
+   "facts": 10,
+   "acts": [
+    "Bank Negara Malaysia FAQ on scams",
+    "Financial Markets Ombudsman Service",
+    "Bank Negara Malaysia, Scams and Fraud",
+    "National Scam Response Centre"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": "learn/scam.html"
+  },
+  {
+   "slug": "online_safety",
+   "title": "Online Safety Act 2025 (Act 866)",
+   "category": "Online and data",
+   "facts": 10,
+   "acts": [
+    "Online Safety Act 2025 (Act 866)",
+    "MCMC, Online Safety Act 2025 [Act 866]"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": "learn/harassment.html"
+  },
+  {
+   "slug": "orang_asli_land",
+   "title": "Orang Asli land (Peninsular Malaysia)",
+   "category": "Home, land and property",
+   "facts": 11,
+   "acts": [
+    "Aboriginal Peoples Act 1954 (Act 134), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": ""
+  },
+  {
+   "slug": "human_tissues",
+   "title": "Organ and tissue donation after death (Human Tissues Act 1974)",
+   "category": "Health and safety",
+   "facts": 7,
+   "acts": [
+    "Human Tissues Act 1974 (Act 130), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "partnership",
+   "title": "Partnerships (Partnership Act 1961)",
+   "category": "Money, consumer and business",
+   "facts": 18,
+   "acts": [
+    "Partnership Act 1961 (Act 135), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "passports_act",
+   "title": "Passports Act 1966 - showing a passport at entry and exit, and passport offences",
+   "category": "Government and public services",
+   "facts": 11,
+   "acts": [
+    "Passports Act 1966 (Act 150), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "patents",
+   "title": "Patents and inventions (Patents Act 1983)",
+   "category": "Money, consumer and business",
+   "facts": 13,
+   "acts": [
+    "Patents Act 1983 (Act 291), reprint to 1 May 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "pawnbrokers",
+   "title": "Pawning goods at a licensed pawnshop (Pawnbrokers Act 1972)",
+   "category": "Money, consumer and business",
+   "facts": 15,
+   "acts": [
+    "Pawnbrokers Act 1972 (Act 81), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "penal_code_fraud_defamation",
+   "title": "Penal Code: cheating, criminal breach of trust and criminal defamation (what the offences are)",
+   "category": "Police, crime and courts",
+   "facts": 8,
+   "acts": [
+    "Penal Code (Act 574)"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": ""
+  },
+  {
+   "slug": "land_peninsular",
+   "title": "Peninsular land - private caveats, indefeasible title and government land acquisition",
+   "category": "Home, land and property",
+   "facts": 16,
+   "acts": [
+    "National Land Code (Act 828), Revised 2020",
+    "Land Acquisition Act 1960 (Act 486), reprint to 1 January 2006, read with Act A1517"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": "learn/land.html"
+  },
+  {
+   "slug": "pdpa",
+   "title": "Personal data (PDPA)",
+   "category": "Online and data",
+   "facts": 11,
+   "acts": [
+    "Personal Data Protection (Amendment) Act 2024",
+    "Personal Data Protection Act 2010"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": "learn/privacy.html"
+  },
+  {
+   "slug": "town_planning",
+   "title": "Planning permission, objections and tree felling (Town and Country Planning Act 1976)",
+   "category": "Home, land and property",
+   "facts": 12,
+   "acts": [
+    "Town and Country Planning Act 1976 (Act 172)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "plant_quarantine",
+   "title": "Plant pests, noxious plants and plant quarantine: duties of landowners and growers",
+   "category": "Community and culture",
+   "facts": 14,
+   "acts": [
+    "Plant Quarantine Act 1976 (Act 167)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "poisons",
+   "title": "Poisons and pharmacy-only sales",
+   "category": "Health and safety",
+   "facts": 9,
+   "acts": [
+    "Poisons Act 1952 (Act 366), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "police_act",
+   "title": "Police powers on roads and in public, curfews, lost property",
+   "category": "Police, crime and courts",
+   "facts": 16,
+   "acts": [
+    "Police Act 1967 (Act 344)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "powers_of_attorney",
+   "title": "Powers of attorney: signing, deposit, revocation and searches",
+   "category": "Police, crime and courts",
+   "facts": 11,
+   "acts": [
+    "Powers of Attorney Act 1949 (Act 424)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "prevention_of_crime",
+   "title": "Prevention of Crime Act 1959: arrest, remand, inquiry, registration and detention",
+   "category": "Police, crime and courts",
+   "facts": 16,
+   "acts": [
+    "Prevention of Crime Act 1959 (Act 297)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "dd_special_measures",
+   "title": "Preventive detention for drug trafficking associations: Dangerous Drugs (Special Preventive Measures) Act",
+   "category": "Police, crime and courts",
+   "facts": 15,
+   "acts": [
+    "Dangerous Drugs (Special Preventive Measures) Act 1985 (Act 316), reprint 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "quranic_texts",
+   "title": "Printing and sale of Qur'anic texts - licensing and certification",
+   "category": "Community and culture",
+   "facts": 10,
+   "acts": [
+    "Printing of Qur'anic Texts Act 1986 (Act 326)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "printing_presses",
+   "title": "Printing presses, newspapers and publications",
+   "category": "Online and data",
+   "facts": 15,
+   "acts": [
+    "Printing Presses and Publications Act 1984 (Act 301), reprint 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "prisons",
+   "title": "Prisons: discipline, remission, parole and oversight of prisons",
+   "category": "Police, crime and courts",
+   "facts": 11,
+   "acts": [
+    "Prison Act 1995 (Act 537), reprint to 1 October 2009"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "private_agencies",
+   "title": "Private agencies: security guard and private investigator companies",
+   "category": "Health and safety",
+   "facts": 13,
+   "acts": [
+    "Private Agencies Act 1971 (Act 27), reprint 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "private_employment_agencies",
+   "title": "Private employment agencies (job placement agents)",
+   "category": "Work and employment",
+   "facts": 12,
+   "acts": [
+    "Private Employment Agencies Act 1981 (Act 246), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "private_healthcare",
+   "title": "Private hospitals and clinics: licensing, patient grievances and fees (Act 586)",
+   "category": "Health and safety",
+   "facts": 13,
+   "acts": [
+    "Private Healthcare Facilities and Services Act 1998 (Act 586), reprint to 1 May 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "probate_administration",
+   "title": "Probate and letters of administration (Probate and Administration Act 1959)",
+   "category": "Family and children",
+   "facts": 17,
+   "acts": [
+    "Probate and Administration Act 1959 (Act 97), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "estate_agents",
+   "title": "Property agents: who may act as an estate agent and recover commission",
+   "category": "Money, consumer and business",
+   "facts": 10,
+   "acts": [
+    "Valuers, Appraisers and Estate Agents Act 1981 (Act 242)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "protected_areas",
+   "title": "Protected areas and protected places (entry, searches and force)",
+   "category": "Community and culture",
+   "facts": 9,
+   "acts": [
+    "Protected Areas and Protected Places Act 1959 (Act 298)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "public_order",
+   "title": "Public order in a proclaimed area (Public Order (Preservation) Act 1958)",
+   "category": "Police, crime and courts",
+   "facts": 13,
+   "acts": [
+    "Public Order (Preservation) Act 1958 (Act 296), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "lotteries",
+   "title": "Raffles and lotteries for charity (Lotteries Act 1952)",
+   "category": "Police, crime and courts",
+   "facts": 8,
+   "acts": [
+    "Lotteries Act 1952 (Act 288), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "births_deaths",
+   "title": "Registering a birth or a death (Births and Deaths Registration Act 1957)",
+   "category": "Family and children",
+   "facts": 15,
+   "acts": [
+    "Births and Deaths Registration Act 1957 (Act 299), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "business_registration",
+   "title": "Registering a business (Registration of Businesses Act 1956)",
+   "category": "Money, consumer and business",
+   "facts": 15,
+   "acts": [
+    "Registration of Businesses Act 1956 (Act 197), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "registration_adoptions",
+   "title": "Registering a de facto adoption (Registration of Adoptions Act 1952)",
+   "category": "Family and children",
+   "facts": 12,
+   "acts": [
+    "Registration of Adoptions Act 1952 (Act 253), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "registration_of_guests",
+   "title": "Registration of hotel and lodging guests",
+   "category": "Transport and travel",
+   "facts": 7,
+   "acts": [
+    "Registration of Guests Act 1965 (Act 381)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "tenancy",
+   "title": "Renting and tenancy",
+   "category": "Home, land and property",
+   "facts": 4,
+   "acts": [
+    "Distress Act 1951",
+    "Contracts Act 1950",
+    "Specific Relief Act 1950"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": "learn/renting.html"
+  },
+  {
+   "slug": "sabah_labour",
+   "title": "Sabah labour law",
+   "category": "Work and employment",
+   "facts": 7,
+   "acts": [
+    "Labour Ordinance (Sabah Cap. 67)"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": "learn/work.html"
+  },
+  {
+   "slug": "osha",
+   "title": "Safety and health at work (Occupational Safety and Health Act 1994)",
+   "category": "Work and employment",
+   "facts": 13,
+   "acts": [
+    "Occupational Safety and Health Act 1994 (Act 514), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "sale_of_drugs",
+   "title": "Sale of drugs: adulterated or mislabelled medicines, samples and inspections",
+   "category": "Police, crime and courts",
+   "facts": 17,
+   "acts": [
+    "Sale of Drugs Act 1952 (Act 368)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "sale_of_goods",
+   "title": "Sale of goods (buying and selling goods; Peninsular Malaysia)",
+   "category": "Money, consumer and business",
+   "facts": 12,
+   "acts": [
+    "Sale of Goods Act 1957 (Act 382), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": ""
+  },
+  {
+   "slug": "sarawak_labour",
+   "title": "Sarawak labour law",
+   "category": "Work and employment",
+   "facts": 7,
+   "acts": [
+    "Labour Ordinance (Sarawak Cap. 76)",
+    "Labour Ordinance of Sarawak (Amendment) Act 2025"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": "learn/work.html"
+  },
+  {
+   "slug": "second_hand_dealers",
+   "title": "Second-hand dealers: licences, records, stolen goods and police powers (Peninsular Malaysia)",
+   "category": "Money, consumer and business",
+   "facts": 11,
+   "acts": [
+    "Second-hand Dealers Act 1946 (Act 189)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "sedition",
+   "title": "Sedition Act 1948 - what it says and how a case proceeds",
+   "category": "Police, crime and courts",
+   "facts": 9,
+   "acts": [
+    "Sedition Act 1948 (Act 15), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "public_authorities",
+   "title": "Short time limit for suing a public authority or officer (Public Authorities Protection Act 1948)",
+   "category": "Police, crime and courts",
+   "facts": 4,
+   "acts": [
+    "Public Authorities Protection Act 1948 (Act 198), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "small_claims",
+   "title": "Small claims (Magistrate's Court, Order 93)",
+   "category": "Money, consumer and business",
+   "facts": 11,
+   "acts": [
+    "Judiciary of Malaysia, small claim guide (Order 93, Rules of Court 2012)",
+    "Rules of Court 2012, Order 93 (AGC draft"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": "learn/renting.html"
+  },
+  {
+   "slug": "small_estates",
+   "title": "Small estates: how the Collector hears a distribution petition (Small Estates (Distribution) Act 1955)",
+   "category": "Family and children",
+   "facts": 9,
+   "acts": [
+    "Small Estates (Distribution) Act 1955 (Act 98), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "societies",
+   "title": "Societies, clubs and associations (Societies Act 1966)",
+   "category": "Community and culture",
+   "facts": 14,
+   "acts": [
+    "Societies Act 1966 (Act 335), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "solid_waste",
+   "title": "Solid waste and public cleansing: household rubbish, licences and the Tribunal",
+   "category": "Home, land and property",
+   "facts": 17,
+   "acts": [
+    "Solid Waste and Public Cleansing Management Act 2007 (Act 672)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "stamp_duty",
+   "title": "Stamp duty: who pays, when to stamp, late stamping and unstamped documents",
+   "category": "Home, land and property",
+   "facts": 9,
+   "acts": [
+    "Stamp Act 1949 (Act 378)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "statutory_declarations",
+   "title": "Statutory declarations (Statutory Declarations Act 1960)",
+   "category": "Police, crime and courts",
+   "facts": 5,
+   "acts": [
+    "Statutory Declarations Act 1960 (Act 783), Revised 2016"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "immigration",
+   "title": "Staying in Malaysia, removal, and employing or housing foreigners (Immigration Act 1959/63)",
+   "category": "Government and public services",
+   "facts": 10,
+   "acts": [
+    "Immigration Act 1959/63 (Act 155), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "strata",
+   "title": "Strata living: management corporations, charges and the Strata Management Tribunal",
+   "category": "Home, land and property",
+   "facts": 14,
+   "acts": [
+    "Strata Management Act 2013 (Act 757)",
+    "KPKT Strata Management Tribunal FAQ"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": "learn/housing.html"
+  },
+  {
+   "slug": "student_discipline",
+   "title": "Student discipline at polytechnics and ITM: student bodies, collections and suspension",
+   "category": "Family and children",
+   "facts": 11,
+   "acts": [
+    "Educational Institutions (Discipline) Act 1976 (Act 174)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "government_proceedings",
+   "title": "Suing the Government (Government Proceedings Act 1956)",
+   "category": "Government and public services",
+   "facts": 12,
+   "acts": [
+    "Government Proceedings Act 1956 (Act 359), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "limitation",
+   "title": "Time limits for suing (Limitation Act 1953)",
+   "category": "Money, consumer and business",
+   "facts": 10,
+   "acts": [
+    "Limitation Act 1953 (Act 254), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": ""
+  },
+  {
+   "slug": "federal_road_tolls",
+   "title": "Tolls on federal roads and bridges (Peninsular Malaysia)",
+   "category": "Transport and travel",
+   "facts": 6,
+   "acts": [
+    "Tolls (Roads and Bridges) Act 1965 (Act 416), as amended to 1997"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "tourism_vehicles",
+   "title": "Tourism vehicles: excursion buses and hire-and-drive cars",
+   "category": "Transport and travel",
+   "facts": 12,
+   "acts": [
+    "Tourism Vehicles Licensing Act 1999 (Act 594), reprint 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "trade_marks",
+   "title": "Trade marks - registration, rights, infringement and removal",
+   "category": "Money, consumer and business",
+   "facts": 15,
+   "acts": [
+    "Trade Marks Act 1976 (Act 175), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "trade_unions",
+   "title": "Trade unions and strikes (Trade Unions Act 1959)",
+   "category": "Work and employment",
+   "facts": 12,
+   "acts": [
+    "Trade Unions Act 1959 (Act 262), updated"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "traffic",
+   "title": "Traffic summonses and road accidents",
+   "category": "Transport and travel",
+   "facts": 11,
+   "acts": [
+    "PDRM FAQ (Polis Diraja Malaysia)",
+    "Road Transport Act 1987 (Act 333)"
+   ],
+   "verified_latest": "2026-12-05",
+   "learn_url": ""
+  },
+  {
+   "slug": "railways",
+   "title": "Travelling by train: tickets, passenger offences and accidents (Railways Act 1991)",
+   "category": "Transport and travel",
+   "facts": 14,
+   "acts": [
+    "Railways Act 1991 (Act 463)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "unclaimed_moneys",
+   "title": "Unclaimed moneys held by companies, firms and courts",
+   "category": "Money, consumer and business",
+   "facts": 8,
+   "acts": [
+    "Unclaimed Moneys Act 1965 (Act 370)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "industrial_relations_unions",
+   "title": "Union rights and recognition (Industrial Relations Act 1967, Parts II-III)",
+   "category": "Work and employment",
+   "facts": 12,
+   "acts": [
+    "Industrial Relations Act 1967 (Act 177), reprint to 1 March 2010"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "measurement_units",
+   "title": "Units of measurement: the metric (SI) system and Malaysian Standard Time",
+   "category": "Money, consumer and business",
+   "facts": 9,
+   "acts": [
+    "National Measurement System Act 2007 (Act 675)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "veterinary_surgeons",
+   "title": "Vets and animal treatment: who may practise veterinary medicine",
+   "category": "Health and safety",
+   "facts": 8,
+   "acts": [
+    "Veterinary Surgeons Act 1974 (Act 147)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "water_supply",
+   "title": "Water supply: agreements, deposits, bills, disconnection and offences (Peninsular Malaysia, Putrajaya, Labuan)",
+   "category": "Home, land and property",
+   "facts": 13,
+   "acts": [
+    "Water Services Industry Act 2006 (Act 655), reprint to 1 August 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "weekly_holidays",
+   "title": "Weekly rest days for shop, restaurant and theatre workers (Peninsular Malaysia)",
+   "category": "Work and employment",
+   "facts": 11,
+   "acts": [
+    "Weekly Holidays Act 1950 (Act 220)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "child_employment",
+   "title": "Work by children and young persons (Children and Young Persons (Employment) Act 1966)",
+   "category": "Work and employment",
+   "facts": 13,
+   "acts": [
+    "Children and Young Persons (Employment) Act 1966 (Act 350), reprint to 1 January 2006"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  },
+  {
+   "slug": "workers_housing",
+   "title": "Workers' housing and amenities on estates and worksites",
+   "category": "Work and employment",
+   "facts": 12,
+   "acts": [
+    "Workers' Minimum Standards of Housing and Amenities Act 1990 (Act 446)"
+   ],
+   "verified_latest": "2026-12-06",
+   "learn_url": ""
+  }
+ ]
+}
