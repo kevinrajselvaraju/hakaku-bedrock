@@ -579,3 +579,23 @@ html[data-theme=light] footer .wrap .small a{background:linear-gradient(180deg,r
 html[data-theme=light] footer .wrap .small a:hover{border-color:rgba(201,162,39,.9);box-shadow:0 8px 18px rgba(19,64,111,.2),inset 0 0 0 999px rgba(232,196,74,.12)}
 @media(max-width:600px){html footer .wrap{padding:20px!important;margin:20px auto 28px!important;width:calc(100% - 24px)}}
 @media(prefers-reduced-motion:reduce){html footer .wrap .small a{transition:none}}
+
+/* ================= How it works: no big outer panel, each step is its own glass card, glass tiles inside ================= */
+html main.wrap>section.hw#how{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important}
+html main.wrap>section.hw#how>h2,html main.wrap>section.hw#how .hw-wrap>h2{font-size:clamp(1.8rem,3.4vw,2.4rem);margin:0 0 6px}
+.hw-step,.hw-arch{border-radius:24px!important;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,border-color .28s ease}
+.hw-step:hover,.hw-arch:hover{transform:translateY(-3px)}
+.hw-step>:first-child{font-size:1.12rem}
+html:not([data-theme=light]) :is(.hw-step,.hw-arch){background:var(--gloss),var(--glass)!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:var(--rim),0 14px 32px rgba(2,10,24,.3)!important;-webkit-backdrop-filter:blur(10px) saturate(190%)!important;backdrop-filter:blur(10px) saturate(190%)!important}
+html:not([data-theme=light]) .hw-step.on{border-color:rgba(232,196,74,.75)!important;box-shadow:var(--rim),0 0 0 1px rgba(232,196,74,.35),0 14px 32px rgba(2,10,24,.3)!important}
+html:not([data-theme=light]) :is(.hw-flow>*,.hw-chip,.hw-box,.hw-card){background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.2)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)!important;border-radius:16px!important}
+html[data-theme=light] :is(.hw-step,.hw-arch){background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.5))!important;border:1px solid rgba(255,255,255,.92)!important;box-shadow:0 14px 32px rgba(19,64,111,.14),inset 0 1px 0 #fff!important;-webkit-backdrop-filter:blur(14px) saturate(170%)!important;backdrop-filter:blur(14px) saturate(170%)!important}
+html[data-theme=light] .hw-step.on{border-color:rgba(201,162,39,.9)!important}
+html[data-theme=light] :is(.hw-flow>*,.hw-chip,.hw-box,.hw-card){background:rgba(255,255,255,.7)!important;border:1px solid rgba(19,64,111,.14)!important;box-shadow:0 4px 12px rgba(19,64,111,.08)!important;border-radius:16px!important}
+.hw-flow>*{font-weight:700}
+.hw-flow li+li:before{color:#E8C44A}
+html[data-theme=light] .hw-flow li+li:before{color:#13406F}
+.hw-chip{transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s ease}
+.hw-chip:hover{border-color:rgba(232,196,74,.7)!important}
+@media(prefers-reduced-motion:reduce){.hw-step,.hw-arch,.hw-chip{transition:none}}
+html .hw-flow,html .hw-arch .hw-flow{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important}
