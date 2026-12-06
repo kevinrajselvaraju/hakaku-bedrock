@@ -26,7 +26,7 @@ Say: "I typed it the way a person would say it. Nothing I type is stored." Point
 
 **2:15 Honesty (30 s).** Type something we do not cover, for example "Can my university expel me without a hearing?". Show the "not covered" answer and the pointer to Legal Aid (Jabatan Bantuan Guaman). If a point has no source, show the line "Some points above have no linked source." Say: "When we do not know, it says so."
 
-**2:45 Close (15 s).** Show `docs/law-map.svg`. "1,961 verified entries across 173 topics, more than 440 automated tests, built on Amazon Bedrock, deployed in the Malaysia region, and nothing stored."
+**2:45 Close (15 s).** Show `docs/law-map.svg`. "1,961 verified entries across 173 topics, more than 440 automated tests, built on Amazon Bedrock, deployed in the Malaysia region (AI processing may happen outside Malaysia), and nothing stored."
 
 ## If something fails
 - **Slow or no answer:** wait up to 45 seconds. The page then shows a recorded sample with a "Sample answer (offline demo)" badge for an unchanged example. Say it is a recorded sample.
