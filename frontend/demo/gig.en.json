@@ -1,1 +1,144 @@
-{"todo": "Replace this whole file with a real /analyze response for this example, then have a teammate check it."}
+{
+ "area": "gig",
+ "issue_type": "gig_deactivation",
+ "event_date": null,
+ "urgency": "high",
+ "rights": [
+  {
+   "text": "The platform must give you written notice before suspending your account and a written explanation of its decision.",
+   "fact_ids": [
+    "GIG-3",
+    "GIG-6"
+   ]
+  },
+  {
+   "text": "If the platform suspends your account to investigate, it can only suspend for up to 14 days and must pay you half your average daily earnings if it finds no reason to deactivate.",
+   "fact_ids": [
+    "GIG-3",
+    "GIG-4"
+   ]
+  },
+  {
+   "text": "You have the right to be heard before the platform takes action to suspend or end your account.",
+   "fact_ids": [
+    "GIG-6"
+   ]
+  },
+  {
+   "text": "If you are unhappy with the platform's written explanation, you may lodge a conciliation complaint with the Director General of Industrial Relations (JPPM) within 60 days of receiving that explanation.",
+   "fact_ids": [
+    "GIG-8",
+    "GIG-9",
+    "GIG-13"
+   ]
+  }
+ ],
+ "rights_30s": "The platform must give you written notice before suspending your account and a written explanation of its decision. If the platform suspends your account to investigate, it can only suspend for up to 14 days and must pay you half your average daily earnings if it finds no reason to deactivate. You have the right to be heard before the platform takes action to suspend or end your account. If you are unhappy with the platform's written explanation, you may lodge a conciliation complaint with the Director General of Industrial Relations (JPPM) within 60 days of receiving that explanation.",
+ "low_confidence": false,
+ "sources": [
+  {
+   "id": "GIG-3",
+   "title": "Gig Workers Act 2025 s.14(3)",
+   "url": "https://www.mohr.gov.my/aktapekerjagig2025/assets/documents/Act%20872.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "GIG-6",
+   "title": "Gig Workers Act 2025 s.14(7)",
+   "url": "https://www.mohr.gov.my/aktapekerjagig2025/assets/documents/Act%20872.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "GIG-4",
+   "title": "Gig Workers Act 2025 s.14(5)",
+   "url": "https://www.mohr.gov.my/aktapekerjagig2025/assets/documents/Act%20872.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "GIG-8",
+   "title": "Gig Workers Act 2025 s.14",
+   "url": "https://www.mohr.gov.my/aktapekerjagig2025/assets/documents/Act%20872.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "GIG-9",
+   "title": "Gig Workers Act 2025 s.18",
+   "url": "https://www.mohr.gov.my/aktapekerjagig2025/assets/documents/Act%20872.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "GIG-13",
+   "title": "Gig Workers (Conciliation Proceedings) Regulations 2026 s.19(1)",
+   "url": "https://jtksm.mohr.gov.my/sites/default/files/2026-04/PERATURAN-PERATURAN%20PEKERJA%20GIG%20%28PENGKOMPAUNAN%20KESALAHAN%29%202026%20%20PUA146_2026.pdf",
+   "verified_on": "2026-12-05"
+  }
+ ],
+ "facts_checked": "2026-12-06",
+ "triage": "This is a gig worker deactivation case. The account was suspended for 3 weeks without explanation, which may breach the Gig Workers Act 2025 requirement that the platform give written notice and a written explanation of its decision.",
+ "action_plan": [
+  {
+   "step": "Ask the platform for written explanation",
+   "detail": "Contact the platform immediately in writing and ask for a written explanation of why your account was deactivated under section 14(9) of the Gig Workers Act 2025. Keep a copy of your request."
+  },
+  {
+   "step": "Check the explanation against the Act",
+   "detail": "The platform can only deactivate if it follows the service agreement terms or you committed misconduct. If the explanation does not justify the 3-week suspension, or if no explanation is given, you may have grounds to complain."
+  },
+  {
+   "step": "Gather evidence",
+   "detail": "Keep all messages, emails, screenshots and records of your account status, the suspension dates, and any communication with the platform. Calculate your lost earnings for the 3 weeks."
+  },
+  {
+   "step": "Lodge a conciliation complaint if needed",
+   "detail": "If you are unhappy with the platform's explanation, you may lodge a written complaint with the Conciliator (JPPM) within 60 days of receiving the written explanation. The 60-day deadline runs from the date of the platform's written explanation."
+  },
+  {
+   "step": "Contact JPPM",
+   "detail": "File your complaint through the eAduan platform or contact the nearest JPPM office. Include the platform's written explanation, your evidence of lost earnings, and a clear statement of what you are asking for (reinstatement and compensation for lost earnings)."
+  },
+  {
+   "step": "Consider legal aid",
+   "detail": "If you cannot afford a lawyer, contact the nearest Jabatan Bantuan Guaman (Legal Aid) office early with a statutory declaration and your documents. Gig worker disputes may be covered."
+  }
+ ],
+ "agency": {
+  "name": "Director General of Industrial Relations (Jabatan Perhubungan Perusahaan, JPPM)",
+  "how": "Lodge a written complaint with the Conciliator through the eAduan platform (______) or at the nearest JPPM office, within 60 days of receiving the platform's written explanation under section 14(9) of the Gig Workers Act 2025."
+ },
+ "documents": [
+  "Written request to the platform asking for the written explanation of deactivation",
+  "The platform's written explanation (when received)",
+  "Screenshots or records showing the account was deactivated and the dates of suspension",
+  "Messages, emails or other communication with the platform about the deactivation",
+  "Records of your earnings in the 30 days before the suspension (to calculate average daily earnings)",
+  "Calculation of lost earnings during the 3-week suspension period",
+  "Any service agreement or terms of service from the platform"
+ ],
+ "law_refs": [
+  "Gig Workers Act 2025 s.14(3)",
+  "Gig Workers Act 2025 s.14(5)",
+  "Gig Workers Act 2025 s.14(7)",
+  "Gig Workers Act 2025 s.14",
+  "Gig Workers Act 2025 s.18",
+  "Gig Workers (Conciliation Proceedings) Regulations 2026 s.19(1)"
+ ],
+ "letter": "[NAME]\n[IC NUMBER]\n[ADDRESS]\n\n[DATE]\n\nTo: [PLATFORM NAME]\n\nSubject: Request for Written Explanation of Account Deactivation\n\nI wish to request a written explanation for the deactivation of my account.\n\nWhat happened: My e-hailing account was deactivated on or around [DATE SUSPENSION BEGAN] and remained suspended for approximately 3 weeks until [DATE REACTIVATED OR CURRENT DATE]. I received no notice or explanation at the time of deactivation and was unable to earn any income during this period.\n\nWhat I am asking for: I request that you provide me immediately with a written explanation of the reason for the deactivation under section 14(9) of the Gig Workers Act 2025. If the suspension was for investigation purposes only and no misconduct was found, I request reinstatement of my account and payment of half my average daily earnings for the suspension period, as required by section 14(5) of the Act.\n\nI attach copies of the documents I have: [screenshots of account status, messages with platform, earnings records for the 30 days before suspension, calculation of lost earnings].\n\nPlease confirm in writing that you have received this request and provide the written explanation within 7 days.\n\nYours faithfully,\n[NAME]",
+ "whatsapp": "HAK AKU: Akaun e-hailing anda digantung 3 minggu tanpa penjelasan. Platform mesti beri notis bertulis dan penjelasan keputusan. Jika tidak puas, adukan kepada JPPM dalam 60 hari dari tarikh penjelasan bertulis. Minta penjelasan platform sekarang. Simpan bukti pendapatan hilang.",
+ "deadline": {
+  "kind": "rule",
+  "status": "info",
+  "headline": "Gig work: you can file a written complaint of dispute with the Conciliator (JPPM) within 60 days. For a deactivation, count from the date of the platform's written explanation of its decision. For other disputes, the 60 days run from the date the dispute arose, the date of the decision, or the 30th day after you lodged a complaint (Gig Workers (Conciliation Proceedings) Regulations 2026, reg. 2).",
+  "rule": "Gig work: you can file a written complaint of dispute with the Conciliator (JPPM) within 60 days. For a deactivation, count from the date of the platform's written explanation of its decision. For other disputes, the 60 days run from the date the dispute arose, the date of the decision, or the 30th day after you lodged a complaint (Gig Workers (Conciliation Proceedings) Regulations 2026, reg. 2)."
+ },
+ "today": "2026-12-06",
+ "language": "en",
+ "disclaimer": "Legal information only, not legal advice. Not an official government service.",
+ "checklist": [
+  "Copy of your identity card",
+  "Platform terms or agreement",
+  "The platform's notice or explanation",
+  "Earnings records",
+  "Messages and emails about the matter"
+ ],
+ "process_id": "gig_dispute"
+}

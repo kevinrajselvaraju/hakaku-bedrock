@@ -1,1 +1,120 @@
-{"todo": "Replace this whole file with a real /analyze response for this example, then have a teammate check it."}
+{
+ "area": "privacy",
+ "issue_type": "other",
+ "event_date": null,
+ "urgency": "high",
+ "rights": [
+  {
+   "text": "Anda berhak meminta akses kepada data peribadi anda yang dipegang oleh syarikat itu, dan mereka mesti menjawab dalam 21 hari.",
+   "fact_ids": [
+    "PDPA-3"
+   ]
+  },
+  {
+   "text": "Anda berhak menarik balik persetujuan anda untuk pemprosesan data itu secara bertulis, dan syarikat mesti berhenti memproses.",
+   "fact_ids": [
+    "PDPA-5"
+   ]
+  },
+  {
+   "text": "Anda berhak membuat aduan kepada Pesuruhjaya Perlindungan Data Peribadi tentang pelanggaran data itu.",
+   "fact_ids": [
+    "PDPA-7"
+   ]
+  },
+  {
+   "text": "Syarikat mesti memberitahu Pesuruhjaya secepat yang praktikal apabila berlaku pelanggaran data, dan mesti memberitahu anda jika pelanggaran itu mungkin menyebabkan kemudaratan yang ketara.",
+   "fact_ids": [
+    "PDPA-8"
+   ]
+  }
+ ],
+ "rights_30s": "Anda berhak meminta akses kepada data peribadi anda yang dipegang oleh syarikat itu, dan mereka mesti menjawab dalam 21 hari. Anda berhak menarik balik persetujuan anda untuk pemprosesan data itu secara bertulis, dan syarikat mesti berhenti memproses. Anda berhak membuat aduan kepada Pesuruhjaya Perlindungan Data Peribadi tentang pelanggaran data itu. Syarikat mesti memberitahu Pesuruhjaya secepat yang praktikal apabila berlaku pelanggaran data, dan mesti memberitahu anda jika pelanggaran itu mungkin menyebabkan kemudaratan yang ketara.",
+ "low_confidence": false,
+ "sources": [
+  {
+   "id": "PDPA-3",
+   "title": "Personal Data Protection Act 2010 s.30",
+   "url": "https://jknsabah.moh.gov.my/hkm/images/PDPA/pdpa-2010.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "PDPA-5",
+   "title": "Personal Data Protection Act 2010 s.38",
+   "url": "https://jknsabah.moh.gov.my/hkm/images/PDPA/pdpa-2010.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "PDPA-7",
+   "title": "Personal Data Protection Act 2010 s.104",
+   "url": "https://jknsabah.moh.gov.my/hkm/images/PDPA/pdpa-2010.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "PDPA-8",
+   "title": "Personal Data Protection (Amendment) Act 2024 s.12B",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/2430673_BI/Act%20A1727.pdf",
+   "verified_on": "2026-12-05"
+  }
+ ],
+ "facts_checked": "2026-12-06",
+ "triage": "Ini kes pelanggaran data peribadi di bawah Akta Perlindungan Data Peribadi 2010. Anda berhak meminta akses kepada data anda, meminta pembetulan, dan membuat aduan kepada Pesuruhjaya Perlindungan Data Peribadi.",
+ "action_plan": [
+  {
+   "step": "Tulis surat kepada syarikat meminta akses data",
+   "detail": "Minta salinan semua data peribadi anda yang mereka simpan, tujuan penggunaannya, dan kepada siapa ia dikongsi. Mereka mesti menjawab dalam 21 hari."
+  },
+  {
+   "step": "Minta pembetulan atau penarikan balik persetujuan",
+   "detail": "Dalam surat yang sama, minta mereka berhenti menggunakan data anda dengan memberikan notis bertulis untuk menarik balik persetujuan anda."
+  },
+  {
+   "step": "Simpan semua bukti komunikasi",
+   "detail": "Simpan salinan surat anda, respons mereka, dan sebarang bukti lain tentang pelanggaran data itu."
+  },
+  {
+   "step": "Buat aduan kepada Pesuruhjaya Perlindungan Data Peribadi",
+   "detail": "Jika syarikat tidak mematuhi atau jika anda ingin melaporkan pelanggaran data itu, buat aduan bertulis kepada Pesuruhjaya."
+  },
+  {
+   "step": "Hubungi Jabatan Bantuan Guaman jika diperlukan",
+   "detail": "Jika anda memerlukan bantuan undang-undang lanjut, hubungi pejabat Jabatan Bantuan Guaman terdekat."
+  }
+ ],
+ "agency": {
+  "name": "Pesuruhjaya Perlindungan Data Peribadi (Personal Data Protection Commissioner)",
+  "how": "Buat aduan bertulis kepada Pesuruhjaya tentang pelanggaran data itu. Sila hubungi pejabat Pesuruhjaya untuk maklumat cara menghantar aduan."
+ },
+ "documents": [
+  "Salinan surat permintaan akses data yang dihantar kepada syarikat",
+  "Salinan notis bertulis untuk menarik balik persetujuan pemprosesan data",
+  "Bukti komunikasi dengan syarikat (e-mel, surat, dsb.)",
+  "Dokumen yang menunjukkan bagaimana data anda dibocorkan",
+  "Salinan respons syarikat (jika ada)",
+  "Sebarang bukti kemudaratan yang disebabkan oleh pelanggaran data itu"
+ ],
+ "law_refs": [
+  "Personal Data Protection Act 2010 s.30",
+  "Personal Data Protection Act 2010 s.38",
+  "Personal Data Protection Act 2010 s.104",
+  "Personal Data Protection (Amendment) Act 2024 s.12B"
+ ],
+ "letter": "[NAME]\n[IC NUMBER]\n[ADDRESS]\n\n[DATE]\n\nKepada: [OTHER PARTY]\n\nPerkara: Permintaan akses data dan penarikan balik persetujuan di bawah Akta Perlindungan Data Peribadi 2010\n\nSaya memohon akses kepada semua data peribadi tentang saya yang dipegang atau diproses oleh pihak tuan. Saya telah mengetahui bahawa data saya telah dibocorkan, dan saya ingin mengetahui data apa yang tuan simpan, tujuan penggunaannya, dan kepada siapa ia telah dikongsi.\n\nSila maklumkan data yang dipegang, tujuan penggunaannya dan kepada siapa ia dikongsi, serta berikan salinannya dalam tempoh 21 hari dari tarikh surat ini.\n\nSelain itu, saya dengan ini menarik balik persetujuan saya untuk pemprosesan data peribadi saya. Sila berhenti memproses data saya dengan segera.\n\nSila maklumkan jika apa-apa diperlukan untuk mengesahkan identiti saya, dan balas secara bertulis.\n\nYang benar,\n[NAME]",
+ "whatsapp": "HAK AKU: Syarikat mesti memberikan akses data anda dalam 21 hari. Anda boleh menarik balik persetujuan secara bertulis. Jika mereka tidak mematuhi, buat aduan kepada Pesuruhjaya Perlindungan Data Peribadi. Simpan semua bukti komunikasi.",
+ "deadline": {
+  "kind": "rule",
+  "status": "info",
+  "headline": "Data peribadi: organisasi mesti menjawab permintaan akses atau pembetulan anda dalam 21 hari (ia hanya boleh mengambil 14 hari lagi jika memberitahu anda secara bertulis dalam tempoh 21 hari). Tiada tarikh akhir mengadu kepada Pesuruhjaya dinyatakan dalam fakta disahkan kami, jadi bertindak awal.",
+  "rule": "Data peribadi: organisasi mesti menjawab permintaan akses atau pembetulan anda dalam 21 hari (ia hanya boleh mengambil 14 hari lagi jika memberitahu anda secara bertulis dalam tempoh 21 hari). Tiada tarikh akhir mengadu kepada Pesuruhjaya dinyatakan dalam fakta disahkan kami, jadi bertindak awal."
+ },
+ "today": "2026-12-06",
+ "language": "ms",
+ "disclaimer": "Maklumat undang-undang sahaja, bukan nasihat guaman. Bukan perkhidmatan rasmi kerajaan.",
+ "checklist": [
+  "Salinan kad pengenalan",
+  "Mesej dan e-mel berkaitan",
+  "Resit atau bukti bayaran",
+  "Gambar atau video"
+ ],
+ "process_id": "pdpa_complaint"
+}

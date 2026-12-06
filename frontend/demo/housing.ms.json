@@ -1,1 +1,118 @@
-{"todo": "Replace this whole file with a real /analyze response for this example, then have a teammate check it."}
+{
+ "area": "housing",
+ "issue_type": "homebuyer_claim",
+ "event_date": null,
+ "urgency": "high",
+ "rights": [
+  {
+   "text": "Anda boleh membuat tuntutan kepada Tribunal Tuntutan Pembeli Rumah untuk penghantaran lewat dan kecacatan, sehingga RM50,000 setiap tuntutan.",
+   "fact_ids": [
+    "HOU-1",
+    "HOU-2"
+   ]
+  },
+  {
+   "text": "Tuntutan anda mesti dibuat dalam tempoh 12 bulan dari tarikh Sijil Kelengkapan dan Pematuhan (CCC) dikeluarkan, atau dari akhir Tempoh Liabiliti Kecacatan dalam perjanjian jual beli.",
+   "fact_ids": [
+    "HOU-3"
+   ]
+  },
+  {
+   "text": "Tribunal tidak boleh mendengar tuntutan yang melibatkan kecederaan peribadi atau kematian.",
+   "fact_ids": [
+    "HOU-1"
+   ]
+  }
+ ],
+ "rights_30s": "Anda boleh membuat tuntutan kepada Tribunal Tuntutan Pembeli Rumah untuk penghantaran lewat dan kecacatan, sehingga RM50,000 setiap tuntutan. Tuntutan anda mesti dibuat dalam tempoh 12 bulan dari tarikh Sijil Kelengkapan dan Pematuhan (CCC) dikeluarkan, atau dari akhir Tempoh Liabiliti Kecacatan dalam perjanjian jual beli. Tribunal tidak boleh mendengar tuntutan yang melibatkan kecederaan peribadi atau kematian.",
+ "low_confidence": false,
+ "sources": [
+  {
+   "id": "HOU-1",
+   "title": "Housing Development Act 1966 (2007 reproduction) s.16N(4)",
+   "url": "https://hba.org.my/laws/hda/2007/ACT118(2007).htm",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "HOU-2",
+   "title": "KPKT FAQ on the Tribunal for Homebuyer Claims s.16O",
+   "url": "https://www.kpkt.gov.my/index.php/pages/view/292?mid=189",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "HOU-3",
+   "title": "KPKT FAQ on the Tribunal for Homebuyer Claims",
+   "url": "https://www.kpkt.gov.my/index.php/pages/view/292?mid=189",
+   "verified_on": "2026-12-05"
+  }
+ ],
+ "facts_checked": "2026-12-06",
+ "triage": "Ini adalah kes pembeli rumah terhadap pemaju perumahan untuk penghantaran lewat dan kecacatan. Anda perlu bertindak cepat kerana ada had masa untuk membuat tuntutan.",
+ "action_plan": [
+  {
+   "step": "Kumpul dokumen",
+   "detail": "Sediakan salinan perjanjian jual beli, resit pembayaran, Sijil Kelengkapan dan Pematuhan (CCC), surat daripada pemaju (jika ada), dan foto kecacatan."
+  },
+  {
+   "step": "Catat kecacatan",
+   "detail": "Ambil foto atau video semua kecacatan dan catat tarikh, lokasi dan penerangan setiap satu."
+  },
+  {
+   "step": "Tulis kepada pemaju",
+   "detail": "Hantar surat bertulis kepada pemaju meminta pembaikan dalam tempoh yang munasabah (contohnya 14 hari). Simpan salinan surat dan bukti penghantaran."
+  },
+  {
+   "step": "Semak had masa",
+   "detail": "Pastikan tuntutan anda dibuat dalam 12 bulan dari tarikh CCC atau dari akhir Tempoh Liabiliti Kecacatan, mana yang lebih lewat."
+  },
+  {
+   "step": "Buat tuntutan di Tribunal",
+   "detail": "Lawati laman https://ttpm.kpdn.gov.my/ atau hubungi Tribunal Tuntutan Pembeli Rumah (TTPR) untuk maklumat borang dan yuran pemfailan."
+  },
+  {
+   "step": "Hubungi Kementerian Perumahan",
+   "detail": "Jika pemaju tidak bertindak balas, hubungi Kementerian Perumahan dan Kerajaan Tempatan (KPKT) untuk aduan tentang pemaju berlesen."
+  },
+  {
+   "step": "Minta bantuan undang-undang",
+   "detail": "Jika anda tidak mampu membayar yuran atau memerlukan nasihat, hubungi Jabatan Bantuan Guaman (JBG) untuk tuntutan tuntutan pengguna dan kes perumahan."
+  }
+ ],
+ "agency": {
+  "name": "Tribunal Tuntutan Pembeli Rumah (TTPR) / Kementerian Perumahan dan Kerajaan Tempatan (KPKT)",
+  "how": "Buat tuntutan melalui laman e-Tribunal di https://ttpm.kpdn.gov.my/ atau hantar Borang 1 (4 salinan) bersama yuran pemfailan RM10 kepada kaunter TPPS di KPKT atau pos ke KPKT. Bayar dengan draf bank atau pesanan wang atas nama 'Akauntan Negara Malaysia-KPKT-T'. Jangan gunakan cek peribadi."
+ },
+ "documents": [
+  "Perjanjian jual beli",
+  "Sijil Kelengkapan dan Pematuhan (CCC)",
+  "Resit pembayaran",
+  "Surat daripada pemaju (jika ada)",
+  "Foto atau video kecacatan",
+  "Surat bertulis kepada pemaju meminta pembaikan",
+  "Bukti penghantaran surat kepada pemaju"
+ ],
+ "law_refs": [
+  "Housing Development Act 1966 (2007 reproduction) s.16N(4)",
+  "KPKT FAQ on the Tribunal for Homebuyer Claims s.16O",
+  "KPKT FAQ on the Tribunal for Homebuyer Claims"
+ ],
+ "letter": "Kepada: [NAMA PEMAJU]\n\nPerkara: Aduan Penghantaran Lewat dan Kecacatan Rumah\n\nSaya ingin membuat aduan terhadap [NAMA PEMAJU] mengenai penghantaran lewat dan kecacatan pada rumah saya.\n\nApa yang berlaku: Rumah saya di [ALAMAT PROJEK] dijanjikan diserahkan pada [TARIKH DIJANJIKAN]. Sehingga kini, 8 bulan kemudian, rumah masih belum diserahkan sepenuhnya. Selain itu, terdapat banyak kecacatan pada rumah termasuk [SENARAI KECACATAN RINGKAS]. Saya telah mencuba menghubungi anda tetapi tidak mendapat maklum balas.\n\nPerkara yang saya pohon: Saya meminta anda membuat pembaikan semua kecacatan dalam tempoh 14 hari dari surat ini, atau memberi pampasan yang sesuai. Jika anda tidak bertindak balas, saya akan membuat tuntutan kepada Tribunal Tuntutan Pembeli Rumah.\n\nSaya lampirkan salinan dokumen yang ada: perjanjian jual beli, Sijil Kelengkapan dan Pematuhan, resit pembayaran, dan foto kecacatan. Sila sahkan secara bertulis penerimaan aduan ini dan maklumkan langkah seterusnya dalam tempoh 7 hari.\n\nYang benar,\n[NAMA ANDA]",
+ "whatsapp": "HAK AKU: Rumah anda lewat 8 bulan dan ada kecacatan. Anda boleh tuntut di Tribunal Pembeli Rumah sehingga RM50,000. Tuntutan mesti dalam 12 bulan dari tarikh CCC atau akhir Tempoh Liabiliti Kecacatan. Tulis kepada pemaju dulu, kumpul bukti, kemudian buat tuntutan di https://ttpm.kpdn.gov.my/. Hubungi KPKT atau JBG jika perlu bantuan.",
+ "deadline": {
+  "kind": "rule",
+  "status": "info",
+  "headline": "Tuntutan pembeli rumah di Tribunal Tuntutan Pembeli Rumah: failkan dalam tempoh 12 bulan. Tempoh 12 bulan dikira dari tarikh CCC (lewat penyerahan), dari akhir tempoh tanggungan kecacatan (kecacatan), atau dari tarikh perjanjian jual beli ditamatkan, bergantung pada tuntutan anda.",
+  "rule": "Tuntutan pembeli rumah di Tribunal Tuntutan Pembeli Rumah: failkan dalam tempoh 12 bulan. Tempoh 12 bulan dikira dari tarikh CCC (lewat penyerahan), dari akhir tempoh tanggungan kecacatan (kecacatan), atau dari tarikh perjanjian jual beli ditamatkan, bergantung pada tuntutan anda."
+ },
+ "today": "2026-12-06",
+ "language": "ms",
+ "disclaimer": "Maklumat undang-undang sahaja, bukan nasihat guaman. Bukan perkhidmatan rasmi kerajaan.",
+ "checklist": [
+  "Salinan kad pengenalan",
+  "Perjanjian jual beli",
+  "Resit atau bukti bayaran",
+  "Dokumen serahan atau siap",
+  "Gambar atau video"
+ ],
+ "process_id": "homebuyer_claim"
+}

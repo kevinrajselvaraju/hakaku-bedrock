@@ -1,1 +1,129 @@
-{"todo": "Replace this whole file with a real /analyze response for this example, then have a teammate check it."}
+{
+ "area": "land",
+ "issue_type": "other",
+ "event_date": null,
+ "urgency": "high",
+ "rights": [
+  {
+   "text": "Kerajaan Sarawak boleh memansuhkan hak adat bumiputera dengan arahan yang diterbitkan dalam Gazette dan akhbar, dan dipapar di papan notis Pejabat Daerah.",
+   "fact_ids": [
+    "LAND-9"
+   ]
+  },
+  {
+   "text": "Anda boleh menuntut pampasan atau tanah ganti jika anda membuktikan tuntutan anda kepada Superintendent, dalam borang yang ditetapkan, dalam tempoh TIDAK KURANG DARIPADA 60 HARI dari tarikh penerbitan atau pepapar notis.",
+   "fact_ids": [
+    "LAND-10"
+   ]
+  },
+  {
+   "text": "Jika anda tidak berpuas hati dengan keputusan Superintendent kerana tuntutan ditolak, tanah yang diperuntukkan tidak mencukupi, atau pampasan tidak adil, anda boleh dalam MASA 21 HARI dari menerima keputusan memberikan notis bertulis kepada Superintendent untuk merujuk perkara ke arbitrasi.",
+   "fact_ids": [
+    "LAND-11"
+   ]
+  },
+  {
+   "text": "Dalam sebarang pertikaian tentang sama ada hak adat bumiputera wujud, ia dipresumsi sehingga terbukti sebaliknya bahawa tanah itu bebas daripada hak tersebut, jadi anda perlu membawa bukti.",
+   "fact_ids": [
+    "LAND-12"
+   ]
+  }
+ ],
+ "rights_30s": "Kerajaan Sarawak boleh memansuhkan hak adat bumiputera dengan arahan yang diterbitkan dalam Gazette dan akhbar, dan dipapar di papan notis Pejabat Daerah. Anda boleh menuntut pampasan atau tanah ganti jika anda membuktikan tuntutan anda kepada Superintendent, dalam borang yang ditetapkan, dalam tempoh TIDAK KURANG DARIPADA 60 HARI dari tarikh penerbitan atau pepapar notis. Jika anda tidak berpuas hati dengan keputusan Superintendent kerana tuntutan ditolak, tanah yang diperuntukkan tidak mencukupi, atau pampasan tidak adil, anda boleh dalam MASA 21 HARI dari menerima keputusan memberikan notis bertulis kepada Superintendent untuk merujuk perkara ke arbitrasi. Dalam sebarang pertikaian tentang sama ada hak adat bumiputera wujud, ia dipresumsi sehingga terbukti sebaliknya bahawa tanah itu bebas daripada hak tersebut, jadi anda perlu membawa bukti.",
+ "low_confidence": false,
+ "sources": [
+  {
+   "id": "LAND-9",
+   "title": "Sarawak Land Code (Cap. 81) s.5(3)",
+   "url": "https://lawnet.sarawak.gov.my/lawnet_file/Ordinance/ORD_2025%20LANDCODE%20LAWNET%20%20(1).pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "LAND-10",
+   "title": "Sarawak Land Code (Cap. 81) s.5(3)(b)",
+   "url": "https://lawnet.sarawak.gov.my/lawnet_file/Ordinance/ORD_2025%20LANDCODE%20LAWNET%20%20(1).pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "LAND-11",
+   "title": "Sarawak Land Code (Cap. 81) s.5(4)",
+   "url": "https://lawnet.sarawak.gov.my/lawnet_file/Ordinance/ORD_2025%20LANDCODE%20LAWNET%20%20(1).pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "LAND-12",
+   "title": "Sarawak Land Code (Cap. 81) s.5(7)",
+   "url": "https://lawnet.sarawak.gov.my/lawnet_file/Ordinance/ORD_2025%20LANDCODE%20LAWNET%20%20(1).pdf",
+   "verified_on": "2026-12-05"
+  }
+ ],
+ "facts_checked": "2026-12-06",
+ "triage": "Ini ialah kes tentang pemansuhan hak adat bumiputera (native customary rights, NCR) di Sarawak. Perkara ini mendesak kerana notis telah dipapar dan mungkin ada tarikh akhir untuk membuat tuntutan.",
+ "action_plan": [
+  {
+   "step": "Baca notis dengan teliti",
+   "detail": "Cari tarikh akhir untuk membuat tuntutan pampasan atau tanah ganti. Notis mesti menyatakan tempoh TIDAK KURANG DARIPADA 60 HARI dari tarikh penerbitan atau pepapar. Catat tarikh itu dengan jelas."
+  },
+  {
+   "step": "Kumpul bukti hak adat bumiputera",
+   "detail": "Sediakan dokumen, surat, foto, rekod keluarga, atau saksi yang membuktikan anda atau keluarga anda memiliki atau menggunakan tanah itu mengikut hukum adat. Ini penting kerana anda perlu membuktikan hak itu."
+  },
+  {
+   "step": "Hubungi Superintendent Daerah",
+   "detail": "Dapatkan borang tuntutan pampasan yang ditetapkan. Isi borang dengan lengkap, sertakan bukti, dan hantar sebelum tarikh akhir yang dinyatakan dalam notis."
+  },
+  {
+   "step": "Simpan salinan semua dokumen",
+   "detail": "Pastikan anda mempunyai salinan borang tuntutan, bukti, dan resit penghantaran untuk rekod anda."
+  },
+  {
+   "step": "Tunggu keputusan Superintendent",
+   "detail": "Superintendent akan membuat keputusan tentang tuntutan anda. Catat tarikh anda menerima keputusan."
+  },
+  {
+   "step": "Jika tidak berpuas hati, minta arbitrasi",
+   "detail": "Jika tuntutan ditolak atau pampasan tidak adil, anda boleh dalam MASA 21 HARI dari menerima keputusan memberikan notis bertulis kepada Superintendent untuk merujuk perkara ke arbitrasi."
+  },
+  {
+   "step": "Dapatkan nasihat undang-undang",
+   "detail": "Hubungi Jabatan Bantuan Guaman atau peguam untuk membantu anda menyediakan tuntutan dan memahami hak anda sepenuhnya. Perkara tanah memerlukan bantuan profesional."
+  }
+ ],
+ "agency": {
+  "name": "Pejabat Daerah (District Office) dan Jabatan Bantuan Guaman (Legal Aid Department)",
+  "how": "Hubungi Pejabat Daerah tempat tanah itu terletak untuk mendapatkan borang tuntutan pampasan dan maklumat lanjut. Hubungi Jabatan Bantuan Guaman untuk nasihat undang-undang dan bantuan menyediakan tuntutan anda."
+ },
+ "documents": [
+  "Salinan notis dari papan Pejabat Daerah (ambil foto atau minta salinan)",
+  "Dokumen hak milik tanah atau surat-surat keluarga yang menunjukkan pemilikan",
+  "Surat ukur atau pelan tanah jika ada",
+  "Foto tanah dan bangunan di atasnya",
+  "Surat atau dokumen komunikasi dengan kerajaan tentang tanah itu",
+  "Nama dan alamat saksi yang boleh membuktikan penggunaan tanah mengikut hukum adat",
+  "Borang tuntutan pampasan yang diterima dari Pejabat Daerah (setelah diisi)"
+ ],
+ "law_refs": [
+  "Sarawak Land Code (Cap. 81) s.5(3)",
+  "Sarawak Land Code (Cap. 81) s.5(3)(b)",
+  "Sarawak Land Code (Cap. 81) s.5(4)",
+  "Sarawak Land Code (Cap. 81) s.5(7)"
+ ],
+ "letter": "Kepada Pejabat Daerah / Jabatan Bantuan Guaman\n\nPerkara: Permohonan bantuan mengenai pemansuhan hak adat bumiputera\n\nSaya menerima notis di papan Pejabat Daerah yang menyatakan kerajaan akan memansuhkan hak adat bumiputera ke atas tanah keluarga kami di [LOKASI DAERAH], Sarawak. Notis itu dipapar pada [TARIKH NOTIS ATAU ANGGARAN].\n\nTanah itu telah dimiliki dan digunakan oleh keluarga kami mengikut hukum adat selama bertahun-tahun. Kami ingin membuat tuntutan pampasan atau tanah ganti mengikut undang-undang.\n\nSaya memerlukan bantuan untuk:\n1. Memahami tarikh akhir untuk membuat tuntutan\n2. Menyediakan borang tuntutan dengan bukti yang betul\n3. Memastikan tuntutan kami dipertimbangkan dengan adil\n\nSila maklumkan dokumen yang diperlukan, borang yang perlu diisi, dan tarikh akhir untuk mengemukakan tuntutan. Saya juga ingin bertemu dengan pegawai untuk mendapatkan nasihat lanjut.\n\nYang benar,\n[NAMA]\n[NO. KP]\n[ALAMAT]",
+ "whatsapp": "HAK AKU: Notis pemansuhan hak adat bumiputera di Sarawak. Anda boleh tuntut pampasan atau tanah ganti dalam TIDAK KURANG 60 HARI dari tarikh notis. Kumpul bukti hak adat, isi borang tuntutan, hantar ke Superintendent. Jika tidak berpuas, minta arbitrasi dalam 21 HARI. Hubungi Pejabat Daerah dan Jabatan Bantuan Guaman segera.",
+ "deadline": {
+  "kind": "rule",
+  "status": "info",
+  "headline": "Hak adat bumiputera: baca tarikh dalam notis rasmi anda dan bertindak sebelum tarikh itu. Sarawak: hantar tuntutan pampasan kepada Penguasa dalam tempoh dalam arahan Menteri (tidak kurang daripada 60 hari dari penerbitan), dan anda ada 21 hari dari menerima keputusan untuk meminta timbang tara (Kod Tanah s.5(3), s.5(4)). Sabah: notis Pemungut menyatakan tarikh anda mesti membuat tuntutan (Ordinan Tanah s.13).",
+  "rule": "Hak adat bumiputera: baca tarikh dalam notis rasmi anda dan bertindak sebelum tarikh itu. Sarawak: hantar tuntutan pampasan kepada Penguasa dalam tempoh dalam arahan Menteri (tidak kurang daripada 60 hari dari penerbitan), dan anda ada 21 hari dari menerima keputusan untuk meminta timbang tara (Kod Tanah s.5(3), s.5(4)). Sabah: notis Pemungut menyatakan tarikh anda mesti membuat tuntutan (Ordinan Tanah s.13)."
+ },
+ "today": "2026-12-06",
+ "language": "ms",
+ "disclaimer": "Maklumat undang-undang sahaja, bukan nasihat guaman. Bukan perkhidmatan rasmi kerajaan.",
+ "checklist": [
+  "Salinan kad pengenalan",
+  "Mesej dan e-mel berkaitan",
+  "Resit atau bukti bayaran",
+  "Gambar atau video"
+ ],
+ "process_id": ""
+}

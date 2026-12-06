@@ -1,1 +1,112 @@
-{"todo": "Replace this whole file with a real /analyze response for this example, then have a teammate check it."}
+{
+ "area": "scam",
+ "issue_type": "other",
+ "event_date": null,
+ "urgency": "high",
+ "rights": [
+  {
+   "text": "You have the right to call your bank's hotline or the National Scam Response Centre (997) immediately to report the scam and try to recover the funds.",
+   "fact_ids": [
+    "SCAM-1",
+    "SCAM-2"
+   ]
+  },
+  {
+   "text": "You must also lodge a police report at the nearest police station as a separate step from calling your bank or 997.",
+   "fact_ids": [
+    "SCAM-1"
+   ]
+  },
+  {
+   "text": "If your bank does not resolve the matter fairly, you may file a free complaint with the Financial Markets Ombudsman Service (FMOS) within 6 months of the bank's final decision or 60 days if the bank has not responded.",
+   "fact_ids": [
+    "SCAM-8"
+   ]
+  }
+ ],
+ "rights_30s": "You have the right to call your bank's hotline or the National Scam Response Centre (997) immediately to report the scam and try to recover the funds. You must also lodge a police report at the nearest police station as a separate step from calling your bank or 997. If your bank does not resolve the matter fairly, you may file a free complaint with the Financial Markets Ombudsman Service (FMOS) within 6 months of the bank's final decision or 60 days if the bank has not responded.",
+ "low_confidence": false,
+ "sources": [
+  {
+   "id": "SCAM-1",
+   "title": "Bank Negara Malaysia FAQ on scams",
+   "url": "https://www.bnm.gov.my/faqs/scams",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "SCAM-2",
+   "title": "Bank Negara Malaysia FAQ on scams",
+   "url": "https://www.bnm.gov.my/faqs/scams",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "SCAM-8",
+   "title": "Financial Markets Ombudsman Service",
+   "url": "https://www.fmos.org.my/en/our-scope/",
+   "verified_on": "2026-12-05"
+  }
+ ],
+ "facts_checked": "2026-12-06",
+ "triage": "This is an online financial scam where money was transferred from your bank account an hour ago. You need to act immediately to report it and try to stop the funds.",
+ "action_plan": [
+  {
+   "step": "Call your bank's hotline immediately",
+   "detail": "Banks run 24-hour scam hotlines. Tell them you were scammed and RM8,000 was transferred out. They may be able to freeze the account or trace the funds quickly."
+  },
+  {
+   "step": "Call the National Scam Response Centre on 997",
+   "detail": "Call 997 immediately (it operates 8am to 8pm daily, including weekends and public holidays). Report the scam. This is a separate step from calling your bank and helps trace and stop stolen funds quickly."
+  },
+  {
+   "step": "Lodge a police report",
+   "detail": "Go to the nearest police station and make a report about the scam. Bring your bank statements, transaction details and any messages from the scammer."
+  },
+  {
+   "step": "Keep all records",
+   "detail": "Save bank-in slips, transaction details, screenshots, chat messages, phone numbers and account numbers used by the scammer. You will need these for the bank investigation and any later complaint."
+  },
+  {
+   "step": "File a formal complaint with your bank",
+   "detail": "After reporting to 997 and the police, file a formal written complaint with your bank. Ask for their decision in writing."
+  },
+  {
+   "step": "If the bank refuses to help, complain to FMOS",
+   "detail": "If you are unhappy with the bank's response, you may file a free complaint with the Financial Markets Ombudsman Service (FMOS) within 6 months of the bank's final decision, or within 60 days if the bank has not responded within 60 days of your complaint."
+  }
+ ],
+ "agency": {
+  "name": "Your bank (24-hour hotline) and National Scam Response Centre (NSRC) on 997",
+  "how": "Call your bank's hotline immediately and call 997 to report the scam. Then lodge a police report at the nearest police station."
+ },
+ "documents": [
+  "Bank statements showing the unauthorised transfer",
+  "Transaction details and confirmation from your bank",
+  "Screenshots of any messages or communications from the scammer",
+  "Phone numbers and account numbers used by the scammer",
+  "Police report number and copy of the report",
+  "Bank's written response to your complaint"
+ ],
+ "law_refs": [
+  "Bank Negara Malaysia FAQ on scams",
+  "Bank Negara Malaysia, Scams and Fraud",
+  "Financial Markets Ombudsman Service"
+ ],
+ "letter": "[NAME]\n[IC NUMBER]\n[ADDRESS]\n\n[DATE]\n\nTo: [BANK NAME]\n\nSubject: Formal Complaint – Unauthorised Transfer and Scam\n\nI wish to lodge a formal complaint about an unauthorised transfer of RM8,000 from my account.\n\nWhat happened: On [DATE], someone pretending to be from your bank tricked me into authorising a transfer of RM8,000 from my account. I did not authorise this transfer and it was obtained by fraud. I reported this to your hotline immediately and also reported it to the National Scam Response Centre (997) and lodged a police report on [DATE] (police report number: [REPORT NUMBER]).\n\nWhat I am asking for: I ask that you investigate this unauthorised transaction fairly and transparently, recover the RM8,000 if possible, and provide me with a written decision on your findings and what compensation or refund you will provide.\n\nI attach copies of: bank statements, transaction details, screenshots of messages from the scammer, the police report, and records of my calls to your hotline.\n\nPlease confirm in writing that you have received this complaint and tell me the next step and your timeline for investigation.\n\nYours faithfully,\n[NAME]",
+ "whatsapp": "HAK AKU: Scam alert! Call your bank hotline NOW and call 997 (8am-8pm daily). Then make a police report. Keep all records: screenshots, transaction details, phone numbers. File a formal complaint with your bank. If they refuse to help, complain free to FMOS within 6 months.",
+ "deadline": {
+  "kind": "rule",
+  "status": "urgent",
+  "headline": "Scam: call your bank's 24-hour hotline and the National Scam Response Centre on 997 right now (997 calls must be made within 24 hours of the scam, 8am to 8pm daily), then make a police report. If the bank later refuses to help, you can go to FMOS within 6 months of the bank's final decision.",
+  "rule": "Scam: call your bank's 24-hour hotline and the National Scam Response Centre on 997 right now (997 calls must be made within 24 hours of the scam, 8am to 8pm daily), then make a police report. If the bank later refuses to help, you can go to FMOS within 6 months of the bank's final decision."
+ },
+ "today": "2026-12-06",
+ "language": "en",
+ "disclaimer": "Legal information only, not legal advice. Not an official government service.",
+ "checklist": [
+  "Copy of your identity card",
+  "Messages and emails about the matter",
+  "Receipt or proof of payment",
+  "Photos or videos"
+ ],
+ "process_id": ""
+}
