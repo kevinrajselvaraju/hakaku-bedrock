@@ -2,7 +2,7 @@
 
 Deadlines are computed in plain code, never by the language model, so the
 countdown the user sees is always arithmetic on a real calendar date.
-Rules come from the verified facts file (facts_box.md).
+The rule text here states law: keep it consistent with backend/facts/ where a fact covers it..
 """
 import datetime as dt
 import re

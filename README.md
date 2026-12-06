@@ -69,7 +69,7 @@ Deployed in `ap-southeast-5` (Malaysia). The models are `global.` inference prof
 ## How verification works
 1. A fact is added only after its official text (Act, ministry or tribunal page) has been read. It gets an ID, the source link and the date.
 2. Anything unconfirmed goes under "Not yet verified" and is removed before the model sees it.
-3. Answers cite fact IDs, and the app shows each source. Points with no source are marked as such. The model also receives an older summary without source links (`backend/facts_box.md`).
+3. Answers cite fact IDs, and the app shows each source. Points with no source are marked as such.
 4. Deadlines come from `backend/deadlines.py`.
 
 No lawyer has reviewed the facts.

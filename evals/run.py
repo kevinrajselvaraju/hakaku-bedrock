@@ -129,7 +129,7 @@ def allowed_text():
     """Everything an answer may take a section number, phone number or link from."""
     import app
 
-    return "\n".join([app.FACTS_TEMPLATE, app.VERIFIED_FACTS]
+    return "\n".join([app.MALAY_NAMES, app.VERIFIED_FACTS]
                      + [f["source_url"] for f in app.FACT_INDEX.values()]
                      + [v for table in deadlines.TEXT.values() for v in table.values()])
 
