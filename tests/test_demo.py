@@ -7,7 +7,7 @@ DEMO = os.path.join(os.path.dirname(__file__), "..", "frontend", "demo")
 AREAS = "work gig renting consumer police family housing land scam privacy harassment".split()
 SHAPE = {"area", "issue_type", "event_date", "urgency", "rights", "rights_30s", "low_confidence", "sources",
          "triage", "action_plan", "agency", "documents", "law_refs", "letter", "whatsapp", "deadline",
-         "today", "language", "disclaimer", "facts_checked", "checklist", "process_id", "issue_types", "deadlines"}
+         "today", "language", "disclaimer", "facts_checked", "checklist", "process_id", "issue_types", "deadlines", "evidence"}
 
 
 class TestDemoFiles(unittest.TestCase):

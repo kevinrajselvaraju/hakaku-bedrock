@@ -640,12 +640,14 @@ def finish(ctx, data, usage, model_used, t0):
     data["rights_30s"] = " ".join(r["text"] for r in data["rights"])
     data["action_plan"] = [{"step": deadlines.humanize(x["step"], lang), "detail": deadlines.humanize(x["detail"], lang)} for x in data["action_plan"]]
     data["documents"] = [deadlines.humanize(x, lang) for x in data["documents"]]
+    data["letter"] = letters.finish(data["letter"], today, lang)
     data["event_date"] = event_date.isoformat() if event_date else None
     data["deadline"] = deadline
     data["today"] = today.isoformat()
     data["language"] = lang
     data["disclaimer"] = DISCLAIMER[lang]
     data["checklist"] = intake.checklist(data["issue_type"], lang)
+    data["evidence"] = intake.evidence(data["checklist"], data["documents"], lang)
     data["process_id"] = process_id(data["area"], data["issue_type"])
     print(json.dumps({
         # The deploy smoke test is logged under its own name, so the impact figures do not count it.

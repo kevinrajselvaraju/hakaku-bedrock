@@ -116,5 +116,15 @@
    "rule": "Domestic violence: you can ask the Social Welfare Department for an Emergency Protection Order at any time, with no police report needed. It is normally issued within about 2 hours and lasts 7 days (Domestic Violence Act 1994 s.3A). If you are in danger, call 999.",
    "issue": "domestic_violence"
   }
+ ],
+ "evidence": [
+  "Copy of your identity card",
+  "Medical report or photos of injuries",
+  "Police report, if one was made",
+  "Messages and emails about the matter",
+  "Medical records or doctor's report if you have been treated",
+  "Messages, emails or recordings showing threats or violence",
+  "Names and contact details of witnesses who saw the violence",
+  "Emergency protection order (once issued)"
  ]
 }

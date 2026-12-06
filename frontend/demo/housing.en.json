@@ -130,5 +130,18 @@
    "rule": "Homebuyer claim at the Tribunal for Homebuyer Claims: file within 12 months. The 12 months run from the CCC date (late delivery), from the end of the defect liability period (defects), or from the date the sale agreement ended, depending on your claim.",
    "issue": "homebuyer_claim"
   }
+ ],
+ "evidence": [
+  "Copy of your identity card",
+  "Sale and purchase agreement",
+  "Receipt or proof of payment",
+  "Handover or completion documents",
+  "Photos or videos",
+  "Certificate of Completion and Compliance (CCC)",
+  "Photos of defects",
+  "Written communication with the developer (emails, letters, messages)",
+  "Receipts and invoices for repairs or temporary accommodation",
+  "List of defects with dates",
+  "Proof of the delivery delay (CCC date vs. agreed delivery date)"
  ]
 }

@@ -90,7 +90,7 @@
   "Employment Act 1955 s.69(1)",
   "Judiciary of Malaysia, small claim guide (Order 93, Rules of Court 2012)"
  ],
- "letter": "[NAME]\n[IC NUMBER]\n[ADDRESS]\n\n[DATE]\n\nTo: [OTHER PARTY]\n\nSubject: Demand for unpaid final salary\n\nI was employed by you as (job title) and my employment ended on 16 November 2026. My final salary for (period) has not been paid.\n\nThe unpaid amount is (amount). Please pay this in full and provide a written breakdown of the payment.\n\nPlease reply in writing by (date: suggest 7 days from sending this letter).\n\nI am keeping my payslips, bank records and all documents relating to my employment. If this is not resolved, I will lodge a complaint with the Labour Department (Jabatan Tenaga Kerja).\n\nYours faithfully,\n[NAME]",
+ "letter": "[NAME]\n[IC NUMBER]\n[ADDRESS]\n\n[DATE]\n\nTo: [OTHER PARTY]\n\nSubject: Demand for unpaid final salary\n\nI was employed by you as [JOB TITLE] and my employment ended on 16 November 2026. My final salary for [SALARY PERIOD] has not been paid.\n\nThe unpaid amount is [AMOUNT RM]. Please pay this in full and provide a written breakdown of the payment.\n\nPlease reply in writing by 13 Dec 2026.\n\nI am keeping my payslips, bank records and all documents relating to my employment. If this is not resolved, I will lodge a complaint with the Labour Department (Jabatan Tenaga Kerja).\n\nYours faithfully,\n[NAME]",
  "whatsapp": "HAK AKU: Deadline: 40 day(s) left. Last day: 15 Jan 2027. Next steps: 1) Gather evidence; 2) Calculate the exact amount owed; 3) Send a written demand. Where to go: Labour Department (Jabatan Tenaga Kerja, JTK).",
  "deadline": {
   "kind": "date",
@@ -138,5 +138,16 @@
    "short": "no time limit stated in our verified facts",
    "issue": "wage_claim"
   }
+ ],
+ "evidence": [
+  "Copy of your identity card",
+  "Employment contract or offer letter",
+  "Recent payslips",
+  "Bank statements showing payments",
+  "Record of days and hours worked",
+  "All payslips for the final pay period",
+  "Messages, emails or letters from your employer about the dismissal",
+  "Written record of the unpaid amount and the period it covers",
+  "Proof of any accrued leave or other entitlements owed on termination"
  ]
 }

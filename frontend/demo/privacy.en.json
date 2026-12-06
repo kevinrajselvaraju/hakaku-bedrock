@@ -125,5 +125,16 @@
    "rule": "Personal data: an organisation must answer your access or correction request within 21 days (it may take up to 14 more days only if it tells you in writing within the 21 days). No deadline for complaining to the Commissioner is stated in our verified facts, so act early.",
    "issue": "other"
   }
+ ],
+ "evidence": [
+  "Copy of your identity card",
+  "Messages and emails about the matter",
+  "Receipt or proof of payment",
+  "Photos or videos",
+  "Copy of your written data access request to the company",
+  "Copy of the company's reply (if any)",
+  "Copy of your written withdrawal of consent notice",
+  "Screenshots or copies of the leaked data or evidence of the breach",
+  "Your statutory declaration describing what happened and the harm caused"
  ]
 }

@@ -111,7 +111,7 @@
   "Consumer Protection Act 1999 s.112(1)",
   "Consumer Protection Act 1999 s.116"
  ],
- "letter": "[NAME]\n[IC NUMBER]\n[ADDRESS]\n\n[DATE]\n\nTo: [OTHER PARTY]\n\nSubject: Rejection of faulty phone and request for refund\n\nOn (purchase date) I bought a phone from you online for RM1,200. After 2 weeks, the phone stopped working. The problem is that the phone is faulty and does not work as it should.\n\nI reject this phone and request a full refund of RM1,200.\n\nPlease refund the amount I paid in writing by (reply date, for example 14 days from today). I am keeping the receipt, proof of payment, photographs of the phone, and all messages between us. If this is not resolved, I intend to lodge a claim with the Tribunal for Consumer Claims.\n\nYours faithfully,\n[NAME]",
+ "letter": "[NAME]\n[IC NUMBER]\n[ADDRESS]\n\n[DATE]\n\nTo: [OTHER PARTY]\n\nSubject: Rejection of faulty phone and request for refund\n\nOn [PURCHASE DATE] I bought a phone from you online for RM1,200. After 2 weeks, the phone stopped working. The problem is that the phone is faulty and does not work as it should.\n\nI reject this phone and request a full refund of RM1,200.\n\nPlease refund the amount I paid in writing by 13 Dec 2026. I am keeping the receipt, proof of payment, photographs of the phone, and all messages between us. If this is not resolved, I intend to lodge a claim with the Tribunal for Consumer Claims.\n\nYours faithfully,\n[NAME]",
  "whatsapp": "HAK AKU: Deadline: Consumer claim at the Tribunal for Consumer Claims (TTPM): claim within 3 years. Next steps: 1) Write to the seller; 2) Give the seller time to respond; 3) Gather your evidence. Where to go: Tribunal for Consumer Claims (Tribunal Tuntutan Pengguna Malaysia).",
  "deadline": {
   "kind": "rule",
@@ -142,5 +142,16 @@
    "rule": "Consumer claim at the Tribunal for Consumer Claims (TTPM): claim within 3 years.",
    "issue": "consumer_claim"
   }
+ ],
+ "evidence": [
+  "Copy of your identity card",
+  "Receipt or proof of payment",
+  "Warranty card or advertisement",
+  "Photos or videos",
+  "Messages and emails about the matter",
+  "Photos of the phone showing the fault",
+  "Written messages or emails with the seller",
+  "Warranty or guarantee documents (if any)",
+  "Your written rejection letter to the seller"
  ]
 }

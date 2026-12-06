@@ -134,5 +134,15 @@
    "rule": "Police can hold a person for up to 24 hours. After that a Magistrate must issue a remand order (CPC s.117). Act now.",
    "issue": "arrest"
   }
+ ],
+ "evidence": [
+  "Copy of your identity card",
+  "Time and place of the arrest, written down",
+  "Police station and officer details",
+  "Names and badge numbers of police officers involved",
+  "Any written statement from police about the grounds of arrest",
+  "Contact details of any witnesses to the arrest",
+  "Your brother's identification documents",
+  "Statutory declaration about your family's financial situation (for legal aid)"
  ]
 }

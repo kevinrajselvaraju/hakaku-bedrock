@@ -163,5 +163,14 @@
    "rule": "Tuntutan pengguna di Tribunal Tuntutan Pengguna Malaysia (TTPM): tuntut dalam tempoh 3 tahun.",
    "issue": "consumer_claim"
   }
+ ],
+ "evidence": [
+  "Salinan kad pengenalan",
+  "Resit atau bukti bayaran",
+  "Kad waranti atau iklan",
+  "Gambar atau video",
+  "Mesej dan e-mel berkaitan",
+  "Salinan surat bertulis kepada penjual meminta bayaran balik",
+  "Salinan balasan penjual (jika ada)"
  ]
 }

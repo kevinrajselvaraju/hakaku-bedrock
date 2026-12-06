@@ -145,5 +145,16 @@
    "rule": "No filing deadline is stated in our verified facts for this issue. Act early and keep your evidence.",
    "issue": "deposit"
   }
+ ],
+ "evidence": [
+  "Copy of your identity card",
+  "Tenancy agreement",
+  "Deposit receipt or transfer record",
+  "Photos or videos",
+  "Messages and emails about the matter",
+  "Receipts for the deposit payment",
+  "Photographs of the property condition when you moved out",
+  "Your written request letter to the landlord",
+  "Any reply from the landlord"
  ]
 }

@@ -8,11 +8,11 @@ To: [OTHER PARTY]
 
 Subject: Request for refund of my rental deposit
 
-I rented (address of the rented property) from you and moved out on (move-out date). You are still holding my deposit of (amount).
+I rented [PROPERTY ADDRESS] from you and moved out on [MOVE OUT DATE]. You are still holding my deposit of [AMOUNT RM].
 
 Please refund the deposit. If you intend to keep any part of it, please give me a written, itemised list with receipts or photographs.
 
-Please reply in writing by (reply date chosen by the writer). I am keeping the tenancy agreement, receipts and photographs.
+Please reply in writing by [REPLY BY]. I am keeping the tenancy agreement, receipts and photographs.
 
 Yours faithfully,
 [NAME]
