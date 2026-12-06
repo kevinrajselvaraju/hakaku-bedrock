@@ -3079,5 +3079,30 @@ class TestCounsellorsKlHotels(unittest.TestCase):
             self.assertIn(marker, p)
             self.assertIn(name, p)
 
+class TestSolidWasteForeignJudgments(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_facts_citable_and_exact(self):
+        for pfx, n in (("SWP-", 17), ("REJ-", 11)):
+            ids = [k for k in self.idx if k.startswith(pfx)]
+            self.assertGreaterEqual(len(ids), n, pfx)
+            for k in ids:
+                self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("three days", self.idx["SWP-11"]["text"])
+        self.assertIn("Labuan", self.idx["SWP-1"]["text"])
+        self.assertIn("six years", self.idx["REJ-3"]["text"])
+        self.assertIn("Singapore", self.idx["REJ-1"]["text"])
+
+    def test_prompt_rules(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        for marker, name in (("10fi.", "Solid Waste entries"), ("10fj.", "Foreign Judgments entries")):
+            self.assertIn(marker, p)
+            self.assertIn(name, p)
+
 if __name__ == "__main__":
     unittest.main()
