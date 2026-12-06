@@ -255,8 +255,10 @@ box-shadow:0 10px 28px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.09)}
 @keyframes strike{0%,100%{transform:rotate(30deg)}45%{transform:rotate(38deg)}55%,62%{transform:rotate(0)}}
 @keyframes knock{0%,54%,72%,100%{opacity:0}56%,66%{opacity:1}}
 </style>
+<link rel="stylesheet" href="glass.css">
 </head>
 <body>
+<div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="sym s1"></i><i class="sym s2"></i><i class="sym s3"></i><i class="sym s4"></i><i class="sym s5"></i></div>
 <a class="skip" href="#main" data-i="skip">Skip to content</a>
 <header><div class="wrap">
   <div class="brand">
@@ -893,7 +895,7 @@ function render(d,sample){
  $('disc').textContent=d.disclaimer||'';
  lastArea=d.area||'other';lastSample=!!sample;$('fbYes').disabled=false;$('fbNo').disabled=false;$('fbMsg').textContent=t.fbNote;
  form.step=3;drawForm();save();
- $('out').style.display='block';examples(false);enter();$('out').scrollIntoView({behavior:'smooth',block:'start'});
+ $('out').style.display='grid';examples(false);enter();$('out').scrollIntoView({behavior:'smooth',block:'start'});
 }
 // ---- Result stage: ring from the computed deadline, first step, cards sliding in ----
 var CALM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -999,7 +1001,7 @@ function askStream(payload){
   if(!line.trim())return;
   var ev=JSON.parse(line);
   if(ev.type==='delta'){
-   if(!text){$('rights').textContent='';$('sample').hidden=true;$('out').classList.add('streaming');$('out').style.display='block';examples(false);$('spin').style.display='none';$('out').scrollIntoView({block:'start'})}
+   if(!text){$('rights').textContent='';$('sample').hidden=true;$('out').classList.add('streaming');$('out').style.display='grid';examples(false);$('spin').style.display='none';$('out').scrollIntoView({block:'start'})}
    text+=ev.text;$('rights').textContent=text;
   }else if(ev.type==='final'){finished=true;reset();render(ev.data)}
   else if(ev.type==='error')throw new Error('stream');

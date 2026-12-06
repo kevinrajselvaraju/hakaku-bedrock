@@ -1,0 +1,128 @@
+/* Shared look for every page: one moving gradient background, glossy glass, bento grids, app-style page changes. */
+html{background:#07121f}
+body{background:transparent!important}
+body::before,.hero::before,#out::before{display:none!important}
+.hero{background:none}
+header{background:rgba(11,29,51,.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+
+/* ---- Background: gradient, slow light, drifting songket, rising symbols of the law ---- */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+background:radial-gradient(1100px 700px at 6% -8%,rgba(232,196,74,.22),transparent 60%),
+radial-gradient(1000px 800px at 104% 12%,rgba(46,120,205,.45),transparent 62%),
+radial-gradient(900px 700px at 46% 118%,rgba(24,82,140,.7),transparent 65%),
+linear-gradient(168deg,#0B1D33 0%,#0f3260 40%,#0c2a4f 68%,#07121f 100%)}
+.bg::before{content:"";position:absolute;inset:-56px;opacity:.09;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23E8C44A' stroke-width='1.2' stroke-linejoin='round'%3E%3Cpath d='M0 56 28 0 56 56Z'/%3E%3Cpath d='M14 56 28 28 42 56'/%3E%3Cpath d='M28 56V28'/%3E%3C/g%3E%3C/svg%3E") 0 0/56px 56px;
+-webkit-mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.35));mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.35))}
+.orb{position:absolute;width:70vmax;height:70vmax;border-radius:50%;will-change:transform}
+.o1{left:-28vmax;top:-34vmax;background:radial-gradient(circle,rgba(232,196,74,.20),transparent 62%)}
+.o2{right:-34vmax;top:6vmax;background:radial-gradient(circle,rgba(70,150,235,.32),transparent 62%)}
+.o3{left:12vmax;bottom:-46vmax;background:radial-gradient(circle,rgba(30,110,175,.5),transparent 62%)}
+.sym{position:absolute;left:var(--x);bottom:var(--y,10%);width:var(--s);height:var(--s);background:var(--img) center/contain no-repeat;opacity:.14}
+.sym.s1{--img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23E8C44A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 10v40M20 52h24M12 20h40M12 20 5 37h14zM52 20l-7 17h14zM5 37a7 5 0 0 0 14 0M45 37a7 5 0 0 0 14 0'/%3E%3C/svg%3E");--x:8%;--s:78px;--t:70s;--d:-8s;--sway:40px;--r0:-10deg;--r1:8deg;--y:27%}
+.sym.s2{--img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23E8C44A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 24 32 10l24 14zM6 54h52M10 50h44M14 28v22M26 28v22M38 28v22M50 28v22'/%3E%3C/svg%3E");--x:26%;--s:92px;--t:88s;--d:-52s;--sway:-30px;--r0:4deg;--r1:-6deg;--y:42%}
+.sym.s3{--img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23E8C44A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 16C26 12 16 12 8 14v36c8-2 18-2 24 2 6-4 16-4 24-2V14c-8-2-18-2-24 2zM32 16v36'/%3E%3C/svg%3E");--x:47%;--s:70px;--t:64s;--d:-30s;--sway:46px;--r0:12deg;--r1:-8deg;--y:57%}
+.sym.s4{--img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23E8C44A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 8l20 7v15c0 14-9 22-20 26C21 52 12 44 12 30V15zM23 31l7 7 12-14'/%3E%3C/svg%3E");--x:68%;--s:84px;--t:80s;--d:-18s;--sway:-36px;--r0:-6deg;--r1:10deg;--y:72%}
+.sym.s5{--img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='%23E8C44A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 8h28l8 8v40H16zM44 8v8h8M24 24h20M24 32h20M24 40h10M36 48a6 6 0 1 0 12 0a6 6 0 1 0-12 0'/%3E%3C/svg%3E");--x:88%;--s:74px;--t:74s;--d:-62s;--sway:30px;--r0:8deg;--r1:-12deg;--y:87%}
+@media(prefers-reduced-motion:no-preference){
+.bg::before{animation:weave 90s linear infinite}
+.o1{animation:glow1 42s ease-in-out infinite alternate}
+.o2{animation:glow2 52s ease-in-out infinite alternate}
+.o3{animation:glow3 60s ease-in-out infinite alternate}
+.sym{bottom:-120px;opacity:0;animation:floatup var(--t) linear var(--d) infinite}
+}
+@keyframes weave{to{transform:translate3d(56px,56px,0)}}
+@keyframes glow1{to{transform:translate3d(20vmax,14vmax,0) scale(1.18)}}
+@keyframes glow2{to{transform:translate3d(-22vmax,10vmax,0) scale(1.1)}}
+@keyframes glow3{to{transform:translate3d(18vmax,-12vmax,0) scale(1.2)}}
+@keyframes floatup{0%{transform:translate3d(0,0,0) rotate(var(--r0));opacity:0}12%{opacity:.15}86%{opacity:.15}100%{transform:translate3d(var(--sway),-125vh,0) rotate(var(--r1));opacity:0}}
+@media(max-width:700px){.sym.s4,.sym.s5{display:none}}
+@media print{.bg{display:none}}
+
+/* ---- Glossy glass: a lit top edge, a soft diagonal shine, depth underneath ---- */
+:root{--glass:rgba(24,62,110,.34);--gloss:linear-gradient(135deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.07) 32%,rgba(255,255,255,.015) 58%,rgba(255,255,255,.10) 100%)}
+.chip,.badges li,footer details,#out .card,main.wrap section,.side a,.side .chip,.cta,main.wrap>p.small:has(+.cta){
+position:relative;isolation:isolate;background-image:var(--gloss);
+-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);
+box-shadow:0 14px 34px rgba(2,10,24,.38),0 2px 6px rgba(2,10,24,.22),inset 0 1.5px 0 rgba(255,255,255,.38),inset 1px 0 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(255,255,255,.06)}
+.chip::after,#out .card::after,main.wrap section::after,.side a::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+background:linear-gradient(112deg,transparent 28%,rgba(255,255,255,.13) 42%,transparent 56%) 130% 0/260% 100% no-repeat}
+@media(prefers-reduced-motion:no-preference){
+.chip,.side a{transition:transform .35s cubic-bezier(.2,.9,.25,1),border-color .2s,box-shadow .35s}
+.chip::after,.side a::after{transition:background-position .9s cubic-bezier(.2,.7,.2,1)}
+.chip:hover,.side a:hover{transform:translateY(-3px)}
+.chip:hover::after,.side a:hover::after{background-position:-30% 0}
+.chip:active,.side a:active{transform:scale(.96)}
+}
+.chip:hover,.side a:hover{box-shadow:0 18px 40px rgba(2,10,24,.45),0 2px 6px rgba(2,10,24,.22),inset 0 1.5px 0 rgba(255,255,255,.5),inset 1px 0 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(255,255,255,.08)}
+#out{--card:rgba(20,52,96,.42);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border-color:rgba(255,255,255,.14);box-shadow:none}
+@media(prefers-reduced-transparency:reduce){.chip,.badges li,footer details,#out .card,main.wrap section,.side a,.cta,main.wrap>p.small:has(+.cta),header{-webkit-backdrop-filter:none;backdrop-filter:none;background-color:#0f2440}}
+
+/* ---- Bento: tiles of different sizes that fit together ---- */
+.chips{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:84px;gap:10px;margin:8px 0 24px}
+.chips .chip,#chips .chip:last-child:nth-child(5n+1){grid-column:span 2;min-height:0;flex-direction:column;border-radius:20px}
+#chips .chip:first-child{grid-row:span 2;gap:12px;font-size:1.05rem}
+#chips .chip:first-child svg{width:46px;height:46px;stroke-width:1.5}
+#learnList .chip:nth-child(4),#learnList .chip:nth-child(5),#learnList .chip:nth-child(9),#learnList .chip:nth-child(10){grid-column:span 3}
+@media(max-width:560px){
+.chips{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:78px}
+.chips .chip,#chips .chip:last-child:nth-child(5n+1),#learnList .chip:nth-child(n){grid-column:span 1}
+#chips .chip:first-child{grid-column:span 2;grid-row:span 1;flex-direction:row;gap:12px}
+#chips .chip:first-child svg{width:30px;height:30px}
+}
+.badges li{border-color:rgba(232,196,74,.4)}
+/* result: a two-column bento on wider screens */
+#out{gap:14px;grid-template-columns:minmax(0,1fr)}
+#out>*{grid-column:1/-1;margin:0}
+#out .card{margin:0;border-radius:22px}
+#out>.sample{justify-self:center}
+@media(min-width:700px){
+#out{grid-template-columns:repeat(2,minmax(0,1fr))}
+#ready,#follow,#fb,#keepBox{grid-column:span 1}
+#ready:has(+#follow[hidden]),#ready[hidden]+#follow,#fb:has(+#keepBox[hidden]),#fb[hidden]+#keepBox{grid-column:1/-1}
+}
+#out .top{display:contents}
+#out .top>.card{grid-column:span 1}
+@media(max-width:699px){#out .top>.card{grid-column:1/-1}}
+#out .top:has(#first[hidden])>.card{grid-column:1/-1}
+
+/* ---- Side menu: all topics always shown, never its own scroll bar. On short windows it moves with the page, so the page's one scroll bar reaches every option ---- */
+@media(min-width:1240px){
+.side{top:140px;max-height:none;overflow:visible}
+.side #sideList{gap:8px}
+}
+@media(min-width:1240px) and (max-height:790px){.side{position:absolute}}
+
+/* ---- The question box: no resize grip and no scroll bar; it grows with the text ---- */
+textarea{resize:none;field-sizing:content;min-height:130px;max-height:50vh;scrollbar-width:none}
+textarea::-webkit-scrollbar{display:none}
+
+/* ---- Learn, trust and impact pages ---- */
+main.wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+main.wrap>*{grid-column:1/-1;margin-top:0;margin-bottom:0}
+main.wrap section{margin:0;border-radius:22px;border-color:rgba(255,255,255,.16)}
+main.wrap>h1{margin:22px 0 0}
+.cta{border-radius:20px;text-align:center}
+main.wrap>p.small:has(+.cta){margin:0;padding:14px 16px;border:1px solid rgba(255,255,255,.14);border-radius:22px;background-color:var(--glass)}
+#charts,main.wrap>[data-page]{display:contents}
+main.wrap>[data-page]>h1{grid-column:1/-1;margin:22px 0 0}
+main.wrap>[data-page]>section,main.wrap>#none,#charts>section{grid-column:1/-1}
+@media(min-width:700px){
+main.wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+main.wrap>p.small:has(+.cta){grid-column:1/2}
+main.wrap>.cta{grid-column:2/3;align-self:stretch}
+main.wrap:has(.numbers)>[data-page]>section{grid-column:span 1}
+main.wrap:has(.numbers)>[data-page]>section:first-of-type{grid-column:1/-1}
+#charts>section:nth-child(n+2){grid-column:span 1}
+}
+
+/* ---- Pages open and close like apps on a phone ---- */
+@media(prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+.bg{view-transition-name:bg}
+header{view-transition-name:hdr}
+.side{view-transition-name:side}
+::view-transition-old(root){animation:.28s cubic-bezier(.4,0,1,1) both app-out}
+::view-transition-new(root){animation:.55s cubic-bezier(.16,1,.3,1) both app-in}
+}
+@keyframes app-out{to{opacity:0;transform:scale(1.07);filter:blur(8px)}}
+@keyframes app-in{from{opacity:0;transform:scale(.9) translateY(3%);filter:blur(8px);border-radius:32px}to{opacity:1;transform:none;filter:none}}

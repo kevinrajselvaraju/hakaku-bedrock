@@ -152,8 +152,10 @@ def page(area, index, titles, offices):
 <style>
 {STYLE}
 </style>
+<link rel="stylesheet" href="../glass.css">
 </head>
 <body>
+<div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="sym s1"></i><i class="sym s2"></i><i class="sym s3"></i><i class="sym s4"></i><i class="sym s5"></i></div>
 <header><div class="wrap">
   <a class="brand" href="../"><img src="../assets/logo.svg" alt="">HAK AKU</a>
   <div class="toggle"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ms" aria-pressed="false">BM</button></div>
