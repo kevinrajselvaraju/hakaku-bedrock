@@ -162,3 +162,9 @@ html[data-theme=light] .tr-card,html[data-theme=light] .tour-card{background:#ff
 .menu-open .navlink,.menu-open .navtour{border:1px solid var(--v-line)!important;background:var(--v-surface)!important;color:var(--v-ink)!important}
 .menu-open .navhome{border-color:#E8C44A!important}
 }
+
+/* how.js sets its own colours with higher specificity: the theme wins here */
+.hw .hw-wrap>p,.hw .hw-eg,.hw small,.hw .hw-ring span,.hw-step span{color:var(--v-mute)!important}
+.hw-step p,.hw-step .hw-box,.hw-step .hw-cnt,.hw-flow>*,.hw-card,.hw-chip{color:var(--v-ink)!important}
+.hw-cnt{color:var(--v-link)!important}
+.hw>p,.hw>.hw-sub,.hw .wrap>p{color:var(--v-mute)!important}
