@@ -357,3 +357,7 @@ main.wrap>h1+p.small,main.wrap>p.small#intro{margin:0 0 18px}
 /* Light mode: gold text and outlines become the brand blue (dark mode keeps gold). */
 html[data-theme=light] .src{color:#13406F!important;border-color:#13406F!important}
 html[data-theme=light] .step{color:#13406F!important}
+html[data-theme=light] .tag{background:#e3ecf8!important;color:#0B1D33!important}
+html[data-theme=light] .tag.high{background:#fde4e4!important;color:#a31d22!important}
+html[data-theme=light] .tag.medium{background:#fdf0d5!important;color:#7a4b00!important}
+html[data-theme=light] .tag.low{background:#dff4e8!important;color:#13663c!important}

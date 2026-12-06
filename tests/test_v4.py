@@ -272,3 +272,4 @@ class TestLightTextColour(unittest.TestCase):
         css = read("v4.css")
         self.assertIn("html[data-theme=light] .src{color:#13406F!important", css)
         self.assertIn("html[data-theme=light] .step{color:#13406F!important}", css)
+        self.assertIn("html[data-theme=light] .tag{background:#e3ecf8!important;color:#0B1D33!important}", css)
