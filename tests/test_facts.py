@@ -2780,5 +2780,28 @@ class TestSuhakamFranchise(unittest.TestCase):
             self.assertIn(marker, p)
             self.assertIn(name, p)
 
+class TestRailways(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("RWY-")]
+        self.assertGreaterEqual(len(ids), 14)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("special charge", self.idx["RWY-3"]["text"])
+        self.assertIn("emergency signal", self.idx["RWY-7"]["text"])
+        self.assertIn("common carrier", self.idx["RWY-12"]["text"])
+        self.assertIn("twenty-four hours", self.idx["RWY-11"]["text"])
+
+    def test_prompt_rule(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10eh.", p)
+        self.assertIn("Railways entries", p)
+
 if __name__ == "__main__":
     unittest.main()
