@@ -12,16 +12,20 @@ html[data-theme=light]{color-scheme:light;--v-bg:#f3f6fb;--v-bg2:#e6edf7;--v-sur
 
 /* ---- Background: quiet, no pattern, no floating symbols ---- */
 html{background:var(--v-bg);scrollbar-gutter:stable;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.bg{background:linear-gradient(180deg,var(--v-bg2) 0%,var(--v-bg) 420px)!important}
-.bg::before,.sym,.orb,.bgcv,.deco,.side,.empty{display:none!important}
+/* Dark mode keeps the original living background (glass.css gradient and pattern, bg.js canvas, floating symbols); light mode is plain. */
+.sym,.deco,.side,.empty{display:none!important}
+html[data-theme=light] .bg::before,html[data-theme=light] .orb,html[data-theme=light] .bgcv,html[data-theme=light] .gl{display:none!important}
 html[data-theme=light] .bg{background:linear-gradient(180deg,#e6edf7 0%,#f3f6fb 420px)!important}
 body{color:var(--v-ink)}
 
 /* ---- Flat surfaces ---- */
-.chip,.badges li,footer details,#out .card,main.wrap section,.cta,main.wrap>p.small:has(+.cta),#step1,#step2,.hero .panel,.hw-card,.hw-flow,.hw .card{
+.badges li,footer details,#out .card,main.wrap section,.cta,main.wrap>p.small:has(+.cta),#step1,#step2,.hero .panel,.hw-card,.hw-flow,.hw .card{
 background:color-mix(in srgb,var(--v-surface) 95%,transparent)!important;background-image:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
 border:1px solid var(--v-line)!important;box-shadow:var(--v-shadow)!important;color:var(--v-ink)}
-.chip::after,#out .card::after,main.wrap section::after{display:none!important}
+#out .card::after,main.wrap section::after{display:none!important}
+/* The example and learn tiles keep their original glass bento look in dark mode; light mode uses flat tiles. */
+html[data-theme=light] .chip{background:var(--v-surface)!important;background-image:none!important;border:1px solid var(--v-line)!important;box-shadow:var(--v-shadow)!important}
+html[data-theme=light] .chip::after{display:none!important}
 html[data-theme=light] .chip,html[data-theme=light] #out .card{color:var(--v-ink)}
 .small,.micnote,.count,.lawstat,.notice,.badgenote,.stepno{color:var(--v-mute)}
 .hero textarea,.hero input[type=text],.hero input[type=date],.hero input[type=number]{background:var(--v-surface2);color:var(--v-ink);border:2px solid var(--v-line)}
@@ -98,16 +102,9 @@ background:var(--v-bg)!important;-webkit-backdrop-filter:none!important;backdrop
 @media(min-width:1024px){.quickbar{display:none!important}body.has-quickbar{padding-bottom:0}}
 
 /* ---- Examples are small pills; Learn your rights is a tidy grid of tiles ---- */
-#chips,#learnList{display:grid!important;gap:12px;grid-template-columns:repeat(auto-fill,minmax(176px,1fr))!important}
-#chips .chip,#chips .chip:first-child,#chips .chip:last-child,#learnList .chip{grid-column:auto!important;grid-row:auto!important;font-size:.95rem}
-#chips .chip,#chips .chip:first-child,#chips .chip:last-child{flex-direction:row!important;justify-content:flex-start!important;gap:10px;min-height:48px;padding:8px 16px!important;border-radius:999px!important}
-#chips .chip svg,#chips .chip:first-child svg{width:20px!important;height:20px!important}
-#learnList .chip{flex-direction:column!important;justify-content:center!important;gap:10px;min-height:96px;padding:16px!important;border-radius:18px!important;text-align:center}
-#learnList .chip svg{width:28px;height:28px}
 .chip{color:var(--v-ink)!important;text-decoration:none}
 .chip svg{stroke:var(--v-link)}
 .chip:hover{border-color:#E8C44A!important;transform:translateY(-2px)}
-@media(max-width:560px){#chips,#learnList{grid-template-columns:repeat(2,minmax(0,1fr))!important}#chips .chip{padding:8px 12px!important;font-size:.88rem}}
 
 /* ---- How it works and footer ---- */
 .hw-step,.hw-flow li,.hw .box{background:var(--v-surface2);border-color:var(--v-line);color:var(--v-ink)}
@@ -199,7 +196,6 @@ footer .small{margin:0 0 10px}
 footer a{padding:6px 0}
 
 /* ---- Learn tiles and "How it works" ---- */
-.chips{grid-auto-rows:auto!important}
 .hw-chips{height:auto!important;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .hw-chip{position:static!important;top:auto!important;left:auto!important;max-width:100%!important}
 .hw-flow,.hw-arch .hw-flow{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
@@ -215,8 +211,7 @@ html.theme-vt *{transition:none!important}
 #out [data-tab]{animation:vIn .36s cubic-bezier(.2,.8,.2,1) both}
 @keyframes vIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* Changing page: the header and the background stay put, the content fades and rises gently. */
-::view-transition-old(root){animation:.12s ease both vOut}
-::view-transition-new(root){animation:.22s ease-out both vRise}
+@view-transition{navigation:none}
 @keyframes vOut{to{opacity:0}}
 @keyframes vRise{from{opacity:0}}
 .leaving main.wrap>*{transition:opacity .16s ease!important;transform:none!important;transition-delay:0s!important}
@@ -263,13 +258,6 @@ main.wide .btn:hover{background:#E8C44A;color:#0B1D33;border-color:#E8C44A}
 @media(max-width:640px){main.wide .cards{grid-template-columns:minmax(0,1fr)!important}}
 
 /* ---- Home: examples are small "+" pills, Learn is a grid of tiles with an arrow ---- */
-#chips{display:flex!important;flex-wrap:wrap;gap:10px}
-#chips .chip,#chips .chip:first-child,#chips .chip:last-child{flex:none;min-height:42px;padding:6px 16px!important;font-size:.92rem;border-style:dashed!important}
-#chips .chip svg,#chips .chip:first-child svg{display:none!important}
-#chips .chip::before{content:"+";color:var(--v-link);font-weight:700;font-size:1.1rem;margin-right:2px}
-#learnList .chip{position:relative;padding-bottom:30px!important}
-#learnList .chip::after{content:"\2192"!important;display:block!important;position:absolute!important;inset:auto 14px 8px auto!important;width:auto!important;height:auto!important;background:none!important;color:var(--v-link);font-weight:700;font-size:1.05rem;z-index:auto!important;transition:transform .2s}
-#learnList .chip:hover::after{transform:translateX(4px)}
 
 /* ---- Learn pages: numbered parts joined by arrows, and folds that look like they open ---- */
 main.wrap:has(>.homebar){counter-reset:st;grid-template-columns:minmax(0,1fr)!important;row-gap:26px!important}
@@ -355,3 +343,10 @@ main.wrap>h1{margin:0 0 6px}
 main h1::after{margin:10px 0 14px}
 main.wrap>h1+p.small,main.wrap>p.small#intro{margin:0 0 18px}
 .stats{margin-top:0}
+
+/* ---- Glitter: a few tiny gold sparkles that fade in and out (made by bg.js; dark mode only, still for reduced motion) ---- */
+.gl{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:#ffe9a8;box-shadow:0 0 4px rgba(255,233,168,.7);opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.gl{animation:glit var(--d) ease-in-out var(--w) infinite}}
+@keyframes glit{0%,100%{opacity:0;transform:scale(.4)}45%,55%{opacity:.85;transform:scale(1)}}
+/* Speed: no live blur over the moving background, and cheap hover feedback. */
+.chip,.side a,.quickbar,.badges li{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
