@@ -20,21 +20,6 @@
     sp.style.cssText = '--x:' + (Math.random() * 100).toFixed(1) + '%;--y:' + (Math.random() * 100).toFixed(1) + '%;--s:' + (1.5 + Math.random() * 1.8).toFixed(1) + 'px;--d:' + (3 + Math.random() * 4).toFixed(1) + 's;--w:-' + (Math.random() * 7).toFixed(1) + 's';
     host.appendChild(sp);
   }
-  // Acts: the names of Acts the app already holds, very faint, each resting on a line of the gold pattern (positions are multiples of the 56px tile).
-  var ACTS = ['Employment Act 1955', 'Consumer Protection Act 1999', 'Gig Workers Act 2025', 'Personal Data Protection Act 2010', 'Housing Development Act 1966', 'Strata Management Act 2013', 'Sale of Goods Act 1957', 'Road Transport Act 1987', 'Specific Relief Act 1950', 'Trade Unions Act 1959', 'Wills Act 1959', 'Statutory Declarations Act 1960', 'Town and Country Planning Act 1976', 'Small Estates (Distribution) Act 1955', 'Water Services Industry Act 2006', 'Stamp Act 1949'];
-  var acts = document.createElement('div');
-  acts.className = 'acts';
-  acts.setAttribute('aria-hidden', 'true');
-  var cols = Math.ceil(innerWidth / 336) + 1, rows = Math.ceil(innerHeight / 168) + 1;
-  for (var r = 0; r < rows; r++) {
-    for (var c = 0; c < cols; c++) {
-      var ai = document.createElement('span');
-      ai.textContent = ACTS[(r * 5 + c * 3) % ACTS.length];
-      ai.style.cssText = 'left:' + (c * 336 + (r % 2) * 168) + 'px;top:' + (r * 168 + 112) + 'px';
-      acts.appendChild(ai);
-    }
-  }
-  host.appendChild(acts);
   var ctx = cv.getContext('2d');
   // The blobs are soft, so a quarter of the pixels is enough and keeps the page light (device pixel ratio never above 1.5).
   var dpr = Math.min(window.devicePixelRatio || 1, 1.5) * 0.5;
