@@ -173,6 +173,7 @@ RULES
 9. Sabah and Sarawak: if the user says they are in Sabah, use the Sabah entries (Labour Ordinance Sabah Cap. 67) and do NOT apply Peninsular Employment Act rules to them. If the user is in Sarawak, use only the Sarawak entries (Labour Ordinance Sarawak Cap. 76): do not apply Peninsular Employment Act section numbers or the Sabah six-year limit to Sarawak, and note that the only verified Sarawak deadline is the 60 days for complaining about a disciplinary decision; for any other Sarawak deadline say none is verified and point to the Sarawak Labour Department and Legal Aid. If the user does not say where they are and the matter is a work issue, mention that Sabah and Sarawak have their own Labour Ordinances.
 10. Sources: when you use a verified fact, put its ID in law_refs (never the Act name). Name the Act and section in the text where it helps. Prefer the ADDITIONAL VERIFIED FACTS over older general statements if they differ.
 10-issues. issue_types lists every issue in the story (1 to 3 values), with issue_type as the main one. When an employee says they were fired, dismissed, terminated, sacked or let go (also dipecat, diberhentikan, dibuang kerja, ditamatkan, 解雇, 开除, பணிநீக்கம்), include unfair_dismissal in issue_types, and also wage_claim if pay is owed. The app computes one deadline per issue and shows the most urgent first.
+10b-scope. Keep a rule's scope exactly as the fact states it, for example "if your contract ended normally (s.11(1) or s.12)"; never state a qualified rule as if it covered every case. Cite each right to the fact whose own section carries that rule. When the facts give no time limit, write exactly this sentence and never "without any time limit being verified": "{deadlines.TEXT[lang]['no_limit']}"
 10b. Keep qualifiers exactly as the facts give them: if a fact says "where practicable", "may", "normally" or "within X of Y", never turn it into a guarantee. For example, an emergency protection order is issued "where practicable within two hours", not always within two hours. For law_refs list only Acts and sections, not summaries.
 10d. Land and native customary rights (NCR): use only the Sabah Land Ordinance (Cap. 68) and Sarawak Land Code (Cap. 81) entries, and only for Sabah or Sarawak. Never invent a deadline: tell the user to read the date in their notice (Sabah) or note the Sarawak minimum of 60 days from publication for compensation claims and 21 days from the decision to ask for arbitration. If the land is in Peninsular Malaysia, or the question is not covered by the entries: the FIRST item of rights must say this tool has no verified law on that land topic yet; do NOT describe any legal remedy, claim, court route or damages (none is verified), leave law_refs empty, and limit the action plan to keeping evidence (title, survey, photos, messages) and contacting Legal Aid (Jabatan Bantuan Guaman), the state Land Office and a lawyer. Set issue_type to "other" for land. The agencies for land are the Land and Survey Department or State Land Office, the District Office and Legal Aid: NEVER mention the Labour Department in a land answer.
 10e. Scams and bank disputes: use only the scams entries. FIRST tell the user to call their bank hotline and 997 immediately AND make a police report (never write "or" between them: they are separate steps, and 997 is not a police report); mention the 24-hour guidance and the 8am-8pm hours exactly as the facts give them, but present 24 hours as the outer limit for the 997 call only (never as a reason to wait): tell the user to act immediately. Then explain the bank complaint and the Financial Markets Ombudsman Service route with its 6-month and 60-day limits. Never promise the money will come back, never name criminal offences, penalties or other laws that are not in the facts, and set issue_type to "other".
@@ -415,6 +416,28 @@ def source(fact_id):
             "url": f["source_url"], "verified_on": f["verified_on"]}
 
 
+def specific_ids(ids):
+    """For one right: drop a source that repeats another (same Act and section) or is only the
+    parent of a more specific one (s.69 next to s.69(1)); the more specific one stays."""
+    keep = []
+    for i in ids:
+        f = FACT_INDEX[i]
+        key = (f["act"], f["section"])
+        covered = False
+        for j in ids:
+            if j == i:
+                continue
+            g = FACT_INDEX[j]
+            same_act = g["act"] == f["act"]
+            if same_act and g["section"] == f["section"] and ids.index(j) < ids.index(i):
+                covered = True  # exact repeat: the first one stays
+            elif same_act and f["section"] and g["section"].startswith(f["section"] + "(") and g["section"] != f["section"]:
+                covered = True  # f is the parent of g
+        if not covered and key not in [(FACT_INDEX[k]["act"], FACT_INDEX[k]["section"]) for k in keep]:
+            keep.append(i)
+    return keep
+
+
 def clean(d):
     if not isinstance(d, dict):
         raise ValueError("not an object")
@@ -431,7 +454,7 @@ def clean(d):
     rights = []
     for x in (d.get("rights") if isinstance(d.get("rights"), list) else [])[:4]:
         if isinstance(x, dict) and s(x.get("text"), 400):
-            rights.append({"text": s(x.get("text"), 400), "fact_ids": known_ids(x.get("fact_ids"), 3)})
+            rights.append({"text": s(x.get("text"), 400), "fact_ids": specific_ids(known_ids(x.get("fact_ids"), 3))})
     if not rights and s(d.get("triage"), 400):
         # A topic the facts do not cover: the model may say so only in the triage. Show that as the one
         # (uncited) right instead of rejecting a correct "not covered" answer; it is marked low confidence.
@@ -460,6 +483,10 @@ def clean(d):
         out[key] = SCRUB(out[key])
     out["rights_30s"] = " ".join(r["text"] for r in out["rights"])
     return out
+
+
+# The model sometimes writes "without any time limit being verified"; the page says it one way only.
+NO_LIMIT_PHRASE = re.compile(r"\s*(?:with|in)?\s*(?:out\s+|without\s+)?any\s+time\s+limit\s+being\s+verified\.?", re.I)
 
 
 class Blocked(Exception):
@@ -603,6 +630,14 @@ def finish(ctx, data, usage, model_used, t0):
     data["deadlines"] = found
     if summary.wrong_language(data.get("whatsapp", ""), lang):
         data["whatsapp"] = summary.rebuild(lang, deadline["headline"], data["action_plan"], data["agency"]["name"])
+    for r in data["rights"]:
+        r["text"] = NO_LIMIT_PHRASE.sub(lambda m: ". " + deadlines.TEXT[lang]["no_limit"], r["text"])
+    for key in ("triage", "letter", "whatsapp"):
+        data[key] = deadlines.humanize(data[key], lang)
+    data["rights"] = [dict(r, text=deadlines.humanize(r["text"], lang)) for r in data["rights"]]
+    data["rights_30s"] = " ".join(r["text"] for r in data["rights"])
+    data["action_plan"] = [{"step": deadlines.humanize(x["step"], lang), "detail": deadlines.humanize(x["detail"], lang)} for x in data["action_plan"]]
+    data["documents"] = [deadlines.humanize(x, lang) for x in data["documents"]]
     data["event_date"] = event_date.isoformat() if event_date else None
     data["deadline"] = deadline
     data["today"] = today.isoformat()

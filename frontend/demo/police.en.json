@@ -106,7 +106,7 @@
   "Criminal Procedure Code (Act 593) s.28A(8)"
  ],
  "letter": "[NAME]\n[IC NUMBER]\n[ADDRESS]\n\n[DATE]\n\nTo: Jabatan Bantuan Guaman (Legal Aid Department)\n\nSubject: Urgent request for legal aid – arrest of [BROTHER'S NAME]\n\nI am writing to request urgent legal aid for my brother, [BROTHER'S NAME], who was arrested last night by police. I do not know the grounds for his arrest, and the police will not allow me to contact him.\n\nMy brother has the right to contact a lawyer and a relative. I am concerned that the police are preventing this unlawfully. I need a lawyer to go to the police station immediately to see my brother, find out what he is charged with, and ensure his rights are protected.\n\nI cannot afford to pay for a lawyer. Please tell me what documents I need to bring and when I can meet an officer urgently.\n\nYours faithfully,\n[NAME]",
- "whatsapp": "HAK AKU: Abang anda berhak diberitahu alasan penangkapan, menghubungi keluarga dan berjumpa peguam. Polis mesti membenarkan ini secepat mungkin. Tidak boleh ditahan lebih 24 jam tanpa perintah Hakim. Hubungi Jabatan Bantuan Guaman segera atau cari peguam.",
+ "whatsapp": "HAK AKU: Deadline: Police can hold a person for up to 24 hours. After that a Magistrate must issue a remand order (CPC s.117). Act now. Next steps: 1) Contact a lawyer immediately; 2) Ask the police for the grounds of arrest; 3) Request contact with your brother. Where to go: Jabatan Bantuan Guaman (Legal Aid Department).",
  "deadline": {
   "kind": "rule",
   "status": "urgent",

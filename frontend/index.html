@@ -645,7 +645,7 @@ function addRights(box,d,list,t){
    var src=(d.sources||[]).filter(function(x){return x.id===id})[0];
    if(!src||!/^https:/.test(src.url))return;
    var a=document.createElement('a');a.className='src';a.href=src.url;a.target='_blank';a.rel='noopener';
-   a.textContent=t.source+src.title+(src.verified_on?' · '+t.checked+src.verified_on:'');
+   a.textContent=t.source+src.title+(src.verified_on?' · '+t.checked+fmtIso(src.verified_on,cur):'');
    p.appendChild(a);
   });
   box.appendChild(p);
@@ -684,6 +684,11 @@ $('pdf').onclick=function(){
  window.print();
 };
 window.addEventListener('afterprint',function(){document.body.classList.remove('print-letter')});
+// A date such as 2026-11-16 is never shown on screen: 16 Nov 2026 (Malay month names in ms, 2026年11月16日 in zh).
+var MON={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ms:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis']};
+function fmtIso(v,l){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');if(!m)return v||'';
+ if(l==='zh')return m[1]+'年'+(+m[2])+'月'+(+m[3])+'日';
+ return (+m[3])+' '+(MON[l]||MON.en)[+m[2]-1]+' '+m[1]}
 // Other deadlines in the same story appear as small chips under the most urgent one.
 function drawMore(d,t){
  var box=$('dlMore'),main=d.deadline||{};box.innerHTML='';
@@ -856,7 +861,7 @@ function drawWhere(offices,processes){
   if(o.online_filing_url)row.appendChild(linkTo(t.fileOnline,o.online_filing_url,'btn',true));
   else if(o.website)row.appendChild(linkTo(t.website,o.website,'btn',true));
   card.appendChild(row);
-  var src=node('p','','small');src.appendChild(linkTo(t.officialSrc,o.source_url,'',true));src.appendChild(node('span',' · '+t.checkedAt+o.verified_on));
+  var src=node('p','','small');src.appendChild(linkTo(t.officialSrc,o.source_url,'',true));src.appendChild(node('span',' · '+t.checkedAt+fmtIso(o.verified_on,cur)));
   card.appendChild(src);box.appendChild(card);
  });
  if(!proc)return;
@@ -900,7 +905,7 @@ function render(d,sample){
  fillList('docs',d.documents);showWhere(d);
  $('laws').textContent=(d.law_refs&&d.law_refs.length)?t.law+d.law_refs.join('; '):'';
  disclaimer=d.disclaimer||'';showReady(d.checklist);startFollow(d,sample);
- $('checkedOn').textContent=d.facts_checked?t.factsChecked+d.facts_checked:'';buildLetter(d.letter,t);calendar(dl);$('wa').textContent=d.whatsapp;
+ $('checkedOn').textContent=d.facts_checked?t.factsChecked+fmtIso(d.facts_checked,cur):'';buildLetter(d.letter,t);calendar(dl);$('wa').textContent=d.whatsapp;
  $('waShare').href='https://wa.me/?text='+encodeURIComponent(d.whatsapp);
  $('disc').textContent=d.disclaimer||'';
  lastArea=d.area||'other';lastSample=!!sample;$('fbYes').disabled=false;$('fbNo').disabled=false;$('fbMsg').textContent=t.fbNote;

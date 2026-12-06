@@ -5,13 +5,13 @@
  "urgency": "high",
  "rights": [
   {
-   "text": "Your employer must pay all wages due no later than the day your employment ends.",
+   "text": "If your contract ended normally (s.11(1) or s.12), your employer must pay all wages owed no later than the day your contract ends.",
    "fact_ids": [
-    "EMP-20"
+    "EMP-31"
    ]
   },
   {
-   "text": "You can complain to the Labour Department about unpaid wages without any time limit being verified.",
+   "text": "You can complain to the Labour Department about unpaid wages. Our verified facts state no time limit for this.",
    "fact_ids": [
     "EMP-1"
    ]
@@ -23,12 +23,12 @@
    ]
   }
  ],
- "rights_30s": "Your employer must pay all wages due no later than the day your employment ends. You can complain to the Labour Department about unpaid wages without any time limit being verified. If the amount is RM5,000 or less, you can file a small claim in the Magistrate's Court without a lawyer.",
+ "rights_30s": "If your contract ended normally (s.11(1) or s.12), your employer must pay all wages owed no later than the day your contract ends. You can complain to the Labour Department about unpaid wages. Our verified facts state no time limit for this. If the amount is RM5,000 or less, you can file a small claim in the Magistrate's Court without a lawyer.",
  "low_confidence": false,
  "sources": [
   {
-   "id": "EMP-20",
-   "title": "Employment Act 1955 s.19(1)",
+   "id": "EMP-31",
+   "title": "Employment Act 1955 s.20",
    "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1744567_BI/Reprint%20Act%20265%20(Final).pdf",
    "verified_on": "2026-12-05"
   },
@@ -86,12 +86,12 @@
   "Proof of any accrued leave or other entitlements owed on termination"
  ],
  "law_refs": [
-  "Employment Act 1955 s.19(1)",
+  "Employment Act 1955 s.20",
   "Employment Act 1955 s.69(1)",
   "Judiciary of Malaysia, small claim guide (Order 93, Rules of Court 2012)"
  ],
  "letter": "[NAME]\n[IC NUMBER]\n[ADDRESS]\n\n[DATE]\n\nTo: [OTHER PARTY]\n\nSubject: Demand for unpaid final salary\n\nI was employed by you as (job title) and my employment ended on 16 November 2026. My final salary for (period) has not been paid.\n\nThe unpaid amount is (amount). Please pay this in full and provide a written breakdown of the payment.\n\nPlease reply in writing by (date: suggest 7 days from sending this letter).\n\nI am keeping my payslips, bank records and all documents relating to my employment. If this is not resolved, I will lodge a complaint with the Labour Department (Jabatan Tenaga Kerja).\n\nYours faithfully,\n[NAME]",
- "whatsapp": "HAK AKU: Gaji akhir anda mesti dibayar pada hari kontrak kerja tamat. Kumpul bukti: kontrak, slip gaji, penyata bank. Hantar surat tuntutan kepada majikan. Jika tidak dibayar, adukan ke Jabatan Tenaga Kerja (JTK) atau mahkamah tuntutan kecil jika jumlah ≤RM5,000.</whatsapp>\n</invoke>",
+ "whatsapp": "HAK AKU: Deadline: 40 day(s) left. Last day: 15 Jan 2027. Next steps: 1) Gather evidence; 2) Calculate the exact amount owed; 3) Send a written demand. Where to go: Labour Department (Jabatan Tenaga Kerja, JTK).",
  "deadline": {
   "kind": "date",
   "status": "open",

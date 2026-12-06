@@ -5,9 +5,9 @@
  "urgency": "high",
  "rights": [
   {
-   "text": "Majikan mesti membayar gaji yang terhutang pada hari kontrak kerja berakhir.",
+   "text": "Jika kontrak anda tamat secara biasa (s.11(1) atau s.12), majikan mesti membayar semua gaji yang terhutang selewat-lewatnya pada hari kontrak anda tamat.",
    "fact_ids": [
-    "EMP-20"
+    "EMP-31"
    ]
   },
   {
@@ -17,12 +17,12 @@
    ]
   }
  ],
- "rights_30s": "Majikan mesti membayar gaji yang terhutang pada hari kontrak kerja berakhir. Anda boleh membuat aduan kepada Jabatan Tenaga Kerja tentang gaji yang belum dibayar.",
+ "rights_30s": "Jika kontrak anda tamat secara biasa (s.11(1) atau s.12), majikan mesti membayar semua gaji yang terhutang selewat-lewatnya pada hari kontrak anda tamat. Anda boleh membuat aduan kepada Jabatan Tenaga Kerja tentang gaji yang belum dibayar.",
  "low_confidence": false,
  "sources": [
   {
-   "id": "EMP-20",
-   "title": "Employment Act 1955 s.19(1)",
+   "id": "EMP-31",
+   "title": "Employment Act 1955 s.20",
    "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1744567_BI/Reprint%20Act%20265%20(Final).pdf",
    "verified_on": "2026-12-05"
   },
@@ -66,7 +66,7 @@
   "Bukti identiti (kad pengenalan)"
  ],
  "law_refs": [
-  "Employment Act 1955 s.19(1)",
+  "Employment Act 1955 s.20",
   "Employment Act 1955 s.69(1)"
  ],
  "letter": "[NAMA]\n[NO. KP]\n[ALAMAT]\n\n[TARIKH]\n\nKepada: [NAMA MAJIKAN]\n\nPerkara: Tuntutan Gaji Terakhir yang Belum Dibayar\n\nSaya bekerja dengan pihak tuan sebagai [JAWATAN] sehingga 16 November 2026. Gaji saya untuk bulan [BULAN] belum dibayar. Jumlah yang belum dibayar ialah RM [JUMLAH].\n\nMenurut Akta Kerja 1955, majikan mesti membayar gaji pada hari kontrak kerja berakhir. Sila bayar jumlah ini dan berikan pecahan bertulis. Sila balas secara bertulis sebelum [TARIKH BALASAN, contohnya 7 hari].\n\nSaya menyimpan slip gaji, kontrak kerja, dan rekod bank. Jika perkara ini tidak diselesaikan, saya akan membuat aduan kepada Jabatan Tenaga Kerja.\n\nYang benar,\n[NAMA]",
