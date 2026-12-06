@@ -63,7 +63,8 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .link{display:block;width:100%;min-height:48px;margin-top:8px;background:transparent;border:1px solid #ffffff66;border-radius:12px;color:var(--white);font-size:.95rem;cursor:pointer}
 .mic{margin:0 0 10px}
 .mic[aria-pressed=true]{background:var(--red);border-color:var(--red)}
-.upbtn{border:2px solid var(--gold);color:var(--gold);font-weight:700;font-size:1.05rem;min-height:56px}
+.upbtn{border:2px solid var(--gold);color:var(--gold);font-weight:700;font-size:1.05rem;min-height:56px;display:flex;align-items:center;justify-content:center;gap:10px}
+.upbtn .clip{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .consent{font-size:.85rem;color:var(--white);margin:0 0 12px}
 .consent label{display:flex;gap:10px;align-items:flex-start;min-height:48px;cursor:pointer}
 .consent input{width:24px;height:24px;flex:none}
@@ -295,7 +296,7 @@ Act before the deadline.</h1>
     <p class="micnote" id="micNote" data-i="micNote" hidden>Voice typing uses your browser's speech service, which may send audio to its provider.</p>
     <div id="upload" hidden>
       <input type="file" id="file" class="sr" accept="image/*,application/pdf,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" tabindex="-1" aria-hidden="true">
-      <button class="link mic upbtn" id="attach" type="button"><span aria-hidden="true">📎 </span><span data-i="attach">Add a photo, PDF or Word file</span></button>
+      <button class="link mic upbtn" id="attach" type="button"><svg class="clip" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 11.5l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/></svg><span data-i="attach">Add a photo, PDF or Word file</span></button>
       <p class="micnote" data-i="attachNote">Photos and PDFs reach the AI as they are, so cover IC numbers, names and addresses first. It reads the words, dates and amounts. Nothing is stored. It may be processed outside Malaysia.</p>
       <p class="micnote" id="fileMsg" role="status"></p>
       <div class="panel" id="found" hidden>
@@ -340,8 +341,8 @@ Act before the deadline.</h1>
 <div class="wrap content">
   <ul class="badges"><li data-i="b2">Nothing you type is stored</li><li data-i="b3">Built on AWS in Malaysia</li></ul>
   <p class="notice" data-i="notice">Legal information only, not legal advice. No account needed.</p>
-  <h2 data-i="try">Try an example:</h2>
-  <div class="chips" id="chips"></div>
+  <div id="examples"><h2 data-i="try">Try an example:</h2>
+  <div class="chips" id="chips"></div></div>
   <section class="learn" aria-labelledby="learnT"><h2 id="learnT" data-i="learnTitle">Learn your rights</h2><div class="chips" id="learnList"></div></section>
 
   <div class="spin" id="spin" aria-live="polite"><i></i><span data-i="working">Reading the verified facts and preparing your answer…</span></div>
@@ -460,6 +461,7 @@ var ICON={
 };
 function icon(k){var ns='http://www.w3.org/2000/svg',g=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path');g.setAttribute('viewBox','0 0 24 24');g.setAttribute('aria-hidden','true');p.setAttribute('d',ICON[k]);g.appendChild(p);return g}
 function $(id){return document.getElementById(id)}
+function examples(show){$('examples').hidden=!show}
 // ---- Guided intake. Choices live in this tab only (sessionStorage), never on a server. ----
 var form={area:'unsure',picked:false,when:'',loc:'',lang:'en',step:1,simple:false},STORE='hakaku-intake';
 var NEEDS={qLoc:['work','land'],qNotice:['work'],qAmount:['consumer','renting']};
@@ -550,7 +552,7 @@ function clearIntake(){
  $('checks').textContent='';$('thread').textContent='';
  stopReading();form.simple=false;form.area='unsure';form.picked=false;form.when='';form.loc='';form.lang=cur;form.step=1;
  ['situation','exact','notice','amount'].forEach(function(i){$(i).value=''});
- $('out').style.display='none';$('err').style.display='none';upd();
+ $('out').style.display='none';examples(true);$('err').style.display='none';upd();
  $('fields').textContent='';$('letter').textContent='';$('printLetter').textContent='';
  try{sessionStorage.removeItem(STORE)}catch(e){}
 }
@@ -891,7 +893,7 @@ function render(d,sample){
  $('disc').textContent=d.disclaimer||'';
  lastArea=d.area||'other';lastSample=!!sample;$('fbYes').disabled=false;$('fbNo').disabled=false;$('fbMsg').textContent=t.fbNote;
  form.step=3;drawForm();save();
- $('out').style.display='block';enter();$('out').scrollIntoView({behavior:'smooth',block:'start'});
+ $('out').style.display='block';examples(false);enter();$('out').scrollIntoView({behavior:'smooth',block:'start'});
 }
 // ---- Result stage: ring from the computed deadline, first step, cards sliding in ----
 var CALM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -983,6 +985,7 @@ function fallback(s){
  var k=exampleKey(s);
  if(!k){friendlyError();return}
  return fetch('demo/'+k+'.'+form.lang+'.json')
+  .then(function(r){return r.ok?r:fetch('demo/'+k+'.en.json')})
   .then(function(r){if(!r.ok)throw 0;return r.json()})
   .then(function(d){if(!d.rights_30s||!d.action_plan)throw 0;render(d,true)})
   .catch(friendlyError);
@@ -996,7 +999,7 @@ function askStream(payload){
   if(!line.trim())return;
   var ev=JSON.parse(line);
   if(ev.type==='delta'){
-   if(!text){$('rights').textContent='';$('sample').hidden=true;$('out').classList.add('streaming');$('out').style.display='block';$('spin').style.display='none';$('out').scrollIntoView({block:'start'})}
+   if(!text){$('rights').textContent='';$('sample').hidden=true;$('out').classList.add('streaming');$('out').style.display='block';examples(false);$('spin').style.display='none';$('out').scrollIntoView({block:'start'})}
    text+=ev.text;$('rights').textContent=text;
   }else if(ev.type==='final'){finished=true;reset();render(ev.data)}
   else if(ev.type==='error')throw new Error('stream');
@@ -1013,7 +1016,7 @@ function askStream(payload){
     if(!finished)throw new Error('cut off');
    });
   })();
- }).then(reset,function(e){reset();$('out').style.display='none';$('spin').style.display='block';throw e});
+ }).then(reset,function(e){reset();$('out').style.display='none';examples(true);$('spin').style.display='block';throw e});
 }
 $('play').onclick=function(){send(true)};
 function send(ask){
