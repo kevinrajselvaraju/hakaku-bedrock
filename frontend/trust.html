@@ -56,10 +56,10 @@ footer{padding:4px 0 30px}
       <h2>Latest test run</h2>
       <p class="none">No test run has been published yet.</p>
       <dl class="numbers" hidden>
-        <div><dt>Test cases passed</dt><dd data-n="pass_rate"></dd></div>
-        <div><dt>Answers with a source, where one was expected</dt><dd data-n="citation_rate"></dd></div>
-        <div><dt>Number of test cases</dt><dd data-n="cases"></dd></div>
-        <div><dt>Average answer time</dt><dd data-n="avg_latency_ms"></dd></div>
+        <div><dt>Test cases passed</dt><dd data-count data-n="pass_rate"></dd></div>
+        <div><dt>Answers with a source, where one was expected</dt><dd data-count data-n="citation_rate"></dd></div>
+        <div><dt>Number of test cases</dt><dd data-count data-n="cases"></dd></div>
+        <div><dt>Average answer time</dt><dd data-count data-n="avg_latency_ms"></dd></div>
         <div class="wide"><dt>Run date and model</dt><dd data-n="run"></dd></div>
       </dl>
       <p class="small">These are automated checks on made-up situations: the problem type, the deadline, phrases that must or must not appear, and sources. They are not a lawyer's review.</p>
@@ -109,10 +109,10 @@ footer{padding:4px 0 30px}
       <h2>Ujian terkini</h2>
       <p class="none">Belum ada ujian yang diterbitkan.</p>
       <dl class="numbers" hidden>
-        <div><dt>Kes ujian yang lulus</dt><dd data-n="pass_rate"></dd></div>
-        <div><dt>Jawapan bersumber, apabila sumber dijangka</dt><dd data-n="citation_rate"></dd></div>
-        <div><dt>Bilangan kes ujian</dt><dd data-n="cases"></dd></div>
-        <div><dt>Purata masa menjawab</dt><dd data-n="avg_latency_ms"></dd></div>
+        <div><dt>Kes ujian yang lulus</dt><dd data-count data-n="pass_rate"></dd></div>
+        <div><dt>Jawapan bersumber, apabila sumber dijangka</dt><dd data-count data-n="citation_rate"></dd></div>
+        <div><dt>Bilangan kes ujian</dt><dd data-count data-n="cases"></dd></div>
+        <div><dt>Purata masa menjawab</dt><dd data-count data-n="avg_latency_ms"></dd></div>
         <div class="wide"><dt>Tarikh ujian dan model</dt><dd data-n="run"></dd></div>
       </dl>
       <p class="small">Ini semakan automatik ke atas situasi rekaan: jenis masalah, tarikh akhir, frasa yang mesti atau tidak boleh muncul, dan sumber. Ia bukan semakan peguam.</p>
@@ -175,5 +175,6 @@ fetch('trust.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return 
  document.querySelectorAll('.none').forEach(function(e){e.hidden=true});
 }).catch(function(){});
 </script>
+<script src="motion.js"></script>
 </body>
 </html>

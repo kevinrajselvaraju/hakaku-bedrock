@@ -126,3 +126,58 @@ header{view-transition-name:hdr}
 }
 @keyframes app-out{to{opacity:0;transform:scale(1.07);filter:blur(8px)}}
 @keyframes app-in{from{opacity:0;transform:scale(.9) translateY(3%);filter:blur(8px);border-radius:32px}to{opacity:1;transform:none;filter:none}}
+/* ---- The question form is glass too ---- */
+#step1,#step2,.hero .panel{position:relative;isolation:isolate;padding:18px;border-radius:26px;border:1px solid rgba(255,255,255,.16);
+background:var(--gloss),rgba(14,40,76,.42);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);
+box-shadow:0 18px 44px rgba(2,10,24,.42),0 2px 6px rgba(2,10,24,.22),inset 0 1.5px 0 rgba(255,255,255,.38),inset 1px 0 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(255,255,255,.06)}
+.hero .panel{margin-top:14px}
+.hero textarea,.hero .panel textarea,.hero .q input,.hero .panel input{background:linear-gradient(180deg,rgba(2,12,28,.55),rgba(8,26,52,.38));border:1px solid rgba(255,255,255,.2);
+box-shadow:inset 0 2px 8px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06),0 1px 0 rgba(255,255,255,.1)}
+.hero .link,.hero .opt{background:var(--gloss),rgba(255,255,255,.04);border-color:rgba(255,255,255,.28);box-shadow:0 6px 16px rgba(2,10,24,.28),inset 0 1.5px 0 rgba(255,255,255,.3)}
+.hero .opt[aria-pressed=true]{background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 55%),var(--gold)}
+.hero .upbtn{background:var(--gloss),rgba(232,196,74,.07);box-shadow:0 6px 16px rgba(2,10,24,.28),inset 0 1.5px 0 rgba(255,255,255,.3)}
+.hero .play{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0) 52%),linear-gradient(180deg,#f0d065,#d9b43a);box-shadow:0 10px 24px rgba(2,10,24,.4),inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(0,0,0,.12)}
+.hero .play:hover{background:linear-gradient(180deg,rgba(255,255,255,.58),rgba(255,255,255,0) 52%),linear-gradient(180deg,#f5d96f,#e2bd40)}
+.prog li{background:rgba(255,255,255,.14);box-shadow:inset 0 1px 2px rgba(0,0,0,.3)}
+.prog li.on{background:linear-gradient(180deg,#f6dd7a,#d9b43a);box-shadow:0 0 12px rgba(232,196,74,.45)}
+@media(max-width:560px){#step1,#step2,.hero .panel{padding:14px;border-radius:22px}}
+@media(prefers-reduced-transparency:reduce){#step1,#step2,.hero .panel{-webkit-backdrop-filter:none;backdrop-filter:none;background-color:#0f2440}}
+
+/* ---- The gold highlight glides between choices (area, when, language) ---- */
+.opts{position:relative}
+.opts .slide{position:absolute;left:0;top:0;width:0;height:0;border-radius:12px;pointer-events:none;z-index:0;
+background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0) 55%),var(--gold);
+box-shadow:0 6px 16px rgba(232,196,74,.35),inset 0 1.5px 0 rgba(255,255,255,.6);
+transition:transform .45s cubic-bezier(.2,.9,.25,1),width .45s cubic-bezier(.2,.9,.25,1),height .45s cubic-bezier(.2,.9,.25,1)}
+.opts.has-slide .opt{position:relative;z-index:1;transition:color .3s}
+.opts.has-slide .opt[aria-pressed=true]{background:transparent!important;border-color:transparent;box-shadow:none}
+@media(prefers-reduced-motion:reduce){.opts .slide{transition:none}}
+
+/* ---- The menu highlight glides between topics ---- */
+.sidepill{position:absolute;left:0;top:0;width:0;height:0;border-radius:16px;pointer-events:none;z-index:0;opacity:0;
+background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,0) 55%),var(--gold);
+box-shadow:0 8px 20px rgba(232,196,74,.32),inset 0 1.5px 0 rgba(255,255,255,.6);
+transition:transform .45s cubic-bezier(.2,.9,.25,1),width .45s cubic-bezier(.2,.9,.25,1),height .45s cubic-bezier(.2,.9,.25,1),opacity .25s}
+.side.has-pill a{position:relative;z-index:1;transform:none!important}
+.side.has-pill a.on{background:transparent!important;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:var(--navy)}
+.side.has-pill .chip.on svg{stroke:var(--navy)}
+.side.has-pill a.on::after{display:none}
+@media(prefers-reduced-motion:reduce){.sidepill{transition:none}}
+
+/* ---- Words, lines and tiles arrive one after another ---- */
+@media(prefers-reduced-motion:no-preference){
+.w{display:inline-block}
+.wplay .w{animation:wordin .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--w,0)*38ms)}
+.ln{animation:linein .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--l,0)*90ms + 300ms)}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.skel i::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.14) 50%,transparent 70%);transform:translateX(-100%);animation:shimmer 1.4s ease-in-out infinite}
+}
+@keyframes wordin{from{opacity:0;transform:translateY(.5em);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes linein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes shimmer{to{transform:translateX(100%)}}
+/* empty glass tiles shown while an answer is on its way */
+.skel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.skel i{position:relative;overflow:hidden;display:block;height:92px;border-radius:22px;border:1px solid rgba(255,255,255,.14);background:var(--gloss),rgba(24,62,110,.3);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3)}
+.skel i:nth-child(3){grid-column:1/-1;height:120px}
+@media(max-width:560px){.skel{grid-template-columns:1fr}.skel i:nth-child(3){grid-column:auto}}
