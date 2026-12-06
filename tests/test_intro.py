@@ -1,4 +1,4 @@
-"""The logo intro: once per session, skippable, short, quiet by default and free of third-party code."""
+"""The gavel intro: once per session, skippable, short, quiet by default and free of third-party code."""
 import os
 import re
 import unittest
@@ -40,11 +40,10 @@ class TestIntro(unittest.TestCase):
         for needle in ("prefers-reduced-motion: reduce", "deviceMemory", "saveData", "duration: 300"):
             self.assertIn(needle, self.js)
 
-    def test_logo_builds_itself_then_the_dark_screen_splits_open_and_there_is_no_sound(self):
+    def test_one_strike_and_no_sound(self):
         self.assertNotIn("AudioContext", self.js)
-        for needle in ("m-hex", "m-head", "in-top", "in-bot", "in-rule", "translateY(-101%)", "translateY(101%)"):
-            self.assertIn(needle, self.js)
-        self.assertNotIn("in-gv", self.js)
+        self.assertNotIn("knock", self.js)
+        self.assertEqual(self.js.count("composite: 'replace'"), 2)
 
     def test_four_languages(self):
         for lang in ("en:", "ms:", "zh:", "ta:"):

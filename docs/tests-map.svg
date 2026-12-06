@@ -66,8 +66,8 @@
 <rect x="39" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>can be skipped by key and tap and shows no buttons</title></rect>
 <rect x="58" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>four languages</title></rect>
 <rect x="77" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>loaded first on the home page only</title></rect>
-<rect x="96" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>logo builds itself then the dark screen splits open and there is no sound</title></rect>
-<rect x="115" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>no third party code and only transform and opacity in the timeline</title></rect>
+<rect x="96" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>no third party code and only transform and opacity in the timeline</title></rect>
+<rect x="115" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>one strike and no sound</title></rect>
 <rect x="134" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>reduced motion and low end get a 300ms fade</title></rect>
 <rect x="153" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>runs once per session</title></rect>
 <rect x="172" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>total time is under 3 2 seconds</title></rect>
@@ -101,7 +101,7 @@
 <rect x="662" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>nav links do not share an attribute with the trust numbers</title></rect>
 <rect x="681" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>one menu breakpoint for every language</title></rect>
 <rect x="700" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>privacy notice opens in the same tab</title></rect>
-<rect x="719" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>the intro is the logo building itself then opening onto the site</title></rect>
+<rect x="719" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>the intro is the gavel then the logo</title></rect>
 <rect x="738" y="217" width="16" height="16" rx="3" fill="#2EAD6B"><title>the logo is the same in both themes</title></rect>
 <rect x="773" y="191" width="149" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
 <text x="781" y="208" class="a">Pick <tspan class="n">7</tspan></text>

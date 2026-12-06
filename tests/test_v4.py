@@ -158,9 +158,9 @@ class TestSteadyLayout(unittest.TestCase):
         for needle in ("nextBtn", "backBtn", "back: 'Back'", "back: 'Kembali'", "next: 'Next'", "next: 'Seterusnya'"):
             self.assertIn(needle, js)
 
-    def test_the_intro_is_the_logo_building_itself_then_opening_onto_the_site(self):
+    def test_the_intro_is_the_gavel_then_the_logo(self):
         js = read("intro.js")
-        for needle in ("in-top", "in-lg", "m-hex"):
+        for needle in ("in-gv", "in-lg", "assets/logo.svg"):
             self.assertIn(needle, js)
 
     def test_how_it_works_pieces_do_not_overlap(self):
