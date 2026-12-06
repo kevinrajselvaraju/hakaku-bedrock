@@ -2582,5 +2582,28 @@ class TestElectricity(unittest.TestCase):
         self.assertIn("10dh.", p)
         self.assertIn("Electricity Supply Act 1990", p)
 
+class TestWaterSupply(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_wsa_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("WSA-")]
+        self.assertGreaterEqual(len(ids), 13)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("not yet in force", self.idx["WSA-1"]["text"])
+        self.assertIn("fourteen days", self.idx["WSA-6"]["text"])
+        self.assertIn("twenty-four hours", self.idx["WSA-7"]["text"])
+
+    def test_prompt_rule_10di(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10di.", p)
+        self.assertIn("Water Services Industry Act 2006", p)
+        self.assertIn("not yet in force", p)
+
 if __name__ == "__main__":
     unittest.main()
