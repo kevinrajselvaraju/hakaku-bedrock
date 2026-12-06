@@ -2754,5 +2754,31 @@ class TestInfectiousEstateAgents(unittest.TestCase):
             self.assertIn(marker, p)
             self.assertIn(name, p)
 
+class TestSuhakamFranchise(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_facts_citable_and_exact(self):
+        for pfx, n in (("HRC-", 13), ("FRC-", 22)):
+            ids = [k for k in self.idx if k.startswith(pfx)]
+            self.assertGreaterEqual(len(ids), n, pfx)
+            for k in ids:
+                self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("pending court proceedings", self.idx["HRC-5"]["text"])
+        self.assertIn("does not say the Commission can order", self.idx["HRC-6"]["text"])
+        self.assertIn("ten days", self.idx["FRC-5"]["text"])
+        self.assertIn("seven working days", self.idx["FRC-7"]["text"])
+        self.assertIn("five years", self.idx["FRC-11"]["text"])
+
+    def test_prompt_rules(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        for marker, name in (("10dt.", "SUHAKAM entries"), ("10du.", "Franchise entries")):
+            self.assertIn(marker, p)
+            self.assertIn(name, p)
+
 if __name__ == "__main__":
     unittest.main()
