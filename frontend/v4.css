@@ -14,7 +14,7 @@ html[data-theme=light]{color-scheme:light;--v-bg:#f3f6fb;--v-bg2:#e6edf7;--v-sur
 html{background:var(--v-bg);scrollbar-gutter:stable;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* Dark mode keeps the original living background (glass.css gradient and pattern, bg.js canvas, floating symbols); light mode is plain. */
 .sym,.deco,.side,.empty{display:none!important}
-html[data-theme=light] .bg::before,html[data-theme=light] .orb,html[data-theme=light] .bgcv,html[data-theme=light] .gl{display:none!important}
+html[data-theme=light] .bg::before,html[data-theme=light] .orb,html[data-theme=light] .bgcv,html[data-theme=light] .gl,html[data-theme=light] .cons{display:none!important}
 html[data-theme=light] .bg{background:linear-gradient(180deg,#e6edf7 0%,#f3f6fb 420px)!important}
 body{color:var(--v-ink)}
 
@@ -349,3 +349,20 @@ main.wrap>h1+p.small,main.wrap>p.small#intro{margin:0 0 18px}
 .gl{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:#ffe9a8;box-shadow:0 0 4px rgba(255,233,168,.7);opacity:0;pointer-events:none}
 @media(prefers-reduced-motion:no-preference){.gl{animation:glit var(--d) ease-in-out var(--w) infinite}}
 @keyframes glit{0%,100%{opacity:0;transform:scale(.4)}45%,55%{opacity:.85;transform:scale(1)}}
+
+/* ---- Constellation: scales of justice as a star map, fixed to the pattern grid (made by bg.js; dark mode, wide screens) ---- */
+.cons{position:absolute;inset:-56px;pointer-events:none}
+.cons svg{position:absolute;left:round(down,calc(100% - 448px),56px);top:168px;width:336px;height:280px;overflow:visible;fill:none;stroke:rgba(232,196,74,.26);stroke-width:1;stroke-linecap:round}
+.cons circle{fill:#ffe9a8;stroke:none;opacity:.7}
+.cons .cn0,.cons .cn1,.cons .cn2{filter:drop-shadow(0 0 3px rgba(255,233,168,.8))}
+@media(max-width:899px){.cons{display:none}}
+@media(prefers-reduced-motion:no-preference){
+.cons{animation:weave 90s linear infinite}
+.cons svg{animation:consfade 90s linear infinite}
+.cbeam{transform-origin:168px 56px;animation:tip 16s ease-in-out infinite alternate}
+.cpan{animation:untip 16s ease-in-out infinite alternate}
+.cn0{animation:glit 5s ease-in-out infinite}.cn1{animation:glit 7s ease-in-out -2s infinite}.cn2{animation:glit 9s ease-in-out -5s infinite}
+}
+@keyframes consfade{0%,100%{opacity:0}8%,92%{opacity:1}}
+@keyframes tip{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+@keyframes untip{from{transform:rotate(2.5deg)}to{transform:rotate(-2.5deg)}}

@@ -20,6 +20,21 @@
     sp.style.cssText = '--x:' + (Math.random() * 100).toFixed(1) + '%;--y:' + (Math.random() * 100).toFixed(1) + '%;--s:' + (1.5 + Math.random() * 1.8).toFixed(1) + 'px;--d:' + (3 + Math.random() * 4).toFixed(1) + 's;--w:-' + (Math.random() * 7).toFixed(1) + 's';
     host.appendChild(sp);
   }
+  // Constellation: the scales of justice drawn as a star map. Its joints sit on the corners of the gold triangle pattern, so it lines up with the background.
+  var NS = 'http://www.w3.org/2000/svg';
+  var cons = document.createElement('div');
+  cons.className = 'cons';
+  cons.setAttribute('aria-hidden', 'true');
+  var st = [[168, 0], [168, 56], [168, 224], [112, 224], [224, 224], [56, 56], [280, 56], [0, 168], [112, 168], [224, 168], [336, 168]];
+  var dots = st.map(function (p, i) { return '<circle class="cn' + (i % 3) + '" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (i < 2 ? 3 : 2.2) + '"/>'; }).join('');
+  var pan = function (x) {
+    return '<g class="cpan" style="transform-origin:' + x + 'px 56px"><path d="M' + x + ' 56L' + (x - 56) + ' 168M' + x + ' 56L' + (x + 56) + ' 168M' + (x - 56) + ' 168Q' + x + ' 224 ' + (x + 56) + ' 168"/>'
+      + '<circle class="cn1" cx="' + (x - 56) + '" cy="168" r="2.2"/><circle class="cn2" cx="' + (x + 56) + '" cy="168" r="2.2"/></g>';
+  };
+  cons.innerHTML = '<svg viewBox="0 0 336 280" xmlns="' + NS + '"><g class="cfix"><path d="M168 0V224M112 224H224"/><circle class="cn0" cx="168" cy="0" r="3"/><circle class="cn1" cx="168" cy="224" r="2.2"/><circle class="cn2" cx="112" cy="224" r="2.2"/><circle class="cn0" cx="224" cy="224" r="2.2"/></g>'
+    + '<g class="cbeam"><path d="M56 56H280"/><circle class="cn0" cx="168" cy="56" r="3"/>' + pan(56) + pan(280) + '</g>'
+    + '<circle class="cn2" cx="24" cy="24" r="1.4"/><circle class="cn1" cx="300" cy="12" r="1.4"/><circle class="cn0" cx="318" cy="250" r="1.4"/></svg>';
+  host.appendChild(cons);
   var ctx = cv.getContext('2d');
   // The blobs are soft, so a quarter of the pixels is enough and keeps the page light (device pixel ratio never above 1.5).
   var dpr = Math.min(window.devicePixelRatio || 1, 1.5) * 0.5;
