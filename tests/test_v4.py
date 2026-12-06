@@ -279,3 +279,13 @@ class TestSkipLink(unittest.TestCase):
         css = read("v4.css")
         self.assertIn(".skip{top:8px!important;clip-path:inset(50%)!important", css)
         self.assertIn(".skip:focus{clip-path:none!important", css)
+
+class TestSelectedFilterCount(unittest.TestCase):
+    def test_count_on_a_selected_filter_is_readable(self):
+        self.assertIn("button[aria-pressed=true] small{color:inherit!important", read("v4.css"))
+
+class TestLightDeadlineRing(unittest.TestCase):
+    def test_deadline_ring_is_readable_in_light_mode(self):
+        css = read("v4.css")
+        for needle in ("html[data-theme=light] .ringtxt b{color:#0B1D33!important}", "html[data-theme=light] .ring .track{stroke:rgba(19,64,111,.14)!important}", "html[data-theme=light] .deadline.open .ring{color:#13663c!important}"):
+            self.assertIn(needle, css)
