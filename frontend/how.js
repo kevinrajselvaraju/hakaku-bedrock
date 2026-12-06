@@ -181,9 +181,9 @@
       var total = law ? law.totals.facts : 0;
       var names = law ? law.topics.slice().sort(function (a, b) { return b.facts - a.facts; }).slice(0, 5).map(function (x) { return x.title.replace(/\s*\(.*$/, ''); }) : [];
       names.forEach(function (nm, k) {
-        var c = el('span', 'hw-chip', nm); c.style.top = (k * 18) + 'px'; view.chips.appendChild(c);
+        var c = el('span', 'hw-chip', nm); view.chips.appendChild(c);
         if (calm || !c.animate) { c.style.opacity = 1; return; }
-        c.animate([{ opacity: 0, transform: 'translate(120%,-30px) scale(.8)' }, { opacity: 1, transform: 'translate(' + (k * 6) + 'px,0) scale(1)' }], { duration: 600, delay: k * 160, fill: 'forwards', easing: 'cubic-bezier(.2,.8,.2,1)' });
+        c.animate([{ opacity: 0, transform: 'translate(120%,-30px) scale(.8)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: k * 160, fill: 'forwards', easing: 'cubic-bezier(.2,.8,.2,1)' });
       });
       view.cnt.textContent = '';
       var big = el('span'); view.cnt.appendChild(big); view.cnt.appendChild(el('small', null, t.facts));

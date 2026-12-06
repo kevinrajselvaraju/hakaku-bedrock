@@ -85,16 +85,20 @@ class TestLayout(unittest.TestCase):
         html = read("index.html")
         for gone in ('class="sym', 'class="deco', "bg.js", "bgcv"):
             self.assertNotIn(gone, html)
-        self.assertIn('class="scales"', html)
-        self.assertIn("sc-beam", html)
+        self.assertNotIn('class="scales"', html)
+        js = read("scales3d.js")
+        for needle in ("sc3-beam", "sc3-pan", "sc3-top", "aria-hidden"):
+            self.assertIn(needle, js)
         self.assertFalse(os.path.exists(os.path.join(FRONT, "bg.js")))
         for path in learn_pages() + [os.path.join(FRONT, p) for p in PAGES]:
             with open(path, encoding="utf-8") as f:
                 self.assertNotIn('class="sym', f.read(), path)
 
     def test_motion_is_switched_off_for_reduced_motion(self):
-        css = read("v4.css")
-        self.assertIn("@media(prefers-reduced-motion:no-preference){\n.scales", css.replace("\r\n", "\n"))
+        css = read("v4.css").replace("\r\n", "\n")
+        self.assertIn("@media(prefers-reduced-motion:no-preference){\n.sc3-o{animation:sc3Sway", css)
+        self.assertIn("@keyframes sc3Beam", css)
+        self.assertIn("scroll-behavior:smooth", css)
 
     def test_examples_and_learn_are_two_different_things(self):
         css = read("v4.css")
@@ -116,6 +120,51 @@ class TestLayout(unittest.TestCase):
             main = html.split('<main class="wrap">')[1]
             self.assertTrue(main.lstrip().startswith('<div class="homebar"><a class="homebtn" href="../">'), path)
             self.assertLess(html.index("homebtn"), html.index("<h1"), path)
+
+
+class TestSteadyLayout(unittest.TestCase):
+    def test_nav_links_do_not_share_an_attribute_with_the_trust_numbers(self):
+        # trust.html fills every [data-n] element with a number: the nav links must not use that name.
+        self.assertNotIn("setAttribute('data-n',", read("nav.js"))
+        self.assertIn("setAttribute('data-nav',", read("nav.js"))
+
+    def test_header_and_footer_are_the_same_size_on_every_page(self):
+        css = read("v4.css")
+        self.assertIn("header{padding:0!important;height:76px", css)
+        self.assertIn("footer .wrap{max-width:860px!important", css)
+        self.assertIn("main.wrap{max-width:860px!important", css)
+        js = read("nav.js")
+        for needle in ("function footer()", "!brand.querySelector('small')"):
+            self.assertIn(needle, js)
+
+    def test_one_menu_breakpoint_for_every_language(self):
+        css = read("v4.css").replace("\r\n", "\n")
+        self.assertIn("@media(max-width:1279px){\n.menubtn{display:inline-flex}", css)
+        self.assertIn("scrollbar-gutter:stable", css)
+
+    def test_the_logo_has_a_light_theme_copy(self):
+        self.assertTrue(os.path.exists(os.path.join(FRONT, "assets", "logo-light.svg")))
+        self.assertIn("logo-light.svg", read("nav.js"))
+        self.assertIn("assets/logo-light.svg", read("sw.js"))
+        self.assertIn("scales3d.js", read("sw.js"))
+
+    def test_how_it_works_pieces_do_not_overlap(self):
+        css = read("v4.css")
+        self.assertIn(".hw-chip{position:static!important", css)
+        self.assertIn(".chips{grid-auto-rows:auto!important}", css)
+
+
+class TestMotion(unittest.TestCase):
+    def test_theme_switch_is_a_curtain_and_respects_reduced_motion(self):
+        js = read("theme.js")
+        for needle in ("startViewTransition", "theme-vt", "prefers-reduced-motion"):
+            self.assertIn(needle, js)
+        self.assertIn("@keyframes curtain", read("v4.css"))
+
+    def test_page_changes_keep_the_header_and_background_in_place(self):
+        css = read("v4.css")
+        self.assertIn("::view-transition-new(root){animation:.4s", css)
+        self.assertIn(".bg3d{view-transition-name:bg3d}", css)
 
 
 class TestTour(unittest.TestCase):
