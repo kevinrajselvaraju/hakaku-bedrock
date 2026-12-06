@@ -2467,5 +2467,32 @@ class TestDistress(unittest.TestCase):
         self.assertIn("Distress Act", p)
 
 
+class TestPreventionOfCrimeAndCoops(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_pca_and_cos_facts_citable_and_exact(self):
+        for prefix, n in (("PCA-", 16), ("COS-", 15)):
+            ids = [k for k in self.idx if k.startswith(prefix)]
+            self.assertGreaterEqual(len(ids), n, prefix)
+            for k in ids:
+                self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("twenty-four hours", self.idx["PCA-1"]["text"])
+        self.assertIn("solely for their political belief", self.idx["PCA-3"]["text"])
+        self.assertIn("fifty-nine days", self.idx["PCA-4"]["text"])
+        self.assertIn("one-fifth", self.idx["COS-8"]["text"])
+        self.assertIn("two years", self.idx["COS-12"]["text"])
+
+    def test_prompt_rules_10da_10db(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10da.", p)
+        self.assertIn("Prevention of Crime Act 1959", p)
+        self.assertIn("10db.", p)
+        self.assertIn("Co-operative societies", p)
+
 if __name__ == "__main__":
     unittest.main()
