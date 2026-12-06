@@ -266,3 +266,9 @@ class TestInstantNavigation(unittest.TestCase):
         self.assertIn("@view-transition{navigation:none}", css)
         self.assertNotIn("setTimeout(function () { location.href", read("motion.js"))
         self.assertNotIn("leaving", read("motion.js"))
+
+class TestLightTextColour(unittest.TestCase):
+    def test_gold_text_is_blue_in_light_mode(self):
+        css = read("v4.css")
+        self.assertIn("html[data-theme=light] .src{color:#13406F!important", css)
+        self.assertIn("html[data-theme=light] .step{color:#13406F!important}", css)
