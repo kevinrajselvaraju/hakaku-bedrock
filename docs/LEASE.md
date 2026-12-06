@@ -19,9 +19,12 @@ The live site and API run on a time-limited AWS sandbox lease. When it ends, bot
 ## Offline demo
 The site shows a recorded sample, with a badge, for an unchanged example when the API fails, takes over 45 seconds or returns a server error, or when the address has `?demo=1`. Typed text never gets a sample.
 
-The samples in `frontend/demo/` are **placeholders until the team records them**. Until then an example shows the friendly error instead.
+The samples in `frontend/demo/` are real answers recorded on 6 December 2026 for the 11 examples, in English and Malay (22 files). There are none for Chinese or Tamil, so an example in those languages shows the friendly error when the API fails. If the law files or the prompt change an answer a lot, record the sample again from a real `/analyze` response and keep the same fields (`tests/test_demo.py` checks them).
 
 The samples are served by the site itself, so they do not help when the whole site is down. A phone that opened the site earlier may still have it cached.
+
+## Spending cap
+API Gateway throttling limits how fast calls arrive, not how many arrive in total. The main function also counts its own calls over the last 24 hours (CloudWatch, read only, nothing stored) and answers HTTP 503 to `/analyze`, `/extract` and `/followup` once the count reaches `DailyCallLimit` (default 600, about US$12 a day at the estimated US$0.02 an answer; 0 turns it off). The site then shows the recorded sample for an unchanged example. Health, feedback and event calls still work. The count is rough (every call counts, and it is cached for two minutes), and it fails open if CloudWatch cannot be read. With about US$12 left on the lease, lower it at deploy time, for example `DailyCallLimit=150`, if you want a tighter cap.
 
 ## Backup if the site is down
 PartyRock Flow: **TODO - paste the link here**
