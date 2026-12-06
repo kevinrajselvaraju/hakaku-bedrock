@@ -526,3 +526,30 @@ html[data-theme=light] .bg{background:radial-gradient(1100px 760px at 4% -10%,rg
 html[data-theme=light] .a-court{opacity:.6}
 html[data-theme=light] footer .wrap{background:linear-gradient(to bottom,rgba(233,240,250,0),rgba(233,240,250,.9) 38%)}
 @media(prefers-reduced-motion:reduce){html[data-theme=light] :is(.navlink,.navtour,.themebtn,.menubtn,.langsel,.chip,.tabs button){transition:none!important}}
+
+/* ================= Laws page: glass chart, search and category chips, cards with a category badge and fact count ================= */
+main.wide .chart svg text{font-size:13px}
+main.wide .chart .trk{fill:currentColor;fill-opacity:.1}
+main.wide .chart .bar{filter:drop-shadow(0 2px 6px rgba(232,196,74,.35));transition:opacity .3s ease,width .3s ease}
+main.wide .chart .v{font-weight:700}
+main.wide .cards article{display:flex;flex-direction:column}
+main.wide .cards .row{margin-top:auto}
+main.wide .cards h2{font-size:1.12rem;line-height:1.3}
+main.wide .cardtop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+main.wide .catbadge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.2px;background:rgba(232,196,74,.16);color:#E8C44A;border:1px solid rgba(232,196,74,.45)}
+main.wide .factn{font-size:.8rem;font-weight:700;color:var(--v-mute)}
+main.wide .cards .meta{font-size:.8rem;padding-top:2px}
+main.wide .cards .acts{margin:0;padding-left:18px;line-height:1.55}
+main.wide .tools input{padding-left:44px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23E8C44A' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:14px center!important}
+html:not([data-theme=light]) :is(main.wide .chart,main.wide .tools input,main.wide .tools select){background:var(--gloss),var(--glass)!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:var(--rim),0 8px 22px rgba(2,10,24,.25)!important;-webkit-backdrop-filter:blur(10px) saturate(190%)!important;backdrop-filter:blur(10px) saturate(190%)!important}
+html:not([data-theme=light]) main.wide .tools input{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23E8C44A' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 14px center,var(--gloss),var(--glass)!important}
+html:not([data-theme=light]) main.wide .chips button:not([aria-pressed=true]){background:var(--gloss),var(--glass)!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:var(--rim),0 4px 12px rgba(2,10,24,.22)!important;-webkit-backdrop-filter:blur(10px) saturate(190%);backdrop-filter:blur(10px) saturate(190%)}
+main.wide .chips button{transition:background-color .25s ease,border-color .25s ease,box-shadow .25s ease,transform .25s cubic-bezier(.2,.8,.2,1)}
+main.wide .chips button:hover{transform:translateY(-2px);border-color:rgba(232,196,74,.7)!important}
+main.wide .chips button:active{transform:scale(.96)}
+html[data-theme=light] main.wide .catbadge{background:rgba(232,196,74,.28);color:#5a4308;border-color:rgba(201,162,39,.7)}
+html[data-theme=light] :is(main.wide .chart,main.wide .tools input,main.wide .tools select){background-color:rgba(255,255,255,.62)!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 12px 32px rgba(19,64,111,.14),inset 0 1px 0 #fff!important;-webkit-backdrop-filter:blur(14px) saturate(170%)!important;backdrop-filter:blur(14px) saturate(170%)!important}
+html[data-theme=light] main.wide .tools input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2313406F' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E")!important}
+html[data-theme=light] main.wide .chips button:not([aria-pressed=true]){background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.55))!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:0 6px 16px rgba(19,64,111,.15),inset 0 1px 0 #fff!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html[data-theme=light] main.wide .chart .bar{filter:drop-shadow(0 2px 5px rgba(201,162,39,.4))}
+@media(prefers-reduced-motion:reduce){main.wide .chips button,main.wide .chart .bar{transition:none}}
