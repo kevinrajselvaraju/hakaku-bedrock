@@ -142,11 +142,32 @@ class TestSteadyLayout(unittest.TestCase):
         self.assertIn("@media(max-width:1279px){\n.menubtn{display:inline-flex}", css)
         self.assertIn("scrollbar-gutter:stable", css)
 
-    def test_the_logo_has_a_light_theme_copy(self):
-        self.assertTrue(os.path.exists(os.path.join(FRONT, "assets", "logo-light.svg")))
-        self.assertIn("logo-light.svg", read("nav.js"))
-        self.assertIn("assets/logo-light.svg", read("sw.js"))
+    def test_the_logo_is_the_same_in_both_themes(self):
+        self.assertFalse(os.path.exists(os.path.join(FRONT, "assets", "logo-light.svg")))
+        self.assertNotIn("logo-light", read("nav.js"))
+        self.assertIn("html[data-theme=light] header .brand img{background:#0B1D33", read("v4.css"))
         self.assertIn("scales3d.js", read("sw.js"))
+
+    def test_background_scales_stay_faint(self):
+        css = read("v4.css")
+        self.assertIn("justify-content:flex-end;opacity:.2}", css)
+        self.assertIn("html[data-theme=light] .bg3d{opacity:.13}", css)
+
+    def test_privacy_notice_opens_in_the_same_tab(self):
+        self.assertNotRegex(read("index.html"), r'id="agreeLink"[^>]*target=')
+
+    def test_examples_learn_tiles_and_answer_steps_show_the_way_forward(self):
+        css = read("v4.css")
+        for needle in ("#chips .chip::before{content:\"+\"", "#learnList .chip::after", "counter-increment:st", "details>summary::after", ".tabs button::before{counter-increment:tabn", ".nextbtn"):
+            self.assertIn(needle, css)
+        js = read("layout.js")
+        for needle in ("nextBtn", "next: 'Next'", "next: 'Seterusnya'"):
+            self.assertIn(needle, js)
+
+    def test_the_intro_is_the_gavel_then_the_logo(self):
+        js = read("intro.js")
+        for needle in ("in-gv", "in-lg", "assets/logo.svg"):
+            self.assertIn(needle, js)
 
     def test_how_it_works_pieces_do_not_overlap(self):
         css = read("v4.css")

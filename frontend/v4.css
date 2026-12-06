@@ -19,7 +19,7 @@ body{color:var(--v-ink)}
 
 /* ---- Flat surfaces ---- */
 .chip,.badges li,footer details,#out .card,main.wrap section,.cta,main.wrap>p.small:has(+.cta),#step1,#step2,.hero .panel,.hw-card,.hw-flow,.hw .card{
-background:color-mix(in srgb,var(--v-surface) 90%,transparent)!important;background-image:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+background:color-mix(in srgb,var(--v-surface) 95%,transparent)!important;background-image:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
 border:1px solid var(--v-line)!important;box-shadow:var(--v-shadow)!important;color:var(--v-ink)}
 .chip::after,#out .card::after,main.wrap section::after{display:none!important}
 html[data-theme=light] .chip,html[data-theme=light] #out .card{color:var(--v-ink)}
@@ -233,15 +233,15 @@ to{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,0 0,100% 0,100% 100
 
 /* ---- 3D scales of justice in the background (built by scales3d.js) ---- */
 .bg{z-index:-2!important}
-.bg3d{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;display:flex;align-items:center;justify-content:flex-end;opacity:.55}
-html[data-theme=light] .bg3d{opacity:.4}
+.bg3d{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;display:flex;align-items:center;justify-content:flex-end;opacity:.2}
+html[data-theme=light] .bg3d{opacity:.13}
 .sc3{position:relative;height:min(86vh,760px);aspect-ratio:400/520;margin-right:max(1vw,calc((100vw - 1180px)/2 - 120px));perspective:1100px;--px:0;--py:0;
 transform:rotateY(calc(var(--px)*9deg)) rotateX(calc(var(--py)*-5deg));transition:transform .6s ease-out}
 .sc3-o{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(4deg) rotateY(-14deg)}
 .sc3-l{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .sc3-base{transform:translateZ(0)}.sc3-col{transform:translateZ(18px)}.sc3-top{transform:translateZ(40px)}
 .sc3-chain path{fill:none;stroke:var(--g2);stroke-width:1.7;stroke-dasharray:3 2.2;stroke-linecap:round}
-@media(max-width:900px){.bg3d{justify-content:center;opacity:.2}html[data-theme=light] .bg3d{opacity:.16}.sc3{margin-right:0;height:min(80vh,620px)}}
+@media(max-width:900px){.bg3d{justify-content:center;opacity:.12}html[data-theme=light] .bg3d{opacity:.09}.sc3{margin-right:0;height:min(80vh,620px)}}
 @media(prefers-reduced-motion:no-preference){
 .sc3-o{animation:sc3Sway 26s ease-in-out infinite alternate}
 .sc3-beam{animation:sc3Beam 20s ease-in-out infinite}
@@ -257,3 +257,62 @@ html[lang=ta] .herohead h1{font-size:clamp(1.55rem,3.3vw,2.05rem);line-height:1.
 html[lang=zh] .herohead h1{font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.2}
 .hw-arch p,.hw-arch p *{color:var(--v-mute)!important}
 .hw-flow li{display:flex;align-items:center;justify-content:center;text-align:center}
+
+/* ================= v4.2 ================= */
+
+/* ---- Same logo in both themes: on light pages it sits on a navy badge so its white strokes stay visible ---- */
+html[data-theme=light] header .brand img{background:#0B1D33;border-radius:12px;padding:5px;box-sizing:border-box}
+
+/* ---- Laws page: even bento spacing (16 px everywhere) ---- */
+main.wide .stats{gap:16px!important;margin:0 0 16px!important}
+main.wide .stats div,main.wide .chart,main.wide .cards article,main.wide .tools input,main.wide .tools select,main.wide .chips button{background:var(--v-surface)!important;border:1px solid var(--v-line)!important;color:var(--v-ink)!important}
+main.wide .stats b{color:var(--v-link)}
+main.wide .stats span,main.wide .cards .meta,main.wide .cards .acts{color:var(--v-mute)}
+main.wide .chart{margin:0 0 16px!important;padding:18px!important}
+main.wide .tools{gap:16px!important;margin:0 0 16px!important}
+main.wide .chips{gap:12px!important;margin:0 0 16px!important;min-height:0!important}
+main.wide .chips button[aria-pressed=true]{background:#E8C44A!important;color:#0B1D33!important;border-color:#E8C44A!important}
+main.wide #count{margin:0 0 12px}
+main.wide .cards{gap:16px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;min-height:0!important}
+main.wide .cards article{padding:18px!important;gap:10px}
+main.wide .cards .row{gap:12px;padding-top:12px}
+main.wide .btn{border:1.5px solid var(--v-link);color:var(--v-link);background:transparent;transition:background-color .2s,color .2s}
+main.wide .btn.gold{background:#E8C44A;color:#0B1D33;border-color:#E8C44A}
+main.wide .btn::after{content:"\2192";margin-left:8px;font-weight:700}
+main.wide .btn:hover{background:#E8C44A;color:#0B1D33;border-color:#E8C44A}
+@media(max-width:640px){main.wide .cards{grid-template-columns:minmax(0,1fr)!important}}
+
+/* ---- Home: examples are small "+" pills, Learn is a grid of tiles with an arrow ---- */
+#chips{display:flex!important;flex-wrap:wrap;gap:10px}
+#chips .chip,#chips .chip:first-child,#chips .chip:last-child{flex:none;min-height:42px;padding:6px 16px!important;font-size:.92rem;border-style:dashed!important}
+#chips .chip svg,#chips .chip:first-child svg{display:none!important}
+#chips .chip::before{content:"+";color:var(--v-link);font-weight:700;font-size:1.1rem;margin-right:2px}
+#learnList .chip{position:relative;padding-bottom:30px!important}
+#learnList .chip::after{content:"\2192"!important;display:block!important;position:absolute!important;inset:auto 14px 8px auto!important;width:auto!important;height:auto!important;background:none!important;color:var(--v-link);font-weight:700;font-size:1.05rem;z-index:auto!important;transition:transform .2s}
+#learnList .chip:hover::after{transform:translateX(4px)}
+
+/* ---- Learn pages: numbered parts joined by arrows, and folds that look like they open ---- */
+main.wrap:has(>.homebar){counter-reset:st;grid-template-columns:minmax(0,1fr)!important;row-gap:26px!important}
+main.wrap:has(>.homebar)>section{position:relative;counter-increment:st}
+main.wrap:has(>.homebar)>section>h2:first-child{display:flex;align-items:center;gap:12px}
+main.wrap:has(>.homebar)>section>h2:first-child::before{content:counter(st);flex:none;width:34px;height:34px;border-radius:50%;background:#E8C44A;color:#0B1D33;display:grid;place-items:center;font-weight:700;font-size:1rem}
+main.wrap:has(>.homebar)>section+section::before{content:"\2193";position:absolute;left:50%;top:-26px;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;background:var(--v-surface2);border:1.5px solid #E8C44A;color:var(--v-link);display:grid;place-items:center;font-weight:700;font-size:.95rem;z-index:2}
+.cta::after{content:"\2192";margin-left:10px}
+details>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;min-height:44px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"";flex:none;width:10px;height:10px;border-right:2.5px solid var(--v-link);border-bottom:2.5px solid var(--v-link);transform:rotate(45deg);margin-right:4px;transition:transform .25s}
+details[open]>summary::after{transform:rotate(-135deg)}
+main.wrap details{border-top:1px solid var(--v-line)}
+main.wrap details:first-of-type{border-top:0}
+
+/* ---- Answer: numbered tabs and a Next button ---- */
+.tabs{counter-reset:tabn}
+.tabs button::before{counter-increment:tabn;content:counter(tabn);display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border-radius:50%;background:var(--v-line);color:var(--v-ink);font-size:.8rem}
+.tabs button[aria-selected=true]::before{background:#0B1D33;color:#E8C44A}
+.nextrow{grid-column:1/-1;display:flex;justify-content:flex-end;margin:18px 0 6px}
+.nextbtn{min-height:52px;padding:0 24px;border-radius:999px;border:0;background:#E8C44A;color:#0B1D33;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(201,162,39,.35)}
+.nextbtn:hover{filter:brightness(1.06)}
+@media(max-width:560px){.nextrow{justify-content:stretch}.nextbtn{width:100%}}
+@media print{.nextrow{display:none}}
+main.wrap:has(>.homebar)>.cta,main.wrap:has(>.homebar)>p.small:has(+.cta){grid-column:1/-1!important}
+main.wrap:has(>.homebar)>.cta{justify-self:start;display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;text-decoration:none;font-weight:700}

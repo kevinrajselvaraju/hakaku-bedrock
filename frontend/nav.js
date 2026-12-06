@@ -106,15 +106,6 @@
   wrap.appendChild(bar);
   document.documentElement.classList.add('has-nav');
 
-  // The logo has white strokes for the dark header; the light theme gets a navy and bronze copy.
-  function logo() {
-    var im = brand && brand.querySelector('img');
-    if (!im) return;
-    var light = window.hakakuTheme && window.hakakuTheme.get() === 'light';
-    var s = (im.getAttribute('src') || '').replace(/logo(-light)?\.svg/, light ? 'logo-light.svg' : 'logo.svg');
-    if (im.getAttribute('src') !== s) im.setAttribute('src', s);
-  }
-
   // Every page ends in the same footer: one notice and the same three links.
   var footWrap = document.querySelector('footer .wrap');
   function footer() {
@@ -135,7 +126,6 @@
 
   function label() {
     var t = T[lang()];
-    logo();
     footer();
     if (brand) {
       brand.setAttribute('aria-label', t.home);
