@@ -6,7 +6,7 @@ Use a phone or a phone-sized browser window. Say it in your own words; the lines
 - [ ] Redeploy at least 2 hours before the slot (`docs/LEASE.md`). A new lease can give new addresses; update the link in any slide.
 - [ ] Open `<API address>/health`. Expect `"ok": true`.
 - [ ] On the site, tap the **Work** example and press **Get my rights**. A real answer has **no** "Sample answer (offline demo)" badge.
-- [ ] Open `<SITE address>/?demo=1` and tap the same example to check the recorded sample. This needs the recorded demo answers merged and deployed; until then `frontend/demo/*.json` are placeholders and the page shows an error.
+- [ ] Open `<SITE address>/?demo=1` and tap the same example to check the recorded sample. The recorded answers (11 examples, English and Malay) were deployed on 6 December 2026. There are none for Chinese or Tamil, so use English or Malay for this check.
 - [ ] Read the Work, Scam and Police answers once on the day. The model can word things differently each time.
 - [ ] Have the repository map images ready: `docs/law-map.svg` and `docs/tests-map.svg`.
 

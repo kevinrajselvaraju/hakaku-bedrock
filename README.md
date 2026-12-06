@@ -32,7 +32,8 @@ Green facts are used in answers. Gold points were found but are **not** used unt
 - **Photo, PDF or Word file:** reads the words, dates and amounts, for you to check and edit instead of typing.
 - **Where to go:** verified office details by state, process stages and calendar reminders.
 - **Learn pages:** one page per topic, built from the verified facts (`frontend/learn/`).
-- **Telegram bot:** optional, see `docs/TELEGRAM.md`.
+- **Telegram bot:** optional, in four languages (`/bm`, `/zh`, `/ta`, `/en`), see `docs/TELEGRAM.md`.
+- **Offline demo:** recorded sample answers for the 11 examples in English and Malay, shown with a badge when the service cannot answer (see `docs/LEASE.md`).
 - **Trust and privacy pages,** and an anonymous usage count page.
 - **Installable** web app with a cached shell for weak signal.
 
@@ -76,6 +77,9 @@ No lawyer has reviewed the facts.
 ## Evaluation score
 **No score yet.** `evals/cases.yaml` holds the test situations, but a real run needs Amazon Bedrock and none has been published. Run `python evals/run.py --api https://YOUR-STAGING-API-URL`, then commit `evals/report.md` and `frontend/trust.json` (see `evals/README.md`).
 
+## Submission
+`docs/SUBMISSION.md` is the one-page summary and `docs/DEMO_SCRIPT.md` is the 3-minute demo script. Re-count the figures in them before you submit.
+
 ## Team
 Team Spark Surge, Universiti Tun Hussein Onn Malaysia (UTHM).
 
@@ -118,7 +122,7 @@ Staging is a second copy of everything, including the AWS WAF monthly charge. Ad
 4. Point your DNS record for the domain at the CloudFront domain name.
 
 ## API
-- `POST /analyze` – body: `situation`, `language` (en/ms), `area`, `when`, `exact_date`. Returns rights (each with a cited fact ID), deadline, plan, letter, WhatsApp summary.
+- `POST /analyze` – body: `situation`, `language` (en/ms/zh/ta), `area`, `when`, `exact_date`. Returns rights (each with a cited fact ID), deadline, plan, letter, WhatsApp summary.
 - `POST /feedback` – body: `helpful` (true/false), `area`. Logs only those two values. No user text is ever stored.
 - `GET /health` – `{"ok": true}`.
 
