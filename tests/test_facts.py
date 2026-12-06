@@ -2698,7 +2698,7 @@ class TestAnthemStatisticsTolls(unittest.TestCase):
         except ModuleNotFoundError:
             self.skipTest("boto3 not installed")
         p = app.system_prompt("en", TODAY)
-        for marker, name in (("10eq.", "National Anthem entries"), ("10er.", "Statistics entries"), ("10es.", "Federal Road Tolls entries")):
+        for marker, name in (("10ff.", "National Anthem entries"), ("10fg.", "Statistics entries"), ("10fh.", "Federal Road Tolls entries")):
             self.assertIn(marker, p)
             self.assertIn(name, p)
 
