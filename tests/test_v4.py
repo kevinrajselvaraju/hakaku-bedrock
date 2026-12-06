@@ -191,7 +191,7 @@ class TestMotion(unittest.TestCase):
 
     def test_page_changes_keep_the_header_and_background_in_place(self):
         css = read("v4.css")
-        self.assertIn("::view-transition-new(root){animation:.22s", css)
+        self.assertIn("@view-transition{navigation:none}", css)
         self.assertIn("html.theme-vt header,html.theme-vt .bg{view-transition-name:none}", css)
 
 
@@ -257,3 +257,11 @@ class TestTour(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestInstantNavigation(unittest.TestCase):
+    def test_changing_page_never_waits(self):
+        css = read("v4.css")
+        self.assertIn("@view-transition{navigation:none}", css)
+        self.assertNotIn("setTimeout(function () { location.href", read("motion.js"))
+        self.assertNotIn("leaving", read("motion.js"))
