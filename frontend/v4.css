@@ -410,17 +410,17 @@ html[data-theme=light] .a-court .w{fill:#ffd978;fill-opacity:.22}
 .opts{gap:10px}
 
 /* ---- Every tile is clear glass, like the question form, and responds to touch ---- */
-html:not([data-theme=light]) :is(.chip,.badges li,.howbtn,.cards article,.stats div,#out .card,main.wrap section,footer details){
+html:not([data-theme=light]) :is(.badges li,.howbtn,.cards article,.stats div,#out .card,main.wrap section,footer details){
 -webkit-backdrop-filter:blur(8px) saturate(190%) brightness(1.08);backdrop-filter:blur(8px) saturate(190%) brightness(1.08);
 background:var(--gloss),var(--glass);border:1px solid rgba(255,255,255,.24);box-shadow:0 12px 28px rgba(2,10,24,.3),var(--rim)}
-html:not([data-theme=light]) :is(#out .card,main.wrap section,.cards article,.stats div,.chip,.howbtn){background:var(--gloss),var(--glass)!important}
+html:not([data-theme=light]) :is(#out .card,main.wrap section,.cards article,.stats div,.howbtn){background:var(--gloss),var(--glass)!important}
 @media(prefers-reduced-motion:no-preference){
 .chip,.howbtn,.cards article,.stats div,.btn,.opt,.cta{transition:transform .28s cubic-bezier(.2,.9,.25,1),box-shadow .28s,background-color .28s,border-color .28s,filter .28s}
 .chip:hover,.howbtn:hover,.cards article:hover{transform:translateY(-3px)}
 .chip:active,.howbtn:active,.cards article:active,.btn:active,.cta:active{transform:translateY(0) scale(.965);transition-duration:.12s}
 }
 .chip:hover,.howbtn:hover,.cards article:hover{border-color:rgba(255,255,255,.45)}
-html:not([data-theme=light]) :is(.chip,.howbtn,.cards article,.btn):active{filter:brightness(1.22);box-shadow:inset 0 3px 16px rgba(255,255,255,.3),0 3px 8px rgba(2,10,24,.3)}
+html:not([data-theme=light]) :is(.howbtn,.cards article,.btn):active{filter:brightness(1.22);box-shadow:inset 0 3px 16px rgba(255,255,255,.3),0 3px 8px rgba(2,10,24,.3)}
 
 /* ---- Bento on the Laws page: some topic cards are wide or tall, the rest fill in around them ---- */
 @media(min-width:900px){
@@ -441,3 +441,11 @@ html[data-theme=light] .deadline.passed .ring{color:#a31d22!important}
 html[data-theme=light] .ring .track{stroke:rgba(19,64,111,.14)!important}
 html[data-theme=light] .ringtxt b{color:#0B1D33!important}
 html[data-theme=light] .ringtxt span{color:#43556b!important}
+
+/* ---- "Or start from an example" and "Learn your rights": solid navy tiles with gold text, like the form's buttons ---- */
+html:not([data-theme=light]) .chip{background:var(--v-surface2)!important;background-image:none!important;border:1px solid var(--v-line)!important;border-radius:16px;
+-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 6px 16px rgba(2,10,24,.28)!important;color:#E8C44A!important;font-weight:700}
+html:not([data-theme=light]) .chip svg{stroke:#E8C44A}
+html:not([data-theme=light]) .chip::after{display:none!important}
+html:not([data-theme=light]) .chip:hover{background:#1b4272!important;border-color:#E8C44A!important}
+html:not([data-theme=light]) .chip:active{background:#0f2a4c!important;filter:none;box-shadow:inset 0 3px 12px rgba(0,0,0,.4)!important}
