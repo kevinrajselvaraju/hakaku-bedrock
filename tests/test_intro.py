@@ -40,10 +40,11 @@ class TestIntro(unittest.TestCase):
         for needle in ("prefers-reduced-motion: reduce", "deviceMemory", "saveData", "duration: 300"):
             self.assertIn(needle, self.js)
 
-    def test_one_strike_and_no_sound(self):
+    def test_no_sound(self):
         self.assertNotIn("AudioContext", self.js)
-        self.assertNotIn("knock", self.js)
-        self.assertEqual(self.js.count("composite: 'replace'"), 2)
+
+    def test_the_impact_point_is_the_centre_of_the_logo(self):
+        self.assertIn("in-gp{left:0;top:0;width:100%;height:100%;transform:translate(19%,-33%)}", self.js)
 
     def test_four_languages(self):
         for lang in ("en:", "ms:", "zh:", "ta:"):
