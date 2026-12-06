@@ -438,3 +438,13 @@ html[data-theme=light] .a-doc{opacity:.09}
 }
 html:not([data-theme=light]) :is(.cards article,.stats div){background:var(--gloss),var(--glass)!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:0 10px 24px rgba(2,10,24,.28),var(--rim)!important}
 html:not([data-theme=light]) .stats div:first-child{background:var(--gloss),rgba(232,196,74,.14)!important}
+
+/* A selected filter keeps its count readable on the gold. */
+button[aria-pressed=true] small{color:inherit!important;opacity:.8}
+/* Light mode: the deadline ring and its numbers are dark enough to read on white. */
+html[data-theme=light] .ring{color:#13406F!important}
+html[data-theme=light] .deadline.open .ring{color:#13663c!important}
+html[data-theme=light] .deadline.passed .ring{color:#a31d22!important}
+html[data-theme=light] .ring .track{stroke:rgba(19,64,111,.14)!important}
+html[data-theme=light] .ringtxt b{color:#0B1D33!important}
+html[data-theme=light] .ringtxt span{color:#43556b!important}
