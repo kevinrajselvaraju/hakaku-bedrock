@@ -19,6 +19,8 @@ class TestMultiDeadline(unittest.TestCase):
         self.assertEqual(r["deadline"]["issue"], "unfair_dismissal")
         self.assertEqual({d["issue"] for d in r["deadlines"]}, {"wage_claim", "unfair_dismissal"})
         self.assertEqual(r["deadlines"][0]["issue"], "unfair_dismissal")
+        wages = [d for d in r["deadlines"] if d["issue"] == "wage_claim"][0]
+        self.assertEqual(wages["short"], "no time limit stated in our verified facts")  # the chip text under the ring
 
     def test_code_adds_dismissal_when_the_model_leaves_it_out(self):
         r = ask(FIRED, model_answer(issue_types=["wage_claim"]), exact_date="2026-11-16")

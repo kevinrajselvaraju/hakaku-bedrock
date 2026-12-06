@@ -133,8 +133,9 @@
   {
    "kind": "rule",
    "status": "info",
-   "headline": "Unpaid wages: the time limit depends on where you work. Sabah: no complaint after six years from when the claim arose (Labour Ordinance Sabah s.129B). Peninsular Malaysia and Sarawak: no wage-claim time limit is stated in our verified facts, so act early and keep your payslips.",
-   "rule": "Unpaid wages: the time limit depends on where you work. Sabah: no complaint after six years from when the claim arose (Labour Ordinance Sabah s.129B). Peninsular Malaysia and Sarawak: no wage-claim time limit is stated in our verified facts, so act early and keep your payslips.",
+   "headline": "Unpaid wages: the time limit depends on where you work. Sabah: no complaint after six years from when the claim arose (Labour Ordinance Sabah s.129B). Peninsular Malaysia: no wage-claim time limit is stated in our verified facts, so act early and keep your payslips. Sarawak: no wage-claim time limit is stated in our verified facts, so act early and keep your payslips.",
+   "rule": "Unpaid wages: the time limit depends on where you work. Sabah: no complaint after six years from when the claim arose (Labour Ordinance Sabah s.129B). Peninsular Malaysia: no wage-claim time limit is stated in our verified facts, so act early and keep your payslips. Sarawak: no wage-claim time limit is stated in our verified facts, so act early and keep your payslips.",
+   "short": "no time limit stated in our verified facts",
    "issue": "wage_claim"
   }
  ]
