@@ -1136,11 +1136,11 @@ function paint(anim){
   var b=document.createElement('b');b.textContent=m[1]==='d'?dl(t.last_verified,l):String({f:t.facts,t:t.topics,a:t.acts}[m[1]]);
   spans[m[1]]=b;box.appendChild(b)});
  box.hidden=false;
- if(anim&&!calm){var t0=null,to={f:t.facts,t:t.topics,a:t.acts};
-  (function tick(ts){t0=t0||ts;var k=Math.min(1,(ts-t0)/900),e=1-Math.pow(1-k,3);
+ if(anim&&!calm){var t0=null,fin=false,to={f:t.facts,t:t.topics,a:t.acts};
+  (function tick(ts){if(fin)return;t0=t0||ts;var k=Math.min(1,(ts-t0)/900),e=1-Math.pow(1-k,3);
    Object.keys(to).forEach(function(c){if(spans[c])spans[c].textContent=Math.round(to[c]*e).toLocaleString('en-US')});
    if(k<1)requestAnimationFrame(tick)})(performance.now());
-  setTimeout(function(){Object.keys(to).forEach(function(c){if(spans[c]&&spans[c].isConnected)spans[c].textContent=to[c].toLocaleString('en-US')})},1100)}
+  setTimeout(function(){fin=true;Object.keys(to).forEach(function(c){if(spans[c]&&spans[c].isConnected)spans[c].textContent=to[c].toLocaleString('en-US')})},1100)}
  else Object.keys(spans).forEach(function(c){if(c!=='d')spans[c].textContent=Number(spans[c].textContent).toLocaleString('en-US')});
 }
 fetch('data/laws.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){law=d;paint(true)}).catch(function(){});
@@ -1168,11 +1168,27 @@ showResult=function(nc){
  if(!calm&&out){out.classList.remove('deal');[].forEach.call(out.querySelectorAll('.card'),function(c,i){c.style.setProperty('--k',i)});void out.offsetWidth;out.classList.add('deal')}
  return show(nc)};
 })();
+// Lets tour.js move the page into each state it explains, and put it back afterwards.
+window.hakakuTourHooks=(function(){
+var demoOn=false;
+function go(n){if(form.step===n)return;setStep(n);return new Promise(function(r){var t0=Date.now();(function chk(){if(!$(n===1?'step1':'step2').hidden||Date.now()-t0>1500)return setTimeout(r,60);setTimeout(chk,40)})()})}
+function hideDemo(){if(!demoOn)return;demoOn=false;$('out').style.display='none';examples(true);$('sample').hidden=true;lastAnswer=null}
+return{
+ snapshot:function(){return{step:form.step,had:$('out').style.display==='grid'}},
+ step1:function(){hideDemo();return go(1)},
+ step2:function(){hideDemo();return go(2)},
+ demo:function(){
+  if($('out').style.display==='grid')return;
+  return fetch('demo/work.'+(cur==='ms'?'ms':'en')+'.json').then(function(r){return r.json()}).then(function(d){render(d,true);examples(false);$('out').style.display='grid';demoOn=true})
+ },
+ restore:function(s){hideDemo();if(!s.had)go(s.step)}
+}})();
 window.hakakuHome=function(msg){var dirty=$('out').style.display==='grid'||$('situation').value.trim().length>0;if(dirty&&!window.confirm(msg))return;$('restart').onclick();window.scrollTo({top:0,behavior:'smooth'})};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 </script>
 <script src="motion.js"></script>
 <script src="bg.js"></script>
 <script src="nav.js"></script>
+<script src="tour.js"></script>
 </body>
 </html>
