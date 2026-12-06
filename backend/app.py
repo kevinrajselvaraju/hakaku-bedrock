@@ -49,6 +49,27 @@ FILE_PREFIXES = {}
 for _id, _fact in FACT_INDEX.items():
     FILE_PREFIXES.setdefault(_fact["file"][:-3], set()).add(_id.split("-")[0])
 KNOWN_PREFIXES = set().union(*FILE_PREFIXES.values())
+
+def load_topic_rules(folder=None):
+    """Topic rules kept one batch per file in backend/rules/*.md, so new rules never touch this file.
+
+    Each line that starts with a rule label such as "10fk." or "10-powers-of-attorney." is one rule; other lines are
+    ignored (use them for notes). Files load in name order, before rule 11. Labels must be unique across this file
+    and the rule files (tests/test_rule_files.py checks it).
+    """
+    folder = folder or os.path.join(os.path.dirname(__file__), "rules")
+    if not os.path.isdir(folder):
+        return ""
+    out = []
+    for name in sorted(os.listdir(folder)):
+        if not name.endswith(".md"):
+            continue
+        with open(os.path.join(folder, name), encoding="utf-8") as f:
+            out += [ln.rstrip() for ln in f.read().splitlines() if factpick.RULE_LINE.match(ln)]
+    return "".join(ln + "\n" for ln in out)
+
+
+TOPIC_RULES = load_topic_rules()
 FACTS_CHECKED = max(f["verified_on"] for f in FACT_INDEX.values())
 # Numbers and links may only come from the facts, the facts box or the deadline texts.
 SCRUB = scrub.Scrubber("\n".join(
@@ -314,7 +335,7 @@ RULES
 10fa. National Parks (National Parks Act 1980; 'taman negara', 'masuk taman negara', 'perlombongan dalam taman'): use only the National Parks entries (NPK, Act 226, 2006 reprint). Explain only that the Act does not apply to Sabah, Sarawak or Taman Negara (Kelantan, Pahang, Terengganu), that a National Park is reserved by the State Authority, that no one other than an officer may reside, enter or occupy land within it without the Director General's permission (apart from lease or permit rights), that mining is generally prohibited, and that visiting rules, fees and penalties are in regulations. Say plainly that the regulations, park-specific rules and wildlife offences are NOT covered here. Do NOT say whether a particular activity in a particular park is allowed, or state penalties. Refer to the Department of Wildlife and National Parks (PERHILITAN), the park management and Legal Aid (Jabatan Bantuan Guaman).
 10fb. Civil Defence (Civil Defence Act 1951; 'pertahanan awam', 'APM', 'bantuan bencana'): use only the Civil Defence entries (CDF, Act 221, 2006 reprint). Explain only that the Minister may make civil defence rules, that the Yang di-Pertuan Agong may call out the civil defence forces by proclamation, that the Director General may, with the Minister's concurrence, order them to relief work in a disaster, and that members are public servants. Say plainly that the Corps rules, how to join and volunteer compensation are NOT covered here. Do NOT give disaster or safety instructions or say what a particular person is entitled to. In an emergency tell the user to call 999 (or the National Disaster Management Agency, NADMA, hotline via official channels) and Legal Aid (Jabatan Bantuan Guaman).
 10c. For unfair dismissal with a notice period: say the 60 days run from the end of the notice period if the user gives a notice end date, otherwise from the dismissal date.
-11. Answer only by calling the give_answer tool.
+{TOPIC_RULES}11. Answer only by calling the give_answer tool.
 12. Citations: each item in rights is one right. Set its fact_ids to the IDs shown in square brackets before the ADDITIONAL VERIFIED FACTS entries that support it. Use only IDs that appear there. If no entry supports it, use an empty list. Never write IDs inside any text.
 
 VERIFIED FACTS
