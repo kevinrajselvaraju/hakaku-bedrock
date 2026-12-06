@@ -462,3 +462,15 @@ html:not([data-theme=light]) .chip:active{background:#0f2a4c!important;filter:no
 /* Footer notice stays readable over the courthouse lines */
 footer .wrap{background:linear-gradient(to bottom,rgba(7,18,31,0),rgba(7,18,31,.88) 38%);border-radius:0}
 html[data-theme=light] footer .wrap{background:linear-gradient(to bottom,rgba(243,246,251,0),rgba(243,246,251,.92) 38%)}
+
+/* ---- Top bar: glass bar and glass buttons, each one moves smoothly on hover and press (dark mode) ---- */
+html:not([data-theme=light]) header{background:rgba(9,26,50,.5)!important;border-bottom:1px solid rgba(255,255,255,.16)!important;box-shadow:0 1px 0 rgba(232,196,74,.55),0 8px 24px rgba(2,10,24,.25)!important;isolation:isolate}
+html:not([data-theme=light]) header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;-webkit-backdrop-filter:blur(14px) saturate(190%) brightness(1.08);backdrop-filter:blur(14px) saturate(190%) brightness(1.08);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0) 60%)}
+html:not([data-theme=light]):not(.menu-open) :is(.navlink,.navtour,.themebtn,.menubtn,.has-nav .langsel,.navbar .langsel){
+background:var(--gloss),var(--glass)!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:999px;box-shadow:var(--rim),0 4px 12px rgba(2,10,24,.22)!important;
+-webkit-backdrop-filter:blur(10px) saturate(190%);backdrop-filter:blur(10px) saturate(190%);
+transition:background-color .25s ease,border-color .25s ease,color .25s ease,box-shadow .25s ease,transform .25s cubic-bezier(.2,.8,.2,1),filter .25s ease}
+html:not([data-theme=light]):not(.menu-open) :is(.navlink,.navtour,.themebtn,.menubtn,.langsel):hover{transform:translateY(-2px);filter:brightness(1.25);border-color:rgba(232,196,74,.7)!important;box-shadow:var(--rim),0 8px 18px rgba(2,10,24,.32)!important}
+html:not([data-theme=light]):not(.menu-open) :is(.navlink,.navtour,.themebtn,.menubtn,.langsel):active{transform:scale(.95);filter:brightness(.9);box-shadow:inset 0 3px 10px rgba(0,0,0,.4)!important}
+html:not([data-theme=light]):not(.menu-open) .navlink[aria-current=page]{background:linear-gradient(rgba(232,196,74,.2),rgba(232,196,74,.2)),var(--gloss),var(--glass)!important;border-color:rgba(232,196,74,.65)!important}
+@media(prefers-reduced-motion:reduce){html:not([data-theme=light]) :is(.navlink,.navtour,.themebtn,.menubtn,.langsel){transition:none!important}}
