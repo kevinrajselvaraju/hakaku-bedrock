@@ -2902,5 +2902,28 @@ class TestStampDuty(unittest.TestCase):
         self.assertIn("10eg.", p)
         self.assertIn("Stamp Duty entries", p)
 
+class TestInterpretationActs(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("INA-")]
+        self.assertGreaterEqual(len(ids), 14)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("next day", self.idx["INA-2"]["text"])
+        self.assertIn("six days", self.idx["INA-3"]["text"])
+        self.assertIn("1 March", self.idx["INA-6"]["text"])
+        self.assertIn("registered post", self.idx["INA-7"]["text"])
+
+    def test_prompt_rule(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10ed.", p)
+        self.assertIn("Interpretation entries", p)
+
 if __name__ == "__main__":
     unittest.main()
