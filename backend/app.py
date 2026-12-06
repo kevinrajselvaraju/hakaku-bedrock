@@ -563,7 +563,7 @@ def prepare(body, now=None):
               + (SIMPLE_WORDS if body.get("simple") is True else ""))
     return {
         "lang": lang, "today": today, "exact": exact, "notice_end_date": body.get("notice_end_date"),
-        "started": time.time(), "retry_until": begun + RETRY_WINDOW, "smoke": body.get("smoke") is True,
+        "region": intake.region(situation), "started": time.time(), "retry_until": begun + RETRY_WINDOW, "smoke": body.get("smoke") is True,
         "simple_mode": body.get("simple") is True, "has_attachment": body.get("has_attachment") is True, "consent": body.get("consent") is True,
         "system": system, "user": user_message(situation, area, when, exact.isoformat() if exact else ""),
     }, None
@@ -578,7 +578,7 @@ def finish(ctx, data, usage, model_used, t0):
     dl_issue = data["issue_type"]
     if dl_issue == "other":
         dl_issue = {"land": "land_ncr", "scam": "scam", "privacy": "privacy_request"}.get(data["area"], "other")
-    deadline = deadlines.compute_deadline(dl_issue, event_date, today, lang, notice_end)
+    deadline = deadlines.compute_deadline(dl_issue, event_date, today, lang, notice_end, ctx.get("region", ""))
     data["event_date"] = event_date.isoformat() if event_date else None
     data["deadline"] = deadline
     data["today"] = today.isoformat()
