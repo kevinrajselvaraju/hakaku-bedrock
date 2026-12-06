@@ -87,7 +87,11 @@
 
   function label() {
     var t = T[lang()];
-    if (brand) brand.setAttribute('aria-label', t.home);
+    if (brand) {
+      brand.setAttribute('aria-label', t.home);
+      var sm = brand.querySelector('small');
+      if (sm) sm.setAttribute('aria-hidden', 'true'); // the visible name is HAK AKU; the tagline is not part of the link name
+    }
     Object.keys(els).forEach(function (k) { els[k].textContent = t[k]; });
     tour.textContent = t.tour;
     nav.setAttribute('aria-label', t.nav);

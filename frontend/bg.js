@@ -14,7 +14,8 @@
   host.insertBefore(cv, host.firstChild);
   host.classList.add('live');
   var ctx = cv.getContext('2d');
-  var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  // The blobs are soft, so a quarter of the pixels is enough and keeps the page light (device pixel ratio never above 1.5).
+  var dpr = Math.min(window.devicePixelRatio || 1, 1.5) * 0.5;
   var W = 0, H = 0;
   var COLORS = ['rgba(40,110,190,', 'rgba(232,196,74,', 'rgba(30,150,170,', 'rgba(90,70,170,'];
   var blobs = [], dots = [], px = 0, py = 0, tx = 0, ty = 0, raf = 0, last = 0, running = false;
@@ -92,5 +93,7 @@
     };
     addEventListener('pointerdown', ask);
   }
-  start();
+  // Wait for the intro to finish so the first paint is not competing with the canvas.
+  if (document.getElementById('intro')) document.addEventListener('hakaku:intro-done', start, { once: true });
+  else start();
 })();

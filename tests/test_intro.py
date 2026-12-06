@@ -21,7 +21,7 @@ class TestIntro(unittest.TestCase):
 
     def test_loaded_first_on_the_home_page_only(self):
         page = read("index.html")
-        self.assertRegex(page, r"<body[^>]*>\s*<script src=\"intro\.js\"></script>")
+        self.assertRegex(page, r"<script src=\"intro\.js\" defer></script>")
         for other in ("trust.html", "laws.html", "impact.html", "privacy.html"):
             self.assertNotIn("intro.js", read(other))
 

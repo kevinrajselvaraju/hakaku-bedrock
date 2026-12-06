@@ -74,8 +74,8 @@
     '.hw{margin:36px 0 12px}.hw h2{font-size:1.5rem;margin:0 0 4px}.hw>p{margin:0 0 18px;color:#bccadb}' +
     '.hw-wrap{position:relative;padding-left:34px}.hw-rail{position:absolute;left:11px;top:6px;bottom:6px;width:3px;border-radius:3px;background:rgba(255,255,255,.14)}' +
     '.hw-rail i{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:3px;background:#E8C44A;transform-origin:top;transform:scaleY(0);transition:transform .5s cubic-bezier(.2,.8,.2,1)}' +
-    '.hw-step{position:relative;margin:0 0 22px;padding:16px;border-radius:20px;border:1px solid rgba(232,196,74,.26);background:rgba(14,40,76,.45);opacity:.55;transform:translateY(8px);transition:opacity .4s,transform .4s}' +
-    '.hw-step.on{opacity:1;transform:none}.hw-step:before{content:"";position:absolute;left:-30px;top:20px;width:15px;height:15px;border-radius:50%;background:#0B1D33;border:3px solid rgba(255,255,255,.3)}' +
+    '.hw-step{position:relative;margin:0 0 22px;padding:16px;border-radius:20px;border:1px solid rgba(232,196,74,.26);background:rgba(14,40,76,.45);transform:translateY(8px);transition:border-color .4s,background .4s,transform .4s}' +
+    '.hw-step.on{transform:none;border-color:#E8C44A;background:rgba(14,40,76,.7)}.hw-step:before{content:"";position:absolute;left:-30px;top:20px;width:15px;height:15px;border-radius:50%;background:#0B1D33;border:3px solid rgba(255,255,255,.3)}' +
     '.hw-step.on:before{border-color:#E8C44A;background:#E8C44A}.hw-step h3{margin:0 0 4px;font-size:1.05rem;color:#E8C44A}.hw-step p{margin:0 0 12px;color:#eef3f9}' +
     '.hw-vis{min-height:84px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}' +
     '.hw-box{width:100%;box-sizing:border-box;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);min-height:56px;font-size:.95rem}' +
@@ -92,7 +92,7 @@
     '.hw-flow{display:flex;flex-direction:column;gap:6px;list-style:none;margin:0;padding:0}.hw-flow li{position:relative;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);font-size:.88rem}' +
     '.hw-flow li+li:before{content:"\\2193";position:absolute;left:50%;top:-17px;color:#E8C44A}.hw-arch p{margin:12px 0 0;font-size:.82rem;color:#bccadb}' +
     '@media(min-width:900px){.hw-flow{flex-direction:row;align-items:stretch}.hw-flow li{flex:1;text-align:center}.hw-flow li+li:before{content:"\\2192";left:-12px;top:50%;transform:translateY(-50%)}.hw-wrap{padding-left:0}.hw-rail{display:none}.hw-steps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.hw-step{margin:0}.hw-step:before{display:none}}' +
-    '@media(prefers-reduced-motion:reduce){.hw-step,.hw-rail i,.hw-ring .a{transition:none}.hw-step{opacity:1;transform:none}.hw-card{opacity:1;transform:none;animation:none!important}}';
+    '@media(prefers-reduced-motion:reduce){.hw-step,.hw-rail i,.hw-ring .a{transition:none}.hw-step{transform:none}.hw-card{opacity:1;transform:none;animation:none!important}}';
 
   var steps = [], rail, view = {};
   function build() {
@@ -121,7 +121,7 @@
     wrap.appendChild(list);
     box.appendChild(wrap);
     // visuals
-    var typed = el('div', 'hw-box'); typed.setAttribute('aria-label', t.typed); view[0].appendChild(typed); view.typed = typed;
+    var typed = el('div', 'hw-box'); view[0].appendChild(typed); view.typed = typed;
     var chips = el('div', 'hw-chips'), cnt = el('div', 'hw-cnt');
     chips.setAttribute('aria-hidden', 'true');
     view[1].appendChild(chips); view[1].appendChild(cnt); view.chips = chips; view.cnt = cnt;

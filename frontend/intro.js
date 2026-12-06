@@ -3,8 +3,10 @@
 (function () {
   'use strict';
   var KEY = 'hakaku_intro_seen';
-  try { if (sessionStorage.getItem(KEY)) return; sessionStorage.setItem(KEY, '1'); } catch (e) { /* private mode: play it once per page */ }
-  if (!document.body || !document.body.animate) return;
+  // index.html puts a black cover over the page until this file has loaded; it is removed here, or after 5 s if this file never loads.
+  function uncover() { var c = document.getElementById('introcover'); if (c) c.remove(); }
+  try { if (sessionStorage.getItem(KEY)) return uncover(); sessionStorage.setItem(KEY, '1'); } catch (e) { /* private mode: play it once per page */ }
+  if (!document.body || !document.body.animate) return uncover();
 
   var T = {
     en: { skip: 'Skip intro', on: 'Sound on', off: 'Sound off', label: 'HAK AKU intro', tag: 'Hak · Aduan · Kuatkuasa' },
@@ -72,6 +74,7 @@
     '<div class="in-word" aria-hidden="true"></div><div class="in-tag" aria-hidden="true"></div></div>' +
     '<div class="in-btns"><button type="button" class="in-snd" aria-pressed="false">' + t.off + '</button><button type="button" class="in-skip">' + t.skip + '</button></div>';
   document.body.insertBefore(root, document.body.firstChild);
+  uncover();
 
   function q(s) { return root.querySelector(s); }
   var stage = q('.in-stage'), veil = q('.in-veil'), lgEl = q('.in-lg'), anims = [], timers = [], done = false, sound = false, ac = null;
