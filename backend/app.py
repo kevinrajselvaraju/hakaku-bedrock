@@ -628,6 +628,11 @@ def finish(ctx, data, usage, model_used, t0):
     # An "unsure" area is cleaned to "other"; a dismissal story must still get its dismissal deadline.
     if data["area"] in ("work", "other") and intake.dismissed(ctx.get("situation", "")) and "unfair_dismissal" not in issues:
         issues.append("unfair_dismissal")
+    main = next((i for i in issues if i != "other"), "other")
+    if data["issue_type"] == "other" and main != "other":  # real issues were found but the main one was left as other
+        data["issue_type"] = main
+        if main == "unfair_dismissal" and data["area"] == "other":
+            data["area"] = "work"
     found = []
     for issue in issues[:3]:
         # Land, scam and privacy answers use issue_type "other", so pick their deadline card from the area.
