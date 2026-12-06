@@ -2560,5 +2560,48 @@ class TestOffensiveWeapons(unittest.TestCase):
         self.assertIn("10de.", p)
         self.assertIn("Offensive Weapons Act 1958", p)
 
+class TestBetting(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_bta_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("BTA-")]
+        self.assertGreaterEqual(len(ids), 11)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("bookmaker", self.idx["BTA-2"]["text"])
+        self.assertIn("Totalizator Board", self.idx["BTA-10"]["text"])
+        self.assertIn("six months", self.idx["BTA-5"]["text"])
+
+    def test_prompt_rule_10df(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10df.", p)
+        self.assertIn("Betting Act 1953", p)
+
+class TestCriminalRecords(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_rca_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("RCA-")]
+        self.assertGreaterEqual(len(ids), 8)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("three months", self.idx["RCA-5"]["text"])
+        self.assertIn("acquitted and discharged", self.idx["RCA-5"]["text"])
+
+    def test_prompt_rule_10dg(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10dg.", p)
+        self.assertIn("Criminal Records entries", p)
+
 if __name__ == "__main__":
     unittest.main()
