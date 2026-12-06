@@ -29,7 +29,7 @@ class TestHeader(unittest.TestCase):
         for lang in ("en", "ms", "zh", "ta"):
             block = re.search(r"\b%s: \{[^}]*\}" % lang, js)
             self.assertIsNotNone(block, lang)
-            for key in ("home", "laws", "how", "trust", "tour", "menu", "confirm"):
+            for key in ("home", "learn", "laws", "how", "trust", "tour", "menu", "confirm"):
                 self.assertIn(key + ":", block.group(0), lang + key)
         self.assertIn("HAK AKU - home", js)
         self.assertIn("Start a new case? Your current answer will be cleared.", js)

@@ -109,15 +109,15 @@ class TestLayout(unittest.TestCase):
         self.assertLess(js.index("['hm'"), js.index("['laws'"))
         self.assertIn("navhome", read("v4.css"))
 
-    def test_every_learn_page_has_a_home_button_at_the_top(self):
+    def test_every_learn_page_has_a_breadcrumb_and_no_second_home_button(self):
         pages = learn_pages()
         self.assertGreaterEqual(len(pages), 10)
         for path in pages:
             with open(path, encoding="utf-8") as f:
                 html = f.read()
             main = html.split('<main class="wrap">')[1]
-            self.assertTrue(main.lstrip().startswith('<div class="homebar"><a class="homebtn" href="../">'), path)
-            self.assertLess(html.index("homebtn"), html.index("<h1"), path)
+            self.assertTrue(main.lstrip().startswith('<div class="homebar"><span class="crumb"><a href="../#learnT">'), path)
+            self.assertNotIn("homebtn", html, path)
 
 
 class TestSteadyLayout(unittest.TestCase):

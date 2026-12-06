@@ -622,3 +622,17 @@ main.wrap>*:nth-child(1){--pi:0}main.wrap>*:nth-child(2){--pi:1}main.wrap>*:nth-
 main.wrap>*:nth-child(5){--pi:4}main.wrap>*:nth-child(6){--pi:5}main.wrap>*:nth-child(7){--pi:6}main.wrap>*:nth-child(n+8){--pi:7}
 }
 @keyframes pgIn{from{opacity:0;transform:translateY(24px)}}
+
+/* Tamil labels are longer: a little tighter so the bar never runs into the logo */
+html[lang=ta] .navlink,html[lang=ta] .navtour{padding:0 9px!important;font-size:.82rem!important}
+html[lang=ta] .nav{gap:2px}
+html[lang=ta] .navbar{gap:8px}
+
+/* ================= Home page buttons as glass (the gold Next and Get my rights stay gold) ================= */
+html:not([data-theme=light]) :is(.hero .opt:not([aria-pressed=true]),.hero .link,#restart,#back,#simple:not([aria-pressed=true])){background:var(--gloss),var(--glass)!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:var(--rim),0 4px 12px rgba(2,10,24,.22)!important;-webkit-backdrop-filter:blur(10px) saturate(190%);backdrop-filter:blur(10px) saturate(190%);color:var(--v-ink)!important}
+html:not([data-theme=light]) :is(.hero .opt:not([aria-pressed=true]),.hero .link,#restart,#back):hover{border-color:rgba(232,196,74,.7)!important;box-shadow:var(--rim),inset 0 0 0 999px rgba(255,255,255,.1),0 8px 18px rgba(2,10,24,.3)!important}
+html[data-theme=light] :is(.hero .opt:not([aria-pressed=true]),.hero .link,#restart,#back,#simple:not([aria-pressed=true])){background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,255,255,.55))!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:0 6px 16px rgba(19,64,111,.14),inset 0 1px 0 #fff,inset 0 0 0 1px rgba(19,64,111,.08)!important;-webkit-backdrop-filter:blur(10px) saturate(170%);backdrop-filter:blur(10px) saturate(170%);color:var(--v-ink)!important}
+html[data-theme=light] :is(.hero .opt:not([aria-pressed=true]),.hero .link,#restart,#back):hover{border-color:rgba(201,162,39,.9)!important;box-shadow:0 10px 20px rgba(19,64,111,.2),inset 0 1px 0 #fff,inset 0 0 0 999px rgba(232,196,74,.12)!important}
+/* The crumb on a learn page ("Learn your rights / Work") */
+.homebar .crumb a{color:var(--v-link);text-decoration:none;font-weight:700}
+.homebar .crumb a:hover{text-decoration:underline}
