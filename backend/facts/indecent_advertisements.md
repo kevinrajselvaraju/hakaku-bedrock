@@ -1,0 +1,17 @@
+# Indecent advertisements and venereal disease advertisements (Peninsular Malaysia) - verified entries only
+
+Source: Indecent Advertisements Act 1953 (Act 259), reprint "incorporating all amendments up to 1 January 2006", official text on lom.agc.gov.my:
+https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20259.pdf
+Verified on 6 Dec 2026 by reading the whole Act (ss.1-9). It applies to Peninsular Malaysia only and this is a 2006 reprint that may have been amended since. Other laws on obscene material (the Penal Code, the Communications and Multimedia Act, the Printing Presses and Publications Act and others) are different laws. Penalties are stated only as they appear in this reprint.
+
+<!-- src: Indecent Advertisements Act 1953 (Act 259), as at 1 January 2006 | https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20259.pdf -->
+- [IAD-1] s.1(2): the Act applies to Peninsular Malaysia only (including the Federal Territory).
+- [IAD-2] s.3: a person who affixes or inscribes on a house, wall, hoarding, gate, fence, post, tree or any other thing so as to be visible from a public place, road or footpath, or on a public urinal, or who delivers or exhibits (or tries to deliver) to a person in or passing along a public place, or exhibits in a house or shop window, any picture or printed or written matter of an indecent or obscene nature, is liable on conviction to a short imprisonment and a small fine as set out in this reprint (imprisonment up to one month, and a fine of up to fifty ringgit).
+- [IAD-3] s.4: a person who gives or delivers such pictures or matter to another with the intent that they be affixed, inscribed, delivered or exhibited as in section 3 is liable on conviction to imprisonment up to three months and a fine up to one hundred ringgit (in this reprint).
+- [IAD-4] s.5: an advertisement relating to venereal disease, nervous debility or other complaint arising from or relating to sexual intercourse, or claiming aphrodisiac properties for a preparation, is deemed indecent matter under s.3 if published to the public by any means or displayed or delivered as in s.3, except an advertisement about venereal disease published by or with the authority of the Government, a State Government or a local or public authority.
+- [IAD-5] s.6: a person must not by advertisement, public notice or announcement treat or offer to treat any person for venereal disease, prescribe a remedy or offer advice about its treatment, nor recommend to the public by notice, handbill or label any medicine for the prevention, cure or relief of venereal disease. This does not apply to Government, State or public authority advertisements, or to publications sent only to registered medical practitioners, registered pharmacists or wholesale dealers for their business. "Venereal disease" means syphilis, gonorrhoea, soft chancre or bubo (lymphogranuloma inguinale).
+- [IAD-6] s.7-8: contravening section 6 is punishable on conviction by imprisonment up to one year and a fine up to five hundred ringgit (in this reprint), and a police officer may arrest without warrant a person found committing an offence against the Act.
+
+## Not yet verified (do NOT use in answers)
+- Whether a particular image, post or advertisement is indecent or obscene, and online content, which is governed by other laws.
+- Sabah and Sarawak, current practice in prosecutions, and any amendment after the 2006 reprint.
