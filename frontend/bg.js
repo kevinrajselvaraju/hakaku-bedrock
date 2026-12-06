@@ -26,7 +26,7 @@
   var W = 0, H = 0;
   var COLORS = ['rgba(40,110,190,', 'rgba(232,196,74,', 'rgba(30,150,170,', 'rgba(90,70,170,'];
   var blobs = [], dots = [], px = 0, py = 0, tx = 0, ty = 0, raf = 0, last = 0, running = false;
-  var nBlobs = lowEnd ? 3 : 4, nDots = lowEnd ? 16 : phone ? 26 : 44;
+  var nBlobs = lowEnd ? 3 : 4, nDots = 0;
 
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function size() {

@@ -7,10 +7,10 @@
   var hooks = window.hakakuTourHooks;
   var T = {
     en: {
-      offer: 'New here? Take a 30-second tour', start: 'Start', later: 'Not now', next: 'Next', back: 'Back', skip: 'Skip', done: 'Finish', of: 'Step {n} of {t}',
+      offer: 'First visit? Take a short guided tour', start: 'Start', later: 'Not now', next: 'Next', back: 'Back', skip: 'Skip', done: 'Finish', of: 'Step {n} of {t}',
       label: 'Guided tour', readyT: 'You are ready', readyB: 'Type what happened and press Get my rights. Nothing is stored.', close: 'Close',
       s: [
-        ['Say what happened', 'Type it in your own words. You can also speak with the mic or attach a photo, PDF or Word file.'],
+        ['Say what happened', 'Describe what happened in your own words. You may also use voice input or attach a photo, PDF or Word file.'],
         ['Your choice to share', 'Tick this box to agree that your text goes to the AI on Amazon Bedrock. Nothing is stored, and it may be processed outside Malaysia.'],
         ['Topic and place', 'Pick the topic, where you are and when it happened. These help find the right rule and deadline.'],
         ['Get my rights', 'Press this and the answer appears in a few seconds. The tour now shows a sample answer, not yours.'],
@@ -20,7 +20,7 @@
       ]
     },
     ms: {
-      offer: 'Baru di sini? Ikuti lawatan 30 saat', start: 'Mula', later: 'Bukan sekarang', next: 'Seterusnya', back: 'Kembali', skip: 'Langkau', done: 'Selesai', of: 'Langkah {n} daripada {t}',
+      offer: 'Kali pertama? Ikuti lawatan berpandu ringkas', start: 'Mula', later: 'Bukan sekarang', next: 'Seterusnya', back: 'Kembali', skip: 'Langkau', done: 'Selesai', of: 'Langkah {n} daripada {t}',
       label: 'Lawatan berpandu', readyT: 'Anda sudah bersedia', readyB: 'Taip apa yang berlaku dan tekan Dapatkan hak saya. Tiada apa disimpan.', close: 'Tutup',
       s: [
         ['Ceritakan apa yang berlaku', 'Taip dengan kata-kata anda sendiri. Anda juga boleh bercakap melalui mikrofon atau lampirkan foto, PDF atau fail Word.'],
@@ -33,7 +33,7 @@
       ]
     },
     zh: {
-      offer: '第一次来？花 30 秒看看导览', start: '开始', later: '以后再说', next: '下一步', back: '上一步', skip: '跳过', done: '完成', of: '第 {n} 步，共 {t} 步',
+      offer: '首次使用？欢迎参加简短导览', start: '开始', later: '以后再说', next: '下一步', back: '上一步', skip: '跳过', done: '完成', of: '第 {n} 步，共 {t} 步',
       label: '导览', readyT: '您已准备好', readyB: '输入发生的事，然后按“获取我的权利”。不会保存任何内容。', close: '关闭',
       s: [
         ['说说发生了什么', '用您自己的话输入。您也可以用麦克风说话，或附上照片、PDF 或 Word 文件。'],
@@ -46,7 +46,7 @@
       ]
     },
     ta: {
-      offer: 'புதியவரா? 30 விநாடி சுற்றுலா செல்லுங்கள்', start: 'தொடங்கு', later: 'இப்போது வேண்டாம்', next: 'அடுத்து', back: 'பின்', skip: 'தவிர்', done: 'முடி', of: 'படி {n} / {t}',
+      offer: 'முதல் வருகையா? ஒரு சிறு வழிகாட்டிப் பயணத்தை மேற்கொள்ளுங்கள்', start: 'தொடங்கு', later: 'இப்போது வேண்டாம்', next: 'அடுத்து', back: 'பின்', skip: 'தவிர்', done: 'முடி', of: 'படி {n} / {t}',
       label: 'வழிகாட்டி சுற்றுலா', readyT: 'நீங்கள் தயார்', readyB: 'என்ன நடந்தது என்று தட்டச்சு செய்து என் உரிமைகளைப் பெறு அழுத்துங்கள். எதுவும் சேமிக்கப்படாது.', close: 'மூடு',
       s: [
         ['என்ன நடந்தது என்று சொல்லுங்கள்', 'உங்கள் சொந்த வார்த்தைகளில் தட்டச்சு செய்யுங்கள். மைக்கில் பேசலாம் அல்லது படம், PDF, Word கோப்பை இணைக்கலாம்.'],
@@ -251,6 +251,15 @@
     go.onclick = start;
     no.onclick = function () { mark('later'); offerEl.remove(); offerEl = null; };
     document.body.appendChild(offerEl);
+    // The offer follows the language the visitor switches to.
+    var obs = new MutationObserver(function () {
+      if (!offerEl) { obs.disconnect(); return; }
+      var n = L();
+      offerEl.setAttribute('aria-label', n.label);
+      offerEl.querySelector('p').textContent = n.offer;
+      go.textContent = n.start; no.textContent = n.later;
+    });
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
 
   window.hakakuTour = { start: start };
