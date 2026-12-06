@@ -221,7 +221,7 @@ html.theme-vt *{transition:none!important}
 @keyframes vRise{from{opacity:0}}
 .leaving main.wrap>*{transition:opacity .16s ease!important;transform:none!important;transition-delay:0s!important}
 /* Light and dark: the old colours part from the middle like a curtain and the new ones are underneath. */
-html.theme-vt header,html.theme-vt .bg,html.theme-vt .bgscale{view-transition-name:none}
+html.theme-vt header,html.theme-vt .bg{view-transition-name:none}
 html.theme-vt::view-transition-old(root),html.theme-vt::view-transition-new(root){animation:none;mix-blend-mode:normal}
 html.theme-vt::view-transition-new(root){z-index:1}
 html.theme-vt::view-transition-old(root){z-index:2;animation:.85s cubic-bezier(.65,0,.3,1) both curtain}
@@ -230,34 +230,7 @@ from{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,50% 0,50% 0,50% 1
 to{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,0 0,100% 0,100% 100%,0 100%,0 0)}}
 }
 
-/* ---- Scales of justice in the background (built by scales.js): gold line art; only the scales move, by transforms ---- */
 .bg{z-index:-2!important}
-:root{--sc-fill:rgba(232,196,74,.16)}
-html[data-theme=light]{--sc-fill:rgba(19,64,111,.07)}
-.bgscale{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;display:flex;align-items:center;justify-content:flex-end;opacity:.5}
-html[data-theme=light] .bgscale{opacity:.34}
-.sc{height:min(64vh,560px);width:auto;aspect-ratio:120/150;overflow:visible;margin-right:max(1vw,calc((100vw - 1180px)/2 - 150px))}
-.sc-sil{fill:var(--sc-fill);stroke:var(--v-scale);stroke-width:1.4}.sc-limb{fill:none;stroke:var(--v-scale);stroke-opacity:.46;stroke-width:7;stroke-linecap:round}.sc-limb2{fill:none;stroke:var(--v-scale);stroke-opacity:.46;stroke-width:2.6;stroke-linecap:round}
-.sc-s{fill:none;stroke:var(--v-scale);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.sc-thin{stroke-width:.8}.sc-thick{stroke-width:2}.sc-hub{fill:var(--v-bg)}
-.sc-fill{fill:var(--sc-fill)}.sc-dot{fill:var(--v-scale);stroke:none}
-.sc-chain{stroke-dasharray:2 2.4}
-.sc-body{fill:url(#scBody)}.sc-face{fill:url(#scFace)}.sc-stone{fill:url(#scStone)}.sc-hair{fill:var(--v-scale);fill-opacity:.38}.sc-band{fill:var(--v-scale);fill-opacity:.55}
-.sc-sh{fill:var(--v-scale);fill-opacity:.17;stroke:none}.sc-sh2{fill-opacity:.26}.sc-hi{stroke-width:1.6;stroke-opacity:.5;stroke:var(--v-scale)}
-.sc-beam,.sc-beami,.sc-pan,.sc-pani{will-change:transform}
-.sc-beam,.sc-beami{transform-origin:60px 46px}
-.sc-beam{transform:rotate(calc(var(--a,0)*1deg))}
-.sc-pl,.sc-pl .sc-pani{transform-origin:40px 46px}
-.sc-pr,.sc-pr .sc-pani{transform-origin:80px 46px}
-.sc-pan{transform:rotate(calc(var(--a,0)*-1deg))}
-@media(max-width:900px){.bgscale{justify-content:center;opacity:.2}html[data-theme=light] .bgscale{opacity:.16}.sc{margin-right:0;height:min(84vh,700px)}}
-@media(prefers-reduced-motion:no-preference){
-.sc-beami{animation:scIdle 8s ease-in-out infinite alternate}
-.sc-pani{animation:scIdleR 8s ease-in-out infinite alternate}
-@keyframes scIdle{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
-@keyframes scIdleR{from{transform:rotate(3deg)}to{transform:rotate(-3deg)}}
-}
-@media print{.bgscale{display:none}}
 /* Headlines keep a steady size whatever the language: Tamil and Chinese letters are taller, so they get a little less. */
 .herohead h1{font-size:clamp(1.9rem,4.4vw,2.7rem)}
 html[lang=ta] .herohead h1{font-size:clamp(1.55rem,3.3vw,2.05rem);line-height:1.25}

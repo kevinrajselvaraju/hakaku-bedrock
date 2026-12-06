@@ -30,9 +30,11 @@ class TestIntro(unittest.TestCase):
         end = fly + int(re.search(r"at\((\d+), function \(\) \{ finish\(false\)", self.js).group(1))
         self.assertLess(end, 3200)
 
-    def test_can_be_skipped_by_button_key_and_tap(self):
-        for needle in ("in-skip", "'Escape'", "'Enter'", "root.addEventListener('click'", "t.skip"):
+    def test_can_be_skipped_by_key_and_tap_and_shows_no_buttons(self):
+        for needle in ("'Escape'", "'Enter'", "root.addEventListener('click'"):
             self.assertIn(needle, self.js)
+        for gone in ("<button", "in-skip", "in-snd"):
+            self.assertNotIn(gone, self.js)
 
     def test_reduced_motion_and_low_end_get_a_300ms_fade(self):
         for needle in ("prefers-reduced-motion: reduce", "deviceMemory", "saveData", "duration: 300"):

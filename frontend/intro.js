@@ -1,7 +1,7 @@
 // Courtroom intro: a wooden gavel strikes its sound block under one warm lamp, then the HAK AKU logo settles into the header.
 // Pure SVG, CSS and the Web Animations API. About 3 s, first visit in a session only. No sparks, no glow, no particles.
 // No sound: one strike, then the logo.
-// Skip with the button, Esc, Enter or a tap. Reduced motion, low memory or Save-Data get a 300 ms fade instead.
+// No buttons on screen: Esc, Enter or a tap ends it early. Reduced motion, low memory or Save-Data get a 300 ms fade instead.
 (function () {
   'use strict';
   var KEY = 'hakaku_intro_seen';
@@ -11,10 +11,10 @@
   if (!document.body || !document.body.animate) return uncover();
 
   var T = {
-    en: { skip: 'Skip intro', label: 'HAK AKU intro', tag: 'Hak · Aduan · Kuatkuasa' },
-    ms: { skip: 'Langkau pengenalan', label: 'Pengenalan HAK AKU', tag: 'Hak · Aduan · Kuatkuasa' },
-    zh: { skip: '跳过片头', label: 'HAK AKU 片头', tag: 'Hak · Aduan · Kuatkuasa' },
-    ta: { skip: 'அறிமுகத்தைத் தவிர்', label: 'HAK AKU அறிமுகம்', tag: 'Hak · Aduan · Kuatkuasa' }
+    en: { label: 'HAK AKU intro', tag: 'Hak · Aduan · Kuatkuasa' },
+    ms: { label: 'Pengenalan HAK AKU', tag: 'Hak · Aduan · Kuatkuasa' },
+    zh: { label: 'HAK AKU 片头', tag: 'Hak · Aduan · Kuatkuasa' },
+    ta: { label: 'HAK AKU அறிமுகம்', tag: 'Hak · Aduan · Kuatkuasa' }
   };
   var lg = (document.documentElement.lang || navigator.language || 'en').slice(0, 2);
   var t = T[lg] || T.en;
@@ -37,9 +37,7 @@
     '#intro .in-lg img{width:100%;display:block}' +
     '#intro .in-word{position:absolute;left:0;right:0;top:61%;text-align:center;font-weight:700;font-size:clamp(1.6rem,7vw,2.3rem);letter-spacing:.24em;color:#f3efe6;opacity:0}' +
     '#intro .in-tag{position:absolute;left:0;right:0;top:69%;text-align:center;font-size:clamp(.78rem,3.2vw,.95rem);letter-spacing:.18em;color:#b9aa93;opacity:0}' +
-    '#intro .in-btns{position:absolute;right:14px;top:14px;display:flex;gap:8px}' +
-    '#intro .in-btns button{min-height:48px;min-width:48px;padding:0 16px;border-radius:999px;border:1px solid rgba(232,196,74,.55);background:rgba(10,6,4,.6);color:#fff;font:inherit;font-weight:700;cursor:pointer}' +
-    '#intro .in-btns button:focus-visible{outline:3px solid #E8C44A;outline-offset:2px}';
+    '';
   document.head.appendChild(css);
 
   var root = document.createElement('div');
@@ -74,8 +72,7 @@
     '<div class="in-stage"><div class="in-shd">' + shadow + '</div><div class="in-blk">' + block + '</div><div class="in-gv">' + gavel + '</div></div>' +
     '<div class="in-vig"></div></div>' +
     '<div class="in-lg"><img src="assets/logo.svg" alt=""></div>' +
-    '<div class="in-word" aria-hidden="true">HAK AKU</div><div class="in-tag" aria-hidden="true">' + t.tag + '</div>' +
-    '<div class="in-btns"><button type="button" class="in-skip">' + t.skip + '</button></div>';
+    '<div class="in-word" aria-hidden="true">HAK AKU</div><div class="in-tag" aria-hidden="true">' + t.tag + '</div>';
   document.body.insertBefore(root, document.body.firstChild);
   uncover();
 
@@ -114,9 +111,7 @@
     if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); finish(); }
   }
   document.addEventListener('keydown', keys, true);
-  q('.in-skip').onclick = function (e) { e.stopPropagation(); finish(); };
   root.addEventListener('click', function () { finish(); });
-  q('.in-skip').focus();
 
   function fly() {
     var to = brand() && brandImg.getBoundingClientRect(), from = lgEl.getBoundingClientRect();
@@ -124,7 +119,7 @@
       var dx = to.left + to.width / 2 - (from.left + from.width / 2), dy = to.top + to.height / 2 - (from.top + from.height / 2), sc = to.width / from.width;
       go(lgEl, [{ transform: 'none' }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sc + ')' }], { duration: 520, easing: 'cubic-bezier(.5,0,.2,1)' });
     }
-    [q('.in-word'), q('.in-tag'), q('.in-btns')].forEach(function (e) { go(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 300 }); });
+    [q('.in-word'), q('.in-tag')].forEach(function (e) { go(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 300 }); });
     go(root, [{ opacity: 1 }, { opacity: 0 }], { duration: 480, delay: 60, easing: 'ease-in' });
     at(540, function () { finish(false); });
   }

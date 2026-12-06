@@ -86,9 +86,9 @@ class TestLayout(unittest.TestCase):
         for gone in ('class="sym', 'class="deco', "bg.js", "bgcv"):
             self.assertNotIn(gone, html)
         self.assertNotIn('class="scales"', html)
-        js = read("scales.js")
-        for needle in ("sc-beam", "sc-pan", "bgscale", "aria-hidden"):
-            self.assertIn(needle, js)
+        self.assertFalse(os.path.exists(os.path.join(FRONT, "scales.js")))
+        self.assertNotIn("scales.js", read("nav.js"))
+        self.assertNotIn("bgscale", read("v4.css"))
         self.assertFalse(os.path.exists(os.path.join(FRONT, "bg.js")))
         for path in learn_pages() + [os.path.join(FRONT, p) for p in PAGES]:
             with open(path, encoding="utf-8") as f:
@@ -96,7 +96,6 @@ class TestLayout(unittest.TestCase):
 
     def test_motion_is_switched_off_for_reduced_motion(self):
         css = read("v4.css").replace("\r\n", "\n")
-        self.assertIn("@keyframes scIdle", css)
         self.assertIn("prefers-reduced-motion:no-preference", css)
         self.assertIn("scroll-behavior:smooth", css)
 
@@ -146,12 +145,7 @@ class TestSteadyLayout(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(FRONT, "assets", "logo-light.svg")))
         self.assertNotIn("logo-light", read("nav.js"))
         self.assertIn("html[data-theme=light] header .brand img{background:#0B1D33", read("v4.css"))
-        self.assertIn("'scales.js'", read("sw.js"))
-
-    def test_background_scales_stay_faint(self):
-        css = read("v4.css")
-        self.assertIn("justify-content:flex-end;opacity:.5}", css)
-        self.assertIn("html[data-theme=light] .bgscale{opacity:.34}", css)
+        self.assertNotIn("scales.js", read("sw.js"))
 
     def test_privacy_notice_opens_in_the_same_tab(self):
         self.assertNotRegex(read("index.html"), r'id="agreeLink"[^>]*target=')
@@ -185,7 +179,7 @@ class TestMotion(unittest.TestCase):
     def test_page_changes_keep_the_header_and_background_in_place(self):
         css = read("v4.css")
         self.assertIn("::view-transition-new(root){animation:.22s", css)
-        self.assertIn("html.theme-vt header,html.theme-vt .bg,html.theme-vt .bgscale{view-transition-name:none}", css)
+        self.assertIn("html.theme-vt header,html.theme-vt .bg{view-transition-name:none}", css)
 
 
 class TestAnswerActions(unittest.TestCase):

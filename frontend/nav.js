@@ -186,10 +186,4 @@
   hdrH();
   if (window.ResizeObserver) new ResizeObserver(hdrH).observe(header);
   else window.addEventListener('resize', hdrH);
-
-  // The 3D scales of justice behind every page (decoration only; the page works without it).
-  var s3 = document.createElement('script');
-  s3.src = up + 'scales.js';
-  s3.defer = true;
-  document.body.appendChild(s3);
 })();
