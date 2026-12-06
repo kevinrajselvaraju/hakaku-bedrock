@@ -1,11 +1,48 @@
-# HAK AKU – Know Your Rights in Malaysia
+<p align="center"><img src="docs/banner.svg" alt="HAK AKU: know your rights in Malaysia" width="100%"></p>
 
-[![CI](https://github.com/kevinrajselvaraju/hakaku-bedrock/actions/workflows/ci.yml/badge.svg)](https://github.com/kevinrajselvaraju/hakaku-bedrock/actions/workflows/ci.yml)
+<p align="center">
+<a href="https://github.com/kevinrajselvaraju/hakaku-bedrock/actions/workflows/ci.yml"><img src="https://github.com/kevinrajselvaraju/hakaku-bedrock/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+<img src="https://img.shields.io/badge/AWS-Bedrock-FF9900?logo=amazonaws&logoColor=white" alt="Amazon Bedrock">
+<img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12">
+<img src="https://img.shields.io/badge/serverless-Lambda%20%2B%20CloudFront-232F3E" alt="Serverless">
+<img src="https://img.shields.io/badge/languages-EN%20%C2%B7%20BM%20%C2%B7%20%E4%B8%AD%E6%96%87%20%C2%B7%20%E0%AE%A4%E0%AE%AE%E0%AE%BF%E0%AE%B4%E0%AF%8D-E8C44A" alt="Four languages">
+<img src="https://img.shields.io/badge/legal%20information-not%20legal%20advice-lightgrey" alt="Not legal advice">
+</p>
+
+# HAK AKU – Know Your Rights in Malaysia
 
 Team Spark Surge, UTHM · AWS CendekiAwan 2026 · GovTech & Social Impact
 
-**Live:** https://d19uik703m3ers.cloudfront.net
+**Live demo: https://d19uik703m3ers.cloudfront.net**
 
+![Home page on a phone](docs/screenshots/home-375.png)
+![Home page on a desktop](docs/screenshots/home-1440.png)
+
+| Laws we cover (phone) | Laws we cover (desktop) |
+| --- | --- |
+| ![Laws page on a phone](docs/screenshots/laws-375.png) | ![Laws page on a desktop](docs/screenshots/laws-1440.png) |
+
+Screenshots are made with `tools/screenshots.md`. The answer screen is not in the strip yet because it needs a typed case.
+
+## Contents
+- [What it does](#what-it-does)
+- [Demo](#demo)
+- [Features](#features)
+- [Laws we cover](#laws-we-cover)
+- [How it works](#how-it-works)
+- [How verification works](#how-verification-works)
+- [Evaluation results](#evaluation-results)
+- [Privacy and security](#privacy-and-security)
+- [Tech stack](#tech-stack)
+- [Repo structure](#repo-structure)
+- [Run the tests](#run-the-tests)
+- [Adding law safely](#adding-law-safely)
+- [Deploy](#deploy)
+- [API](#api)
+- [Team](#team)
+- [Disclaimer](#disclaimer)
+
+## What it does
 Type what happened. Get your rights, a deadline countdown, the right agency, a draft letter and a WhatsApp summary, in English, Bahasa Malaysia, Chinese or Tamil. No account, nothing stored. Legal information only, not legal advice.
 
 **Three promises the code keeps**
@@ -13,35 +50,55 @@ Type what happened. Get your rights, a deadline countdown, the right agency, a d
 2. **Deadlines are computed, never guessed.** Dates come from plain code, not from the AI.
 3. **Honest about gaps.** If a topic is not covered, the app says so and points to Legal Aid (Jabatan Bantuan Guaman).
 
-## Automated tests
-
-![Map of the automated tests: one box per area, one square per test](docs/tests-map.svg)
-
-Regenerate with `python scripts/tests_map.py`. It runs the tests, so a red square means a real failure.
-
-## How much law it knows
-
-![Map of verified legal facts by topic, with unverified and uncovered topics](docs/law-map.svg)
-
-Green facts are used in answers. Gold points were found but are **not** used until checked against the official text. Red topics are not covered yet. Regenerate with `python scripts/law_map.py`.
+## Demo
+- Open the live site and press **Take the tour**, or add `?demo=1` to use the recorded sample answers without calling the AI.
+- Example to try: *"I was fired last week and my employer has not paid my last salary."*
 
 ## Features
-
-- **Check my situation:** guided questions, then rights with sources, a deadline, an action plan, the agency, documents to bring, a draft letter and a WhatsApp summary. One round of clarifying questions and follow-up questions.
-- **Ease of use:** four interface languages (Chinese and Tamil still need review by a native speaker), plain-words mode, voice typing and read aloud where the browser supports them.
-- **Photo, PDF or Word file:** reads the words, dates and amounts, for you to check and edit instead of typing.
-- **Where to go:** verified office details by state, process stages and calendar reminders.
-- **Learn pages:** one page per topic, built from the verified facts (`frontend/learn/`).
-- **Telegram bot:** optional, in four languages (`/bm`, `/zh`, `/ta`, `/en`), see `docs/TELEGRAM.md`.
-- **Offline demo:** recorded sample answers for the 11 examples in English and Malay, shown with a badge when the service cannot answer (see `docs/LEASE.md`).
-- **Trust and privacy pages,** and an anonymous usage count page.
-- **Installable** web app with a cached shell for weak signal.
+| Feature | What it does |
+| --- | --- |
+| Check my situation | guided questions, then rights with sources, a deadline, an action plan, the agency, documents to bring, a draft letter and a WhatsApp summary. One round of clarifying questions and follow-up questions. |
+| Ease of use | four interface languages (Chinese and Tamil still need review by a native speaker), plain-words mode, voice typing and read aloud where the browser supports them. |
+| Photo, PDF or Word file | reads the words, dates and amounts, for you to check and edit instead of typing. |
+| Where to go | verified office details by state, process stages and calendar reminders. |
+| Learn pages | one page per topic, built from the verified facts (`frontend/learn/`). |
+| Telegram bot | optional, in four languages (`/bm`, `/zh`, `/ta`, `/en`), see `docs/TELEGRAM.md`. |
+| Offline demo | recorded sample answers for the 11 examples in English and Malay, shown with a badge when the service cannot answer (see `docs/LEASE.md`). |
+| Trust and privacy pages, | and an anonymous usage count page. |
+| Installable | web app with a cached shell for weak signal. |
+| Gavel intro and guided tour | A 3-second court-gavel intro once per session, then an optional 30-second, 7-step tour (`frontend/intro.js`, `frontend/tour.js`). Both can be skipped. |
+| Laws we cover | Search, filter and sort every topic in the law base, with Acts and last-verified dates (`frontend/laws.html`). |
+| How it works | A scroll-driven story and the request path, with live numbers (`frontend/how.js`). |
+| Phone and desktop layouts | Phones get the answer in six tabs with a bottom action bar; desktops get a sticky step card beside a live answer panel (`frontend/layout.js`). |
 
 ![Map of every feature and how far it got](docs/features-map.svg)
 
-Statuses are kept by hand in `scripts/features_map.py`. Regenerate with `python scripts/features_map.py`.
+Statuses are kept by hand in `scripts/features_map.py`.
 
-## Architecture
+## Laws we cover
+<!-- LAWS:START -->
+| Category | Topics | Verified facts |
+| --- | ---: | ---: |
+| Work and employment | 15 | 195 |
+| Family and children | 20 | 240 |
+| Home, land and property | 18 | 215 |
+| Money, consumer and business | 27 | 333 |
+| Police, crime and courts | 41 | 441 |
+| Government and public services | 16 | 141 |
+| Health and safety | 13 | 145 |
+| Transport and travel | 7 | 77 |
+| Online and data | 7 | 79 |
+| Community and culture | 10 | 110 |
+| **All** | **174** | **1976** |
+
+1976 verified legal facts, 174 topics, 204 Acts and official sources, last checked 2026-12-06. Generated by `tools/build_law_index.py`.
+<!-- LAWS:END -->
+
+Browse every topic on the [Laws we cover page](https://d19uik703m3ers.cloudfront.net/laws.html). This table is generated by `tools/build_law_index.py` and CI fails if it is out of date.
+
+![Map of verified legal facts by topic, with unverified and uncovered topics](docs/law-map.svg)
+
+## How it works
 ```mermaid
 flowchart LR
   U[Browser or phone] --> CF[CloudFront]
@@ -51,6 +108,24 @@ flowchart LR
   API --> L[AWS Lambda, Python 3.12]
   L --> B[Amazon Bedrock: Claude Haiku 4.5, fallback Nova 2 Lite]
   L --- F[Verified facts and deadline code]
+```
+
+```mermaid
+sequenceDiagram
+  participant P as Person
+  participant W as Web app
+  participant A as API Gateway
+  participant L as Lambda
+  participant B as Bedrock
+  P->>W: Types what happened and agrees to share
+  W->>A: POST /analyze
+  A->>L: Request (throttled, WAF)
+  L->>L: Picks verified facts for the topic
+  L->>B: Facts and question, structured tool call, Guardrails
+  B-->>L: Rights with fact IDs
+  L->>L: Checks every citation, computes the deadline in code
+  L-->>W: Rights, deadline, plan, letter, summary
+  W-->>P: Answer in the chosen language
 ```
 Deployed in `ap-southeast-5` (Malaysia). The models are `global.` inference profiles, so processing may happen outside Malaysia.
 
@@ -74,19 +149,43 @@ Deployed in `ap-southeast-5` (Malaysia). The models are `global.` inference prof
 
 No lawyer has reviewed the facts.
 
-## Evaluation score
-**No score yet.** `evals/cases.yaml` holds the test situations, but a real run needs Amazon Bedrock and none has been published. Run `python evals/run.py --api https://YOUR-STAGING-API-URL`, then commit `evals/report.md` and `frontend/trust.json` (see `evals/README.md`).
+## Evaluation results
+Numbers come from `frontend/trust.json`, written by `evals/run.py` (see `docs/EVALS.md`). The latest run is shown on the [Trust page](https://d19uik703m3ers.cloudfront.net/trust.html).
 
-## Submission
-`docs/SUBMISSION.md` is the one-page summary and `docs/DEMO_SCRIPT.md` is the 3-minute demo script. Re-count the figures in them before you submit.
+<!-- EVAL:START -->
+| Cases | Passed | Answers with a source | Average time | Run | Source |
+| ---: | ---: | ---: | ---: | --- | --- |
+| 63 | 98% | 100% | 8.8 s | 2026-12-06 | local handler |
 
-## Team
-Team Spark Surge, Universiti Tun Hussein Onn Malaysia (UTHM).
+Model: global.anthropic.claude-haiku-4-5-20251001-v1:0. Generated from `frontend/trust.json`.
+<!-- EVAL:END -->
 
-## Disclaimer
-HAK AKU gives legal information only, not legal advice. It is not a lawyer and not an official government service. The AI can be wrong and laws change, so check the source and get advice, for example from Jabatan Bantuan Guaman, before you act.
+## Privacy and security
+- Nothing you type is stored. Logs hold counts and metadata only.
+- Your text goes only to Amazon Bedrock for the AI step, and only after you tick the consent box. The models are `global.` inference profiles, so that step may be processed outside Malaysia.
+- No accounts, no cookies for tracking, no third-party scripts or fonts. The content security policy allows only this site and its own API.
+- Amazon Bedrock Guardrails, API throttling and AWS WAF are on. See `docs/SECURITY.md`.
+
+## Tech stack
+Static HTML, CSS and vanilla JavaScript (no build step) on CloudFront and a private S3 bucket; API Gateway; Python 3.12 on AWS Lambda (standard library and boto3 only); Amazon Bedrock (Claude Haiku 4.5, fallback Nova 2 Lite); AWS SAM/CloudFormation; unittest, ruff, html-validate and gitleaks in CI.
+
+## Repo structure
+```
+backend/      Lambda code, verified facts (facts/*.md), deadline code, data (agencies, categories)
+frontend/     The site: index.html, laws.html, trust/impact/privacy pages, learn/ (generated), data/laws.json (generated)
+infra/        template.yaml (everything in one SAM file)
+tests/        unit tests, including contrast and layout checks
+tools/        build_learn.py, build_law_index.py, smoke.py, screenshots.md
+scripts/      draw the three maps
+evals/        test situations and the evaluation runner
+docs/         banner, maps, security, evals, demo script, GitHub setup
+```
 
 ## Run the tests
+
+![Map of the automated tests: one box per area, one square per test](docs/tests-map.svg)
+
+Regenerate with `python scripts/tests_map.py`. It runs the tests, so a red square means a real failure.
 ```
 python -m unittest discover -s tests -v
 ```
@@ -98,8 +197,9 @@ Every pull request also runs these tests, a Python compile check and lint (ruff)
 2. Add the fact to the right file in `backend/facts/` with an ID, the source URL and the date you verified it.
 3. Put anything unchecked under `## Not yet verified (do NOT use in answers)`.
 4. Add a test, then run `python scripts/law_map.py` to refresh the map.
+5. Run `python tools/build_learn.py` and `python tools/build_law_index.py` and commit what they change.
 
-## Deploy (AWS Sandbox)
+## Deploy
 1. Get an active lease on aws-sandbox.eliteacademy.id and sign in with your SSO login. **Never create IAM users or access keys. Never commit credentials.**
 2. Get short-lived SSO credentials into your shell. You also need the AWS CLI and Python.
 3. **Deploy to staging** (stack `hakaku-staging`, with its own site and API):
@@ -126,12 +226,11 @@ Staging is a second copy of everything, including the AWS WAF monthly charge. Ad
 - `POST /feedback` – body: `helpful` (true/false), `area`. Logs only those two values. No user text is ever stored.
 - `GET /health` – `{"ok": true}`.
 
-## Counting feedback
-In CloudWatch Logs Insights, on the Lambda log group, run:
-```
-fields @timestamp | filter event = "feedback" | stats count() by helpful
-```
+## Team
+Team Spark Surge, Universiti Tun Hussein Onn Malaysia (UTHM).
 
-## Team workflow
 - Work on a branch, open a pull request, one reviewer approves, then merge to `main` and delete the branch.
 - Keep this repo **private** until the programme ends. No keys, passwords or personal data in the repo, video or deck.
+
+## Disclaimer
+HAK AKU gives legal information only, not legal advice. It is not a lawyer and not an official government service. The AI can be wrong and laws change, so check the source and get advice, for example from Jabatan Bantuan Guaman, before you act.
