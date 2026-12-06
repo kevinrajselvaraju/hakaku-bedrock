@@ -165,6 +165,7 @@ lang=location.hash==='#ms'?'ms':'en';paint();
 fetch('data/laws.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){D=d;paint()}).catch(function(){$('count').textContent=S[lang].fail});
 </script>
 <script src="motion.js"></script>
+<script src="bg.js"></script>
 <script src="nav.js"></script>
 </body>
 </html>

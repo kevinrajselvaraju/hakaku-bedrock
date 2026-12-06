@@ -227,6 +227,7 @@ def page(area, index, titles, offices):
 {SCRIPT}
 </script>
 <script src="../motion.js"></script>
+<script src="../bg.js"></script>
 <script src="../nav.js"></script>
 </body>
 </html>

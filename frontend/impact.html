@@ -153,6 +153,7 @@ draw();
 fetch('stats.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){data=d;draw()}).catch(function(){});
 </script>
 <script src="motion.js"></script>
+<script src="bg.js"></script>
 <script src="nav.js"></script>
 </body>
 </html>

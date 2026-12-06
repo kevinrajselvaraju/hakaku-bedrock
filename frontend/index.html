@@ -1148,10 +1148,30 @@ new MutationObserver(function(){paint(false)}).observe(document.documentElement,
 var ask=/[?&]ask=([^&]+)/.exec(location.search);
 if(ask){try{var tx=decodeURIComponent(ask[1].replace(/\+/g,' ')).slice(0,200);$('situation').value=tx+': ';$('situation').dispatchEvent(new Event('input'));$('situation').focus()}catch(e){}}
 })();
+(function(){
+// Step changes cross-fade with the View Transitions API where it exists; results deal in one after another.
+var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var draw=drawForm,lastStep=0;
+if(document.startViewTransition&&!calm){
+ drawForm=function(){
+  var changed=form.step!==lastStep&&lastStep!==0;lastStep=form.step;
+  if(!changed)return draw();
+  var f=$('step1').parentNode;f.style.viewTransitionName='step';
+  var v=document.startViewTransition(function(){draw()});
+  v.finished.then(function(){f.style.viewTransitionName=''},function(){f.style.viewTransitionName=''});
+ };
+}
+var show=showResult;
+showResult=function(nc){
+ var out=$('out');
+ if(!calm&&out){out.classList.remove('deal');[].forEach.call(out.querySelectorAll('.card'),function(c,i){c.style.setProperty('--k',i)});void out.offsetWidth;out.classList.add('deal')}
+ return show(nc)};
+})();
 window.hakakuHome=function(msg){var dirty=$('out').style.display==='grid'||$('situation').value.trim().length>0;if(dirty&&!window.confirm(msg))return;$('restart').onclick();window.scrollTo({top:0,behavior:'smooth'})};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 </script>
 <script src="motion.js"></script>
+<script src="bg.js"></script>
 <script src="nav.js"></script>
 </body>
 </html>
