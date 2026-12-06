@@ -747,7 +747,7 @@ function guessState(){
  return found.length===1?found[0]:'';
 }
 function drawWhere(offices,processes){
- var d=placeData,l=UI[d.language]?d.language:cur,t=UI[l],ms=l==='ms';
+ var d=placeData,l=UI[d.language]?d.language:cur,t=UI[l],pick=function(o,k){return o[k+'_'+l]||o[k+'_en']};
  var proc=processes.filter(function(p){return p.id===d.process_id})[0];
  var agency=proc?proc.agency:(d.area==='family'?'jkm':'');
  if(!proc&&!agency)return;
@@ -767,7 +767,7 @@ function drawWhere(offices,processes){
  if(agency&&!found.length)box.appendChild(node('p',t.noOffice,'small'));
  found.forEach(function(o){
   var card=node('div','','office');
-  card.appendChild(node('strong',ms?o.name_ms:o.name_en));
+  card.appendChild(node('strong',l==='en'?o.name_en:o.name_ms));
   [o.address,o.phone,o.hours].forEach(function(v){if(v)card.appendChild(node('p',v))});
   var row=node('div','','btns');
   if(o.phone)row.appendChild(linkTo(t.call,'tel:'+o.phone.replace(/[^0-9+]/g,''),'btn'));
@@ -779,18 +779,18 @@ function drawWhere(offices,processes){
   card.appendChild(src);box.appendChild(card);
  });
  if(!proc)return;
- steps.appendChild(node('h3',ms?proc.name_ms:proc.name_en));
+ steps.appendChild(node('h3',pick(proc,'name')));
  if(outside){steps.appendChild(node('p',t.notHere,'small'));return}
- var note=ms?proc.note_ms:proc.note_en;if(note)steps.appendChild(node('p',note,'small'));
+ var note=pick(proc,'note');if(note)steps.appendChild(node('p',note,'small'));
  steps.appendChild(node('p',t.tapStage,'small'));
  var list=node('ol');
  proc.stages.forEach(function(s,i){
   var li=node('li'),b=node('button','','stage');b.type='button';
-  b.textContent=(ms?s.name_ms:s.name_en)+(i===stageAt?' ← '+t.here:'');
+  b.textContent=pick(s,'name')+(i===stageAt?' ← '+t.here:'');
   if(i===stageAt)b.setAttribute('aria-current','step');
   b.onclick=function(){stageAt=i;drawWhere(offices,processes);$('process').querySelectorAll('.stage')[i].focus()};
   li.appendChild(b);
-  var bring=s.what_to_bring[ms?'ms':'en'];if(bring.length)li.appendChild(node('div',t.bring+bring.join(', '),'small'));
+  var bring=s.what_to_bring[l]||s.what_to_bring.en;if(bring.length)li.appendChild(node('div',t.bring+bring.join(', '),'small'));
   li.appendChild(linkTo(t.officialSrc,s.source_url,'small',true));
   list.appendChild(li);
  });
