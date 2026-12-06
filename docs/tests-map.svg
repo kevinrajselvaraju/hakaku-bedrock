@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 2151" width="1000" role="img" aria-label="437 automated tests across 172 areas"><style>text{font-family:Segoe UI,Arial,sans-serif}.t{font-size:20px;font-weight:700;fill:#fff}.s{font-size:12px;fill:#9fb3c8}.l{font-size:12px;fill:#dbe7f3}.a{font-size:12px;font-weight:700;fill:#E8C44A}.n{fill:#9fb3c8;font-weight:400}</style><rect width="1000" height="2151" rx="12" fill="#0B1D33"/><text x="20" y="32" class="t">437 automated tests across 172 areas</text><text x="20" y="50" class="s">Each bordered box is one area of the app. Each square is one automated check.</text><rect x="20" y="64" width="12" height="12" rx="3" fill="#2EAD6B"/><text x="38" y="74" class="l">Passed: 437</text><rect x="131" y="64" width="12" height="12" rx="3" fill="#E5484D"/><text x="149" y="74" class="l">Failed: 0</text><rect x="228" y="64" width="12" height="12" rx="3" fill="#6B7A8C"/><text x="246" y="74" class="l">Skipped: 0</text><rect x="12" y="92" width="206" height="91" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 2151" width="1000" role="img" aria-label="444 automated tests across 175 areas"><style>text{font-family:Segoe UI,Arial,sans-serif}.t{font-size:20px;font-weight:700;fill:#fff}.s{font-size:12px;fill:#9fb3c8}.l{font-size:12px;fill:#dbe7f3}.a{font-size:12px;font-weight:700;fill:#E8C44A}.n{fill:#9fb3c8;font-weight:400}</style><rect width="1000" height="2151" rx="12" fill="#0B1D33"/><text x="20" y="32" class="t">444 automated tests across 175 areas</text><text x="20" y="50" class="s">Each bordered box is one area of the app. Each square is one automated check.</text><rect x="20" y="64" width="12" height="12" rx="3" fill="#2EAD6B"/><text x="38" y="74" class="l">Passed: 444</text><rect x="131" y="64" width="12" height="12" rx="3" fill="#E5484D"/><text x="149" y="74" class="l">Failed: 0</text><rect x="228" y="64" width="12" height="12" rx="3" fill="#6B7A8C"/><text x="246" y="74" class="l">Skipped: 0</text><rect x="12" y="92" width="206" height="91" rx="6" fill="#0f2742" stroke="#2c5282"/>
 <text x="20" y="109" class="a">Deadline calculator <tspan class="n">22</tspan></text>
 <rect x="20" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>consumer three years and leap day</title></rect>
 <rect x="39" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>dismissal last day today</title></rect>
@@ -257,466 +257,476 @@
 <rect x="259" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>labels are unique across app and rule files</title></rect>
 <rect x="278" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>loader reads only rule lines in name order</title></rect>
 <rect x="297" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>rule files reach the prompt before rule 11</title></rect>
-<rect x="382" y="496" width="101" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="390" y="513" class="a">Backend <tspan class="n">2</tspan></text>
-<rect x="390" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>telegram start gives the notice</title></rect>
-<rect x="409" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>the log records consent only as yes or no</title></rect>
-<rect x="491" y="496" width="86" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="499" y="513" class="a">Pages <tspan class="n">2</tspan></text>
-<rect x="499" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>every way of sending asks for consent first</title></rect>
-<rect x="518" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>the notice names the team and a contact in both languages</title></rect>
-<rect x="585" y="496" width="101" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="593" y="513" class="a">Scripts <tspan class="n">2</tspan></text>
-<rect x="593" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>both scripts use the same stacks and run the smoke test</title></rect>
-<rect x="612" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>stacks do not share telegram parameters</title></rect>
-<rect x="694" y="496" width="123" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="702" y="513" class="a">Word Files <tspan class="n">2</tspan></text>
-<rect x="702" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>broken empty or oversized files are refused</title></rect>
-<rect x="721" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>words and paragraphs are read</title></rect>
-<rect x="825" y="496" width="108" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="833" y="513" class="a">Adoption <tspan class="n">2</tspan></text>
-<rect x="833" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>ado facts citable and exact</title></rect>
-<rect x="852" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10av</title></rect>
-<rect x="12" y="557" width="137" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="574" class="a">Animals Dogs <tspan class="n">2</tspan></text>
-<rect x="20" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>anm facts citable and exact</title></rect>
-<rect x="39" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cl</title></rect>
-<rect x="157" y="557" width="217" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="165" y="574" class="a">Anthem Statistics Tolls <tspan class="n">2</tspan></text>
-<rect x="165" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
-<rect x="184" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
-<rect x="382" y="557" width="166" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="390" y="574" class="a">Anti Trafficking <tspan class="n">2</tspan></text>
-<rect x="390" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ay</title></rect>
-<rect x="409" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>trf facts citable and exact</title></rect>
-<rect x="556" y="557" width="79" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="564" y="574" class="a">Arms <tspan class="n">2</tspan></text>
-<rect x="564" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>arm facts citable and exact</title></rect>
-<rect x="583" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bm</title></rect>
-<rect x="643" y="557" width="261" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="651" y="574" class="a">Attorney Hill Land Employment <tspan class="n">2</tspan></text>
-<rect x="651" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
-<rect x="670" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
-<rect x="12" y="618" width="101" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="635" class="a">Betting <tspan class="n">2</tspan></text>
-<rect x="20" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>bta facts citable and exact</title></rect>
-<rect x="39" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10df</title></rect>
-<rect x="121" y="618" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="129" y="635" class="a">Bills Of Exchange <tspan class="n">2</tspan></text>
-<rect x="129" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>bex facts citable and exact</title></rect>
-<rect x="148" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bg</title></rect>
-<rect x="303" y="618" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="311" y="635" class="a">Births Deaths <tspan class="n">2</tspan></text>
-<rect x="311" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>bdr facts citable and exact</title></rect>
-<rect x="330" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10at</title></rect>
-<rect x="455" y="618" width="203" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="463" y="635" class="a">Business Registration <tspan class="n">2</tspan></text>
-<rect x="463" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ak</title></rect>
-<rect x="482" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>rba facts citable and exact</title></rect>
-<rect x="666" y="618" width="181" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="674" y="635" class="a">Child Care Centres <tspan class="n">2</tspan></text>
-<rect x="674" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>ccr facts citable and exact</title></rect>
-<rect x="693" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bo</title></rect>
-<rect x="12" y="679" width="166" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="696" class="a">Child Employment <tspan class="n">2</tspan></text>
-<rect x="20" y="705" width="16" height="16" rx="3" fill="#2EAD6B"><title>cye facts citable and exact</title></rect>
-<rect x="39" y="705" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10be</title></rect>
-<rect x="186" y="679" width="232" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="194" y="696" class="a">Child Witness Measurement <tspan class="n">2</tspan></text>
-<rect x="194" y="705" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
-<rect x="213" y="705" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
-<rect x="426" y="679" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="434" y="696" class="a">Civil Law Act <tspan class="n">2</tspan></text>
-<rect x="434" y="705" width="16" height="16" rx="3" fill="#2EAD6B"><title>cla facts citable and exact</title></rect>
-<rect x="453" y="705" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10as</title></rect>
-<rect x="578" y="679" width="203" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="586" y="696" class="a">Collections Lotteries <tspan class="n">2</tspan></text>
-<rect x="586" y="705" width="16" height="16" rx="3" fill="#2EAD6B"><title>hhc lot facts citable and exact</title></rect>
-<rect x="605" y="705" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules 10cb 10cc</title></rect>
-<rect x="789" y="679" width="188" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="797" y="696" class="a">Commissions Enquiry <tspan class="n">2</tspan></text>
-<rect x="797" y="705" width="16" height="16" rx="3" fill="#2EAD6B"><title>cea facts citable and exact</title></rect>
-<rect x="816" y="705" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bv</title></rect>
-<rect x="12" y="740" width="232" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="757" class="a">Communications Multimedia <tspan class="n">2</tspan></text>
-<rect x="20" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>cma facts citable and exact</title></rect>
-<rect x="39" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cv</title></rect>
-<rect x="252" y="740" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="260" y="757" class="a">Computer Crimes <tspan class="n">2</tspan></text>
-<rect x="260" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>cca facts citable and exact</title></rect>
-<rect x="279" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10az</title></rect>
-<rect x="419" y="740" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="427" y="757" class="a">Contracts Act <tspan class="n">2</tspan></text>
-<rect x="427" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>ctr facts citable and exact</title></rect>
-<rect x="446" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ab</title></rect>
-<rect x="571" y="740" width="188" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="579" y="757" class="a">Control Of Supplies <tspan class="n">2</tspan></text>
-<rect x="579" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>csa facts citable and exact</title></rect>
-<rect x="598" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cg</title></rect>
-<rect x="767" y="740" width="203" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="775" y="757" class="a">Counsellors Kl Hotels <tspan class="n">2</tspan></text>
-<rect x="775" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
-<rect x="794" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
-<rect x="12" y="801" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="818" class="a">Courts Judicature <tspan class="n">2</tspan></text>
-<rect x="20" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>cja facts citable and exact</title></rect>
-<rect x="39" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bq</title></rect>
-<rect x="194" y="801" width="283" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="202" y="818" class="a">Criminal Justice Library Quranic <tspan class="n">2</tspan></text>
-<rect x="202" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
-<rect x="221" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
-<rect x="485" y="801" width="166" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="493" y="818" class="a">Criminal Records <tspan class="n">2</tspan></text>
-<rect x="493" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10dg</title></rect>
-<rect x="512" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>rca facts citable and exact</title></rect>
-<rect x="659" y="801" width="181" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="667" y="818" class="a">Customs Travellers <tspan class="n">2</tspan></text>
-<rect x="667" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>cus facts citable and exact</title></rect>
-<rect x="686" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cr</title></rect>
-<rect x="12" y="862" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="879" class="a">Dangerous Drugs <tspan class="n">2</tspan></text>
-<rect x="20" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>dda facts citable and exact</title></rect>
-<rect x="39" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bs</title></rect>
-<rect x="179" y="862" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="187" y="879" class="a">Debtors Act <tspan class="n">2</tspan></text>
-<rect x="187" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>dba facts citable and exact</title></rect>
-<rect x="206" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bw</title></rect>
-<rect x="317" y="862" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="325" y="879" class="a">Destitute Persons <tspan class="n">2</tspan></text>
-<rect x="325" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>dsp facts citable and exact</title></rect>
-<rect x="344" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bx</title></rect>
-<rect x="499" y="862" width="108" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="507" y="879" class="a">Distress <tspan class="n">2</tspan></text>
-<rect x="507" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>dst facts citable and exact</title></rect>
-<rect x="526" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cz</title></rect>
-<rect x="615" y="862" width="181" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="623" y="879" class="a">Divorce Non Muslim <tspan class="n">2</tspan></text>
-<rect x="623" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>div facts citable and exact</title></rect>
-<rect x="642" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10af</title></rect>
-<rect x="804" y="862" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="812" y="879" class="a">Drug Dependants <tspan class="n">2</tspan></text>
-<rect x="812" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>ddt facts citable and exact</title></rect>
-<rect x="831" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cd</title></rect>
-<rect x="12" y="923" width="115" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="940" class="a">Education <tspan class="n">2</tspan></text>
-<rect x="20" y="949" width="16" height="16" rx="3" fill="#2EAD6B"><title>edu facts citable and exact</title></rect>
-<rect x="39" y="949" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cy</title></rect>
-<rect x="135" y="923" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="143" y="940" class="a">Election Offences <tspan class="n">2</tspan></text>
-<rect x="143" y="949" width="16" height="16" rx="3" fill="#2EAD6B"><title>eoa facts citable and exact</title></rect>
-<rect x="162" y="949" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10co</title></rect>
-<rect x="317" y="923" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="325" y="940" class="a">Electricity <tspan class="n">2</tspan></text>
-<rect x="325" y="949" width="16" height="16" rx="3" fill="#2EAD6B"><title>els facts citable and exact</title></rect>
-<rect x="344" y="949" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10dh</title></rect>
-<rect x="455" y="923" width="188" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="463" y="940" class="a">Electronic Commerce <tspan class="n">2</tspan></text>
-<rect x="463" y="949" width="16" height="16" rx="3" fill="#2EAD6B"><title>eca facts citable and exact</title></rect>
-<rect x="482" y="949" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ct</title></rect>
-<rect x="651" y="923" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="659" y="940" class="a">Extra Territorial <tspan class="n">2</tspan></text>
-<rect x="659" y="949" width="16" height="16" rx="3" fill="#2EAD6B"><title>exo facts citable and exact</title></rect>
-<rect x="678" y="949" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ch</title></rect>
+<rect x="382" y="496" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="390" y="513" class="a">Backend Strings <tspan class="n">3</tspan></text>
+<rect x="390" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>messages and questions have all four languages</title></rect>
+<rect x="409" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>telegram has all four languages and commands</title></rect>
+<rect x="428" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>telegram start in chinese has only chinese and the disclaimer</title></rect>
+<rect x="549" y="496" width="123" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="557" y="513" class="a">Data Files <tspan class="n">3</tspan></text>
+<rect x="557" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>checklists have all four languages</title></rect>
+<rect x="576" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>every process has all four languages</title></rect>
+<rect x="595" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>numbers in a translation match the english</title></rect>
+<rect x="680" y="496" width="101" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="688" y="513" class="a">Backend <tspan class="n">2</tspan></text>
+<rect x="688" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>telegram start gives the notice</title></rect>
+<rect x="707" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>the log records consent only as yes or no</title></rect>
+<rect x="789" y="496" width="86" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="797" y="513" class="a">Pages <tspan class="n">2</tspan></text>
+<rect x="797" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>every way of sending asks for consent first</title></rect>
+<rect x="816" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>the notice names the team and a contact in both languages</title></rect>
+<rect x="883" y="496" width="101" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="891" y="513" class="a">Scripts <tspan class="n">2</tspan></text>
+<rect x="891" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>both scripts use the same stacks and run the smoke test</title></rect>
+<rect x="910" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>stacks do not share telegram parameters</title></rect>
+<rect x="12" y="557" width="123" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="574" class="a">Word Files <tspan class="n">2</tspan></text>
+<rect x="20" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>broken empty or oversized files are refused</title></rect>
+<rect x="39" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>words and paragraphs are read</title></rect>
+<rect x="143" y="557" width="108" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="151" y="574" class="a">Adoption <tspan class="n">2</tspan></text>
+<rect x="151" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>ado facts citable and exact</title></rect>
+<rect x="170" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10av</title></rect>
+<rect x="259" y="557" width="137" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="267" y="574" class="a">Animals Dogs <tspan class="n">2</tspan></text>
+<rect x="267" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>anm facts citable and exact</title></rect>
+<rect x="286" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cl</title></rect>
+<rect x="404" y="557" width="217" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="412" y="574" class="a">Anthem Statistics Tolls <tspan class="n">2</tspan></text>
+<rect x="412" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
+<rect x="431" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
+<rect x="629" y="557" width="166" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="637" y="574" class="a">Anti Trafficking <tspan class="n">2</tspan></text>
+<rect x="637" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ay</title></rect>
+<rect x="656" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>trf facts citable and exact</title></rect>
+<rect x="803" y="557" width="79" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="811" y="574" class="a">Arms <tspan class="n">2</tspan></text>
+<rect x="811" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>arm facts citable and exact</title></rect>
+<rect x="830" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bm</title></rect>
+<rect x="12" y="618" width="261" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="635" class="a">Attorney Hill Land Employment <tspan class="n">2</tspan></text>
+<rect x="20" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
+<rect x="39" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
+<rect x="281" y="618" width="101" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="289" y="635" class="a">Betting <tspan class="n">2</tspan></text>
+<rect x="289" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>bta facts citable and exact</title></rect>
+<rect x="308" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10df</title></rect>
+<rect x="390" y="618" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="398" y="635" class="a">Bills Of Exchange <tspan class="n">2</tspan></text>
+<rect x="398" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>bex facts citable and exact</title></rect>
+<rect x="417" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bg</title></rect>
+<rect x="572" y="618" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="580" y="635" class="a">Births Deaths <tspan class="n">2</tspan></text>
+<rect x="580" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>bdr facts citable and exact</title></rect>
+<rect x="599" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10at</title></rect>
+<rect x="724" y="618" width="203" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="732" y="635" class="a">Business Registration <tspan class="n">2</tspan></text>
+<rect x="732" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ak</title></rect>
+<rect x="751" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>rba facts citable and exact</title></rect>
+<rect x="12" y="679" width="181" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="696" class="a">Child Care Centres <tspan class="n">2</tspan></text>
+<rect x="20" y="705" width="16" height="16" rx="3" fill="#2EAD6B"><title>ccr facts citable and exact</title></rect>
+<rect x="39" y="705" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bo</title></rect>
+<rect x="201" y="679" width="166" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="209" y="696" class="a">Child Employment <tspan class="n">2</tspan></text>
+<rect x="209" y="705" width="16" height="16" rx="3" fill="#2EAD6B"><title>cye facts citable and exact</title></rect>
+<rect x="228" y="705" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10be</title></rect>
+<rect x="375" y="679" width="232" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="383" y="696" class="a">Child Witness Measurement <tspan class="n">2</tspan></text>
+<rect x="383" y="705" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
+<rect x="402" y="705" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
+<rect x="615" y="679" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="623" y="696" class="a">Civil Law Act <tspan class="n">2</tspan></text>
+<rect x="623" y="705" width="16" height="16" rx="3" fill="#2EAD6B"><title>cla facts citable and exact</title></rect>
+<rect x="642" y="705" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10as</title></rect>
+<rect x="767" y="679" width="203" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="775" y="696" class="a">Collections Lotteries <tspan class="n">2</tspan></text>
+<rect x="775" y="705" width="16" height="16" rx="3" fill="#2EAD6B"><title>hhc lot facts citable and exact</title></rect>
+<rect x="794" y="705" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules 10cb 10cc</title></rect>
+<rect x="12" y="740" width="188" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="757" class="a">Commissions Enquiry <tspan class="n">2</tspan></text>
+<rect x="20" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>cea facts citable and exact</title></rect>
+<rect x="39" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bv</title></rect>
+<rect x="208" y="740" width="232" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="216" y="757" class="a">Communications Multimedia <tspan class="n">2</tspan></text>
+<rect x="216" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>cma facts citable and exact</title></rect>
+<rect x="235" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cv</title></rect>
+<rect x="448" y="740" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="456" y="757" class="a">Computer Crimes <tspan class="n">2</tspan></text>
+<rect x="456" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>cca facts citable and exact</title></rect>
+<rect x="475" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10az</title></rect>
+<rect x="615" y="740" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="623" y="757" class="a">Contracts Act <tspan class="n">2</tspan></text>
+<rect x="623" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>ctr facts citable and exact</title></rect>
+<rect x="642" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ab</title></rect>
+<rect x="767" y="740" width="188" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="775" y="757" class="a">Control Of Supplies <tspan class="n">2</tspan></text>
+<rect x="775" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>csa facts citable and exact</title></rect>
+<rect x="794" y="766" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cg</title></rect>
+<rect x="12" y="801" width="203" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="818" class="a">Counsellors Kl Hotels <tspan class="n">2</tspan></text>
+<rect x="20" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
+<rect x="39" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
+<rect x="223" y="801" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="231" y="818" class="a">Courts Judicature <tspan class="n">2</tspan></text>
+<rect x="231" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>cja facts citable and exact</title></rect>
+<rect x="250" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bq</title></rect>
+<rect x="405" y="801" width="283" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="413" y="818" class="a">Criminal Justice Library Quranic <tspan class="n">2</tspan></text>
+<rect x="413" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
+<rect x="432" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
+<rect x="696" y="801" width="166" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="704" y="818" class="a">Criminal Records <tspan class="n">2</tspan></text>
+<rect x="704" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10dg</title></rect>
+<rect x="723" y="827" width="16" height="16" rx="3" fill="#2EAD6B"><title>rca facts citable and exact</title></rect>
+<rect x="12" y="862" width="181" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="879" class="a">Customs Travellers <tspan class="n">2</tspan></text>
+<rect x="20" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>cus facts citable and exact</title></rect>
+<rect x="39" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cr</title></rect>
+<rect x="201" y="862" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="209" y="879" class="a">Dangerous Drugs <tspan class="n">2</tspan></text>
+<rect x="209" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>dda facts citable and exact</title></rect>
+<rect x="228" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bs</title></rect>
+<rect x="368" y="862" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="376" y="879" class="a">Debtors Act <tspan class="n">2</tspan></text>
+<rect x="376" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>dba facts citable and exact</title></rect>
+<rect x="395" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bw</title></rect>
+<rect x="506" y="862" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="514" y="879" class="a">Destitute Persons <tspan class="n">2</tspan></text>
+<rect x="514" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>dsp facts citable and exact</title></rect>
+<rect x="533" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bx</title></rect>
+<rect x="688" y="862" width="108" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="696" y="879" class="a">Distress <tspan class="n">2</tspan></text>
+<rect x="696" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>dst facts citable and exact</title></rect>
+<rect x="715" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cz</title></rect>
+<rect x="804" y="862" width="181" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="812" y="879" class="a">Divorce Non Muslim <tspan class="n">2</tspan></text>
+<rect x="812" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>div facts citable and exact</title></rect>
+<rect x="831" y="888" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10af</title></rect>
+<rect x="12" y="923" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="940" class="a">Drug Dependants <tspan class="n">2</tspan></text>
+<rect x="20" y="949" width="16" height="16" rx="3" fill="#2EAD6B"><title>ddt facts citable and exact</title></rect>
+<rect x="39" y="949" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cd</title></rect>
+<rect x="179" y="923" width="115" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="187" y="940" class="a">Education <tspan class="n">2</tspan></text>
+<rect x="187" y="949" width="16" height="16" rx="3" fill="#2EAD6B"><title>edu facts citable and exact</title></rect>
+<rect x="206" y="949" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cy</title></rect>
+<rect x="302" y="923" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="310" y="940" class="a">Election Offences <tspan class="n">2</tspan></text>
+<rect x="310" y="949" width="16" height="16" rx="3" fill="#2EAD6B"><title>eoa facts citable and exact</title></rect>
+<rect x="329" y="949" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10co</title></rect>
+<rect x="484" y="923" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="492" y="940" class="a">Electricity <tspan class="n">2</tspan></text>
+<rect x="492" y="949" width="16" height="16" rx="3" fill="#2EAD6B"><title>els facts citable and exact</title></rect>
+<rect x="511" y="949" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10dh</title></rect>
+<rect x="622" y="923" width="188" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="630" y="940" class="a">Electronic Commerce <tspan class="n">2</tspan></text>
+<rect x="630" y="949" width="16" height="16" rx="3" fill="#2EAD6B"><title>eca facts citable and exact</title></rect>
+<rect x="649" y="949" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ct</title></rect>
 <rect x="12" y="984" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="1001" class="a">Facts Box Wording <tspan class="n">2</tspan></text>
-<rect x="20" y="1010" width="16" height="16" rx="3" fill="#2EAD6B"><title>no stale deadline wording</title></rect>
-<rect x="39" y="1010" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt still forbids computing dates</title></rect>
-<rect x="194" y="984" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="202" y="1001" class="a">Fire Services <tspan class="n">2</tspan></text>
-<rect x="202" y="1010" width="16" height="16" rx="3" fill="#2EAD6B"><title>fsa facts citable and exact</title></rect>
-<rect x="221" y="1010" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cm</title></rect>
-<rect x="346" y="984" width="108" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="354" y="1001" class="a">Food Act <tspan class="n">2</tspan></text>
-<rect x="354" y="1010" width="16" height="16" rx="3" fill="#2EAD6B"><title>fda facts citable and exact</title></rect>
-<rect x="373" y="1010" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ba</title></rect>
-<rect x="462" y="984" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="470" y="1001" class="a">Gaming Houses <tspan class="n">2</tspan></text>
-<rect x="470" y="1010" width="16" height="16" rx="3" fill="#2EAD6B"><title>gha facts citable and exact</title></rect>
-<rect x="489" y="1010" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10dd</title></rect>
-<rect x="614" y="984" width="196" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="622" y="1001" class="a">Government Contracts <tspan class="n">2</tspan></text>
-<rect x="622" y="1010" width="16" height="16" rx="3" fill="#2EAD6B"><title>gvc facts citable and exact</title></rect>
-<rect x="641" y="1010" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bu</title></rect>
-<rect x="12" y="1045" width="210" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="1062" class="a">Government Proceedings <tspan class="n">2</tspan></text>
-<rect x="20" y="1071" width="16" height="16" rx="3" fill="#2EAD6B"><title>gpa facts citable and exact</title></rect>
-<rect x="39" y="1071" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ar</title></rect>
-<rect x="230" y="1045" width="137" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="238" y="1062" class="a">Guardianship <tspan class="n">2</tspan></text>
-<rect x="238" y="1071" width="16" height="16" rx="3" fill="#2EAD6B"><title>grd facts citable and exact</title></rect>
-<rect x="257" y="1071" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ah</title></rect>
-<rect x="375" y="1045" width="254" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="383" y="1062" class="a">Guests Unclaimed Maintenance <tspan class="n">2</tspan></text>
-<rect x="383" y="1071" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
-<rect x="402" y="1071" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
-<rect x="637" y="1045" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="645" y="1062" class="a">Hire Purchase <tspan class="n">2</tspan></text>
-<rect x="645" y="1071" width="16" height="16" rx="3" fill="#2EAD6B"><title>hpa facts citable and exact</title></rect>
-<rect x="664" y="1071" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10x</title></rect>
-<rect x="789" y="1045" width="181" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="797" y="1062" class="a">Housing Developers <tspan class="n">2</tspan></text>
-<rect x="797" y="1071" width="16" height="16" rx="3" fill="#2EAD6B"><title>hda facts citable and exact</title></rect>
-<rect x="816" y="1071" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cj</title></rect>
-<rect x="12" y="1106" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="1123" class="a">Immigration <tspan class="n">2</tspan></text>
-<rect x="20" y="1132" width="16" height="16" rx="3" fill="#2EAD6B"><title>imm facts citable and exact</title></rect>
-<rect x="39" y="1132" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ap</title></rect>
-<rect x="150" y="1106" width="247" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="158" y="1123" class="a">Industrial Relations Unions <tspan class="n">2</tspan></text>
-<rect x="158" y="1132" width="16" height="16" rx="3" fill="#2EAD6B"><title>ira facts citable and exact</title></rect>
-<rect x="177" y="1132" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10aj</title></rect>
-<rect x="405" y="1106" width="225" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="413" y="1123" class="a">Infectious Estate Agents <tspan class="n">2</tspan></text>
-<rect x="413" y="1132" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
-<rect x="432" y="1132" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
-<rect x="638" y="1106" width="320" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="646" y="1123" class="a">Innkeepers Indecent Ads Bills Of Sale <tspan class="n">2</tspan></text>
-<rect x="646" y="1132" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
-<rect x="665" y="1132" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
-<rect x="12" y="1167" width="188" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="1184" class="a">Interpretation Acts <tspan class="n">2</tspan></text>
+<text x="20" y="1001" class="a">Extra Territorial <tspan class="n">2</tspan></text>
+<rect x="20" y="1010" width="16" height="16" rx="3" fill="#2EAD6B"><title>exo facts citable and exact</title></rect>
+<rect x="39" y="1010" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ch</title></rect>
+<rect x="194" y="984" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="202" y="1001" class="a">Facts Box Wording <tspan class="n">2</tspan></text>
+<rect x="202" y="1010" width="16" height="16" rx="3" fill="#2EAD6B"><title>no stale deadline wording</title></rect>
+<rect x="221" y="1010" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt still forbids computing dates</title></rect>
+<rect x="376" y="984" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="384" y="1001" class="a">Fire Services <tspan class="n">2</tspan></text>
+<rect x="384" y="1010" width="16" height="16" rx="3" fill="#2EAD6B"><title>fsa facts citable and exact</title></rect>
+<rect x="403" y="1010" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cm</title></rect>
+<rect x="528" y="984" width="108" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="536" y="1001" class="a">Food Act <tspan class="n">2</tspan></text>
+<rect x="536" y="1010" width="16" height="16" rx="3" fill="#2EAD6B"><title>fda facts citable and exact</title></rect>
+<rect x="555" y="1010" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ba</title></rect>
+<rect x="644" y="984" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="652" y="1001" class="a">Gaming Houses <tspan class="n">2</tspan></text>
+<rect x="652" y="1010" width="16" height="16" rx="3" fill="#2EAD6B"><title>gha facts citable and exact</title></rect>
+<rect x="671" y="1010" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10dd</title></rect>
+<rect x="12" y="1045" width="196" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="1062" class="a">Government Contracts <tspan class="n">2</tspan></text>
+<rect x="20" y="1071" width="16" height="16" rx="3" fill="#2EAD6B"><title>gvc facts citable and exact</title></rect>
+<rect x="39" y="1071" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bu</title></rect>
+<rect x="216" y="1045" width="210" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="224" y="1062" class="a">Government Proceedings <tspan class="n">2</tspan></text>
+<rect x="224" y="1071" width="16" height="16" rx="3" fill="#2EAD6B"><title>gpa facts citable and exact</title></rect>
+<rect x="243" y="1071" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ar</title></rect>
+<rect x="434" y="1045" width="137" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="442" y="1062" class="a">Guardianship <tspan class="n">2</tspan></text>
+<rect x="442" y="1071" width="16" height="16" rx="3" fill="#2EAD6B"><title>grd facts citable and exact</title></rect>
+<rect x="461" y="1071" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ah</title></rect>
+<rect x="579" y="1045" width="254" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="587" y="1062" class="a">Guests Unclaimed Maintenance <tspan class="n">2</tspan></text>
+<rect x="587" y="1071" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
+<rect x="606" y="1071" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
+<rect x="841" y="1045" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="849" y="1062" class="a">Hire Purchase <tspan class="n">2</tspan></text>
+<rect x="849" y="1071" width="16" height="16" rx="3" fill="#2EAD6B"><title>hpa facts citable and exact</title></rect>
+<rect x="868" y="1071" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10x</title></rect>
+<rect x="12" y="1106" width="181" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="1123" class="a">Housing Developers <tspan class="n">2</tspan></text>
+<rect x="20" y="1132" width="16" height="16" rx="3" fill="#2EAD6B"><title>hda facts citable and exact</title></rect>
+<rect x="39" y="1132" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cj</title></rect>
+<rect x="201" y="1106" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="209" y="1123" class="a">Immigration <tspan class="n">2</tspan></text>
+<rect x="209" y="1132" width="16" height="16" rx="3" fill="#2EAD6B"><title>imm facts citable and exact</title></rect>
+<rect x="228" y="1132" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ap</title></rect>
+<rect x="339" y="1106" width="247" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="347" y="1123" class="a">Industrial Relations Unions <tspan class="n">2</tspan></text>
+<rect x="347" y="1132" width="16" height="16" rx="3" fill="#2EAD6B"><title>ira facts citable and exact</title></rect>
+<rect x="366" y="1132" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10aj</title></rect>
+<rect x="594" y="1106" width="225" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="602" y="1123" class="a">Infectious Estate Agents <tspan class="n">2</tspan></text>
+<rect x="602" y="1132" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
+<rect x="621" y="1132" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
+<rect x="12" y="1167" width="320" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="1184" class="a">Innkeepers Indecent Ads Bills Of Sale <tspan class="n">2</tspan></text>
 <rect x="20" y="1193" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
-<rect x="39" y="1193" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule</title></rect>
-<rect x="208" y="1167" width="152" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="216" y="1184" class="a">Islamic Family <tspan class="n">2</tspan></text>
-<rect x="216" y="1193" width="16" height="16" rx="3" fill="#2EAD6B"><title>ifl facts citable and exact</title></rect>
-<rect x="235" y="1193" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10w</title></rect>
-<rect x="368" y="1167" width="203" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="376" y="1184" class="a">Kidnapping Film Press <tspan class="n">2</tspan></text>
-<rect x="376" y="1193" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
-<rect x="395" y="1193" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
-<rect x="579" y="1167" width="115" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="587" y="1184" class="a">Legal Aid <tspan class="n">2</tspan></text>
-<rect x="587" y="1193" width="16" height="16" rx="3" fill="#2EAD6B"><title>lad facts citable and exact</title></rect>
-<rect x="606" y="1193" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10z</title></rect>
-<rect x="702" y="1167" width="166" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="710" y="1184" class="a">Legal Profession <tspan class="n">2</tspan></text>
-<rect x="710" y="1193" width="16" height="16" rx="3" fill="#2EAD6B"><title>lpa facts citable and exact</title></rect>
-<rect x="729" y="1193" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bi</title></rect>
-<rect x="12" y="1228" width="123" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="1245" class="a">Legitimacy <tspan class="n">2</tspan></text>
-<rect x="20" y="1254" width="16" height="16" rx="3" fill="#2EAD6B"><title>leg facts citable and exact</title></rect>
-<rect x="39" y="1254" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10aw</title></rect>
-<rect x="143" y="1228" width="152" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="151" y="1245" class="a">Limitation Act <tspan class="n">2</tspan></text>
-<rect x="151" y="1254" width="16" height="16" rx="3" fill="#2EAD6B"><title>lim facts citable and exact</title></rect>
-<rect x="170" y="1254" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ac defers to specific deadlines</title></rect>
-<rect x="303" y="1228" width="166" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="311" y="1245" class="a">Local Government <tspan class="n">2</tspan></text>
-<rect x="311" y="1254" width="16" height="16" rx="3" fill="#2EAD6B"><title>lga facts citable and exact</title></rect>
-<rect x="330" y="1254" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bd</title></rect>
-<rect x="477" y="1228" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="485" y="1245" class="a">Maintenance Act <tspan class="n">2</tspan></text>
-<rect x="485" y="1254" width="16" height="16" rx="3" fill="#2EAD6B"><title>mwc facts citable and exact</title></rect>
-<rect x="504" y="1254" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ag</title></rect>
-<rect x="644" y="1228" width="305" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="652" y="1245" class="a">Manoeuvres Protected Areas Aviation <tspan class="n">2</tspan></text>
-<rect x="652" y="1254" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
-<rect x="671" y="1254" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
-<rect x="12" y="1289" width="232" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="1306" class="a">Married National Agencies <tspan class="n">2</tspan></text>
+<rect x="39" y="1193" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
+<rect x="340" y="1167" width="188" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="348" y="1184" class="a">Interpretation Acts <tspan class="n">2</tspan></text>
+<rect x="348" y="1193" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
+<rect x="367" y="1193" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule</title></rect>
+<rect x="536" y="1167" width="152" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="544" y="1184" class="a">Islamic Family <tspan class="n">2</tspan></text>
+<rect x="544" y="1193" width="16" height="16" rx="3" fill="#2EAD6B"><title>ifl facts citable and exact</title></rect>
+<rect x="563" y="1193" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10w</title></rect>
+<rect x="696" y="1167" width="203" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="704" y="1184" class="a">Kidnapping Film Press <tspan class="n">2</tspan></text>
+<rect x="704" y="1193" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
+<rect x="723" y="1193" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
+<rect x="12" y="1228" width="115" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="1245" class="a">Legal Aid <tspan class="n">2</tspan></text>
+<rect x="20" y="1254" width="16" height="16" rx="3" fill="#2EAD6B"><title>lad facts citable and exact</title></rect>
+<rect x="39" y="1254" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10z</title></rect>
+<rect x="135" y="1228" width="166" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="143" y="1245" class="a">Legal Profession <tspan class="n">2</tspan></text>
+<rect x="143" y="1254" width="16" height="16" rx="3" fill="#2EAD6B"><title>lpa facts citable and exact</title></rect>
+<rect x="162" y="1254" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bi</title></rect>
+<rect x="309" y="1228" width="123" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="317" y="1245" class="a">Legitimacy <tspan class="n">2</tspan></text>
+<rect x="317" y="1254" width="16" height="16" rx="3" fill="#2EAD6B"><title>leg facts citable and exact</title></rect>
+<rect x="336" y="1254" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10aw</title></rect>
+<rect x="440" y="1228" width="152" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="448" y="1245" class="a">Limitation Act <tspan class="n">2</tspan></text>
+<rect x="448" y="1254" width="16" height="16" rx="3" fill="#2EAD6B"><title>lim facts citable and exact</title></rect>
+<rect x="467" y="1254" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ac defers to specific deadlines</title></rect>
+<rect x="600" y="1228" width="166" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="608" y="1245" class="a">Local Government <tspan class="n">2</tspan></text>
+<rect x="608" y="1254" width="16" height="16" rx="3" fill="#2EAD6B"><title>lga facts citable and exact</title></rect>
+<rect x="627" y="1254" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bd</title></rect>
+<rect x="774" y="1228" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="782" y="1245" class="a">Maintenance Act <tspan class="n">2</tspan></text>
+<rect x="782" y="1254" width="16" height="16" rx="3" fill="#2EAD6B"><title>mwc facts citable and exact</title></rect>
+<rect x="801" y="1254" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ag</title></rect>
+<rect x="12" y="1289" width="305" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="1306" class="a">Manoeuvres Protected Areas Aviation <tspan class="n">2</tspan></text>
 <rect x="20" y="1315" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
 <rect x="39" y="1315" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
-<rect x="252" y="1289" width="217" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="260" y="1306" class="a">Medicines Advertisement <tspan class="n">2</tspan></text>
-<rect x="260" y="1315" width="16" height="16" rx="3" fill="#2EAD6B"><title>mad facts citable and exact</title></rect>
-<rect x="279" y="1315" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ce</title></rect>
-<rect x="477" y="1289" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="485" y="1306" class="a">Mental Health <tspan class="n">2</tspan></text>
-<rect x="485" y="1315" width="16" height="16" rx="3" fill="#2EAD6B"><title>mha facts citable and exact</title></rect>
-<rect x="504" y="1315" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cx</title></rect>
-<rect x="629" y="1289" width="152" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="637" y="1306" class="a">Minor Offences <tspan class="n">2</tspan></text>
-<rect x="637" y="1315" width="16" height="16" rx="3" fill="#2EAD6B"><title>moa facts citable and exact</title></rect>
-<rect x="656" y="1315" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cw</title></rect>
-<rect x="789" y="1289" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="797" y="1306" class="a">National Language <tspan class="n">2</tspan></text>
-<rect x="797" y="1315" width="16" height="16" rx="3" fill="#2EAD6B"><title>nla facts citable and exact</title></rect>
-<rect x="816" y="1315" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ci</title></rect>
-<rect x="12" y="1350" width="108" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="1367" class="a">Notaries <tspan class="n">2</tspan></text>
-<rect x="20" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>npa facts citable and exact</title></rect>
-<rect x="39" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bk</title></rect>
-<rect x="128" y="1350" width="86" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="136" y="1367" class="a">Oaths <tspan class="n">2</tspan></text>
-<rect x="136" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>oaa facts citable and exact</title></rect>
-<rect x="155" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bj</title></rect>
-<rect x="222" y="1350" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="230" y="1367" class="a">Offensive Weapons <tspan class="n">2</tspan></text>
-<rect x="230" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>owa facts citable and exact</title></rect>
-<rect x="249" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10de</title></rect>
-<rect x="404" y="1350" width="166" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="412" y="1367" class="a">Official Secrets <tspan class="n">2</tspan></text>
-<rect x="412" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>ofs facts citable and exact</title></rect>
-<rect x="431" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cq</title></rect>
-<rect x="578" y="1350" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="586" y="1367" class="a">Orang Asli Land <tspan class="n">2</tspan></text>
-<rect x="586" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>oal facts citable and exact</title></rect>
-<rect x="605" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10v</title></rect>
-<rect x="745" y="1350" width="79" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="753" y="1367" class="a">Osha <tspan class="n">2</tspan></text>
-<rect x="753" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>osh facts citable and exact</title></rect>
-<rect x="772" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10am</title></rect>
-<rect x="832" y="1350" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="840" y="1367" class="a">Partnership <tspan class="n">2</tspan></text>
-<rect x="840" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>par facts citable and exact</title></rect>
-<rect x="859" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10an</title></rect>
-<rect x="12" y="1411" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="1428" class="a">Passports Act <tspan class="n">2</tspan></text>
-<rect x="20" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>ppa facts citable and exact</title></rect>
-<rect x="39" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ck</title></rect>
-<rect x="164" y="1411" width="101" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="172" y="1428" class="a">Patents <tspan class="n">2</tspan></text>
-<rect x="172" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10br</title></rect>
-<rect x="191" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>pta facts citable and exact</title></rect>
-<rect x="273" y="1411" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="281" y="1428" class="a">Pawnbrokers <tspan class="n">2</tspan></text>
-<rect x="281" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10aq</title></rect>
-<rect x="300" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>pwn facts citable and exact</title></rect>
-<rect x="411" y="1411" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="419" y="1428" class="a">Peninsular Land <tspan class="n">2</tspan></text>
-<rect x="419" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>nlc facts citable and exact</title></rect>
-<rect x="438" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10u</title></rect>
-<rect x="578" y="1411" width="108" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="586" y="1428" class="a">Pensions <tspan class="n">2</tspan></text>
-<rect x="586" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>pen facts citable and exact</title></rect>
-<rect x="605" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bf</title></rect>
-<rect x="694" y="1411" width="261" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="702" y="1428" class="a">Plant Quarantine Martial Arts <tspan class="n">2</tspan></text>
-<rect x="702" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
-<rect x="721" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
-<rect x="12" y="1472" width="101" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="1489" class="a">Poisons <tspan class="n">2</tspan></text>
-<rect x="20" y="1498" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cn</title></rect>
-<rect x="39" y="1498" width="16" height="16" rx="3" fill="#2EAD6B"><title>psn facts citable and exact</title></rect>
-<rect x="121" y="1472" width="203" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="129" y="1489" class="a">Police Act Explosives <tspan class="n">2</tspan></text>
-<rect x="129" y="1498" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
-<rect x="148" y="1498" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
-<rect x="332" y="1472" width="261" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="340" y="1489" class="a">Prevention Of Crime And Coops <tspan class="n">2</tspan></text>
-<rect x="340" y="1498" width="16" height="16" rx="3" fill="#2EAD6B"><title>pca and cos facts citable and exact</title></rect>
-<rect x="359" y="1498" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules 10da 10db</title></rect>
-<rect x="601" y="1472" width="101" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="609" y="1489" class="a">Prisons <tspan class="n">2</tspan></text>
-<rect x="609" y="1498" width="16" height="16" rx="3" fill="#2EAD6B"><title>prn facts citable and exact</title></rect>
-<rect x="628" y="1498" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10dc</title></rect>
-<rect x="710" y="1472" width="247" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="718" y="1489" class="a">Private Employment Agencies <tspan class="n">2</tspan></text>
-<rect x="718" y="1498" width="16" height="16" rx="3" fill="#2EAD6B"><title>pea facts citable and exact</title></rect>
-<rect x="737" y="1498" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cs</title></rect>
-<rect x="12" y="1533" width="181" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="1550" class="a">Private Healthcare <tspan class="n">2</tspan></text>
-<rect x="20" y="1559" width="16" height="16" rx="3" fill="#2EAD6B"><title>phf facts citable and exact</title></rect>
-<rect x="39" y="1559" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bb</title></rect>
-<rect x="201" y="1533" width="210" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="209" y="1550" class="a">Probate Administration <tspan class="n">2</tspan></text>
-<rect x="209" y="1559" width="16" height="16" rx="3" fill="#2EAD6B"><title>prb facts citable and exact</title></rect>
-<rect x="228" y="1559" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10al</title></rect>
-<rect x="419" y="1533" width="181" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="427" y="1550" class="a">Public Authorities <tspan class="n">2</tspan></text>
-<rect x="427" y="1559" width="16" height="16" rx="3" fill="#2EAD6B"><title>pap facts citable and exact</title></rect>
-<rect x="446" y="1559" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10au</title></rect>
-<rect x="608" y="1533" width="137" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="616" y="1550" class="a">Public Order <tspan class="n">2</tspan></text>
-<rect x="616" y="1559" width="16" height="16" rx="3" fill="#2EAD6B"><title>pop facts citable and exact</title></rect>
-<rect x="635" y="1559" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bl</title></rect>
-<rect x="753" y="1533" width="108" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="761" y="1550" class="a">Railways <tspan class="n">2</tspan></text>
-<rect x="761" y="1559" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
-<rect x="780" y="1559" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule</title></rect>
-<rect x="12" y="1594" width="210" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="1611" class="a">Registration Adoptions <tspan class="n">2</tspan></text>
-<rect x="20" y="1620" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bt</title></rect>
-<rect x="39" y="1620" width="16" height="16" rx="3" fill="#2EAD6B"><title>rda facts citable and exact</title></rect>
-<rect x="230" y="1594" width="217" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="238" y="1611" class="a">Sale Of Drugs Fisheries <tspan class="n">2</tspan></text>
-<rect x="238" y="1620" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
-<rect x="257" y="1620" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
-<rect x="455" y="1594" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="463" y="1611" class="a">Sale Of Goods <tspan class="n">2</tspan></text>
-<rect x="463" y="1620" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ae</title></rect>
-<rect x="482" y="1620" width="16" height="16" rx="3" fill="#2EAD6B"><title>sog facts citable and exact</title></rect>
-<rect x="607" y="1594" width="108" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="615" y="1611" class="a">Sedition <tspan class="n">2</tspan></text>
-<rect x="615" y="1620" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cp</title></rect>
-<rect x="634" y="1620" width="16" height="16" rx="3" fill="#2EAD6B"><title>sed facts citable and exact</title></rect>
-<rect x="723" y="1594" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="731" y="1611" class="a">Small Estates <tspan class="n">2</tspan></text>
-<rect x="731" y="1620" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bp</title></rect>
-<rect x="750" y="1620" width="16" height="16" rx="3" fill="#2EAD6B"><title>sep facts citable and exact</title></rect>
-<rect x="12" y="1655" width="115" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="1672" class="a">Societies <tspan class="n">2</tspan></text>
-<rect x="20" y="1681" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ao</title></rect>
-<rect x="39" y="1681" width="16" height="16" rx="3" fill="#2EAD6B"><title>soc facts citable and exact</title></rect>
-<rect x="135" y="1655" width="261" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="143" y="1672" class="a">Solid Waste Foreign Judgments <tspan class="n">2</tspan></text>
-<rect x="143" y="1681" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
-<rect x="162" y="1681" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
-<rect x="404" y="1655" width="232" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="412" y="1672" class="a">Special Measures Drainage <tspan class="n">2</tspan></text>
-<rect x="412" y="1681" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
-<rect x="431" y="1681" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
-<rect x="644" y="1655" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="652" y="1672" class="a">Specific Relief <tspan class="n">2</tspan></text>
-<rect x="652" y="1681" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ax</title></rect>
-<rect x="671" y="1681" width="16" height="16" rx="3" fill="#2EAD6B"><title>spr facts citable and exact</title></rect>
-<rect x="811" y="1655" width="123" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="819" y="1672" class="a">Stamp Duty <tspan class="n">2</tspan></text>
-<rect x="819" y="1681" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
-<rect x="838" y="1681" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule</title></rect>
-<rect x="12" y="1716" width="210" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="1733" class="a">Statutory Declarations <tspan class="n">2</tspan></text>
-<rect x="20" y="1742" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bh</title></rect>
-<rect x="39" y="1742" width="16" height="16" rx="3" fill="#2EAD6B"><title>sda facts citable and exact</title></rect>
-<rect x="230" y="1716" width="225" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="238" y="1733" class="a">Street Drainage Building <tspan class="n">2</tspan></text>
-<rect x="238" y="1742" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bc</title></rect>
-<rect x="257" y="1742" width="16" height="16" rx="3" fill="#2EAD6B"><title>sdb facts citable and exact</title></rect>
-<rect x="463" y="1716" width="239" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="471" y="1733" class="a">Student Discipline Emblems <tspan class="n">2</tspan></text>
-<rect x="471" y="1742" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
-<rect x="490" y="1742" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
-<rect x="710" y="1716" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="718" y="1733" class="a">Suhakam Franchise <tspan class="n">2</tspan></text>
-<rect x="718" y="1742" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
-<rect x="737" y="1742" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
-<rect x="12" y="1777" width="196" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="1794" class="a">Survivorship Tissues <tspan class="n">2</tspan></text>
-<rect x="20" y="1803" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules 10by 10bz</title></rect>
-<rect x="39" y="1803" width="16" height="16" rx="3" fill="#2EAD6B"><title>psa hta facts citable and exact</title></rect>
-<rect x="216" y="1777" width="188" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="224" y="1794" class="a">Tourism Arbitration <tspan class="n">2</tspan></text>
-<rect x="224" y="1803" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
-<rect x="243" y="1803" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
-<rect x="412" y="1777" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="420" y="1794" class="a">Town Planning <tspan class="n">2</tspan></text>
-<rect x="420" y="1803" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ca</title></rect>
-<rect x="439" y="1803" width="16" height="16" rx="3" fill="#2EAD6B"><title>tcp facts citable and exact</title></rect>
-<rect x="564" y="1777" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="572" y="1794" class="a">Trade Marks <tspan class="n">2</tspan></text>
-<rect x="572" y="1803" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cf</title></rect>
-<rect x="591" y="1803" width="16" height="16" rx="3" fill="#2EAD6B"><title>tmk facts citable and exact</title></rect>
-<rect x="702" y="1777" width="137" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="710" y="1794" class="a">Trade Unions <tspan class="n">2</tspan></text>
-<rect x="710" y="1803" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ai</title></rect>
-<rect x="729" y="1803" width="16" height="16" rx="3" fill="#2EAD6B"><title>tun facts citable and exact</title></rect>
-<rect x="12" y="1838" width="181" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="1855" class="a">Tribunal Procedure <tspan class="n">2</tspan></text>
-<rect x="20" y="1864" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10y</title></rect>
-<rect x="39" y="1864" width="16" height="16" rx="3" fill="#2EAD6B"><title>tribunal procedure facts</title></rect>
-<rect x="201" y="1838" width="210" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="209" y="1855" class="a">Trustees Incorporation <tspan class="n">2</tspan></text>
-<rect x="209" y="1864" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bn</title></rect>
-<rect x="228" y="1864" width="16" height="16" rx="3" fill="#2EAD6B"><title>tia facts citable and exact</title></rect>
-<rect x="419" y="1838" width="152" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="427" y="1855" class="a">Vets Engineers <tspan class="n">2</tspan></text>
-<rect x="427" y="1864" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
-<rect x="446" y="1864" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
-<rect x="579" y="1838" width="137" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="587" y="1855" class="a">Water Supply <tspan class="n">2</tspan></text>
-<rect x="587" y="1864" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10di</title></rect>
-<rect x="606" y="1864" width="16" height="16" rx="3" fill="#2EAD6B"><title>wsa facts citable and exact</title></rect>
+<rect x="325" y="1289" width="232" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="333" y="1306" class="a">Married National Agencies <tspan class="n">2</tspan></text>
+<rect x="333" y="1315" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
+<rect x="352" y="1315" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
+<rect x="565" y="1289" width="217" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="573" y="1306" class="a">Medicines Advertisement <tspan class="n">2</tspan></text>
+<rect x="573" y="1315" width="16" height="16" rx="3" fill="#2EAD6B"><title>mad facts citable and exact</title></rect>
+<rect x="592" y="1315" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ce</title></rect>
+<rect x="790" y="1289" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="798" y="1306" class="a">Mental Health <tspan class="n">2</tspan></text>
+<rect x="798" y="1315" width="16" height="16" rx="3" fill="#2EAD6B"><title>mha facts citable and exact</title></rect>
+<rect x="817" y="1315" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cx</title></rect>
+<rect x="12" y="1350" width="152" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="1367" class="a">Minor Offences <tspan class="n">2</tspan></text>
+<rect x="20" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>moa facts citable and exact</title></rect>
+<rect x="39" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cw</title></rect>
+<rect x="172" y="1350" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="180" y="1367" class="a">National Language <tspan class="n">2</tspan></text>
+<rect x="180" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>nla facts citable and exact</title></rect>
+<rect x="199" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ci</title></rect>
+<rect x="354" y="1350" width="108" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="362" y="1367" class="a">Notaries <tspan class="n">2</tspan></text>
+<rect x="362" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>npa facts citable and exact</title></rect>
+<rect x="381" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bk</title></rect>
+<rect x="470" y="1350" width="86" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="478" y="1367" class="a">Oaths <tspan class="n">2</tspan></text>
+<rect x="478" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>oaa facts citable and exact</title></rect>
+<rect x="497" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bj</title></rect>
+<rect x="564" y="1350" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="572" y="1367" class="a">Offensive Weapons <tspan class="n">2</tspan></text>
+<rect x="572" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>owa facts citable and exact</title></rect>
+<rect x="591" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10de</title></rect>
+<rect x="746" y="1350" width="166" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="754" y="1367" class="a">Official Secrets <tspan class="n">2</tspan></text>
+<rect x="754" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>ofs facts citable and exact</title></rect>
+<rect x="773" y="1376" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cq</title></rect>
+<rect x="12" y="1411" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="1428" class="a">Orang Asli Land <tspan class="n">2</tspan></text>
+<rect x="20" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>oal facts citable and exact</title></rect>
+<rect x="39" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10v</title></rect>
+<rect x="179" y="1411" width="79" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="187" y="1428" class="a">Osha <tspan class="n">2</tspan></text>
+<rect x="187" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>osh facts citable and exact</title></rect>
+<rect x="206" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10am</title></rect>
+<rect x="266" y="1411" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="274" y="1428" class="a">Partnership <tspan class="n">2</tspan></text>
+<rect x="274" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>par facts citable and exact</title></rect>
+<rect x="293" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10an</title></rect>
+<rect x="404" y="1411" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="412" y="1428" class="a">Passports Act <tspan class="n">2</tspan></text>
+<rect x="412" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>ppa facts citable and exact</title></rect>
+<rect x="431" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ck</title></rect>
+<rect x="556" y="1411" width="101" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="564" y="1428" class="a">Patents <tspan class="n">2</tspan></text>
+<rect x="564" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10br</title></rect>
+<rect x="583" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>pta facts citable and exact</title></rect>
+<rect x="665" y="1411" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="673" y="1428" class="a">Pawnbrokers <tspan class="n">2</tspan></text>
+<rect x="673" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10aq</title></rect>
+<rect x="692" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>pwn facts citable and exact</title></rect>
+<rect x="803" y="1411" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="811" y="1428" class="a">Peninsular Land <tspan class="n">2</tspan></text>
+<rect x="811" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>nlc facts citable and exact</title></rect>
+<rect x="830" y="1437" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10u</title></rect>
+<rect x="12" y="1472" width="108" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="1489" class="a">Pensions <tspan class="n">2</tspan></text>
+<rect x="20" y="1498" width="16" height="16" rx="3" fill="#2EAD6B"><title>pen facts citable and exact</title></rect>
+<rect x="39" y="1498" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bf</title></rect>
+<rect x="128" y="1472" width="261" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="136" y="1489" class="a">Plant Quarantine Martial Arts <tspan class="n">2</tspan></text>
+<rect x="136" y="1498" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
+<rect x="155" y="1498" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
+<rect x="397" y="1472" width="101" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="405" y="1489" class="a">Poisons <tspan class="n">2</tspan></text>
+<rect x="405" y="1498" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cn</title></rect>
+<rect x="424" y="1498" width="16" height="16" rx="3" fill="#2EAD6B"><title>psn facts citable and exact</title></rect>
+<rect x="506" y="1472" width="203" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="514" y="1489" class="a">Police Act Explosives <tspan class="n">2</tspan></text>
+<rect x="514" y="1498" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
+<rect x="533" y="1498" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
+<rect x="717" y="1472" width="261" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="725" y="1489" class="a">Prevention Of Crime And Coops <tspan class="n">2</tspan></text>
+<rect x="725" y="1498" width="16" height="16" rx="3" fill="#2EAD6B"><title>pca and cos facts citable and exact</title></rect>
+<rect x="744" y="1498" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules 10da 10db</title></rect>
+<rect x="12" y="1533" width="101" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="1550" class="a">Prisons <tspan class="n">2</tspan></text>
+<rect x="20" y="1559" width="16" height="16" rx="3" fill="#2EAD6B"><title>prn facts citable and exact</title></rect>
+<rect x="39" y="1559" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10dc</title></rect>
+<rect x="121" y="1533" width="247" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="129" y="1550" class="a">Private Employment Agencies <tspan class="n">2</tspan></text>
+<rect x="129" y="1559" width="16" height="16" rx="3" fill="#2EAD6B"><title>pea facts citable and exact</title></rect>
+<rect x="148" y="1559" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cs</title></rect>
+<rect x="376" y="1533" width="181" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="384" y="1550" class="a">Private Healthcare <tspan class="n">2</tspan></text>
+<rect x="384" y="1559" width="16" height="16" rx="3" fill="#2EAD6B"><title>phf facts citable and exact</title></rect>
+<rect x="403" y="1559" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bb</title></rect>
+<rect x="565" y="1533" width="210" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="573" y="1550" class="a">Probate Administration <tspan class="n">2</tspan></text>
+<rect x="573" y="1559" width="16" height="16" rx="3" fill="#2EAD6B"><title>prb facts citable and exact</title></rect>
+<rect x="592" y="1559" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10al</title></rect>
+<rect x="783" y="1533" width="181" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="791" y="1550" class="a">Public Authorities <tspan class="n">2</tspan></text>
+<rect x="791" y="1559" width="16" height="16" rx="3" fill="#2EAD6B"><title>pap facts citable and exact</title></rect>
+<rect x="810" y="1559" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10au</title></rect>
+<rect x="12" y="1594" width="137" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="1611" class="a">Public Order <tspan class="n">2</tspan></text>
+<rect x="20" y="1620" width="16" height="16" rx="3" fill="#2EAD6B"><title>pop facts citable and exact</title></rect>
+<rect x="39" y="1620" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bl</title></rect>
+<rect x="157" y="1594" width="108" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="165" y="1611" class="a">Railways <tspan class="n">2</tspan></text>
+<rect x="165" y="1620" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
+<rect x="184" y="1620" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule</title></rect>
+<rect x="273" y="1594" width="210" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="281" y="1611" class="a">Registration Adoptions <tspan class="n">2</tspan></text>
+<rect x="281" y="1620" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bt</title></rect>
+<rect x="300" y="1620" width="16" height="16" rx="3" fill="#2EAD6B"><title>rda facts citable and exact</title></rect>
+<rect x="491" y="1594" width="217" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="499" y="1611" class="a">Sale Of Drugs Fisheries <tspan class="n">2</tspan></text>
+<rect x="499" y="1620" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
+<rect x="518" y="1620" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
+<rect x="716" y="1594" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="724" y="1611" class="a">Sale Of Goods <tspan class="n">2</tspan></text>
+<rect x="724" y="1620" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ae</title></rect>
+<rect x="743" y="1620" width="16" height="16" rx="3" fill="#2EAD6B"><title>sog facts citable and exact</title></rect>
+<rect x="868" y="1594" width="108" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="876" y="1611" class="a">Sedition <tspan class="n">2</tspan></text>
+<rect x="876" y="1620" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cp</title></rect>
+<rect x="895" y="1620" width="16" height="16" rx="3" fill="#2EAD6B"><title>sed facts citable and exact</title></rect>
+<rect x="12" y="1655" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="1672" class="a">Small Estates <tspan class="n">2</tspan></text>
+<rect x="20" y="1681" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bp</title></rect>
+<rect x="39" y="1681" width="16" height="16" rx="3" fill="#2EAD6B"><title>sep facts citable and exact</title></rect>
+<rect x="164" y="1655" width="115" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="172" y="1672" class="a">Societies <tspan class="n">2</tspan></text>
+<rect x="172" y="1681" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ao</title></rect>
+<rect x="191" y="1681" width="16" height="16" rx="3" fill="#2EAD6B"><title>soc facts citable and exact</title></rect>
+<rect x="287" y="1655" width="261" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="295" y="1672" class="a">Solid Waste Foreign Judgments <tspan class="n">2</tspan></text>
+<rect x="295" y="1681" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
+<rect x="314" y="1681" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
+<rect x="556" y="1655" width="232" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="564" y="1672" class="a">Special Measures Drainage <tspan class="n">2</tspan></text>
+<rect x="564" y="1681" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
+<rect x="583" y="1681" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
+<rect x="796" y="1655" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="804" y="1672" class="a">Specific Relief <tspan class="n">2</tspan></text>
+<rect x="804" y="1681" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ax</title></rect>
+<rect x="823" y="1681" width="16" height="16" rx="3" fill="#2EAD6B"><title>spr facts citable and exact</title></rect>
+<rect x="12" y="1716" width="123" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="1733" class="a">Stamp Duty <tspan class="n">2</tspan></text>
+<rect x="20" y="1742" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
+<rect x="39" y="1742" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule</title></rect>
+<rect x="143" y="1716" width="210" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="151" y="1733" class="a">Statutory Declarations <tspan class="n">2</tspan></text>
+<rect x="151" y="1742" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bh</title></rect>
+<rect x="170" y="1742" width="16" height="16" rx="3" fill="#2EAD6B"><title>sda facts citable and exact</title></rect>
+<rect x="361" y="1716" width="225" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="369" y="1733" class="a">Street Drainage Building <tspan class="n">2</tspan></text>
+<rect x="369" y="1742" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bc</title></rect>
+<rect x="388" y="1742" width="16" height="16" rx="3" fill="#2EAD6B"><title>sdb facts citable and exact</title></rect>
+<rect x="594" y="1716" width="239" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="602" y="1733" class="a">Student Discipline Emblems <tspan class="n">2</tspan></text>
+<rect x="602" y="1742" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
+<rect x="621" y="1742" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
+<rect x="12" y="1777" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="1794" class="a">Suhakam Franchise <tspan class="n">2</tspan></text>
+<rect x="20" y="1803" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
+<rect x="39" y="1803" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
+<rect x="194" y="1777" width="196" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="202" y="1794" class="a">Survivorship Tissues <tspan class="n">2</tspan></text>
+<rect x="202" y="1803" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules 10by 10bz</title></rect>
+<rect x="221" y="1803" width="16" height="16" rx="3" fill="#2EAD6B"><title>psa hta facts citable and exact</title></rect>
+<rect x="398" y="1777" width="188" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="406" y="1794" class="a">Tourism Arbitration <tspan class="n">2</tspan></text>
+<rect x="406" y="1803" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
+<rect x="425" y="1803" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
+<rect x="594" y="1777" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="602" y="1794" class="a">Town Planning <tspan class="n">2</tspan></text>
+<rect x="602" y="1803" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ca</title></rect>
+<rect x="621" y="1803" width="16" height="16" rx="3" fill="#2EAD6B"><title>tcp facts citable and exact</title></rect>
+<rect x="746" y="1777" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="754" y="1794" class="a">Trade Marks <tspan class="n">2</tspan></text>
+<rect x="754" y="1803" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10cf</title></rect>
+<rect x="773" y="1803" width="16" height="16" rx="3" fill="#2EAD6B"><title>tmk facts citable and exact</title></rect>
+<rect x="12" y="1838" width="137" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="1855" class="a">Trade Unions <tspan class="n">2</tspan></text>
+<rect x="20" y="1864" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10ai</title></rect>
+<rect x="39" y="1864" width="16" height="16" rx="3" fill="#2EAD6B"><title>tun facts citable and exact</title></rect>
+<rect x="157" y="1838" width="181" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="165" y="1855" class="a">Tribunal Procedure <tspan class="n">2</tspan></text>
+<rect x="165" y="1864" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10y</title></rect>
+<rect x="184" y="1864" width="16" height="16" rx="3" fill="#2EAD6B"><title>tribunal procedure facts</title></rect>
+<rect x="346" y="1838" width="210" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="354" y="1855" class="a">Trustees Incorporation <tspan class="n">2</tspan></text>
+<rect x="354" y="1864" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10bn</title></rect>
+<rect x="373" y="1864" width="16" height="16" rx="3" fill="#2EAD6B"><title>tia facts citable and exact</title></rect>
+<rect x="564" y="1838" width="152" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="572" y="1855" class="a">Vets Engineers <tspan class="n">2</tspan></text>
+<rect x="572" y="1864" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
+<rect x="591" y="1864" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
+<rect x="724" y="1838" width="137" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="732" y="1855" class="a">Water Supply <tspan class="n">2</tspan></text>
+<rect x="732" y="1864" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10di</title></rect>
+<rect x="751" y="1864" width="16" height="16" rx="3" fill="#2EAD6B"><title>wsa facts citable and exact</title></rect>
 <rect x="12" y="1899" width="305" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
 <text x="20" y="1916" class="a">Weekly Holidays Parks Civil Defence <tspan class="n">2</tspan></text>
 <rect x="20" y="1925" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
@@ -778,4 +788,7 @@
 <rect x="20" y="2108" width="16" height="16" rx="3" fill="#2EAD6B"><title>every issue has items in every language</title></rect>
 <rect x="143" y="2082" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
 <text x="151" y="2099" class="a">Template Routes <tspan class="n">1</tspan></text>
-<rect x="151" y="2108" width="16" height="16" rx="3" fill="#2EAD6B"><title>new routes exist and are throttled</title></rect></svg>
+<rect x="151" y="2108" width="16" height="16" rx="3" fill="#2EAD6B"><title>new routes exist and are throttled</title></rect>
+<rect x="310" y="2082" width="137" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="318" y="2099" class="a">Page Strings <tspan class="n">1</tspan></text>
+<rect x="318" y="2108" width="16" height="16" rx="3" fill="#2EAD6B"><title>every ui string exists in all four languages</title></rect></svg>

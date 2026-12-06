@@ -4,34 +4,50 @@
   "agency": "jppm",
   "name_en": "Unfair dismissal",
   "name_ms": "Buang kerja tanpa sebab adil",
+  "name_zh": "不公平解雇",
+  "name_ta": "நியாயமற்ற பணிநீக்கம்",
   "not_states": [],
   "note_en": "",
   "note_ms": "",
+  "note_zh": "",
+  "note_ta": "",
   "stages": [
    {
     "name_en": "File a written representation within 60 days, at the office nearest your workplace",
     "name_ms": "Failkan representasi bertulis dalam 60 hari, di pejabat terdekat dengan tempat kerja",
+    "name_zh": "在60天内，到离您工作地点最近的办事处提交书面陈述",
+    "name_ta": "60 நாட்களுக்குள், உங்கள் பணியிடத்துக்கு அருகிலுள்ள அலுவலகத்தில் எழுத்துப்பூர்வ விளக்கத்தைத் தாக்கல் செய்யுங்கள்",
     "what_to_bring": {
      "en": [],
-     "ms": []
+     "ms": [],
+     "zh": [],
+     "ta": []
     },
     "source_url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20177.pdf"
    },
    {
     "name_en": "If it is not settled, the Minister may refer it to the Industrial Court",
     "name_ms": "Jika tidak selesai, Menteri boleh merujuknya ke Mahkamah Perusahaan",
+    "name_zh": "如未能和解，部长可将案件转交劳资法庭",
+    "name_ta": "தீர்வு காணப்படாவிட்டால், அமைச்சர் வழக்கைத் தொழில்துறை நீதிமன்றத்துக்கு அனுப்பலாம்",
     "what_to_bring": {
      "en": [],
-     "ms": []
+     "ms": [],
+     "zh": [],
+     "ta": []
     },
     "source_url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20177.pdf"
    },
    {
     "name_en": "The Industrial Court gives an award",
     "name_ms": "Mahkamah Perusahaan memberikan award",
+    "name_zh": "劳资法庭作出裁决",
+    "name_ta": "தொழில்துறை நீதிமன்றம் தீர்ப்பை வழங்கும்",
     "what_to_bring": {
      "en": [],
-     "ms": []
+     "ms": [],
+     "zh": [],
+     "ta": []
     },
     "source_url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20177.pdf"
    }
@@ -42,16 +58,22 @@
   "agency": "jtk",
   "name_en": "Wage claim (Labour Court)",
   "name_ms": "Tuntutan gaji (Mahkamah Buruh)",
+  "name_zh": "追讨工资（劳工法庭）",
+  "name_ta": "ஊதியக் கோரிக்கை (தொழிலாளர் நீதிமன்றம்)",
   "not_states": [
    "Sabah",
    "Sarawak"
   ],
   "note_en": "These stages are for Peninsular Malaysia and Labuan.",
   "note_ms": "Peringkat ini untuk Semenanjung Malaysia dan Labuan.",
+  "note_zh": "这些阶段适用于西马和纳闽。",
+  "note_ta": "இந்தக் கட்டங்கள் தீபகற்ப மலேசியாவுக்கும் லாபுவானுக்கும் பொருந்தும்.",
   "stages": [
    {
     "name_en": "File in person at the Labour Office and give a statement",
     "name_ms": "Failkan sendiri di Pejabat Tenaga Kerja untuk diambil keterangan",
+    "name_zh": "亲自到劳工局办事处提交并录取口供",
+    "name_ta": "தொழிலாளர் அலுவலகத்துக்கு நேரில் சென்று புகார் அளித்து வாக்குமூலம் வழங்குங்கள்",
     "what_to_bring": {
      "en": [
       "Identity document",
@@ -64,6 +86,18 @@
       "Surat lantikan atau kontrak",
       "Slip gaji",
       "Surat penamatan, jika ada"
+     ],
+     "zh": [
+      "身份证明文件",
+      "聘书或合约",
+      "工资单",
+      "解雇信（如有）"
+     ],
+     "ta": [
+      "அடையாள ஆவணம்",
+      "பணி நியமனக் கடிதம் அல்லது ஒப்பந்தம்",
+      "ஊதியச் சீட்டுகள்",
+      "பணிநீக்கக் கடிதம் (இருந்தால்)"
      ]
     },
     "source_url": "https://jtksm.gov.my/ms/soalan-lazim/soalan-lazim-kes-buruh"
@@ -71,27 +105,39 @@
    {
     "name_en": "Mention date: both sides may talk and agree",
     "name_ms": "Tarikh sebutan: kedua-dua pihak boleh berbincang",
+    "name_zh": "提讯日：双方可商谈并达成协议",
+    "name_ta": "குறிப்பிடும் தேதி (Mention): இரு தரப்பினரும் பேசி உடன்படலாம்",
     "what_to_bring": {
      "en": [],
-     "ms": []
+     "ms": [],
+     "zh": [],
+     "ta": []
     },
     "source_url": "https://jtksm.gov.my/ms/soalan-lazim/soalan-lazim-kes-buruh"
    },
    {
     "name_en": "If there is no agreement, hearing and decision",
     "name_ms": "Jika tiada persetujuan, perbicaraan dan keputusan",
+    "name_zh": "若无法达成协议，将进行聆讯并作出裁决",
+    "name_ta": "உடன்பாடு ஏற்படாவிட்டால், விசாரணையும் தீர்ப்பும்",
     "what_to_bring": {
      "en": [],
-     "ms": []
+     "ms": [],
+     "zh": [],
+     "ta": []
     },
     "source_url": "https://jtksm.gov.my/ms/soalan-lazim/soalan-lazim-kes-buruh"
    },
    {
     "name_en": "Appeal to the High Court within 14 days of the order",
     "name_ms": "Rayuan ke Mahkamah Tinggi dalam 14 hari dari perintah",
+    "name_zh": "在命令发出后14天内向高等法院上诉",
+    "name_ta": "உத்தரவு வந்த 14 நாட்களுக்குள் உயர் நீதிமன்றத்தில் மேல்முறையீடு செய்யுங்கள்",
     "what_to_bring": {
      "en": [],
-     "ms": []
+     "ms": [],
+     "zh": [],
+     "ta": []
     },
     "source_url": "https://jtksm.gov.my/ms/soalan-lazim/soalan-lazim-kes-buruh"
    }
@@ -102,31 +148,45 @@
   "agency": "ttpm",
   "name_en": "Consumer claim (Tribunal)",
   "name_ms": "Tuntutan pengguna (Tribunal)",
+  "name_zh": "消费者索偿（仲裁庭）",
+  "name_ta": "நுகர்வோர் கோரிக்கை (தீர்ப்பாயம்)",
   "not_states": [],
   "note_en": "",
   "note_ms": "",
+  "note_zh": "",
+  "note_ta": "",
   "stages": [
    {
     "name_en": "File Form 1, at a Tribunal registry or through e-Tribunal",
     "name_ms": "Failkan Borang 1 di pejabat pendaftaran Tribunal atau melalui e-Tribunal",
+    "name_zh": "在仲裁庭登记处或通过电子仲裁庭（e-Tribunal）提交表格1",
+    "name_ta": "தீர்ப்பாயப் பதிவகத்தில் அல்லது e-Tribunal மூலம் படிவம் 1-ஐத் தாக்கல் செய்யுங்கள்",
     "what_to_bring": {
      "en": [],
-     "ms": []
+     "ms": [],
+     "zh": [],
+     "ta": []
     },
     "source_url": "https://ttpm.kpdn.gov.my/soalan-lazim.html"
    },
    {
     "name_en": "Serve Form 1 on the other party",
     "name_ms": "Serahkan Borang 1 kepada pihak penentang",
+    "name_zh": "将表格1送达对方",
+    "name_ta": "படிவம் 1-ஐ எதிர்த் தரப்புக்கு அனுப்பி வையுங்கள்",
     "what_to_bring": {
      "en": [],
-     "ms": []
+     "ms": [],
+     "zh": [],
+     "ta": []
     },
     "source_url": "https://ttpm.kpdn.gov.my/soalan-lazim.html"
    },
    {
     "name_en": "Attend the hearing",
     "name_ms": "Hadir perbicaraan",
+    "name_zh": "出席聆讯",
+    "name_ta": "விசாரணையில் கலந்துகொள்ளுங்கள்",
     "what_to_bring": {
      "en": [
       "Printed Form 1, 2 and 3 (if any)",
@@ -137,6 +197,16 @@
       "Cetakan Borang 1, 2 dan 3 (jika ada)",
       "Dokumen sokongan tuntutan",
       "Saksi, jika ada"
+     ],
+     "zh": [
+      "打印的表格1、2和3（如有）",
+      "支持索偿的文件",
+      "证人（如有）"
+     ],
+     "ta": [
+      "அச்சிட்ட படிவம் 1, 2, 3 (இருந்தால்)",
+      "உங்கள் கோரிக்கையை ஆதரிக்கும் ஆவணங்கள்",
+      "சாட்சிகள் (இருந்தால்)"
      ]
     },
     "source_url": "https://ttpm.kpdn.gov.my/soalan-lazim.html"
@@ -144,9 +214,13 @@
    {
     "name_en": "The Tribunal gives an award",
     "name_ms": "Tribunal memberikan award",
+    "name_zh": "仲裁庭作出裁决",
+    "name_ta": "தீர்ப்பாயம் தீர்ப்பை வழங்கும்",
     "what_to_bring": {
      "en": [],
-     "ms": []
+     "ms": [],
+     "zh": [],
+     "ta": []
     },
     "source_url": "https://ttpm.kpdn.gov.my/soalan-lazim.html"
    }
@@ -157,16 +231,22 @@
   "agency": "ttpr",
   "name_en": "Homebuyer claim (Tribunal)",
   "name_ms": "Tuntutan pembeli rumah (Tribunal)",
+  "name_zh": "购屋者索偿（仲裁庭）",
+  "name_ta": "வீடு வாங்குவோர் கோரிக்கை (தீர்ப்பாயம்)",
   "not_states": [
    "Sabah",
    "Sarawak"
   ],
   "note_en": "This Tribunal covers Peninsular Malaysia and Labuan.",
   "note_ms": "Tribunal ini meliputi Semenanjung Malaysia dan Labuan.",
+  "note_zh": "此仲裁庭涵盖西马和纳闽。",
+  "note_ta": "இந்தத் தீர்ப்பாயம் தீபகற்ப மலேசியாவையும் லாபுவானையும் உள்ளடக்கும்.",
   "stages": [
    {
     "name_en": "File Form 1 (4 copies) at the counter or by post",
     "name_ms": "Failkan Borang 1 (4 salinan) di kaunter atau melalui pos",
+    "name_zh": "在柜台或通过邮寄提交表格1（4份）",
+    "name_ta": "படிவம் 1-ஐ (4 பிரதிகள்) கவுண்டரில் அல்லது அஞ்சல் மூலம் தாக்கல் செய்யுங்கள்",
     "what_to_bring": {
      "en": [
       "Sale and purchase agreement",
@@ -179,6 +259,18 @@
       "Surat penyerahan milikan kosong",
       "Perakuan siap dan pematuhan (CCC)",
       "Dokumen lain yang berkaitan"
+     ],
+     "zh": [
+      "买卖合约",
+      "空置管有权交付函",
+      "竣工与合格证书（CCC）",
+      "其他相关文件"
+     ],
+     "ta": [
+      "விற்பனை மற்றும் கொள்முதல் ஒப்பந்தம்",
+      "காலி உடைமை ஒப்படைப்புக் கடிதம்",
+      "கட்டுமான நிறைவு மற்றும் இணக்கச் சான்றிதழ் (CCC)",
+      "தொடர்புடைய பிற ஆவணங்கள்"
      ]
     },
     "source_url": "https://www.kpkt.gov.my/index.php/pages/view/292"
@@ -186,27 +278,39 @@
    {
     "name_en": "Serve the stamped Form 1 on the developer",
     "name_ms": "Serahkan Borang 1 yang dimeterai kepada pemaju",
+    "name_zh": "将已盖印的表格1送达发展商",
+    "name_ta": "முத்திரையிடப்பட்ட படிவம் 1-ஐ வீட்டு மேம்பாட்டாளருக்கு அனுப்பி வையுங்கள்",
     "what_to_bring": {
      "en": [],
-     "ms": []
+     "ms": [],
+     "zh": [],
+     "ta": []
     },
     "source_url": "https://www.kpkt.gov.my/index.php/pages/view/292"
    },
    {
     "name_en": "The developer has 14 days to file a defence",
     "name_ms": "Pemaju ada 14 hari untuk memfailkan pembelaan",
+    "name_zh": "发展商有14天时间提交抗辩书",
+    "name_ta": "மேம்பாட்டாளருக்கு தற்காப்பு மனுவைத் தாக்கல் செய்ய 14 நாட்கள் உண்டு",
     "what_to_bring": {
      "en": [],
-     "ms": []
+     "ms": [],
+     "zh": [],
+     "ta": []
     },
     "source_url": "https://www.kpkt.gov.my/index.php/pages/view/292"
    },
    {
     "name_en": "Hearing and award",
     "name_ms": "Perbicaraan dan award",
+    "name_zh": "聆讯与裁决",
+    "name_ta": "விசாரணையும் தீர்ப்பும்",
     "what_to_bring": {
      "en": [],
-     "ms": []
+     "ms": [],
+     "zh": [],
+     "ta": []
     },
     "source_url": "https://www.kpkt.gov.my/index.php/pages/view/292"
    }
@@ -217,40 +321,58 @@
   "agency": "",
   "name_en": "Deposit: small claims route",
   "name_ms": "Deposit: laluan tuntutan kecil",
+  "name_zh": "押金：小额索偿途径",
+  "name_ta": "முன்பணம்: சிறு கோரிக்கை வழி",
   "not_states": [],
   "note_en": "A possible route for an individual claiming up to RM5,000. It does not say what a landlord may keep.",
   "note_ms": "Laluan yang mungkin bagi individu yang menuntut sehingga RM5,000. Ia tidak menyatakan apa yang tuan rumah boleh simpan.",
+  "note_zh": "个人索偿不超过 RM5,000 时的一种可能途径。它并未说明房东可以扣留什么。",
+  "note_ta": "RM5,000 வரை கோரும் தனிநபருக்கு இது ஒரு சாத்தியமான வழி. வீட்டு உரிமையாளர் எதைத் தக்க வைத்துக்கொள்ளலாம் என்பதை இது கூறவில்லை.",
   "stages": [
    {
     "name_en": "File Form 198 at the court registry or online",
     "name_ms": "Failkan Borang 198 di pendaftaran mahkamah atau dalam talian",
+    "name_zh": "在法院登记处或网上提交表格198",
+    "name_ta": "படிவம் 198-ஐ நீதிமன்றப் பதிவகத்தில் அல்லது இணையத்தில் தாக்கல் செய்யுங்கள்",
     "what_to_bring": {
      "en": [],
-     "ms": []
+     "ms": [],
+     "zh": [],
+     "ta": []
     },
     "source_url": "https://ekss-portal.kehakiman.gov.my/portals/media/attachments/Self-Representative/Small%20Claim.pdf"
    },
    {
     "name_en": "Serve the sealed claim on the other party",
     "name_ms": "Serahkan writ bermeterai kepada defendan",
+    "name_zh": "将盖有法院印章的索偿书送达对方",
+    "name_ta": "முத்திரையிடப்பட்ட கோரிக்கையை எதிர்த் தரப்புக்கு அனுப்பி வையுங்கள்",
     "what_to_bring": {
      "en": [],
-     "ms": []
+     "ms": [],
+     "zh": [],
+     "ta": []
     },
     "source_url": "https://ekss-portal.kehakiman.gov.my/portals/media/attachments/Self-Representative/Small%20Claim.pdf"
    },
    {
     "name_en": "The other party has 14 days to file a defence",
     "name_ms": "Defendan ada 14 hari untuk memfailkan pembelaan",
+    "name_zh": "对方有14天时间提交抗辩书",
+    "name_ta": "எதிர்த் தரப்புக்கு தற்காப்பு மனுவைத் தாக்கல் செய்ய 14 நாட்கள் உண்டு",
     "what_to_bring": {
      "en": [],
-     "ms": []
+     "ms": [],
+     "zh": [],
+     "ta": []
     },
     "source_url": "https://ekss-portal.kehakiman.gov.my/portals/media/attachments/Self-Representative/Small%20Claim.pdf"
    },
    {
     "name_en": "Hearing before a Magistrate",
     "name_ms": "Perbicaraan di hadapan Majistret",
+    "name_zh": "在推事庭（Magistrate）受审",
+    "name_ta": "மாஜிஸ்திரேட் முன்பு விசாரணை",
     "what_to_bring": {
      "en": [
       "Documents that prove your claim",
@@ -259,6 +381,14 @@
      "ms": [
       "Dokumen yang membuktikan tuntutan",
       "Saksi"
+     ],
+     "zh": [
+      "证明您索偿的文件",
+      "证人"
+     ],
+     "ta": [
+      "உங்கள் கோரிக்கையை நிரூபிக்கும் ஆவணங்கள்",
+      "சாட்சிகள்"
      ]
     },
     "source_url": "https://ekss-portal.kehakiman.gov.my/portals/media/attachments/Self-Representative/Small%20Claim.pdf"
@@ -266,9 +396,13 @@
    {
     "name_en": "Judgment (final, no appeal)",
     "name_ms": "Penghakiman (muktamad, tiada rayuan)",
+    "name_zh": "判决（终局，不得上诉）",
+    "name_ta": "தீர்ப்பு (இறுதியானது, மேல்முறையீடு இல்லை)",
     "what_to_bring": {
      "en": [],
-     "ms": []
+     "ms": [],
+     "zh": [],
+     "ta": []
     },
     "source_url": "https://ekss-portal.kehakiman.gov.my/portals/media/attachments/Self-Representative/Small%20Claim.pdf"
    }
@@ -279,43 +413,63 @@
   "agency": "jppm",
   "name_en": "Gig work dispute",
   "name_ms": "Pertikaian kerja gig",
+  "name_zh": "零工纠纷",
+  "name_ta": "கிக் வேலைத் தகராறு",
   "not_states": [],
   "note_en": "For deactivation, skip the first stage. A 60-day time limit applies to the conciliation complaint.",
   "note_ms": "Bagi penyahaktifan, langkau peringkat pertama. Aduan perdamaian tertakluk kepada had masa 60 hari.",
+  "note_zh": "如被停用账号，请跳过第一阶段。调解投诉适用60天期限。",
+  "note_ta": "கணக்கு முடக்கப்பட்டிருந்தால், முதல் கட்டத்தைத் தவிர்க்கவும். சமரசப் புகாருக்கு 60 நாள் கால வரம்பு பொருந்தும்.",
   "stages": [
    {
     "name_en": "Internal grievance with the company, where it applies (not for deactivation)",
     "name_ms": "Aduan dalaman kepada syarikat, jika terpakai (bukan untuk penyahaktifan)",
+    "name_zh": "在适用情况下，先向公司提出内部申诉（停用账号不适用）",
+    "name_ta": "பொருந்தும் இடங்களில் நிறுவனத்திடம் உள் புகார் (கணக்கு முடக்கத்துக்குப் பொருந்தாது)",
     "what_to_bring": {
      "en": [],
-     "ms": []
+     "ms": [],
+     "zh": [],
+     "ta": []
     },
     "source_url": "https://www.mohr.gov.my/aktapekerjagig2025/assets/documents/Act%20872.pdf"
    },
    {
     "name_en": "Written complaint for conciliation to JPPM",
     "name_ms": "Aduan bertulis untuk perdamaian kepada JPPM",
+    "name_zh": "向 JPPM（劳资关系局）书面投诉，申请调解",
+    "name_ta": "சமரசத்துக்காக JPPM (தொழில் உறவுத் துறை)-க்கு எழுத்துப்பூர்வப் புகார்",
     "what_to_bring": {
      "en": [],
-     "ms": []
+     "ms": [],
+     "zh": [],
+     "ta": []
     },
     "source_url": "https://www.mohr.gov.my/aktapekerjagig2025/assets/documents/Act%20872.pdf"
    },
    {
     "name_en": "Conciliation",
     "name_ms": "Prosiding perdamaian",
+    "name_zh": "调解",
+    "name_ta": "சமரசம்",
     "what_to_bring": {
      "en": [],
-     "ms": []
+     "ms": [],
+     "zh": [],
+     "ta": []
     },
     "source_url": "https://www.mohr.gov.my/aktapekerjagig2025/assets/documents/Act%20872.pdf"
    },
    {
     "name_en": "If settlement is unlikely, referral to the Gig Workers Tribunal",
     "name_ms": "Jika tiada kemungkinan penyelesaian, rujukan ke Tribunal Pekerja Gig",
+    "name_zh": "若不太可能和解，则转介至零工工人仲裁庭",
+    "name_ta": "தீர்வு காண வாய்ப்பில்லையெனில், கிக் தொழிலாளர் தீர்ப்பாயத்துக்கு அனுப்புதல்",
     "what_to_bring": {
      "en": [],
-     "ms": []
+     "ms": [],
+     "zh": [],
+     "ta": []
     },
     "source_url": "https://www.mohr.gov.my/aktapekerjagig2025/assets/documents/Act%20872.pdf"
    }
@@ -326,25 +480,37 @@
   "agency": "pdpc",
   "name_en": "Personal data complaint",
   "name_ms": "Aduan data peribadi",
+  "name_zh": "个人资料投诉",
+  "name_ta": "தனிப்பட்ட தரவுப் புகார்",
   "not_states": [],
   "note_en": "",
   "note_ms": "",
+  "note_zh": "",
+  "note_ta": "",
   "stages": [
    {
     "name_en": "Send a written complaint to the Commissioner",
     "name_ms": "Hantar aduan bertulis kepada Pesuruhjaya",
+    "name_zh": "向专员提交书面投诉",
+    "name_ta": "ஆணையரிடம் எழுத்துப்பூர்வப் புகார் அனுப்புங்கள்",
     "what_to_bring": {
      "en": [],
-     "ms": []
+     "ms": [],
+     "zh": [],
+     "ta": []
     },
     "source_url": "https://jknsabah.moh.gov.my/hkm/images/PDPA/pdpa-2010.pdf"
    },
    {
     "name_en": "The Commissioner investigates, subject to the Act",
     "name_ms": "Pesuruhjaya menyiasat, tertakluk kepada Akta",
+    "name_zh": "专员依法展开调查",
+    "name_ta": "சட்டத்துக்கு உட்பட்டு ஆணையர் விசாரிப்பார்",
     "what_to_bring": {
      "en": [],
-     "ms": []
+     "ms": [],
+     "zh": [],
+     "ta": []
     },
     "source_url": "https://jknsabah.moh.gov.my/hkm/images/PDPA/pdpa-2010.pdf"
    }
