@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAK AKU – Laws we cover</title>
+<meta name="description" content="Every topic in the HAK AKU law base: search, filter by category and see which Acts each topic uses and when it was last verified.">
+<meta name="theme-color" content="#0B1D33">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<style>
+@font-face{font-family:Ubuntu;font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/ubuntu-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Ubuntu;font-style:normal;font-weight:500 900;font-display:swap;src:url(assets/fonts/ubuntu-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--navy:#0B1D33;--gold:#E8C44A;--bg:#07121f;--card:rgba(15,36,64,.58);--ink:#eef3f9;--mute:#a9b8ca;--line:rgba(232,196,74,.28);--accent:#E8C44A}
+*{box-sizing:border-box}
+body{margin:0;font-family:Ubuntu,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23E8C44A' stroke-width='1.2' stroke-linejoin='round'%3E%3Cpath d='M0 56 28 0 56 56Z'/%3E%3Cpath d='M14 56 28 28 42 56'/%3E%3Cpath d='M28 56V28'/%3E%3C/g%3E%3C/svg%3E") 0 0/56px 56px}
+header{background:var(--navy);color:#fff;padding:14px 0;border-bottom:3px solid var(--gold)}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+.brand img{width:34px;height:34px}
+.toggle{display:flex;border:1px solid #ffffff55;border-radius:999px;overflow:hidden}
+.toggle button{background:transparent;border:0;color:#fff;min-height:48px;min-width:52px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--gold);color:var(--navy)}
+h1{font-size:1.6rem;margin:22px 0 12px}
+h2{font-size:1.1rem;margin:0 0 8px}
+section{background:var(--card);-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 8px 26px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.07)}
+@media(prefers-reduced-transparency:reduce){section{-webkit-backdrop-filter:none;backdrop-filter:none;background:#0f2440}}
+dl{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0}
+dl div{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.04)}
+dt{color:var(--mute);font-size:.82rem}
+dd{margin:2px 0 0;font-size:1.25rem;font-weight:700;overflow-wrap:anywhere}
+dl .wide{grid-column:1/-1}
+dl .wide dd{font-size:.95rem}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:4px}
+a{color:var(--accent)}
+.small{color:var(--mute);font-size:.85rem}
+footer{padding:4px 0 30px}
+[hidden]{display:none!important}
+.wrap.wide{max-width:1200px}
+.stats{min-height:84px}.chart{min-height:330px}.chips{min-height:96px}.cards{min-height:900px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 14px}
+.stats div{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.04)}
+.stats b{display:block;font-size:1.6rem;color:var(--gold)}
+.stats span{color:var(--mute);font-size:.82rem}
+.tools{display:grid;grid-template-columns:1fr auto;gap:10px;margin-bottom:10px}
+.tools input,.tools select{min-height:48px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:inherit;padding:0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chips button{min-height:44px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:inherit;padding:0 14px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--gold);color:var(--navy);font-weight:700;box-shadow:0 0 14px rgba(232,196,74,.45)}
+.chips small{opacity:.75;margin-left:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.cards article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px;transition:transform .2s,box-shadow .2s}
+.cards h2{margin:0;font-size:1.02rem}
+.cards .meta{color:var(--mute);font-size:.82rem}
+.cards .acts{margin:0;padding-left:18px;font-size:.85rem;color:var(--mute)}
+.cards .row{display:flex;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;background:rgba(255,255,255,.06)}
+.btn.gold{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{fill:var(--ink);font-size:12px}
+.chart .v{fill:var(--mute)}
+.empty{color:var(--mute);padding:20px;text-align:center}
+@media(hover:hover){.cards article:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.35)}}
+@media(max-width:767px){.stats{grid-template-columns:repeat(2,1fr)}.tools{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.cards article{transition:none}}
+</style>
+<link rel="stylesheet" href="glass.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="sym s1"></i><i class="sym s2"></i><i class="sym s3"></i><i class="sym s4"></i><i class="sym s5"></i></div>
+<header><div class="wrap wide">
+  <a class="brand" href="./"><img src="assets/logo.svg" alt="">HAK AKU</a>
+  <div class="toggle"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ms" aria-pressed="false">BM</button></div>
+</div></header>
+
+<main class="wrap wide" id="main">
+  <h1 id="h1">Laws we cover</h1>
+  <p class="small" id="intro"></p>
+  <div class="stats" id="stats" aria-live="polite"></div>
+  <div class="chart" id="chart"></div>
+  <div class="tools">
+    <input id="q" type="search" autocomplete="off">
+    <select id="sort"><option value="facts"></option><option value="az"></option><option value="recent"></option></select>
+  </div>
+  <div class="chips" id="cats" role="group"></div>
+  <p class="small" id="count" aria-live="polite"></p>
+  <div class="cards" id="cards"></div>
+  <p class="small" id="note"></p>
+</main>
+<footer><div class="wrap wide"><a href="./">← HAK AKU</a></div></footer>
+
+<script>
+var S={
+ en:{h1:'Laws we cover',intro:'Every topic below comes from the verified law base. The numbers are read from the data, not typed in.',facts:'verified legal facts',topics:'topics',acts:'Acts and official sources',checked:'last checked',search:'Search topics or Acts',all:'All',sortl:'Sort by',sf:'Most facts',sa:'A to Z',sr:'Recently verified',learn:'Learn',ask:'Ask about this',verified:'Verified',nf:'facts',showing:'Showing {n} of {t} topics',none:'No topic matches. Try fewer words.',chart:'Facts by category',more:'more Acts',note:'Legal information only, not legal advice. Check the official source before you act.',fail:'The law list could not be loaded.'},
+ ms:{h1:'Undang-undang yang kami liputi',intro:'Setiap topik di bawah datang daripada pangkalan undang-undang yang disahkan. Angka dibaca daripada data, bukan ditaip.',facts:'fakta undang-undang disahkan',topics:'topik',acts:'Akta dan sumber rasmi',checked:'disemak terakhir',search:'Cari topik atau Akta',all:'Semua',sortl:'Susun mengikut',sf:'Fakta terbanyak',sa:'A hingga Z',sr:'Baru disahkan',learn:'Ketahui',ask:'Tanya tentang ini',verified:'Disahkan',nf:'fakta',showing:'Menunjukkan {n} daripada {t} topik',none:'Tiada topik sepadan. Cuba kurangkan perkataan.',chart:'Fakta mengikut kategori',more:'Akta lagi',note:'Maklumat undang-undang sahaja, bukan nasihat undang-undang. Semak sumber rasmi sebelum bertindak.',fail:'Senarai undang-undang tidak dapat dimuatkan.'}
+};
+var CAT_MS={'Work and employment':'Kerja dan pekerjaan','Family and children':'Keluarga dan kanak-kanak','Home, land and property':'Rumah, tanah dan harta','Money, consumer and business':'Wang, pengguna dan perniagaan','Police, crime and courts':'Polis, jenayah dan mahkamah','Government and public services':'Kerajaan dan perkhidmatan awam','Health and safety':'Kesihatan dan keselamatan','Transport and travel':'Pengangkutan dan perjalanan','Online and data':'Dalam talian dan data','Community and culture':'Komuniti dan budaya'};
+var lang='en',D=null,cat='',$=function(i){return document.getElementById(i)};
+function norm(s){return String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()}
+function cn(c){return lang==='ms'&&CAT_MS[c]?CAT_MS[c]:c}
+function dt(s){if(!s)return '';var d=new Date(s+'T00:00:00');return d.toLocaleDateString(lang==='ms'?'ms-MY':'en-GB',{day:'numeric',month:'short',year:'numeric'})}
+function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+function chart(){
+ var box=$('chart');box.textContent='';
+ var cs=D.categories,max=Math.max.apply(null,cs.map(function(c){return c.facts})),h=26*cs.length+34;
+ var ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+ svg.setAttribute('viewBox','0 0 720 '+h);svg.setAttribute('role','img');svg.setAttribute('aria-label',S[lang].chart);
+ var t=document.createElementNS(ns,'text');t.setAttribute('x',0);t.setAttribute('y',14);t.setAttribute('font-weight','700');t.textContent=S[lang].chart;svg.appendChild(t);
+ cs.forEach(function(c,i){
+  var y=28+i*26,w=Math.max(4,c.facts/max*330);
+  var l=document.createElementNS(ns,'text');l.setAttribute('x',0);l.setAttribute('y',y+14);l.textContent=cn(c.name);svg.appendChild(l);
+  var r=document.createElementNS(ns,'rect');r.setAttribute('x',250);r.setAttribute('y',y);r.setAttribute('width',w);r.setAttribute('height',18);r.setAttribute('rx',5);r.setAttribute('fill',c.name===cat?'#fff3c4':'#E8C44A');svg.appendChild(r);
+  var v=document.createElementNS(ns,'text');v.setAttribute('class','v');v.setAttribute('x',258+w);v.setAttribute('y',y+14);v.textContent=c.facts;svg.appendChild(v);
+ });
+ box.appendChild(svg);
+}
+function stats(){
+ var t=D.totals,box=$('stats');box.textContent='';
+ [[t.facts,'facts'],[t.topics,'topics'],[t.acts,'acts'],[dt(t.last_verified),'checked']].forEach(function(p){
+  var d=el('div');d.appendChild(el('b',null,p[0]));d.appendChild(el('span',null,S[lang][p[1]]));box.appendChild(d)});
+}
+function chips(){
+ var box=$('cats');box.textContent='';
+ [{name:'',topics:D.totals.topics}].concat(D.categories).forEach(function(c){
+  var b=el('button',null,c.name?cn(c.name):S[lang].all);b.type='button';b.setAttribute('aria-pressed',String(c.name===cat));
+  b.appendChild(el('small',null,c.topics));
+  b.onclick=function(){cat=c.name;chips();chart();list()};box.appendChild(b)});
+}
+function list(){
+ var q=norm($('q').value.trim()),s=$('sort').value,box=$('cards');box.textContent='';
+ var rows=D.topics.filter(function(t){
+  if(cat&&t.category!==cat)return false;
+  if(!q)return true;
+  var hay=norm(t.title+' '+t.acts.join(' ')+' '+t.category+' '+(CAT_MS[t.category]||''));
+  return q.split(/\s+/).every(function(w){return hay.indexOf(w)>-1});
+ });
+ rows.sort(function(a,b){return s==='az'?a.title.localeCompare(b.title):s==='recent'?(b.verified_latest.localeCompare(a.verified_latest)||b.facts-a.facts):(b.facts-a.facts||a.title.localeCompare(b.title))});
+ $('count').textContent=S[lang].showing.replace('{n}',rows.length).replace('{t}',D.totals.topics);
+ if(!rows.length){box.appendChild(el('p','empty',S[lang].none));return}
+ rows.forEach(function(t){
+  var a=el('article');
+  a.appendChild(el('h2',null,t.title));
+  a.appendChild(el('div','meta',cn(t.category)+' · '+t.facts+' '+S[lang].nf+' · '+S[lang].verified+' '+dt(t.verified_latest)));
+  var ul=el('ul','acts');t.acts.slice(0,2).forEach(function(x){ul.appendChild(el('li',null,x))});
+  if(t.acts.length>2)ul.appendChild(el('li',null,'+'+(t.acts.length-2)+' '+S[lang].more));
+  a.appendChild(ul);
+  var row=el('div','row');
+  if(t.learn_url){var l=el('a','btn',S[lang].learn);l.href=t.learn_url;row.appendChild(l)}
+  var k=el('a','btn gold',S[lang].ask);k.href='./?ask='+encodeURIComponent(t.title)+(lang==='ms'?'&lang=ms':'');row.appendChild(k);
+  a.appendChild(row);box.appendChild(a)});
+}
+function paint(){
+ var s=S[lang];document.documentElement.lang=lang;
+ $('h1').textContent=s.h1;$('intro').textContent=s.intro;$('note').textContent=s.note;$('q').placeholder=s.search;$('q').setAttribute('aria-label',s.search);
+ $('sort').setAttribute('aria-label',s.sortl);var o=$('sort').options;o[0].textContent=s.sf;o[1].textContent=s.sa;o[2].textContent=s.sr;
+ document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===lang))});
+ if(D){stats();chips();chart();list()}
+}
+document.querySelectorAll('[data-lang]').forEach(function(b){b.onclick=function(){lang=b.getAttribute('data-lang');paint()}});
+$('q').oninput=list;$('sort').onchange=list;
+lang=location.hash==='#ms'?'ms':'en';paint();
+fetch('data/laws.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){D=d;paint()}).catch(function(){$('count').textContent=S[lang].fail});
+</script>
+<script src="motion.js"></script>
+<script src="bg.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>
