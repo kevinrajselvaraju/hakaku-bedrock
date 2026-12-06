@@ -553,3 +553,12 @@ html[data-theme=light] main.wide .tools input{background-image:url("data:image/s
 html[data-theme=light] main.wide .chips button:not([aria-pressed=true]){background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.55))!important;border:1px solid rgba(255,255,255,.95)!important;box-shadow:0 6px 16px rgba(19,64,111,.15),inset 0 1px 0 #fff!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 html[data-theme=light] main.wide .chart .bar{filter:drop-shadow(0 2px 5px rgba(201,162,39,.4))}
 @media(prefers-reduced-motion:reduce){main.wide .chips button,main.wide .chart .bar{transition:none}}
+
+/* ---- Every top-bar button behaves the same: no shine sweep on the tour button, no colour flip on Home ---- */
+.navtour::before{display:none!important}
+.navhome,.navhome:hover,.navhome:focus-visible,.navtour:hover{color:var(--v-ink)!important}
+html[data-theme=light] .navtour,html[data-theme=light] .navtour:hover{color:var(--v-ink)!important}
+html:not([data-theme=light]):not(.menu-open) :is(.navhome,.navtour){border:1px solid rgba(255,255,255,.2)!important}
+html[data-theme=light]:not(.menu-open) :is(.navhome,.navtour){border:1px solid rgba(255,255,255,.95)!important}
+html:not([data-theme=light]):not(.menu-open) :is(.navhome,.navtour):hover{border-color:rgba(232,196,74,.7)!important}
+html[data-theme=light]:not(.menu-open) :is(.navhome,.navtour):hover{border-color:rgba(201,162,39,.9)!important}
