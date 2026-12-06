@@ -234,12 +234,6 @@ class TestEpfFactsAreCitable(unittest.TestCase):
 
 
 class TestFactsBoxWording(unittest.TestCase):
-    def test_no_stale_deadline_wording(self):
-        with open(os.path.join(os.path.dirname(F.FACTS_DIR), "facts_box.md"), encoding="utf-8") as f:
-            box = f.read().lower()
-        self.assertNotIn("compute the calendar deadline", box)
-        self.assertNotIn("no filing deadline for gig", box)
-
     def test_prompt_still_forbids_computing_dates(self):
         try:
             import app  # noqa: E402
@@ -297,16 +291,12 @@ class TestTraffic(unittest.TestCase):
 
 
 class TestPoliceFacts(unittest.TestCase):
-    def test_police_facts_are_citable_and_box_has_no_unsourced_law(self):
+    def test_police_facts_are_citable(self):
         idx = F.load_index()
         ids = [k for k in idx if k.startswith("POL-")]
         self.assertGreaterEqual(len(ids), 8)
         self.assertIn("24 hours", idx["POL-2"]["text"])
         self.assertTrue(all(idx[k]["source_url"].startswith("https://") for k in ids))
-        with open(os.path.join(os.path.dirname(F.FACTS_DIR), "facts_box.md"), encoding="utf-8") as f:
-            box = f.read()
-        for stale in ("proven actual loss", "RM5,000", "Article 5", "s.28A", "EIS contributions are mandatory", "very low filing fee"):
-            self.assertNotIn(stale, box, stale)
 
 
 class TestDepositRule(unittest.TestCase):

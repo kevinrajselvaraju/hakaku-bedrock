@@ -22,12 +22,50 @@ def checklist(issue_type, lang):
     return [item[lang] for item in CHECKLISTS.get(issue_type, CHECKLISTS["other"])]
 
 
+STOP = frozenset("a an the your you my of to for and or with from in on at by is are be any all copy copies "
+                 "yang dan atau anda saya dari dengan untuk di ke pada semua salinan".split())
+
+
+def _tokens(text, lang):
+    text = (text or "").lower()
+    if lang == "zh":
+        return {c for c in text if "一" <= c <= "鿿"}
+    return {w for w in re.findall(r"\w+", text) if w not in STOP and len(w) > 1}
+
+
+def similar(a, b, lang="en"):
+    """True when two checklist lines are about the same thing (most of the shorter one's words are in the other)."""
+    ta, tb = _tokens(a, lang), _tokens(b, lang)
+    if not ta or not tb:
+        return False
+    return len(ta & tb) / min(len(ta), len(tb)) >= 0.5
+
+
+def evidence(fixed, extra, lang="en"):
+    """One evidence checklist: the fixed items first, then the model's documents that repeat none of them."""
+    out = list(fixed)
+    for item in extra:
+        if item and not any(similar(item, have, lang) for have in out):
+            out.append(item)
+    return out[:14]
+
+
 # ---- clarifying questions ----
 PLACE = re.compile(
     r"\[Location:|\b(sabah|sarawak|peninsular|semenanjung|selangor|johor|kuala lumpur|penang|pulau pinang|perak|kedah|"
     r"kelantan|terengganu|pahang|melaka|negeri sembilan|perlis|putrajaya|kuching|kota kinabalu)\b|沙巴|砂拉越|西马|"
     r"சபா|சரவாக்|தீபகற்ப", re.I)
 DISMISSED = re.compile(r"\b(fired|dismiss\w*|sacked|terminat\w*|dipecat|dibuang kerja|diberhentikan|ditamatkan)\b|解雇|பணிநீக்க", re.I)
+# Code, not only the model, decides that a story is about a dismissal (it is added to the deadlines).
+DISMISSAL = re.compile(
+    r"\b(fired|sacked|dismissed|dismissal|terminated|let go|laid off|dipecat|diberhentikan|dibuang kerja|ditamatkan|dihentikan kerja)\b"
+    r"|let me go|解雇|开除|辞退|炒鱿鱼|被炒|பணிநீக்க|வேலையிலிருந்து நீக்க", re.I)
+
+
+def dismissed(text):
+    return bool(DISMISSAL.search(text or ""))
+
+
 AMOUNT = re.compile(r"\[Amount:|\bRM\s?\d|马币|令吉|ரிங்கிட்", re.I)
 
 QUESTIONS = {

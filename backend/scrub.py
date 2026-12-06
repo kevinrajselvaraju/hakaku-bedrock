@@ -15,6 +15,8 @@ URL = re.compile(
     r"|(?:com|org|net|gov|edu|my|ly|me|io|xyz|info|biz|co|top|site|online|link|click|shop|app|sg|uk|cc|ws|ru|cn|tk)"
     r"(?![\w-]|\.\w))", re.I)
 BLANK = "______"
+# Any XML or HTML style tag, such as </whatsapp> or <b>. The model sometimes leaks one; [PLACEHOLDERS] use square brackets.
+TAG = re.compile(r"</?[A-Za-z][\w:-]*(?:\s[^<>]{0,80})?/?>")
 
 
 def _digits(text):
@@ -41,6 +43,8 @@ class Scrubber:
             return [self(v) for v in value]
         if not isinstance(value, str):
             return value
+
+        value = TAG.sub("", value)
 
         def url(m):
             found = m.group(0)

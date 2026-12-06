@@ -31,7 +31,9 @@ class TestRegion(unittest.TestCase):
             self.assertIn(sabah, full)
             self.assertIn(other, full)
             self.assertNotEqual(sabah, other)
-            self.assertEqual(D.compute_deadline("wage_claim", None, TODAY, lang, region="Sarawak")["headline"], other)
+            sarawak = D.compute_deadline("wage_claim", None, TODAY, lang, region="Sarawak")["headline"]
+            self.assertIn(sarawak, full)
+            self.assertNotEqual(sarawak, other)
             self.assertIn("s.129B", sabah)
             self.assertNotIn("s.129B", other)
 

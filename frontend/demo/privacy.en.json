@@ -96,12 +96,13 @@
   "Personal Data Protection (Amendment) Act 2024 s.12B"
  ],
  "letter": "[NAME]\n[IC NUMBER]\n[ADDRESS]\n\n[DATE]\n\nTo: [OTHER PARTY]\n\nSubject: Data access request and withdrawal of consent under the Personal Data Protection Act 2010\n\nI request access to the personal data about me that you hold or process. I understand that you have experienced a data breach that may have exposed my personal information.\n\nPlease tell me what data you hold about me, why you use it, who you have shared it with, and provide me with a copy. Please also confirm what steps you have taken to secure my data following the breach.\n\nI also hereby withdraw my consent to you processing my personal data. You must stop all processing of my data following receipt of this notice.\n\nPlease reply in writing within 21 days and confirm receipt of this letter.\n\nYours faithfully,\n[NAME]",
- "whatsapp": "HAK AKU: Syarikat mesti beritahu anda apa data peribadi anda yang mereka ada dalam 21 hari. Anda boleh tarik balik persetujuan mereka memproses data anda secara bertulis. Untuk kebocoran data, syarikat mesti beritahu Pesuruhjaya Perlindungan Data Peribadi secepat yang praktikal. Anda boleh adukan kepada Pesuruhjaya.",
+ "whatsapp": "HAK AKU: Deadline: Personal data: an organisation must answer your access or correction request within 21 days (it may take up to 14 more days only if it tells you in writing within the 21 days). No deadline for complaining to the Commissioner is stated in our verified facts, so act early. Next steps: 1) Send a written data access request to the company; 2) Send a written withdrawal of consent; 3) Complain to the Personal Data Protection Commissioner. Where to go: Personal Data Protection Commissioner (Pesuruhjaya Perlindungan Data Peribadi).",
  "deadline": {
   "kind": "rule",
   "status": "info",
   "headline": "Personal data: an organisation must answer your access or correction request within 21 days (it may take up to 14 more days only if it tells you in writing within the 21 days). No deadline for complaining to the Commissioner is stated in our verified facts, so act early.",
-  "rule": "Personal data: an organisation must answer your access or correction request within 21 days (it may take up to 14 more days only if it tells you in writing within the 21 days). No deadline for complaining to the Commissioner is stated in our verified facts, so act early."
+  "rule": "Personal data: an organisation must answer your access or correction request within 21 days (it may take up to 14 more days only if it tells you in writing within the 21 days). No deadline for complaining to the Commissioner is stated in our verified facts, so act early.",
+  "issue": "other"
  },
  "today": "2026-12-06",
  "language": "en",
@@ -112,5 +113,28 @@
   "Receipt or proof of payment",
   "Photos or videos"
  ],
- "process_id": "pdpa_complaint"
+ "process_id": "pdpa_complaint",
+ "issue_types": [
+  "other"
+ ],
+ "deadlines": [
+  {
+   "kind": "rule",
+   "status": "info",
+   "headline": "Personal data: an organisation must answer your access or correction request within 21 days (it may take up to 14 more days only if it tells you in writing within the 21 days). No deadline for complaining to the Commissioner is stated in our verified facts, so act early.",
+   "rule": "Personal data: an organisation must answer your access or correction request within 21 days (it may take up to 14 more days only if it tells you in writing within the 21 days). No deadline for complaining to the Commissioner is stated in our verified facts, so act early.",
+   "issue": "other"
+  }
+ ],
+ "evidence": [
+  "Copy of your identity card",
+  "Messages and emails about the matter",
+  "Receipt or proof of payment",
+  "Photos or videos",
+  "Copy of your written data access request to the company",
+  "Copy of the company's reply (if any)",
+  "Copy of your written withdrawal of consent notice",
+  "Screenshots or copies of the leaked data or evidence of the breach",
+  "Your statutory declaration describing what happened and the harm caused"
+ ]
 }

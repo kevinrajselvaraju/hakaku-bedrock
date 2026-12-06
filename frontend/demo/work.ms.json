@@ -5,9 +5,9 @@
  "urgency": "high",
  "rights": [
   {
-   "text": "Majikan mesti membayar gaji yang terhutang pada hari kontrak kerja berakhir.",
+   "text": "Jika kontrak anda tamat secara biasa (s.11(1) atau s.12), majikan mesti membayar semua gaji yang terhutang selewat-lewatnya pada hari kontrak anda tamat.",
    "fact_ids": [
-    "EMP-20"
+    "EMP-31"
    ]
   },
   {
@@ -17,12 +17,12 @@
    ]
   }
  ],
- "rights_30s": "Majikan mesti membayar gaji yang terhutang pada hari kontrak kerja berakhir. Anda boleh membuat aduan kepada Jabatan Tenaga Kerja tentang gaji yang belum dibayar.",
+ "rights_30s": "Jika kontrak anda tamat secara biasa (s.11(1) atau s.12), majikan mesti membayar semua gaji yang terhutang selewat-lewatnya pada hari kontrak anda tamat. Anda boleh membuat aduan kepada Jabatan Tenaga Kerja tentang gaji yang belum dibayar.",
  "low_confidence": false,
  "sources": [
   {
-   "id": "EMP-20",
-   "title": "Employment Act 1955 s.19(1)",
+   "id": "EMP-31",
+   "title": "Employment Act 1955 s.20",
    "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1744567_BI/Reprint%20Act%20265%20(Final).pdf",
    "verified_on": "2026-12-05"
   },
@@ -66,16 +66,21 @@
   "Bukti identiti (kad pengenalan)"
  ],
  "law_refs": [
-  "Employment Act 1955 s.19(1)",
+  "Employment Act 1955 s.20",
   "Employment Act 1955 s.69(1)"
  ],
  "letter": "[NAMA]\n[NO. KP]\n[ALAMAT]\n\n[TARIKH]\n\nKepada: [NAMA MAJIKAN]\n\nPerkara: Tuntutan Gaji Terakhir yang Belum Dibayar\n\nSaya bekerja dengan pihak tuan sebagai [JAWATAN] sehingga 16 November 2026. Gaji saya untuk bulan [BULAN] belum dibayar. Jumlah yang belum dibayar ialah RM [JUMLAH].\n\nMenurut Akta Kerja 1955, majikan mesti membayar gaji pada hari kontrak kerja berakhir. Sila bayar jumlah ini dan berikan pecahan bertulis. Sila balas secara bertulis sebelum [TARIKH BALASAN, contohnya 7 hari].\n\nSaya menyimpan slip gaji, kontrak kerja, dan rekod bank. Jika perkara ini tidak diselesaikan, saya akan membuat aduan kepada Jabatan Tenaga Kerja.\n\nYang benar,\n[NAMA]",
  "whatsapp": "HAK AKU: Gaji terakhir anda mesti dibayar pada hari kontrak berakhir. Kumpul slip gaji dan bukti lain. Hantar surat tuntutan kepada majikan. Jika tidak dibayar, buat aduan kepada Jabatan Tenaga Kerja (JTK) di pejabat terdekat dengan tempat kerja anda.",
  "deadline": {
-  "kind": "rule",
-  "status": "info",
-  "headline": "Gaji tertunggak: had masa bergantung pada tempat anda bekerja. Sabah: tiada aduan selepas enam tahun dari tarikh tuntutan timbul (Ordinan Buruh Sabah s.129B). Semenanjung Malaysia dan Sarawak: tiada had masa tuntutan gaji dinyatakan dalam fakta disahkan kami, jadi bertindak awal dan simpan slip gaji anda.",
-  "rule": "Gaji tertunggak: had masa bergantung pada tempat anda bekerja. Sabah: tiada aduan selepas enam tahun dari tarikh tuntutan timbul (Ordinan Buruh Sabah s.129B). Semenanjung Malaysia dan Sarawak: tiada had masa tuntutan gaji dinyatakan dalam fakta disahkan kami, jadi bertindak awal dan simpan slip gaji anda."
+  "kind": "date",
+  "status": "open",
+  "headline": "40 hari lagi. Hari terakhir: 15 Jan 2027.",
+  "rule": "Pemecatan tidak adil: failkan representasi bertulis kepada JPPM dalam tempoh 60 hari dari tarikh pemecatan (Akta Perhubungan Perusahaan 1967 s.20).",
+  "last_day": "2027-01-15",
+  "last_day_label": "15 Jan 2027",
+  "days_left": 40,
+  "event_date": "2026-11-16",
+  "issue": "unfair_dismissal"
  },
  "today": "2026-12-06",
  "language": "ms",
@@ -87,5 +92,40 @@
   "Penyata bank menunjukkan bayaran",
   "Rekod hari dan jam bekerja"
  ],
- "process_id": "wage_claim"
+ "process_id": "wage_claim",
+ "issue_types": [
+  "wage_claim",
+  "unfair_dismissal"
+ ],
+ "deadlines": [
+  {
+   "kind": "date",
+   "status": "open",
+   "headline": "40 hari lagi. Hari terakhir: 15 Jan 2027.",
+   "rule": "Pemecatan tidak adil: failkan representasi bertulis kepada JPPM dalam tempoh 60 hari dari tarikh pemecatan (Akta Perhubungan Perusahaan 1967 s.20).",
+   "last_day": "2027-01-15",
+   "last_day_label": "15 Jan 2027",
+   "days_left": 40,
+   "event_date": "2026-11-16",
+   "issue": "unfair_dismissal"
+  },
+  {
+   "kind": "rule",
+   "status": "info",
+   "headline": "Gaji tertunggak: had masa bergantung pada tempat anda bekerja. Sabah: tiada aduan selepas enam tahun dari tarikh tuntutan timbul (Ordinan Buruh Sabah s.129B). Semenanjung Malaysia: tiada had masa tuntutan gaji dinyatakan dalam fakta disahkan kami, jadi bertindak awal dan simpan slip gaji anda. Sarawak: tiada had masa tuntutan gaji dinyatakan dalam fakta disahkan kami, jadi bertindak awal dan simpan slip gaji anda.",
+   "rule": "Gaji tertunggak: had masa bergantung pada tempat anda bekerja. Sabah: tiada aduan selepas enam tahun dari tarikh tuntutan timbul (Ordinan Buruh Sabah s.129B). Semenanjung Malaysia: tiada had masa tuntutan gaji dinyatakan dalam fakta disahkan kami, jadi bertindak awal dan simpan slip gaji anda. Sarawak: tiada had masa tuntutan gaji dinyatakan dalam fakta disahkan kami, jadi bertindak awal dan simpan slip gaji anda.",
+   "short": "tiada had masa dinyatakan dalam fakta disahkan kami",
+   "issue": "wage_claim"
+  }
+ ],
+ "evidence": [
+  "Salinan kad pengenalan",
+  "Kontrak kerja atau surat tawaran",
+  "Slip gaji terkini",
+  "Penyata bank menunjukkan bayaran",
+  "Rekod hari dan jam bekerja",
+  "Surat tuntutan bertulis kepada majikan",
+  "Mesej atau komunikasi daripada majikan tentang pelepasan",
+  "Rekod bank atau bukti pembayaran gaji sebelumnya"
+ ]
 }

@@ -10,11 +10,11 @@ Subject: Complaint
 
 I wish to make a complaint about [OTHER PARTY].
 
-What happened: (facts in date order).
+What happened: [WHAT HAPPENED].
 
-What I am asking for: (the outcome wanted).
+What I am asking for: [OUTCOME WANTED].
 
-I attach copies of the documents I have: (list). Please confirm in writing that you have received this complaint and tell me the next step.
+I attach copies of the documents I have: [DOCUMENTS LIST]. Please confirm in writing that you have received this complaint and tell me the next step.
 
 Yours faithfully,
 [NAME]

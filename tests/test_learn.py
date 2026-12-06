@@ -28,7 +28,7 @@ class TestLearn(unittest.TestCase):
             for fact_id, text, url in items:
                 self.assertEqual(html.unescape(text), index[fact_id]["text"], fact_id)
                 self.assertEqual(html.unescape(url), index[fact_id]["source_url"], fact_id)
-            wanted = {i for i, f in index.items() if f["file"][:-3] in build_learn.factpick.AREA_FILES[area]}
+            wanted = {i for i, f in index.items() if f["file"][:-3] in build_learn.files_for(area)}
             self.assertEqual({i for i, _, _ in items}, wanted, area)
             self.assertIn(f'href="../?area={area}"', page)
             self.assertIn('<meta name="description"', page)
