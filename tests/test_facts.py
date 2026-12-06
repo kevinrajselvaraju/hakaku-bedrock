@@ -3233,5 +3233,30 @@ class TestPoliceActExplosives(unittest.TestCase):
             self.assertIn(marker, p)
             self.assertIn(name, p)
 
+class TestWeeklyHolidaysParksCivilDefence(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_facts_citable_and_exact(self):
+        for pfx, n in (("WKH-", 11), ("NPK-", 8), ("CDF-", 7)):
+            ids = [k for k in self.idx if k.startswith(pfx)]
+            self.assertGreaterEqual(len(ids), n, pfx)
+            for k in ids:
+                self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("Friday or Sunday", self.idx["WKH-2"]["text"])
+        self.assertIn("forty hours", self.idx["WKH-4"]["text"])
+        self.assertIn("Taman Negara", self.idx["NPK-1"]["text"])
+        self.assertIn("proclamation", self.idx["CDF-6"]["text"])
+
+    def test_prompt_rules(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        for marker, name in (("10ez.", "Weekly Holidays entries"), ("10fa.", "National Parks entries"), ("10fb.", "Civil Defence entries")):
+            self.assertIn(marker, p)
+            self.assertIn(name, p)
+
 if __name__ == "__main__":
     unittest.main()
