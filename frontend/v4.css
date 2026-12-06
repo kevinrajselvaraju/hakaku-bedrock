@@ -236,11 +236,13 @@ to{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,0 0,100% 0,100% 100
 html[data-theme=light]{--sc-fill:rgba(19,64,111,.07)}
 .bgscale{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;display:flex;align-items:center;justify-content:flex-end;opacity:.5}
 html[data-theme=light] .bgscale{opacity:.34}
-.sc{height:min(94vh,840px);width:auto;aspect-ratio:320/610;overflow:visible;margin-right:max(1vw,calc((100vw - 1180px)/2 - 150px))}
+.sc{height:min(94vh,840px);width:auto;aspect-ratio:320/640;overflow:visible;margin-right:max(1vw,calc((100vw - 1180px)/2 - 150px))}
 .sc-s{fill:none;stroke:var(--v-scale);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .sc-thin{stroke-width:1.2}.sc-thick{stroke-width:3.4}.sc-hub{fill:var(--v-bg)}
 .sc-fill{fill:var(--sc-fill)}.sc-dot{fill:var(--v-scale);stroke:none}
 .sc-chain{stroke-dasharray:2 2.4}
+.sc-body{fill:url(#scBody)}.sc-face{fill:url(#scFace)}.sc-stone{fill:url(#scStone)}.sc-hair{fill:var(--v-scale);fill-opacity:.38}.sc-band{fill:var(--v-scale);fill-opacity:.55}
+.sc-sh{fill:var(--v-scale);fill-opacity:.17;stroke:none}.sc-sh2{fill-opacity:.26}.sc-hi{stroke-width:1.6;stroke-opacity:.5;stroke:var(--v-scale)}
 .sc-beam,.sc-beami,.sc-pan,.sc-pani{will-change:transform}
 .sc-beam,.sc-beami{transform-origin:60px 88px}
 .sc-beam{transform:rotate(calc(var(--a,0)*1deg))}
@@ -366,3 +368,16 @@ main h1::after{content:"";display:block;width:64px;height:3px;border-radius:3px;
 .cards article .btn.gold::after,.nextbtn::after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-120%);pointer-events:none}
 .cards article:hover .btn.gold::after,.nextbtn:hover::after{animation:vSheen .8s ease}
 }
+
+/* ---- v4.6: light-mode controls, even text rhythm ---- */
+html[data-theme=light] #out .btn:not(.gold),html[data-theme=light] #out select,html[data-theme=light] #out input:not([type=checkbox]):not([type=radio]),html[data-theme=light] #out textarea{background:#fff!important;color:#0B1D33!important;border:1px solid #9fb3cc!important;box-shadow:none!important}
+html[data-theme=light] #out .btn:not(.gold):hover{border-color:#0b4f9c!important;color:#0b4f9c!important}
+html[data-theme=light] #out input::placeholder{color:#5a6c82}
+html[data-theme=light] input[type=checkbox]{appearance:auto;accent-color:#0b4f9c;background:#fff}
+input[type=checkbox]{accent-color:#E8C44A}
+#out h2,#out .card>h2:first-child{margin:0 0 10px}
+#out .pane>h2:first-child{margin-top:0}
+main.wrap>h1{margin:0 0 6px}
+main h1::after{margin:10px 0 14px}
+main.wrap>h1+p.small,main.wrap>p.small#intro{margin:0 0 18px}
+.stats{margin-top:0}
