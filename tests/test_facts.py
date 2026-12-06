@@ -2854,6 +2854,54 @@ class TestMarriedNationalAgencies(unittest.TestCase):
             self.assertIn(marker, p)
             self.assertIn(name, p)
 
+class TestVetsEngineers(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_facts_citable_and_exact(self):
+        for pfx, n in (("VSA-", 8), ("ENG-", 7)):
+            ids = [k for k in self.idx if k.startswith(pfx)]
+            self.assertGreaterEqual(len(ids), n, pfx)
+            for k in ids:
+                self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("annual practising certificate", self.idx["VSA-2"]["text"])
+        self.assertIn("full-time regular employee", self.idx["VSA-6"]["text"])
+        self.assertIn("Ir.", self.idx["ENG-2"]["text"])
+        self.assertIn("branch of engineering", self.idx["ENG-5"]["text"])
+
+    def test_prompt_rules(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        for marker, name in (("10ei.", "Veterinary entries"), ("10ej.", "Engineers entries")):
+            self.assertIn(marker, p)
+            self.assertIn(name, p)
+
+class TestStampDuty(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("STD-")]
+        self.assertGreaterEqual(len(ids), 9)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("lessee", self.idx["STD-1"]["text"])
+        self.assertIn("thirty days", self.idx["STD-3"]["text"])
+        self.assertIn("5 per cent", self.idx["STD-4"]["text"])
+        self.assertIn("duly stamped", self.idx["STD-5"]["text"])
+
+    def test_prompt_rule(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10eg.", p)
+        self.assertIn("Stamp Duty entries", p)
+
 class TestPlantQuarantineMartialArts(unittest.TestCase):
     def setUp(self):
         self.idx = F.load_index()
