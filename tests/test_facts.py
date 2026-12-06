@@ -3130,5 +3130,31 @@ class TestChildWitnessMeasurement(unittest.TestCase):
             self.assertIn(marker, p)
             self.assertIn(name, p)
 
+class TestKidnappingFilmPress(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_facts_citable_and_exact(self):
+        for pfx, n in (("KID-", 11), ("FCN-", 16), ("PPR-", 15)):
+            ids = [k for k in self.idx if k.startswith(pfx)]
+            self.assertGreaterEqual(len(ids), n, pfx)
+            for k in ids:
+                self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("forthwith", self.idx["KID-2"]["text"])
+        self.assertIn("one month", self.idx["KID-6"]["text"])
+        self.assertIn("thirty days", self.idx["FCN-12"]["text"])
+        self.assertIn("fourteen days", self.idx["FCN-7"]["text"])
+        self.assertIn("in this reprint", self.idx["PPR-2"]["text"])
+
+    def test_prompt_rules(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        for marker, name in (("10dm.", "Kidnapping entries"), ("10dn.", "Film Censorship entries"), ("10do.", "Printing Presses entries")):
+            self.assertIn(marker, p)
+            self.assertIn(name, p)
+
 if __name__ == "__main__":
     unittest.main()
