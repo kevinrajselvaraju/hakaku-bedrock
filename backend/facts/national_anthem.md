@@ -1,0 +1,17 @@
+# National Anthem: when it is played, standing, and showing disrespect - verified entries only
+
+Source: National Anthem Act 1968 (Act 390), official text on lom.agc.gov.my (amended only by tempo orders of 1993 and 2003):
+https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20390.pdf
+Verified on 6 Dec 2026 by reading the whole Act (ss.1-10 and the Schedule heading). It applies throughout Malaysia. State these provisions strictly neutrally and only as the Act says; do not give an opinion on whether any particular conduct was disrespectful. Penalties are stated only as they appear in this text. The Flag and the National Emblems are covered separately or not at all.
+
+<!-- src: National Anthem Act 1968 (Act 390) | https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20390.pdf -->
+- [NTA-1] s.3: the full (Royal) version of the National Anthem is played when a salute is given for the Yang di-Pertuan Agong, the Timbalan Yang di-Pertuan Agong exercising the Agong's functions or a Ruler nominated to do so, or when the royal standard is broken, at official parades and other official ceremonial functions, on all occasions the Yang di-Pertuan Agong is present in person, when the Malaysian flag is brought on parade, when regimental colours are presented and for the hoisting of the colours in the Navy. It may be played in schools to teach pupils to sing it, and on other occasions the Yang di-Pertuan Agong prescribes by order.
+- [NTA-2] s.4-5: the abridged version is played as a salute on all official occasions for the Raja Permaisuri Agong and the Yang di-Pertua-Yang di-Pertua Negeri of Malacca, Penang, Sabah and Sarawak. On an official occasion where a Ruler of a State is present but the Yang di-Pertuan Agong or a representative is not, the short version is played at the end, after the relevant State Anthem.
+- [NTA-3] s.6-7: at official receptions for foreign dignitaries where a salute is given, and at official occasions arranged by foreign Missions in Malaysia to celebrate their national days, the full version is played immediately after the visitor's own anthem. Whenever the National Anthem is sung the full (Royal) version must be recited.
+- [NTA-4] s.8(1): whenever the National Anthem is played or sung, or the abridged or short version is played, all persons present must stand to attention as a mark of respect, except where it is played or sung in the course of a broadcast or newsreel as part of that broadcast or newsreel.
+- [NTA-5] s.8(2)-(3): a person who knowingly shows disrespect towards the National Anthem in a public place is liable to a fine or imprisonment (a fine up to one hundred ringgit or imprisonment up to one month in this text). For this purpose, failing to stand as required without good and sufficient cause, and any act or omission which would tend to lower the prestige of the National Anthem in the eyes of the public, are a show of disrespect.
+- [NTA-6] s.9: a police officer may arrest without warrant a person offending in the officer's sight against section 8 unless the person gives their name and address and satisfies the officer that they will duly answer any summons or other proceedings.
+
+## Not yet verified (do NOT use in answers)
+- Whether a particular act or omission (for example not standing, in a particular setting) was an offence, what counts as "good and sufficient cause", and any guidance on school or event practice.
+- The Flag, the State anthems and any amendment after the Schedule orders of 1993 and 2003.
