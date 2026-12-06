@@ -86,16 +86,53 @@ SCRIPT = """function show(lang){
  document.documentElement.lang=lang;
  document.querySelectorAll('[data-t]').forEach(function(e){e.hidden=e.getAttribute('data-t')!==lang});
  document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===lang))});
- document.querySelectorAll('[data-area]').forEach(function(a){a.href='../?area='+a.getAttribute('data-area')+(lang==='ms'?'&lang=ms':'')});
+ document.querySelectorAll('[data-area]').forEach(function(a){a.href='../?area='+a.getAttribute('data-area')+(lang==='en'?'':'&lang='+lang)});
 }
 document.querySelectorAll('[data-lang]').forEach(function(b){b.onclick=function(){show(b.getAttribute('data-lang'))}});
-show(location.hash==='#ms'?'ms':'en');"""
+var h=location.hash.replace('#','');
+show(['ms','zh','ta'].indexOf(h)>-1?h:'en');"""
 
 esc = html.escape
 
 
+# Chinese and Tamil for the words around the facts (machine translated; the legal text itself stays in English and the
+# official office names stay in Malay, as on the home page). Anything not listed here shows the Malay text.
+ZT = {
+    "Source": ("来源", "ஆதாரம்"),
+    "checked": ("核对于", "சரிபார்க்கப்பட்டது"),
+    "National": ("全国", "தேசிய அளவில்"),
+    "File online": ("在线提交", "இணையத்தில் தாக்கல் செய்யுங்கள்"),
+    "Learn your rights": ("了解您的权利", "உங்கள் உரிமைகளை அறிக"),
+    "Home": ("首页", "முகப்பு"),
+    "Work": ("工作", "வேலை"),
+    "Gig work": ("零工", "கிக் வேலை"),
+    "Renting": ("租房", "வாடகை"),
+    "Consumer": ("消费者", "நுகர்வோர்"),
+    "Police": ("警方", "காவல்துறை"),
+    "Family or domestic violence": ("家庭或家庭暴力", "குடும்பம் அல்லது குடும்ப வன்முறை"),
+    "Buying a home": ("购房", "வீடு வாங்குதல்"),
+    "Land": ("土地", "நிலம்"),
+    "Online scam or bank fraud": ("网络诈骗或银行欺诈", "இணைய மோசடி அல்லது வங்கி மோசடி"),
+    "Personal data (PDPA)": ("个人资料（PDPA）", "தனிப்பட்ட தரவு (PDPA)"),
+    "Harassment and online harm": ("骚扰与网络伤害", "துன்புறுத்தல் மற்றும் இணையத் தீங்கு"),
+    "Each point below is copied from our verified notes, with its official source. This is legal information, not legal advice. No lawyer has reviewed it.": (
+        "以下每一点均摘自我们已核实的笔记，并附官方来源。这是法律资讯，不是法律意见。没有律师审阅过。笔记仅有英文版。",
+        "கீழே உள்ள ஒவ்வொரு குறிப்பும் அதிகாரப்பூர்வ ஆதாரத்துடன் எங்கள் சரிபார்க்கப்பட்ட குறிப்புகளிலிருந்து நகலெடுக்கப்பட்டது. இது சட்டத் தகவல், சட்ட ஆலோசனை அல்ல. எந்த வழக்கறிஞரும் இதைச் சரிபார்க்கவில்லை. குறிப்புகள் ஆங்கிலத்தில் மட்டுமே உள்ளன."),
+    "Check my situation": ("查看我的情况", "என் நிலையைச் சரிபார்"),
+    "Common mistakes to avoid": ("应避免的常见错误", "தவிர்க்க வேண்டிய பொதுவான தவறுகள்"),
+    "What the verified facts say": ("已核实的事实", "சரிபார்க்கப்பட்ட உண்மைகள் கூறுவது"),
+    "Where to go": ("该去哪里", "எங்கே செல்ல வேண்டும்"),
+    "We have no verified office details for this topic yet. The sources below may say where to go.": (
+        "我们暂时没有该主题已核实的办公室资料。下方来源可能说明该去哪里。",
+        "இந்தத் தலைப்புக்கு சரிபார்க்கப்பட்ட அலுவலக விவரங்கள் இன்னும் இல்லை. எங்கே செல்ல வேண்டும் என்பதை கீழுள்ள ஆதாரங்கள் கூறலாம்."),
+    "Official sources": ("官方来源", "அதிகாரப்பூர்வ ஆதாரங்கள்"),
+}
+
+
 def both(en, ms):
-    return f'<span data-t="en">{esc(en)}</span><span data-t="ms" lang="ms" hidden>{esc(ms)}</span>'
+    zh, ta = ZT.get(en, (ms, ms))
+    return (f'<span data-t="en">{esc(en)}</span><span data-t="ms" lang="ms" hidden>{esc(ms)}</span>'
+            f'<span data-t="zh" lang="zh" hidden>{esc(zh)}</span><span data-t="ta" lang="ta" hidden>{esc(ta)}</span>')
 
 
 def link(url, label):
@@ -168,7 +205,7 @@ def page(area, index, titles, offices):
 <div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="sym s1"></i><i class="sym s2"></i><i class="sym s3"></i><i class="sym s4"></i><i class="sym s5"></i></div>
 <header><div class="wrap">
   <a class="brand" href="../"><img src="../assets/logo.svg" alt="">HAK AKU</a>
-  <div class="toggle"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ms" aria-pressed="false">BM</button></div>
+  <div class="toggle"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ms" aria-pressed="false">BM</button><button type="button" data-lang="zh" aria-pressed="false">中文</button><button type="button" data-lang="ta" aria-pressed="false">தமிழ்</button></div>
 </div></header>
 
 {side}<main class="wrap">

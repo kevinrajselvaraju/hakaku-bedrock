@@ -76,7 +76,7 @@ footer{padding:4px 0 30px}
 <div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="sym s1"></i><i class="sym s2"></i><i class="sym s3"></i><i class="sym s4"></i><i class="sym s5"></i></div>
 <header><div class="wrap wide">
   <a class="brand" href="./"><img src="assets/logo.svg" alt="">HAK AKU</a>
-  <div class="toggle"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ms" aria-pressed="false">BM</button></div>
+  <div class="toggle"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ms" aria-pressed="false">BM</button><button type="button" data-lang="zh" aria-pressed="false">中文</button><button type="button" data-lang="ta" aria-pressed="false">தமிழ்</button></div>
 </div></header>
 
 <main class="wrap wide" id="main">
@@ -98,13 +98,18 @@ footer{padding:4px 0 30px}
 <script>
 var S={
  en:{h1:'Laws we cover',intro:'Every topic below comes from the verified law base. The numbers are read from the data, not typed in.',facts:'verified legal facts',topics:'topics',acts:'Acts and official sources',checked:'last checked',search:'Search topics or Acts',all:'All',sortl:'Sort by',sf:'Most facts',sa:'A to Z',sr:'Recently verified',learn:'Learn',ask:'Ask about this',verified:'Verified',nf:'facts',showing:'Showing {n} of {t} topics',none:'No topic matches. Try fewer words.',chart:'Facts by category',more:'more Acts',note:'Legal information only, not legal advice. Check the official source before you act.',fail:'The law list could not be loaded.'},
- ms:{h1:'Undang-undang yang kami liputi',intro:'Setiap topik di bawah datang daripada pangkalan undang-undang yang disahkan. Angka dibaca daripada data, bukan ditaip.',facts:'fakta undang-undang disahkan',topics:'topik',acts:'Akta dan sumber rasmi',checked:'disemak terakhir',search:'Cari topik atau Akta',all:'Semua',sortl:'Susun mengikut',sf:'Fakta terbanyak',sa:'A hingga Z',sr:'Baru disahkan',learn:'Ketahui',ask:'Tanya tentang ini',verified:'Disahkan',nf:'fakta',showing:'Menunjukkan {n} daripada {t} topik',none:'Tiada topik sepadan. Cuba kurangkan perkataan.',chart:'Fakta mengikut kategori',more:'Akta lagi',note:'Maklumat undang-undang sahaja, bukan nasihat undang-undang. Semak sumber rasmi sebelum bertindak.',fail:'Senarai undang-undang tidak dapat dimuatkan.'}
+ ms:{h1:'Undang-undang yang kami liputi',intro:'Setiap topik di bawah datang daripada pangkalan undang-undang yang disahkan. Angka dibaca daripada data, bukan ditaip.',facts:'fakta undang-undang disahkan',topics:'topik',acts:'Akta dan sumber rasmi',checked:'disemak terakhir',search:'Cari topik atau Akta',all:'Semua',sortl:'Susun mengikut',sf:'Fakta terbanyak',sa:'A hingga Z',sr:'Baru disahkan',learn:'Ketahui',ask:'Tanya tentang ini',verified:'Disahkan',nf:'fakta',showing:'Menunjukkan {n} daripada {t} topik',none:'Tiada topik sepadan. Cuba kurangkan perkataan.',chart:'Fakta mengikut kategori',more:'Akta lagi',note:'Maklumat undang-undang sahaja, bukan nasihat undang-undang. Semak sumber rasmi sebelum bertindak.',fail:'Senarai undang-undang tidak dapat dimuatkan.'},
+ zh:{h1:'我们涵盖的法律',intro:'下方每个主题都来自已核实的法律库。数字来自数据，并非手动输入。',facts:'条已核实的法律事实',topics:'个主题',acts:'部法律和官方来源',checked:'最近核对',search:'搜索主题或法律',all:'全部',sortl:'排序方式',sf:'事实最多',sa:'A 至 Z',sr:'最近核实',learn:'了解',ask:'就此提问',verified:'核实于',nf:'条事实',showing:'显示 {t} 个主题中的 {n} 个',none:'没有符合的主题。请减少关键词。',chart:'各类别的事实数',more:'部其他法律',note:'仅为法律资讯，不是法律意见。行动前请查阅官方来源。',fail:'无法载入法律列表。'},
+ ta:{h1:'நாங்கள் உள்ளடக்கும் சட்டங்கள்',intro:'கீழே உள்ள ஒவ்வொரு தலைப்பும் சரிபார்க்கப்பட்ட சட்டத் தளத்திலிருந்து வருகிறது. எண்கள் தரவிலிருந்து படிக்கப்படுகின்றன, கைமுறையாகத் தட்டச்சு செய்யப்படவில்லை.',facts:'சரிபார்க்கப்பட்ட சட்ட உண்மைகள்',topics:'தலைப்புகள்',acts:'சட்டங்களும் அதிகாரப்பூர்வ ஆதாரங்களும்',checked:'கடைசியாகச் சரிபார்த்தது',search:'தலைப்புகள் அல்லது சட்டங்களைத் தேடுங்கள்',all:'அனைத்தும்',sortl:'வரிசைப்படுத்து',sf:'அதிக உண்மைகள்',sa:'A முதல் Z',sr:'சமீபத்தில் சரிபார்க்கப்பட்டவை',learn:'அறிக',ask:'இதைப் பற்றிக் கேளுங்கள்',verified:'சரிபார்த்தது',nf:'உண்மைகள்',showing:'{t} தலைப்புகளில் {n} காட்டப்படுகிறது',none:'பொருந்தும் தலைப்பு இல்லை. குறைவான சொற்களை முயற்சிக்கவும்.',chart:'வகை வாரியான உண்மைகள்',more:'மேலும் சட்டங்கள்',note:'சட்டத் தகவல் மட்டுமே, சட்ட ஆலோசனை அல்ல. செயல்படுவதற்கு முன் அதிகாரப்பூர்வ ஆதாரத்தைச் சரிபார்க்கவும்.',fail:'சட்டப் பட்டியலை ஏற்ற முடியவில்லை.'}
 };
 var CAT_MS={'Work and employment':'Kerja dan pekerjaan','Family and children':'Keluarga dan kanak-kanak','Home, land and property':'Rumah, tanah dan harta','Money, consumer and business':'Wang, pengguna dan perniagaan','Police, crime and courts':'Polis, jenayah dan mahkamah','Government and public services':'Kerajaan dan perkhidmatan awam','Health and safety':'Kesihatan dan keselamatan','Transport and travel':'Pengangkutan dan perjalanan','Online and data':'Dalam talian dan data','Community and culture':'Komuniti dan budaya'};
+var CAT_ZH={'Work and employment':'工作与就业','Family and children':'家庭与儿童','Home, land and property':'住房、土地与财产','Money, consumer and business':'金钱、消费者与商业','Police, crime and courts':'警方、犯罪与法院','Government and public services':'政府与公共服务','Health and safety':'健康与安全','Transport and travel':'交通与旅行','Online and data':'网络与数据','Community and culture':'社区与文化'};
+var CAT_TA={'Work and employment':'வேலை மற்றும் வேலைவாய்ப்பு','Family and children':'குடும்பம் மற்றும் குழந்தைகள்','Home, land and property':'வீடு, நிலம் மற்றும் சொத்து','Money, consumer and business':'பணம், நுகர்வோர் மற்றும் வணிகம்','Police, crime and courts':'காவல்துறை, குற்றம் மற்றும் நீதிமன்றங்கள்','Government and public services':'அரசாங்கமும் பொதுச் சேவைகளும்','Health and safety':'சுகாதாரமும் பாதுகாப்பும்','Transport and travel':'போக்குவரத்தும் பயணமும்','Online and data':'இணையமும் தரவும்','Community and culture':'சமூகமும் கலாச்சாரமும்'};
+var LOC={en:'en-GB',ms:'ms-MY',zh:'zh-MY',ta:'ta-MY'};
 var lang='en',D=null,cat='',$=function(i){return document.getElementById(i)};
 function norm(s){return String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()}
-function cn(c){return lang==='ms'&&CAT_MS[c]?CAT_MS[c]:c}
-function dt(s){if(!s)return '';var d=new Date(s+'T00:00:00');return d.toLocaleDateString(lang==='ms'?'ms-MY':'en-GB',{day:'numeric',month:'short',year:'numeric'})}
+function cn(c){var m=lang==='ms'?CAT_MS:lang==='zh'?CAT_ZH:lang==='ta'?CAT_TA:null;return m&&m[c]?m[c]:c}
+function dt(s){if(!s)return '';var d=new Date(s+'T00:00:00');return d.toLocaleDateString(LOC[lang]||'en-GB',{day:'numeric',month:'short',year:'numeric'})}
 function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
 function chart(){
  var box=$('chart');box.textContent='';
@@ -151,8 +156,8 @@ function list(){
   if(t.acts.length>2)ul.appendChild(el('li',null,'+'+(t.acts.length-2)+' '+S[lang].more));
   a.appendChild(ul);
   var row=el('div','row');
-  if(t.learn_url){var l=el('a','btn',S[lang].learn);l.href=t.learn_url;row.appendChild(l)}
-  var k=el('a','btn gold',S[lang].ask);k.href='./?ask='+encodeURIComponent(t.title)+(lang==='ms'?'&lang=ms':'');row.appendChild(k);
+  if(t.learn_url){var l=el('a','btn',S[lang].learn);l.href=t.learn_url+(lang==='en'?'':'#'+lang);row.appendChild(l)}
+  var k=el('a','btn gold',S[lang].ask);k.href='./?ask='+encodeURIComponent(t.title)+(lang==='en'?'':'&lang='+lang);row.appendChild(k);
   a.appendChild(row);box.appendChild(a)});
 }
 function paint(){
@@ -164,7 +169,7 @@ function paint(){
 }
 document.querySelectorAll('[data-lang]').forEach(function(b){b.onclick=function(){lang=b.getAttribute('data-lang');paint()}});
 $('q').oninput=list;$('sort').onchange=list;
-lang=location.hash==='#ms'?'ms':'en';paint();
+lang=['ms','zh','ta'].indexOf(location.hash.replace('#',''))>-1?location.hash.replace('#',''):'en';paint();
 fetch('data/laws.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){D=d;paint()}).catch(function(){$('count').textContent=S[lang].fail});
 </script>
 <script src="bg.js"></script>

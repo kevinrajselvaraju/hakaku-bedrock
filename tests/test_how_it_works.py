@@ -16,9 +16,12 @@ class TestHowItWorks(unittest.TestCase):
         self.js = read("how.js")
 
     def test_section_exists_and_nav_link_points_to_it(self):
-        self.assertIn('id="how"', read("index.html"))
-        self.assertIn('<script src="how.js"></script>', read("index.html"))
-        self.assertIn("#how", read("nav.js"))
+        self.assertIn('id="how"', read("how.html"))
+        self.assertIn('<script src="how.js"></script>', read("how.html"))
+        self.assertIn('href="how.html"', read("index.html"))
+        self.assertNotIn('id="how"', read("index.html"))
+        self.assertIn("how.html", read("nav.js"))
+        self.assertIn("how.html", read("sw.js"))
 
     def test_four_steps_in_four_languages(self):
         for lang in ("en", "ms", "zh", "ta"):
