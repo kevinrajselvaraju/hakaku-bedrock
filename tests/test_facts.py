@@ -3027,5 +3027,31 @@ class TestSaleOfDrugsFisheries(unittest.TestCase):
             self.assertIn(marker, p)
             self.assertIn(name, p)
 
+class TestManoeuvresProtectedAreasAviation(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_facts_citable_and_exact(self):
+        for pfx, n in (("MMN-", 8), ("PPP-", 9), ("AVO-", 10)):
+            ids = [k for k in self.idx if k.startswith(pfx)]
+            self.assertGreaterEqual(len(ids), n, pfx)
+            for k in ids:
+                self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("forty-eight hours", self.idx["MMN-2"]["text"])
+        self.assertIn("non-bailable", self.idx["PPP-7"]["text"])
+        self.assertIn("hijacking", self.idx["AVO-5"]["text"])
+        self.assertIn("life", self.idx["AVO-10"]["text"])
+
+    def test_prompt_rules(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        for marker, name in (("10et.", "Military Manoeuvres entries"), ("10eu.", "Protected Areas entries"), ("10ev.", "Aviation Offences entries")):
+            self.assertIn(marker, p)
+            self.assertIn(name, p)
+
+
 if __name__ == "__main__":
     unittest.main()
