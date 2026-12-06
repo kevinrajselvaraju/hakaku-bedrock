@@ -59,13 +59,14 @@ svg .track{fill:var(--line)}
   <div class="toggle"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ms" aria-pressed="false">BM</button><button type="button" data-lang="zh" aria-pressed="false">中文</button><button type="button" data-lang="ta" aria-pressed="false">தமிழ்</button></div>
 </div></header>
 
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><linearGradient id="ibar" x1="0" x2="1" y1="0" y2="0"><stop offset="0" style="stop-color:var(--bar1)"/><stop offset="1" style="stop-color:var(--bar2)"/></linearGradient></defs></svg>
 <main class="wrap">
   <h1 data-t="title"></h1>
   <p><span class="tagline" data-t="pilot"></span></p>
   <p class="small" id="range"></p>
-  <section id="none"><p data-t="none"></p><p id="since" hidden></p></section>
+  <section id="none"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40h32M13 40V26M24 40V12M35 40V20"/></svg><p data-t="none"></p><p id="since" hidden></p></section>
   <div id="charts" hidden>
-    <section><dl>
+    <section><dl class="kpi">
       <div><dt data-t="total"></dt><dd data-count id="total"></dd></div>
       <div><dt data-t="found"></dt><dd data-count id="found"></dd></div>
       <div><dt data-t="passed"></dt><dd data-count id="passed"></dd></div>
@@ -73,9 +74,9 @@ svg .track{fill:var(--line)}
     </dl></section>
     <section><h2 data-t="perDay"></h2><div id="days"></div></section>
     <section><h2 data-t="areas"></h2><div id="areas"></div></section>
+    <section><h2 data-t="languages"></h2><div id="languages"></div></section>
     <section><h2 data-t="live"></h2><div id="live"></div></section>
     <section><h2 data-t="helpful"></h2><div id="rate"></div></section>
-    <section><h2 data-t="languages"></h2><div id="languages"></div></section>
     <section><h2 data-t="actions"></h2><div id="actions"></div></section>
     <p class="small" data-t="how"></p>
   </div>
@@ -159,6 +160,7 @@ function draw(){
  bars('actions',data.actions,t.act,t.actions);
 }
 document.querySelectorAll('[data-lang]').forEach(function(b){b.onclick=function(){lang=b.getAttribute('data-lang');draw()}});
+var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){if(data)draw()},150)});
 draw();
 // The numbers come only from the daily stats function. Without its file the page says so.
 fetch('stats.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){data=d;draw()}).catch(function(){});
