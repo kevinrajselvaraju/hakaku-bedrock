@@ -122,8 +122,8 @@ function chart(){
 }
 function stats(){
  var t=D.totals,box=$('stats');box.textContent='';
- [[t.facts,'facts'],[t.topics,'topics'],[t.acts,'acts'],[dt(t.last_verified),'checked']].forEach(function(p){
-  var d=el('div');d.appendChild(el('b',null,p[0]));d.appendChild(el('span',null,S[lang][p[1]]));box.appendChild(d)});
+ [[t.facts,'facts'],[t.topics,'topics'],[t.acts,'acts'],[dt(t.last_verified),'checked']].forEach(function(p,i){
+  var d=el('div'),b=el('b',null,p[0]);d.appendChild(b);if(i<3&&window.motion)window.motion.count(b);d.appendChild(el('span',null,S[lang][p[1]]));box.appendChild(d)});
 }
 function chips(){
  var box=$('cats');box.textContent='';

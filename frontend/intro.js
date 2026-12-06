@@ -1,5 +1,6 @@
 // Courtroom intro: a wooden gavel strikes its sound block under one warm lamp, then the HAK AKU logo settles into the header.
 // Pure SVG, CSS and the Web Animations API. About 3 s, first visit in a session only. No sparks, no glow, no particles.
+// The sound is a synthesized wooden knock. Browsers keep sound blocked until the visitor has touched the page, so on a first visit it may stay silent; the button turns it on or off.
 // Skip with the button, Esc, Enter or a tap. Reduced motion, low memory or Save-Data get a 300 ms fade instead.
 (function () {
   'use strict';
@@ -74,12 +75,12 @@
     '<div class="in-vig"></div></div>' +
     '<div class="in-lg"><img src="assets/logo.svg" alt=""></div>' +
     '<div class="in-word" aria-hidden="true">HAK AKU</div><div class="in-tag" aria-hidden="true">' + t.tag + '</div>' +
-    '<div class="in-btns"><button type="button" class="in-snd" aria-pressed="false">' + t.off + '</button><button type="button" class="in-skip">' + t.skip + '</button></div>';
+    '<div class="in-btns"><button type="button" class="in-snd" aria-pressed="true">' + t.on + '</button><button type="button" class="in-skip">' + t.skip + '</button></div>';
   document.body.insertBefore(root, document.body.firstChild);
   uncover();
 
   function q(s) { return root.querySelector(s); }
-  var lgEl = q('.in-lg'), scene = q('.in-scene'), anims = [], timers = [], done = false, sound = false, ac = null;
+  var lgEl = q('.in-lg'), scene = q('.in-scene'), anims = [], timers = [], done = false, sound = true, ac = null;
   var brandImg = null;
   function brand() { return brandImg || (brandImg = document.querySelector('header .brand img')); }
   function hideBrand() { if (brand()) brandImg.style.visibility = 'hidden'; }
@@ -124,19 +125,25 @@
   };
   q('.in-skip').focus();
 
-  // A dull wooden knock: a short burst of filtered noise on top of a low thump. It plays only after the person has turned sound on.
+  // A dull wooden knock: a short burst of filtered noise for the crack, a low thump for the body and a brief resonance of the block.
   function knock() {
     try {
       ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-      var n = ac.currentTime, len = Math.floor(ac.sampleRate * 0.09), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0), i;
-      for (i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+      if (ac.state === 'suspended') ac.resume();
+      if (ac.state !== 'running') return;
+      var n = ac.currentTime, len = Math.floor(ac.sampleRate * 0.12), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0), i;
+      for (i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 4);
       var src = ac.createBufferSource(), bp = ac.createBiquadFilter(), g1 = ac.createGain();
-      src.buffer = buf; bp.type = 'bandpass'; bp.frequency.value = 1100; bp.Q.value = 0.9; g1.gain.value = 0.55;
+      src.buffer = buf; bp.type = 'bandpass'; bp.frequency.value = 1500; bp.Q.value = 0.7; g1.gain.value = 0.8;
       src.connect(bp); bp.connect(g1); g1.connect(ac.destination); src.start(n);
       var o = ac.createOscillator(), g2 = ac.createGain();
-      o.type = 'sine'; o.frequency.setValueAtTime(150, n); o.frequency.exponentialRampToValueAtTime(58, n + 0.14);
-      g2.gain.setValueAtTime(0.7, n); g2.gain.exponentialRampToValueAtTime(0.001, n + 0.28);
-      o.connect(g2); g2.connect(ac.destination); o.start(n); o.stop(n + 0.3);
+      o.type = 'sine'; o.frequency.setValueAtTime(190, n); o.frequency.exponentialRampToValueAtTime(62, n + 0.16);
+      g2.gain.setValueAtTime(0.9, n); g2.gain.exponentialRampToValueAtTime(0.001, n + 0.3);
+      o.connect(g2); g2.connect(ac.destination); o.start(n); o.stop(n + 0.32);
+      var r = ac.createOscillator(), g3 = ac.createGain();
+      r.type = 'triangle'; r.frequency.value = 420;
+      g3.gain.setValueAtTime(0.22, n); g3.gain.exponentialRampToValueAtTime(0.001, n + 0.09);
+      r.connect(g3); g3.connect(ac.destination); r.start(n); r.stop(n + 0.1);
     } catch (e) { /* no audio: fine */ }
   }
 
@@ -148,7 +155,7 @@
     }
     [q('.in-word'), q('.in-tag'), q('.in-btns')].forEach(function (e) { go(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 300 }); });
     go(root, [{ opacity: 1 }, { opacity: 0 }], { duration: 480, delay: 60, easing: 'ease-in' });
-    at(560, function () { finish(false); });
+    at(540, function () { finish(false); });
   }
 
   if (simple) {
@@ -165,18 +172,26 @@
   go(q('.in-stage'), [{ transform: 'translate(-50%,-50%) scale(1)' }, { transform: 'translate(-50%,-50%) scale(1.045)' }], { duration: 2600, easing: 'linear' });
   // 0.35 s: the gavel is lifted, a hair of overshoot, and held.
   go(gv, [{ transform: 'rotate(34deg)', opacity: 0 }, { transform: 'rotate(50deg)', opacity: 1, offset: 0.55 }, { transform: 'rotate(47deg)', opacity: 1 }], { duration: 650, delay: 350, easing: 'cubic-bezier(.3,.6,.3,1)' });
-  // 1.12 s: the strike. It speeds up all the way down, like something heavy under a hand.
-  go(gv, [{ transform: 'rotate(47deg)' }, { transform: 'rotate(0deg)' }], { duration: 190, delay: 1120, easing: 'cubic-bezier(.55,0,.9,.55)', composite: 'replace' });
-  // 1.31 s: the wood takes the blow: a small bounce back, then rest. The block sinks a hair and the shadow tightens.
-  go(gv, [{ transform: 'rotate(0deg)' }, { transform: 'rotate(8deg)', offset: 0.35 }, { transform: 'rotate(0deg)', offset: 0.62 }, { transform: 'rotate(2.2deg)', offset: 0.82 }, { transform: 'rotate(0deg)' }], { duration: 420, delay: 1310, easing: 'ease-out', composite: 'replace' });
-  go(blk, [{ transform: 'translateY(0)' }, { transform: 'translateY(2.5px)', offset: 0.3 }, { transform: 'translateY(0)' }], { duration: 160, delay: 1310, easing: 'ease-out', fill: 'none' });
-  go(shd, [{ transform: 'scaleX(1)', opacity: 1 }, { transform: 'scaleX(.93)', opacity: 0.8, offset: 0.3 }, { transform: 'scaleX(1)', opacity: 1 }], { duration: 240, delay: 1310, easing: 'ease-out', fill: 'none' });
-  at(1310, function () { if (sound) knock(); });
-  // 1.75 s: the room falls dark and the logo comes up.
-  go(scene, [{ opacity: 1 }, { opacity: 0 }], { duration: 520, delay: 1750, easing: 'ease-in', composite: 'replace' });
-  go(lgEl, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 560, delay: 1850, easing: 'cubic-bezier(.2,.7,.2,1)' });
-  go(q('.in-word'), [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 520, delay: 2050 });
-  go(q('.in-tag'), [{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 2200 });
-  // 2.55 s: the logo moves into the header while the rest dissolves.
-  at(2550, fly);
+  // Three strikes, like a judge calling a court to order: 0.85 s, 1.28 s and 1.71 s. Each one speeds up all the way down, hits, and rebounds a little.
+  [850, 1280, 1710].forEach(function (d, k) {
+    var from = k ? 36 : 47, lift = k < 2 ? 36 : 0;
+    go(gv, [
+      { transform: 'rotate(' + from + 'deg)', easing: 'cubic-bezier(.55,0,.9,.55)' },
+      { transform: 'rotate(0deg)', offset: 0.36, easing: 'ease-out' },
+      { transform: 'rotate(7deg)', offset: 0.52, easing: 'ease-in' },
+      { transform: 'rotate(0deg)', offset: 0.64, easing: 'ease-out' },
+      { transform: 'rotate(' + lift + 'deg)' }
+    ], { duration: 430, delay: d, easing: 'linear', composite: 'replace' });
+    // The wood takes the blow: the block sinks a hair, the shadow tightens.
+    go(blk, [{ transform: 'translateY(0)' }, { transform: 'translateY(2.5px)', offset: 0.3 }, { transform: 'translateY(0)' }], { duration: 160, delay: d + 155, easing: 'ease-out', fill: 'none' });
+    go(shd, [{ transform: 'scaleX(1)', opacity: 1 }, { transform: 'scaleX(.93)', opacity: 0.8, offset: 0.3 }, { transform: 'scaleX(1)', opacity: 1 }], { duration: 240, delay: d + 155, easing: 'ease-out', fill: 'none' });
+    at(d + 155, function () { if (sound) knock(); });
+  });
+  // 2.1 s: the room falls dark and the logo comes up.
+  go(scene, [{ opacity: 1 }, { opacity: 0 }], { duration: 450, delay: 2100, easing: 'ease-in', composite: 'replace' });
+  go(lgEl, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 420, delay: 2150, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  go(q('.in-word'), [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 380, delay: 2250 });
+  go(q('.in-tag'), [{ opacity: 0 }, { opacity: 1 }], { duration: 360, delay: 2350 });
+  // 2.6 s: the logo moves into the header while the rest dissolves.
+  at(2600, fly);
 })();

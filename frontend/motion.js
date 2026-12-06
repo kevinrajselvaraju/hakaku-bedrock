@@ -160,6 +160,7 @@
 
   window.motion = {
     reveal: reveal,
+    count: count,
     afterRender: function () {
       [].forEach.call(document.querySelectorAll('#out h2, #out .big'), reveal);
       lines(document.querySelectorAll('#rights>*, #plan>li, #docs>li'));

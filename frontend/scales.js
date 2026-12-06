@@ -1,33 +1,54 @@
-// Scales of justice in the page background: clean gold line art that matches the site.
-// The beam leans towards your pointer and follows how far you have scrolled, with a slow idle sway; the pans always stay level.
-// Decoration only: hidden from screen readers, ignores clicks, still for reduced motion. No third-party code, no sound.
+// Lady Justice in the page background: gold line art that matches the site.
+// Only her scales move: the beam leans towards your pointer and follows how far you have scrolled, with a slow idle sway; the pans stay level.
+// The figure itself is still. Decoration only: hidden from screen readers, ignores clicks, still for reduced motion. No third-party code, no sound.
 (function () {
   'use strict';
   if (document.querySelector('.bgscale')) return;
 
   function pan(side) {
-    var cx = side === 'l' ? 70 : 330;
-    return '<div class="sc-pan sc-p' + side + '"><div class="sc-pani"><svg class="sc-l" viewBox="0 0 400 520" aria-hidden="true" focusable="false">' +
-      '<path class="sc-s sc-thin" d="M' + cx + ' 97 L' + (cx - 56) + ' 288M' + cx + ' 97 L' + (cx + 56) + ' 288M' + cx + ' 97 V300"/>' +
-      '<path class="sc-s sc-fill" d="M' + (cx - 62) + ' 288h124a62 38 0 0 1-124 0z"/>' +
-      '<circle class="sc-dot" cx="' + cx + '" cy="97" r="5"/></svg></div></div>';
+    var l = side === 'l', cx = l ? 22 : 98, ex = l ? 20 : 100;
+    return '<g class="sc-pan sc-p' + side + '"><g class="sc-pani">' +
+      '<path class="sc-s sc-thin sc-chain" d="M' + ex + ' 88L' + (cx - 22) + ' 178M' + ex + ' 88L' + (cx + 22) + ' 178M' + ex + ' 88V176"/>' +
+      '<path class="sc-s sc-fill" d="M' + (cx - 24) + ' 178h48a24 12 0 0 1-48 0z"/></g></g>';
   }
 
-  var base =
-    '<svg class="sc-l sc-base" viewBox="0 0 400 520" aria-hidden="true" focusable="false">' +
-    '<polygon class="sc-s sc-thin sc-hex" points="200,40 366,136 366,328 200,424 34,328 34,136"/>' +
-    '<path class="sc-s" d="M200 108V444M146 448h108M112 474h176M200 444v4"/>' +
-    '<circle class="sc-s" cx="200" cy="64" r="10"/><path class="sc-s sc-thin" d="M200 54V38"/></svg>';
+  var fig =
+    // head, hair and bun, blindfold with its tail, neck
+    '<path class="sc-s" d="M176 54c0-24 12-38 28-38s26 14 26 38c0 22-12 38-26 38s-28-16-28-38z"/>' +
+    '<path class="sc-s" d="M175 48c-5-26 10-44 30-44 20 0 32 16 26 44M196 8c4-10 18-10 22 0"/>' +
+    '<path class="sc-s sc-fill" d="M175 44c12 5 44 5 56 0l2 12c-14 5-46 5-60 0z"/>' +
+    '<path class="sc-s sc-thin" d="M233 46c10 2 16 10 14 24"/>' +
+    '<path class="sc-s" d="M192 90v18M216 90v14"/>' +
+    // raised arm, sleeve and fist; the hanger the scales swing from
+    '<path class="sc-s" d="M152 112C128 92 96 76 78 62M160 156C132 128 100 100 76 80"/>' +
+    '<path class="sc-s sc-fill" d="M50 50c-2-12 6-20 16-20s16 8 14 20l-2 22c-6 6-20 6-26 0z"/>' +
+    '<path class="sc-s sc-thin" d="M56 46h20M56 56h20"/>' +
+    '<path class="sc-s sc-thin" d="M62 74L60 88"/>' +
+    // cloak that falls from the raised arm
+    '<path class="sc-s" d="M160 156C140 190 104 236 100 330c-2 40 4 70 10 82M124 240c-12 34-16 84-8 130M142 200c-12 40-14 70-12 100"/>' +
+    // robe: sides, hem, feet
+    '<path class="sc-s sc-fill" d="M152 112C140 150 134 200 130 260 126 340 118 460 108 560 150 580 230 582 264 560 268 460 270 340 266 260 262 200 262 160 252 120L216 104 204 150 192 108z"/>' +
+    '<path class="sc-s" d="M170 576c-6 16 6 22 16 18M214 580c4 16 18 18 26 10"/>' +
+    // neckline and chest drape
+    '<path class="sc-s" d="M192 108L204 150 228 106M170 122c14 24 34 36 66 32M184 116c8 20 20 30 40 34"/>' +
+    // belt and the folds of the skirt
+    '<path class="sc-s" d="M138 232C170 252 230 252 266 226M136 246C170 264 232 264 268 240"/>' +
+    '<path class="sc-s sc-thin" d="M150 258C146 340 140 460 134 570M172 266C170 360 168 470 166 582M194 268C196 372 196 480 196 584M216 266C222 372 226 482 228 582M240 256C248 352 252 460 252 566M160 300c-4 40 0 80-6 120M206 310c4 40 0 90 4 130M228 320c6 50 2 100 8 150"/>' +
+    // right arm hanging down and the sword
+    '<path class="sc-s" d="M246 122C262 160 272 220 280 280M236 132C248 172 256 222 262 262"/>' +
+    '<path class="sc-s sc-fill" d="M262 262c0 14 4 28 14 30 9 1 13-10 11-22z"/>' +
+    '<path class="sc-s sc-fill" d="M268 296L224 424 238 420 286 296M258 296l36-6"/>';
+
   var beam =
-    '<div class="sc-beam"><div class="sc-beami"><svg class="sc-l" viewBox="0 0 400 520" aria-hidden="true" focusable="false">' +
-    '<path class="sc-s sc-thick" d="M66 92H334"/><circle class="sc-dot" cx="66" cy="92" r="6"/><circle class="sc-dot" cx="334" cy="92" r="6"/>' +
-    '<circle class="sc-s sc-hub" cx="200" cy="92" r="15"/><circle class="sc-dot" cx="200" cy="92" r="5"/></svg>' +
-    pan('l') + pan('r') + '</div></div>';
+    '<g class="sc-beam"><g class="sc-beami">' +
+    '<path class="sc-s sc-thick" d="M20 88H100"/><circle class="sc-dot" cx="20" cy="88" r="4"/><circle class="sc-dot" cx="100" cy="88" r="4"/>' +
+    '<circle class="sc-s sc-hub" cx="60" cy="88" r="7"/><circle class="sc-dot" cx="60" cy="88" r="2.5"/>' +
+    pan('l') + pan('r') + '</g></g>';
 
   var box = document.createElement('div');
   box.className = 'bgscale';
   box.setAttribute('aria-hidden', 'true');
-  box.innerHTML = '<div class="sc">' + base + beam + '</div>';
+  box.innerHTML = '<svg class="sc" viewBox="0 0 320 610" aria-hidden="true" focusable="false"><g class="sc-fig">' + fig + '</g>' + beam + '</svg>';
   document.body.insertBefore(box, document.body.firstChild);
 
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -35,7 +56,7 @@
   var beamEl = box.querySelector('.sc-beam'), pans = box.querySelectorAll('.sc-pan');
   var cur = 0, want = 0, px = 0, sy = 0, running = false;
 
-  function aim() { want = px * 7 + sy * 4; }
+  function aim() { want = Math.max(-18, Math.min(18, px * 22 + sy * 10)); }
   function frame() {
     cur += (want - cur) * 0.08;
     var v = cur.toFixed(2);

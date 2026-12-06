@@ -38,9 +38,11 @@ class TestIntro(unittest.TestCase):
         for needle in ("prefers-reduced-motion: reduce", "deviceMemory", "saveData", "duration: 300"):
             self.assertIn(needle, self.js)
 
-    def test_sound_is_off_until_chosen(self):
-        self.assertIn("sound = false", self.js)
+    def test_sound_is_a_synthesized_knock_that_can_be_switched_off_and_never_fails_when_blocked(self):
+        self.assertIn("sound = true", self.js)
         self.assertIn("if (sound) knock()", self.js)
+        self.assertIn("ac.state !== 'running'", self.js)
+        self.assertIn("[850, 1280, 1710]", self.js)
 
     def test_four_languages(self):
         for lang in ("en:", "ms:", "zh:", "ta:"):

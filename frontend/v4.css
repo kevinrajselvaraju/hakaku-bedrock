@@ -150,7 +150,7 @@ html[data-theme=light] .tr-card,html[data-theme=light] .tour-card{background:#ff
 .hw-step p,.hw-box,.hw-card{color:var(--v-ink)}
 
 /* ---- Scrolling to the answer lands below the sticky header and tabs ---- */
-#dlT,#ncT,#out .card{scroll-margin-top:calc(var(--hdr) + 92px)}
+#dlT,#ncT,#out .card{scroll-margin-top:calc(var(--hdr) + 20px)}
 
 /* ---- Phone menu sheet follows the theme ---- */
 @media(max-width:1279px){
@@ -230,29 +230,29 @@ from{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,50% 0,50% 0,50% 1
 to{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,0 0,100% 0,100% 100%,0 100%,0 0)}}
 }
 
-/* ---- Scales of justice in the background (built by scales.js): flat gold line art, moved only by transforms ---- */
+/* ---- Lady Justice in the background (built by scales.js): gold line art; only the scales move, by transforms ---- */
 .bg{z-index:-2!important}
-:root{--sc-fill:rgba(232,196,74,.16)}
-html[data-theme=light]{--sc-fill:rgba(19,64,111,.1)}
+:root{--sc-fill:rgba(232,196,74,.10)}
+html[data-theme=light]{--sc-fill:rgba(19,64,111,.07)}
 .bgscale{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;display:flex;align-items:center;justify-content:flex-end;opacity:.5}
 html[data-theme=light] .bgscale{opacity:.34}
-.sc{position:relative;height:min(88vh,780px);aspect-ratio:400/520;margin-right:max(1vw,calc((100vw - 1180px)/2 - 120px))}
-.sc-l{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.sc-s{fill:none;stroke:var(--v-scale);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.sc-thin{stroke-width:1.6}.sc-thick{stroke-width:5}.sc-hub{fill:var(--v-bg)}.sc-hex{opacity:.45}
+.sc{height:min(94vh,840px);width:auto;aspect-ratio:320/610;overflow:visible;margin-right:max(1vw,calc((100vw - 1180px)/2 - 150px))}
+.sc-s{fill:none;stroke:var(--v-scale);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sc-thin{stroke-width:1.2}.sc-thick{stroke-width:3.4}.sc-hub{fill:var(--v-bg)}
 .sc-fill{fill:var(--sc-fill)}.sc-dot{fill:var(--v-scale);stroke:none}
-.sc-beam,.sc-beami,.sc-pan,.sc-pani{position:absolute;inset:0;will-change:transform}
-.sc-beam,.sc-beami{transform-origin:50% 17.7%}
+.sc-chain{stroke-dasharray:2 2.4}
+.sc-beam,.sc-beami,.sc-pan,.sc-pani{will-change:transform}
+.sc-beam,.sc-beami{transform-origin:60px 88px}
 .sc-beam{transform:rotate(calc(var(--a,0)*1deg))}
-.sc-pl,.sc-pl .sc-pani{transform-origin:17.5% 18.65%}
-.sc-pr,.sc-pr .sc-pani{transform-origin:82.5% 18.65%}
+.sc-pl,.sc-pl .sc-pani{transform-origin:20px 88px}
+.sc-pr,.sc-pr .sc-pani{transform-origin:100px 88px}
 .sc-pan{transform:rotate(calc(var(--a,0)*-1deg))}
-@media(max-width:900px){.bgscale{justify-content:center;opacity:.2}html[data-theme=light] .bgscale{opacity:.16}.sc{margin-right:0;height:min(80vh,620px)}}
+@media(max-width:900px){.bgscale{justify-content:center;opacity:.2}html[data-theme=light] .bgscale{opacity:.16}.sc{margin-right:0;height:min(84vh,700px)}}
 @media(prefers-reduced-motion:no-preference){
-.sc-beami{animation:scIdle 9s ease-in-out infinite alternate}
-.sc-pani{animation:scIdleR 9s ease-in-out infinite alternate}
-@keyframes scIdle{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
-@keyframes scIdleR{from{transform:rotate(2.5deg)}to{transform:rotate(-2.5deg)}}
+.sc-beami{animation:scIdle 8s ease-in-out infinite alternate}
+.sc-pani{animation:scIdleR 8s ease-in-out infinite alternate}
+@keyframes scIdle{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes scIdleR{from{transform:rotate(3deg)}to{transform:rotate(-3deg)}}
 }
 @media print{.bgscale{display:none}}
 /* Headlines keep a steady size whatever the language: Tamil and Chinese letters are taller, so they get a little less. */
@@ -325,7 +325,7 @@ main.wrap:has(>.homebar)>.cta{justify-self:start;display:inline-flex;align-items
 .tabs{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));overflow:visible!important;gap:8px}
 .tabs button{padding:0 10px!important;min-height:44px!important;display:flex;align-items:center;justify-content:center;font-size:.9rem;white-space:nowrap}
 @media(max-width:700px){.tabs{position:static!important}}
-#agency,#dlT,#ncT{scroll-margin-top:calc(var(--hdr) + 92px)}
+#agency,#dlT,#ncT{scroll-margin-top:calc(var(--hdr) + 20px)}
 html body.print-letter>*:not(#printDoc){display:none!important}
 html body.print-letter>#printDoc{display:block!important}
 
@@ -338,3 +338,31 @@ html body.print-letter>#printDoc{display:block!important}
 .backbtn:hover{background:#E8C44A;color:#0B1D33;border-color:#E8C44A}
 .nextrow [hidden]{display:none!important}
 @media(max-width:560px){.nextrow{flex-direction:column-reverse}.nextrow button{width:100%}}
+
+/* ---- v4.5 motion: every block of every page enters with a short, staggered rise; bars grow; numbers pop ---- */
+@media(prefers-reduced-motion:no-preference){
+@keyframes vCard{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes vBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes vPop{0%{opacity:0;transform:translateY(10px) scale(.9)}70%{transform:translateY(-2px) scale(1.03)}100%{opacity:1;transform:none}}
+@keyframes vLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes vSheen{from{transform:translateX(-120%)}to{transform:translateX(220%)}}
+.cards>*,.chips>*,.stats>*,#chips>*,#learnList>*,.hw-chip,.tabs>*{animation:vCard .55s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i,0)*45ms)}
+.cards>*:nth-child(1),.chips>*:nth-child(1),.stats>*:nth-child(1),#chips>*:nth-child(1),.tabs>*:nth-child(1){--i:0}
+.cards>*:nth-child(2),.chips>*:nth-child(2),.stats>*:nth-child(2),#chips>*:nth-child(2),.tabs>*:nth-child(2){--i:1}
+.cards>*:nth-child(3),.chips>*:nth-child(3),.stats>*:nth-child(3),#chips>*:nth-child(3),.tabs>*:nth-child(3){--i:2}
+.cards>*:nth-child(4),.chips>*:nth-child(4),.stats>*:nth-child(4),#chips>*:nth-child(4),.tabs>*:nth-child(4){--i:3}
+.cards>*:nth-child(5),.chips>*:nth-child(5),#chips>*:nth-child(5),.tabs>*:nth-child(5){--i:4}
+.cards>*:nth-child(6),.chips>*:nth-child(6),#chips>*:nth-child(6),.tabs>*:nth-child(6){--i:5}
+.cards>*:nth-child(n+7),.chips>*:nth-child(n+7),#chips>*:nth-child(n+7){--i:6}
+.cards>*:nth-child(n+10){--i:7}
+.stats>*{animation-name:vPop}
+#chart svg rect{transform-box:fill-box;transform-origin:0 50%;animation:vBar .9s cubic-bezier(.2,.8,.2,1) both}
+#chart svg rect:nth-of-type(2){animation-delay:.05s}#chart svg rect:nth-of-type(3){animation-delay:.1s}#chart svg rect:nth-of-type(4){animation-delay:.15s}#chart svg rect:nth-of-type(5){animation-delay:.2s}#chart svg rect:nth-of-type(n+6){animation-delay:.28s}
+main h1{position:relative}
+main h1::after{content:"";display:block;width:64px;height:3px;border-radius:3px;margin-top:10px;background:var(--v-link);transform-origin:0 50%;animation:vLine .7s .15s cubic-bezier(.2,.8,.2,1) both}
+.cards article,.hw-chip,#chips .chip,#learnList .chip{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
+.cards article:hover,.hw-chip:hover,#chips .chip:hover,#learnList .chip:hover{transform:translateY(-3px)}
+.cards article .btn.gold,.nextbtn,.btn.gold{position:relative;overflow:hidden}
+.cards article .btn.gold::after,.nextbtn::after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-120%);pointer-events:none}
+.cards article:hover .btn.gold::after,.nextbtn:hover::after{animation:vSheen .8s ease}
+}

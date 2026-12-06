@@ -554,6 +554,8 @@ function agreed(){
 function setAgreed(on){$('agree').checked=on;try{sessionStorage.setItem('hakaku-consent',on?'1':'')}catch(e){}}
 $('agree').onchange=function(){setAgreed($('agree').checked);$('err').style.display='none'};
 try{$('agree').checked=sessionStorage.getItem('hakaku-consent')==='1'}catch(e){}
+// Bring the form card to the middle of the space under the header (or to its top, when it is taller than that space).
+function fitCard(c){setTimeout(function(){var r=c.getBoundingClientRect(),hd=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr'))||76,room=window.innerHeight-hd,y=r.height<room-24?r.top-hd-(room-r.height)/2:r.top-hd-16;window.scrollBy({top:y,behavior:CALM?'auto':'smooth'})},140)}
 function setStep(n){hideNeeds();form.step=n;$('err').style.display='none';drawForm();save()}
 function upd(){$('cnt').textContent=$('situation').value.length}
 function typed(){upd();if(!form.picked)form.area=detect($('situation').value);drawForm();save()}
@@ -626,9 +628,9 @@ $('next').onclick=function(){
  if($('situation').value.trim().length<10){showErr(UI[cur].tooShort);return}
  if(!agreed())return;
  if(listening)listening.stop();
- setStep(2);$('stepNo').scrollIntoView({block:'start'});
+ setStep(2);fitCard($('step1').parentNode);
 };
-$('back').onclick=function(){setStep(1)};
+$('back').onclick=function(){setStep(1);fitCard($('step1').parentNode)};
 $('ncTry').onclick=function(){$('restart').onclick();var e=$('examples');if(e){e.hidden=false;e.scrollIntoView({behavior:'smooth',block:'start'})}};
 $('restart').onclick=function(){clearIntake();eraseKept();setAgreed(false);drawForm();$('situation').focus()};
 $('uiLangSel').onchange=function(){var l=$('uiLangSel').value;form.lang=l;applyUi(l);save()};
