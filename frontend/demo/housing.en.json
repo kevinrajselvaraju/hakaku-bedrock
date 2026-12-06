@@ -1,1 +1,121 @@
-{"todo": "Replace this whole file with a real /analyze response for this example, then have a teammate check it."}
+{
+ "area": "housing",
+ "issue_type": "homebuyer_claim",
+ "event_date": null,
+ "urgency": "high",
+ "rights": [
+  {
+   "text": "You can claim compensation for late delivery and defects through the Tribunal for Homebuyer Claims.",
+   "fact_ids": [
+    "HOU-1"
+   ]
+  },
+  {
+   "text": "The Tribunal can award money, require the developer to repair or replace goods, refund the price, or vary or set aside the contract.",
+   "fact_ids": [
+    "HDA-10"
+   ]
+  },
+  {
+   "text": "A licensed developer must keep a Housing Development Account to protect your purchase money, which cannot be used for the developer's other debts.",
+   "fact_ids": [
+    "HDA-4",
+    "HDA-5"
+   ]
+  }
+ ],
+ "rights_30s": "You can claim compensation for late delivery and defects through the Tribunal for Homebuyer Claims. The Tribunal can award money, require the developer to repair or replace goods, refund the price, or vary or set aside the contract. A licensed developer must keep a Housing Development Account to protect your purchase money, which cannot be used for the developer's other debts.",
+ "low_confidence": false,
+ "sources": [
+  {
+   "id": "HOU-1",
+   "title": "Housing Development Act 1966 (2007 reproduction) s.16N(4)",
+   "url": "https://hba.org.my/laws/hda/2007/ACT118(2007).htm",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "HDA-10",
+   "title": "Housing Development (Control and Licensing) Act 1966 (Act 118), official reprint s.16Y(1)",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20118.pdf",
+   "verified_on": "2026-12-06"
+  },
+  {
+   "id": "HDA-4",
+   "title": "Housing Development (Control and Licensing) Act 1966 (Act 118), official reprint s.7A(1)",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20118.pdf",
+   "verified_on": "2026-12-06"
+  },
+  {
+   "id": "HDA-5",
+   "title": "Housing Development (Control and Licensing) Act 1966 (Act 118), official reprint s.7A(5)",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20118.pdf",
+   "verified_on": "2026-12-06"
+  }
+ ],
+ "facts_checked": "2026-12-06",
+ "triage": "This is a homebuyer claim for late delivery and defects. You can file a claim with the Tribunal for Homebuyer Claims (TTPR) if you are within the time limit and the amount is within the Tribunal's jurisdiction.",
+ "action_plan": [
+  {
+   "step": "Check the time limit",
+   "detail": "You have 12 months from the Certificate of Completion and Compliance (CCC) date to claim for late delivery, or 12 months from the end of the Defect Liability Period in your agreement to claim for defects. If your CCC was issued more than 12 months ago, you may be out of time. Check your sale and purchase agreement and the CCC."
+  },
+  {
+   "step": "Gather documents",
+   "detail": "Collect your sale and purchase agreement, the CCC, photos of the defects, any written communication with the developer, receipts, and a list of the defects and the delay."
+  },
+  {
+   "step": "Calculate your claim amount",
+   "detail": "The Tribunal can hear claims up to RM50,000. If your claim is above that, you and the developer can agree in writing to let the Tribunal hear it. Do not split your claim into smaller claims."
+  },
+  {
+   "step": "File at the Tribunal",
+   "detail": "File Form 1 with the Tribunal for Homebuyer Claims (TTPR) at the KPKT counter or by post. Include four copies of Form 1, the TTPR details form, supporting documents, and a bank draft or money order for RM10 payable to 'Akauntan Negara Malaysia-KPKT-T'. Do not send cash or personal cheques."
+  },
+  {
+   "step": "Attend the hearing",
+   "detail": "The Tribunal will notify you of the hearing date. Bring your documents and be ready to explain the defects and the delay. The Tribunal may help you and the developer reach a settlement."
+  },
+  {
+   "step": "Expect an award",
+   "detail": "The Tribunal will make its award within 60 days of the first hearing day where practicable. The award is final and binding and can be enforced like a court order."
+  }
+ ],
+ "agency": {
+  "name": "Tribunal for Homebuyer Claims (TTPR) at the Ministry of Housing and Local Government (KPKT)",
+  "how": "File Form 1 at the KPKT counter or by post with four copies of Form 1, the TTPR details form, supporting documents, and a bank draft or money order for RM10 payable to 'Akauntan Negara Malaysia-KPKT-T'. No cash or personal cheques. Get the form and details from KPKT or the KPKT website."
+ },
+ "documents": [
+  "Sale and purchase agreement",
+  "Certificate of Completion and Compliance (CCC)",
+  "Photos of defects",
+  "Written communication with the developer (emails, letters, messages)",
+  "Receipts and invoices for repairs or temporary accommodation",
+  "List of defects with dates",
+  "Proof of the delivery delay (CCC date vs. agreed delivery date)"
+ ],
+ "law_refs": [
+  "Housing Development Act 1966 (2007 reproduction) s.16N(4)",
+  "KPKT FAQ on the Tribunal for Homebuyer Claims s.16O",
+  "KPKT FAQ on the Tribunal for Homebuyer Claims",
+  "Housing Development (Control and Licensing) Act 1966 (Act 118), official reprint s.16Y(1)"
+ ],
+ "letter": "[NAME]\n[IC NUMBER]\n[ADDRESS]\n\n[DATE]\n\nTo: [OTHER PARTY]\n\nSubject: Complaint – Late Delivery and Defects in House\n\nI wish to make a complaint about [OTHER PARTY].\n\nWhat happened: My house was delivered 8 months late. The Certificate of Completion and Compliance was issued on ______. The agreed delivery date was ______. The house has the following defects: (list the defects). I have contacted you on (dates) about these issues, but you have not responded or taken action.\n\nWhat I am asking for: I am asking you to repair or replace the defective parts, or to compensate me for the cost of repairs and the delay. If you do not respond within 14 days, I will file a claim with the Tribunal for Homebuyer Claims.\n\nI attach copies of the documents I have: sale and purchase agreement, Certificate of Completion and Compliance, photos of defects, and copies of my previous communications with you.\n\nPlease confirm in writing that you have received this complaint and tell me the next step.\n\nYours faithfully,\n[NAME]",
+ "whatsapp": "HAK AKU: Rumah anda dihantar 8 bulan lewat dengan banyak kecacatan. Anda boleh membuat tuntutan kepada Tribunal Tuntutan Pembeli Rumah (TTPR) dalam masa 12 bulan dari tarikh Sijil Siap dan Pematuhan. Sediakan dokumen penjualan, foto kecacatan, dan komunikasi dengan pemaju. Bayar RM10 dan hantar Borang 1 ke KPKT.",
+ "deadline": {
+  "kind": "rule",
+  "status": "info",
+  "headline": "Homebuyer claim at the Tribunal for Homebuyer Claims: file within 12 months. The 12 months run from the CCC date (late delivery), from the end of the defect liability period (defects), or from the date the sale agreement ended, depending on your claim.",
+  "rule": "Homebuyer claim at the Tribunal for Homebuyer Claims: file within 12 months. The 12 months run from the CCC date (late delivery), from the end of the defect liability period (defects), or from the date the sale agreement ended, depending on your claim."
+ },
+ "today": "2026-12-06",
+ "language": "en",
+ "disclaimer": "Legal information only, not legal advice. Not an official government service.",
+ "checklist": [
+  "Copy of your identity card",
+  "Sale and purchase agreement",
+  "Receipt or proof of payment",
+  "Handover or completion documents",
+  "Photos or videos"
+ ],
+ "process_id": "homebuyer_claim"
+}

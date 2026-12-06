@@ -1,1 +1,136 @@
-{"todo": "Replace this whole file with a real /analyze response for this example, then have a teammate check it."}
+{
+ "area": "renting",
+ "issue_type": "deposit",
+ "event_date": null,
+ "urgency": "medium",
+ "rights": [
+  {
+   "text": "You are entitled to compensation for loss or damage caused by a breach of your tenancy contract, but only for loss that naturally arose or was known to be likely when the contract was made.",
+   "fact_ids": [
+    "TEN-1"
+   ]
+  },
+  {
+   "text": "A contract must be made by free consent of both parties for a lawful consideration and object; if your consent was caused by fraud, coercion or misrepresentation, you may cancel it.",
+   "fact_ids": [
+    "CTR-1",
+    "CTR-6"
+   ]
+  },
+  {
+   "text": "You can get free or low-cost legal advice from the Legal Aid Department (Jabatan Bantuan Guaman) if you cannot afford a lawyer, and they may help with tenancy proceedings.",
+   "fact_ids": [
+    "LAD-1",
+    "LAD-2",
+    "LAD-6"
+   ]
+  }
+ ],
+ "rights_30s": "You are entitled to compensation for loss or damage caused by a breach of your tenancy contract, but only for loss that naturally arose or was known to be likely when the contract was made. A contract must be made by free consent of both parties for a lawful consideration and object; if your consent was caused by fraud, coercion or misrepresentation, you may cancel it. You can get free or low-cost legal advice from the Legal Aid Department (Jabatan Bantuan Guaman) if you cannot afford a lawyer, and they may help with tenancy proceedings.",
+ "low_confidence": false,
+ "sources": [
+  {
+   "id": "TEN-1",
+   "title": "Contracts Act 1950 s.74(1)",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20136.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "CTR-1",
+   "title": "Contracts Act 1950 (Act 136), reprint to 1 January 2006 s.10(1)",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20136.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "CTR-6",
+   "title": "Contracts Act 1950 (Act 136), reprint to 1 January 2006 s.19(1)",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20136.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "LAD-1",
+   "title": "Legal Aid Act 1971 (Act 26), updated text as at 1 November 2013 s.29(1)",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%2026.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "LAD-2",
+   "title": "Legal Aid Act 1971 (Act 26), updated text as at 1 November 2013 s.29(4)",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%2026.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "LAD-6",
+   "title": "Legal Aid Act 1971 (Act 26), updated text as at 1 November 2013 s.12(1)",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%2026.pdf",
+   "verified_on": "2026-12-05"
+  }
+ ],
+ "facts_checked": "2026-12-06",
+ "triage": "This is a deposit dispute. The landlord is holding the deposit two months after move-out without explanation, and no verified rule on deposits is in the facts.",
+ "action_plan": [
+  {
+   "step": "Check your tenancy agreement",
+   "detail": "Read the signed agreement carefully to see what it says about the deposit, when it must be returned, and what deductions the landlord may make."
+  },
+  {
+   "step": "Gather evidence",
+   "detail": "Keep the tenancy agreement, receipts, photographs of the property condition when you moved out, and copies of any messages with the landlord about the deposit."
+  },
+  {
+   "step": "Write to the landlord",
+   "detail": "Send a written request asking for the deposit back. If the landlord claims deductions, ask for an itemised list with receipts or photographs to support each deduction."
+  },
+  {
+   "step": "Set a reply deadline",
+   "detail": "Give the landlord a reasonable time to reply in writing (for example 14 days). Keep a copy of your letter."
+  },
+  {
+   "step": "Get legal advice",
+   "detail": "If the landlord does not reply or refuses to return the deposit, contact the Legal Aid Department (Jabatan Bantuan Guaman) early to discuss your options, including small claims if the amount is within RM5,000."
+  },
+  {
+   "step": "Consider small claims",
+   "detail": "If the dispute is about money up to RM5,000, you may file a small claim at the Magistrate's Court without a lawyer. The procedure is simpler and costs are low, but you must prove your case with documents and witnesses."
+  }
+ ],
+ "agency": {
+  "name": "Legal Aid Department (Jabatan Bantuan Guaman)",
+  "how": "Contact the nearest JBG office early. Bring a statutory declaration and documents about your tenancy, the deposit, and your income. Legal advice is available to anyone resident and present in Malaysia who cannot afford it for a small fee."
+ },
+ "documents": [
+  "Signed tenancy agreement",
+  "Receipts for the deposit payment",
+  "Photographs of the property condition when you moved out",
+  "Copies of messages or emails with the landlord about the deposit",
+  "Your written request letter to the landlord",
+  "Any reply from the landlord"
+ ],
+ "law_refs": [
+  "Contracts Act 1950 s.74(1)",
+  "Contracts Act 1950 (Act 136), reprint to 1 January 2006 s.10(1)",
+  "Contracts Act 1950 (Act 136), reprint to 1 January 2006 s.19(1)",
+  "Legal Aid Act 1971 (Act 26), updated text as at 1 November 2013 s.29(1)",
+  "Legal Aid Act 1971 (Act 26), updated text as at 1 November 2013 s.29(4)",
+  "Legal Aid Act 1971 (Act 26), updated text as at 1 November 2013 s.12(1)"
+ ],
+ "letter": "[NAME]\n[IC NUMBER]\n[ADDRESS]\n\n[DATE]\n\nTo: [OTHER PARTY]\n\nSubject: Request for refund of my rental deposit\n\nI rented [ADDRESS OF PROPERTY] from you and moved out on [MOVE-OUT DATE]. You are still holding my deposit of RM1,500.\n\nPlease refund the deposit. If you intend to keep any part of it, please give me a written, itemised list with receipts or photographs.\n\nPlease reply in writing by [REPLY DATE]. I am keeping the tenancy agreement, receipts and photographs.\n\nYours faithfully,\n[NAME]",
+ "whatsapp": "HAK AKU: Deposit tidak dikembalikan. Tiada peraturan yang disahkan tentang deposit dalam fakta kami. Periksa perjanjian sewa, kumpul bukti (resit, foto), tulis kepada tuan tanah meminta pengembalian dengan senarai potongan terperinci. Jika tidak dibalas, hubungi Jabatan Bantuan Guaman atau pertimbangkan tuntutan kecil di Mahkamah Magistrat.</whatsapp>",
+ "deadline": {
+  "kind": "none",
+  "status": "info",
+  "headline": "No filing deadline is stated in our verified facts for this issue. Act early and keep your evidence.",
+  "rule": "No filing deadline is stated in our verified facts for this issue. Act early and keep your evidence."
+ },
+ "today": "2026-12-06",
+ "language": "en",
+ "disclaimer": "Legal information only, not legal advice. Not an official government service.",
+ "checklist": [
+  "Copy of your identity card",
+  "Tenancy agreement",
+  "Deposit receipt or transfer record",
+  "Photos or videos",
+  "Messages and emails about the matter"
+ ],
+ "process_id": "deposit_dispute"
+}

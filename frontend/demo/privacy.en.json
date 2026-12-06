@@ -1,1 +1,116 @@
-{"todo": "Replace this whole file with a real /analyze response for this example, then have a teammate check it."}
+{
+ "area": "privacy",
+ "issue_type": "other",
+ "event_date": null,
+ "urgency": "high",
+ "rights": [
+  {
+   "text": "You may ask the company in writing what personal data it holds about you and get a copy within 21 days.",
+   "fact_ids": [
+    "PDPA-3"
+   ]
+  },
+  {
+   "text": "You may withdraw your consent to the company processing your data by written notice, and it must stop.",
+   "fact_ids": [
+    "PDPA-5"
+   ]
+  },
+  {
+   "text": "When a data breach occurs, the company must notify the Personal Data Protection Commissioner as soon as practicable, and must notify you without unnecessary delay if the breach causes or is likely to cause significant harm.",
+   "fact_ids": [
+    "PDPA-8"
+   ]
+  },
+  {
+   "text": "You may complain in writing to the Personal Data Protection Commissioner about the company's breach of the Act.",
+   "fact_ids": [
+    "PDPA-7"
+   ]
+  }
+ ],
+ "rights_30s": "You may ask the company in writing what personal data it holds about you and get a copy within 21 days. You may withdraw your consent to the company processing your data by written notice, and it must stop. When a data breach occurs, the company must notify the Personal Data Protection Commissioner as soon as practicable, and must notify you without unnecessary delay if the breach causes or is likely to cause significant harm. You may complain in writing to the Personal Data Protection Commissioner about the company's breach of the Act.",
+ "low_confidence": false,
+ "sources": [
+  {
+   "id": "PDPA-3",
+   "title": "Personal Data Protection Act 2010 s.30",
+   "url": "https://jknsabah.moh.gov.my/hkm/images/PDPA/pdpa-2010.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "PDPA-5",
+   "title": "Personal Data Protection Act 2010 s.38",
+   "url": "https://jknsabah.moh.gov.my/hkm/images/PDPA/pdpa-2010.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "PDPA-8",
+   "title": "Personal Data Protection (Amendment) Act 2024 s.12B",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/2430673_BI/Act%20A1727.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "PDPA-7",
+   "title": "Personal Data Protection Act 2010 s.104",
+   "url": "https://jknsabah.moh.gov.my/hkm/images/PDPA/pdpa-2010.pdf",
+   "verified_on": "2026-12-05"
+  }
+ ],
+ "facts_checked": "2026-12-06",
+ "triage": "This is a personal data breach and access request under the Personal Data Protection Act 2010. You have the right to know what data the company holds about you, to ask them to correct it, and to withdraw your consent to them using it.",
+ "action_plan": [
+  {
+   "step": "Send a written data access request to the company",
+   "detail": "Ask them what personal data they hold about you, why they use it, who they have shared it with, and ask for a copy. Keep a copy of your letter and any reply."
+  },
+  {
+   "step": "Send a written withdrawal of consent",
+   "detail": "Tell the company in writing that you withdraw your consent to them processing your personal data. They must stop processing it after receiving your notice."
+  },
+  {
+   "step": "Complain to the Personal Data Protection Commissioner",
+   "detail": "Write to the Commissioner with details of the data breach, what happened, and copies of your letters to the company. The Commissioner will investigate."
+  },
+  {
+   "step": "Keep all evidence",
+   "detail": "Save copies of all emails, letters, screenshots and documents about the breach and your requests to the company."
+  }
+ ],
+ "agency": {
+  "name": "Personal Data Protection Commissioner (Pesuruhjaya Perlindungan Data Peribadi)",
+  "how": "Write a complaint to the Commissioner with details of the breach and copies of your correspondence with the company. Contact the Commissioner's office for the current address and email."
+ },
+ "documents": [
+  "Copy of your written data access request to the company",
+  "Copy of the company's reply (if any)",
+  "Copy of your written withdrawal of consent notice",
+  "Screenshots or copies of the leaked data or evidence of the breach",
+  "Any emails or messages from the company about the breach",
+  "Your statutory declaration describing what happened and the harm caused"
+ ],
+ "law_refs": [
+  "Personal Data Protection Act 2010 s.30",
+  "Personal Data Protection Act 2010 s.38",
+  "Personal Data Protection Act 2010 s.104",
+  "Personal Data Protection (Amendment) Act 2024 s.12B"
+ ],
+ "letter": "[NAME]\n[IC NUMBER]\n[ADDRESS]\n\n[DATE]\n\nTo: [OTHER PARTY]\n\nSubject: Data access request and withdrawal of consent under the Personal Data Protection Act 2010\n\nI request access to the personal data about me that you hold or process. I understand that you have experienced a data breach that may have exposed my personal information.\n\nPlease tell me what data you hold about me, why you use it, who you have shared it with, and provide me with a copy. Please also confirm what steps you have taken to secure my data following the breach.\n\nI also hereby withdraw my consent to you processing my personal data. You must stop all processing of my data following receipt of this notice.\n\nPlease reply in writing within 21 days and confirm receipt of this letter.\n\nYours faithfully,\n[NAME]",
+ "whatsapp": "HAK AKU: Syarikat mesti beritahu anda apa data peribadi anda yang mereka ada dalam 21 hari. Anda boleh tarik balik persetujuan mereka memproses data anda secara bertulis. Untuk kebocoran data, syarikat mesti beritahu Pesuruhjaya Perlindungan Data Peribadi secepat yang praktikal. Anda boleh adukan kepada Pesuruhjaya.",
+ "deadline": {
+  "kind": "rule",
+  "status": "info",
+  "headline": "Personal data: an organisation must answer your access or correction request within 21 days (it may take up to 14 more days only if it tells you in writing within the 21 days). No deadline for complaining to the Commissioner is stated in our verified facts, so act early.",
+  "rule": "Personal data: an organisation must answer your access or correction request within 21 days (it may take up to 14 more days only if it tells you in writing within the 21 days). No deadline for complaining to the Commissioner is stated in our verified facts, so act early."
+ },
+ "today": "2026-12-06",
+ "language": "en",
+ "disclaimer": "Legal information only, not legal advice. Not an official government service.",
+ "checklist": [
+  "Copy of your identity card",
+  "Messages and emails about the matter",
+  "Receipt or proof of payment",
+  "Photos or videos"
+ ],
+ "process_id": "pdpa_complaint"
+}

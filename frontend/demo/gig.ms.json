@@ -1,1 +1,117 @@
-{"todo": "Replace this whole file with a real /analyze response for this example, then have a teammate check it."}
+{
+ "area": "gig",
+ "issue_type": "gig_deactivation",
+ "event_date": null,
+ "urgency": "high",
+ "rights": [
+  {
+   "text": "Platform mesti memberikan penjelasan bertulis tentang keputusan penyahaktifan akaun anda.",
+   "fact_ids": [
+    "GIG-6"
+   ]
+  },
+  {
+   "text": "Anda berhak didengar sebelum platform mengambil keputusan untuk menamatkan akses anda.",
+   "fact_ids": [
+    "GIG-6"
+   ]
+  },
+  {
+   "text": "Jika platform menangguhkan akses anda untuk siasatan, ia hanya boleh dilakukan selama maksimum 14 hari dan anda mesti diberi notis bertulis.",
+   "fact_ids": [
+    "GIG-3"
+   ]
+  },
+  {
+   "text": "Jika platform tidak menemui alasan untuk penyahaktifan, ia mesti mengaktifkan semula akses anda dan membayar separuh daripada purata pendapatan harian anda untuk tempoh penangguhan.",
+   "fact_ids": [
+    "GIG-4"
+   ]
+  }
+ ],
+ "rights_30s": "Platform mesti memberikan penjelasan bertulis tentang keputusan penyahaktifan akaun anda. Anda berhak didengar sebelum platform mengambil keputusan untuk menamatkan akses anda. Jika platform menangguhkan akses anda untuk siasatan, ia hanya boleh dilakukan selama maksimum 14 hari dan anda mesti diberi notis bertulis. Jika platform tidak menemui alasan untuk penyahaktifan, ia mesti mengaktifkan semula akses anda dan membayar separuh daripada purata pendapatan harian anda untuk tempoh penangguhan.",
+ "low_confidence": false,
+ "sources": [
+  {
+   "id": "GIG-6",
+   "title": "Gig Workers Act 2025 s.14(7)",
+   "url": "https://www.mohr.gov.my/aktapekerjagig2025/assets/documents/Act%20872.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "GIG-3",
+   "title": "Gig Workers Act 2025 s.14(3)",
+   "url": "https://www.mohr.gov.my/aktapekerjagig2025/assets/documents/Act%20872.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "GIG-4",
+   "title": "Gig Workers Act 2025 s.14(5)",
+   "url": "https://www.mohr.gov.my/aktapekerjagig2025/assets/documents/Act%20872.pdf",
+   "verified_on": "2026-12-05"
+  }
+ ],
+ "facts_checked": "2026-12-06",
+ "triage": "Ini kes penyahaktifan akaun pekerja gig tanpa penjelasan yang jelas. Perkara ini dilindungi oleh Akta Pekerja Gig 2025 yang memerlukan platform memberikan penjelasan bertulis dan hak untuk didengar sebelum mengambil tindakan.",
+ "action_plan": [
+  {
+   "step": "Minta penjelasan bertulis daripada platform",
+   "detail": "Hubungi platform e-hailing anda secara bertulis (e-mel atau dalam aplikasi) dan minta penjelasan bertulis lengkap tentang sebab penyahaktifan akaun anda mengikut seksyen 14(9) Akta Pekerja Gig 2025."
+  },
+  {
+   "step": "Simpan semua bukti komunikasi",
+   "detail": "Simpan salinan semua mesej, e-mel, notis dan dokumentasi daripada platform berkaitan penyahaktifan ini."
+  },
+  {
+   "step": "Tunggu penjelasan platform",
+   "detail": "Jika platform memberikan penjelasan dan anda tidak berpuas hati, anda boleh memfailkan aduan conciliation. Jika platform tidak memberikan penjelasan, itu adalah pelanggaran undang-undang."
+  },
+  {
+   "step": "Failkan aduan conciliation dengan JPPM jika perlu",
+   "detail": "Jika anda tidak berpuas hati dengan penjelasan platform, failkan aduan bertulis kepada Conciliator (Jabatan Perhubungan Perusahaan, JPPM) dalam tempoh 60 hari daripada tarikh penjelasan bertulis platform."
+  },
+  {
+   "step": "Sediakan dokumen untuk aduan",
+   "detail": "Kumpulkan bukti: salinan penjelasan platform, rekod pendapatan anda sebelum penyahaktifan, dan bukti kerugian pendapatan selama 3 minggu penangguhan."
+  }
+ ],
+ "agency": {
+  "name": "Jabatan Perhubungan Perusahaan (JPPM) - Conciliator",
+  "how": "Failkan aduan conciliation bertulis kepada JPPM melalui platform eAduan atau pejabat JPPM terdekat di tempat anda bekerja, dalam tempoh 60 hari daripada tarikh penjelasan bertulis platform tentang penyahaktifan."
+ },
+ "documents": [
+  "Salinan semua notis atau mesej daripada platform tentang penyahaktifan",
+  "Penjelasan bertulis daripada platform (jika ada)",
+  "Rekod pendapatan harian anda untuk 30 hari sebelum penyahaktifan",
+  "Bukti kerugian pendapatan semasa penangguhan 3 minggu",
+  "Salinan syarat perkhidmatan akaun e-hailing anda",
+  "Rekod komunikasi anda dengan platform (e-mel, mesej dalam aplikasi)"
+ ],
+ "law_refs": [
+  "Gig Workers Act 2025 s.14(1)",
+  "Gig Workers Act 2025 s.14(2)",
+  "Gig Workers Act 2025 s.14(3)",
+  "Gig Workers Act 2025 s.14(5)",
+  "Gig Workers Act 2025 s.14(6)",
+  "Gig Workers Act 2025 s.14(7)"
+ ],
+ "letter": "Kepada: [PLATFORM E-HAILING]\n\nPerkara: Permintaan Penjelasan Bertulis Penyahaktifan Akaun\n\nSaya, [NAME], pemegang akaun [ACCOUNT NUMBER/ID], ingin meminta penjelasan bertulis tentang penyahaktifan akaun saya yang berlaku pada [DATE DEACTIVATION STARTED].\n\nApa yang berlaku: Akaun saya telah dinyahaktifkan selama 3 minggu tanpa sebarang notis atau penjelasan yang jelas. Saya tidak dapat mencari pendapatan semasa tempoh ini dan mengalami kerugian kewangan yang ketara.\n\nPerkara yang saya pohon: Saya meminta penjelasan bertulis lengkap tentang sebab penyahaktifan akaun saya, mengikut seksyen 14(9) Akta Pekerja Gig 2025. Jika penyahaktifan ini tidak wajar, saya meminta akaun saya diaktifkan semula dan pembayaran pampasan sebagaimana yang diperuntukkan oleh undang-undang.\n\nSaya lampirkan salinan dokumen yang ada: rekod pendapatan sebelum penyahaktifan, bukti kerugian pendapatan, dan salinan semua komunikasi berkaitan.\n\nSila sahkan secara bertulis penerimaan permintaan ini dan maklumkan penjelasan anda dalam masa yang munasabah.\n\nYang benar,\n[NAME]",
+ "whatsapp": "HAK AKU: Akaun e-hailing anda dinyahaktifkan tanpa penjelasan bertulis. Akta Pekerja Gig 2025 memerlukan platform memberi penjelasan bertulis dan hak didengar. Minta penjelasan bertulis daripada platform. Jika tidak berpuas hati, failkan aduan conciliation dengan JPPM dalam 60 hari daripada penjelasan platform. Simpan semua bukti komunikasi dan rekod pendapatan.",
+ "deadline": {
+  "kind": "rule",
+  "status": "info",
+  "headline": "Kerja gig: anda boleh memfailkan aduan pertikaian bertulis kepada Pendamai (JPPM) dalam tempoh 60 hari. Bagi penyahaktifan, kira dari tarikh penjelasan bertulis platform tentang keputusannya. Bagi pertikaian lain, 60 hari dikira dari tarikh pertikaian berbangkit, tarikh keputusan, atau hari ke-30 selepas aduan dibuat (Peraturan-Peraturan Pekerja Gig (Prosiding Pendamaian) 2026, per. 2).",
+  "rule": "Kerja gig: anda boleh memfailkan aduan pertikaian bertulis kepada Pendamai (JPPM) dalam tempoh 60 hari. Bagi penyahaktifan, kira dari tarikh penjelasan bertulis platform tentang keputusannya. Bagi pertikaian lain, 60 hari dikira dari tarikh pertikaian berbangkit, tarikh keputusan, atau hari ke-30 selepas aduan dibuat (Peraturan-Peraturan Pekerja Gig (Prosiding Pendamaian) 2026, per. 2)."
+ },
+ "today": "2026-12-06",
+ "language": "ms",
+ "disclaimer": "Maklumat undang-undang sahaja, bukan nasihat guaman. Bukan perkhidmatan rasmi kerajaan.",
+ "checklist": [
+  "Salinan kad pengenalan",
+  "Terma atau perjanjian platform",
+  "Notis atau penjelasan platform",
+  "Rekod pendapatan",
+  "Mesej dan e-mel berkaitan"
+ ],
+ "process_id": "gig_dispute"
+}

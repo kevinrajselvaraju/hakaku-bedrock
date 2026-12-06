@@ -1,1 +1,112 @@
-{"todo": "Replace this whole file with a real /analyze response for this example, then have a teammate check it."}
+{
+ "area": "work",
+ "issue_type": "wage_claim",
+ "event_date": "2026-11-16",
+ "urgency": "high",
+ "rights": [
+  {
+   "text": "Your employer must pay all wages due no later than the day your employment ends.",
+   "fact_ids": [
+    "EMP-20"
+   ]
+  },
+  {
+   "text": "You can complain to the Labour Department about unpaid wages without any time limit being verified.",
+   "fact_ids": [
+    "EMP-1"
+   ]
+  },
+  {
+   "text": "If the amount is RM5,000 or less, you can file a small claim in the Magistrate's Court without a lawyer.",
+   "fact_ids": [
+    "SCL-1"
+   ]
+  }
+ ],
+ "rights_30s": "Your employer must pay all wages due no later than the day your employment ends. You can complain to the Labour Department about unpaid wages without any time limit being verified. If the amount is RM5,000 or less, you can file a small claim in the Magistrate's Court without a lawyer.",
+ "low_confidence": false,
+ "sources": [
+  {
+   "id": "EMP-20",
+   "title": "Employment Act 1955 s.19(1)",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1744567_BI/Reprint%20Act%20265%20(Final).pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "EMP-1",
+   "title": "Employment Act 1955 s.69(1)",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1744567_BI/Reprint%20Act%20265%20(Final).pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "SCL-1",
+   "title": "Judiciary of Malaysia, small claim guide (Order 93, Rules of Court 2012)",
+   "url": "https://ekss-portal.kehakiman.gov.my/portals/media/attachments/Self-Representative/Small%20Claim.pdf",
+   "verified_on": "2026-12-05"
+  }
+ ],
+ "facts_checked": "2026-12-06",
+ "triage": "This is a wage claim for unpaid final salary after dismissal. The employer must pay all wages due by the end of the employment contract, and you have the right to recover unpaid wages through the Labour Department or small claims court.",
+ "action_plan": [
+  {
+   "step": "Gather evidence",
+   "detail": "Collect your employment contract, all payslips, bank statements showing salary payments, any messages from your employer about the dismissal, and a record of the unpaid amount and the period it covers."
+  },
+  {
+   "step": "Calculate the exact amount owed",
+   "detail": "Work out the total unpaid wages for the final pay period, including any accrued leave or other entitlements if your contract or the law requires them to be paid on termination."
+  },
+  {
+   "step": "Send a written demand",
+   "detail": "Write to your employer asking for payment of the unpaid wages, with a breakdown, and give them a reasonable deadline to reply (for example 7 days)."
+  },
+  {
+   "step": "Contact the Labour Department if unpaid",
+   "detail": "If your employer does not pay after your demand, go to the Labour Department (Jabatan Tenaga Kerja, JTK) office nearest your workplace with your payslips, contract and evidence of the unpaid amount."
+  },
+  {
+   "step": "Consider small claims if amount is RM5,000 or less",
+   "detail": "If the unpaid wages are RM5,000 or less and the Labour Department route is slow, you can file a small claim at the Magistrate's Court without needing a lawyer."
+  },
+  {
+   "step": "Get legal advice if needed",
+   "detail": "If you cannot afford a lawyer or need help, contact the Legal Aid Department (Jabatan Bantuan Guaman, JBG) early with your documents and a statutory declaration about your income."
+  }
+ ],
+ "agency": {
+  "name": "Labour Department (Jabatan Tenaga Kerja, JTK)",
+  "how": "Visit the JTK office nearest your workplace with your employment contract, payslips, and evidence of the unpaid wages. You can also complain about unpaid wages under section 69 of the Employment Act 1955."
+ },
+ "documents": [
+  "Employment contract or letter of offer",
+  "All payslips for the final pay period",
+  "Bank statements showing salary payments received",
+  "Messages, emails or letters from your employer about the dismissal",
+  "Written record of the unpaid amount and the period it covers",
+  "Proof of any accrued leave or other entitlements owed on termination"
+ ],
+ "law_refs": [
+  "Employment Act 1955 s.19(1)",
+  "Employment Act 1955 s.69(1)",
+  "Judiciary of Malaysia, small claim guide (Order 93, Rules of Court 2012)"
+ ],
+ "letter": "[NAME]\n[IC NUMBER]\n[ADDRESS]\n\n[DATE]\n\nTo: [OTHER PARTY]\n\nSubject: Demand for unpaid final salary\n\nI was employed by you as (job title) and my employment ended on 16 November 2026. My final salary for (period) has not been paid.\n\nThe unpaid amount is (amount). Please pay this in full and provide a written breakdown of the payment.\n\nPlease reply in writing by (date: suggest 7 days from sending this letter).\n\nI am keeping my payslips, bank records and all documents relating to my employment. If this is not resolved, I will lodge a complaint with the Labour Department (Jabatan Tenaga Kerja).\n\nYours faithfully,\n[NAME]",
+ "whatsapp": "HAK AKU: Gaji akhir anda mesti dibayar pada hari kontrak kerja tamat. Kumpul bukti: kontrak, slip gaji, penyata bank. Hantar surat tuntutan kepada majikan. Jika tidak dibayar, adukan ke Jabatan Tenaga Kerja (JTK) atau mahkamah tuntutan kecil jika jumlah ≤RM5,000.</whatsapp>\n</invoke>",
+ "deadline": {
+  "kind": "rule",
+  "status": "info",
+  "headline": "Unpaid wages: the time limit depends on where you work. Sabah: no complaint after six years from when the claim arose (Labour Ordinance Sabah s.129B). Peninsular Malaysia and Sarawak: no wage-claim time limit is stated in our verified facts, so act early and keep your payslips.",
+  "rule": "Unpaid wages: the time limit depends on where you work. Sabah: no complaint after six years from when the claim arose (Labour Ordinance Sabah s.129B). Peninsular Malaysia and Sarawak: no wage-claim time limit is stated in our verified facts, so act early and keep your payslips."
+ },
+ "today": "2026-12-06",
+ "language": "en",
+ "disclaimer": "Legal information only, not legal advice. Not an official government service.",
+ "checklist": [
+  "Copy of your identity card",
+  "Employment contract or offer letter",
+  "Recent payslips",
+  "Bank statements showing payments",
+  "Record of days and hours worked"
+ ],
+ "process_id": "wage_claim"
+}

@@ -1,1 +1,112 @@
-{"todo": "Replace this whole file with a real /analyze response for this example, then have a teammate check it."}
+{
+ "area": "scam",
+ "issue_type": "other",
+ "event_date": null,
+ "urgency": "high",
+ "rights": [
+  {
+   "text": "Anda berhak menghubungi bank anda dan Pusat Respons Scam Nasional (997) dalam masa 24 jam untuk melaporkan transaksi tanpa kebenaran.",
+   "fact_ids": [
+    "SCAM-1",
+    "SCAM-2"
+   ]
+  },
+  {
+   "text": "Anda berhak membuat laporan polis di balai polis terdekat untuk mendokumenkan penipuan ini.",
+   "fact_ids": [
+    "SCAM-1"
+   ]
+  },
+  {
+   "text": "Jika bank anda tidak menyelesaikan aduan dalam masa 60 hari atau anda tidak berpuas hati dengan keputusan akhir, anda boleh membuat aduan kepada Perkhidmatan Ombudsman Pasaran Kewangan (FMOS) dalam masa 6 bulan.",
+   "fact_ids": [
+    "SCAM-8"
+   ]
+  }
+ ],
+ "rights_30s": "Anda berhak menghubungi bank anda dan Pusat Respons Scam Nasional (997) dalam masa 24 jam untuk melaporkan transaksi tanpa kebenaran. Anda berhak membuat laporan polis di balai polis terdekat untuk mendokumenkan penipuan ini. Jika bank anda tidak menyelesaikan aduan dalam masa 60 hari atau anda tidak berpuas hati dengan keputusan akhir, anda boleh membuat aduan kepada Perkhidmatan Ombudsman Pasaran Kewangan (FMOS) dalam masa 6 bulan.",
+ "low_confidence": false,
+ "sources": [
+  {
+   "id": "SCAM-1",
+   "title": "Bank Negara Malaysia FAQ on scams",
+   "url": "https://www.bnm.gov.my/faqs/scams",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "SCAM-2",
+   "title": "Bank Negara Malaysia FAQ on scams",
+   "url": "https://www.bnm.gov.my/faqs/scams",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "SCAM-8",
+   "title": "Financial Markets Ombudsman Service",
+   "url": "https://www.fmos.org.my/en/our-scope/",
+   "verified_on": "2026-12-05"
+  }
+ ],
+ "facts_checked": "2026-12-06",
+ "triage": "Ini kes penipuan dalam talian melibatkan akaun bank anda. Anda perlu bertindak dengan segera untuk menghentikan pemindahan dana dan memulihkan wang anda.",
+ "action_plan": [
+  {
+   "step": "Hubungi hotline bank anda dengan segera",
+   "detail": "Bank anda menjalankan hotline scam 24 jam. Beritahu mereka tentang pemindahan RM8,000 yang tidak sah dan minta mereka mengambil tindakan segera untuk menghentikan transaksi lanjut."
+  },
+  {
+   "step": "Hubungi Pusat Respons Scam Nasional (NSRC) di 997",
+   "detail": "Hubungi 997 dalam masa 24 jam dari insiden scam. Jam operasi ialah 8 pagi hingga 8 malam setiap hari termasuk hujung minggu dan hari cuti umum. Tindakan cepat dapat mengurangkan kerugian."
+  },
+  {
+   "step": "Buat laporan polis",
+   "detail": "Pergi ke balai polis terdekat dan buat laporan rasmi tentang penipuan ini. Bawa bukti seperti tangkapan skrin, mesej daripada penipu, dan butiran transaksi bank anda."
+  },
+  {
+   "step": "Simpan semua rekod",
+   "detail": "Simpan slip bank-in, butiran transaksi, tangkapan skrin, mesej sembang, nombor telefon dan nombor akaun yang digunakan oleh penipu."
+  },
+  {
+   "step": "Failkan aduan rasmi dengan bank anda",
+   "detail": "Selepas menghubungi bank, hantar aduan bertulis tentang transaksi tanpa kebenaran. Minta keputusan akhir bank dalam bentuk bertulis."
+  },
+  {
+   "step": "Jika tidak berpuas hati, hubungi FMOS",
+   "detail": "Jika bank anda tidak bertindak balas dalam 60 hari atau anda tidak berpuas hati dengan keputusan akhir, anda boleh membuat aduan kepada Perkhidmatan Ombudsman Pasaran Kewangan (FMOS) dalam masa 6 bulan daripada menerima keputusan akhir bank."
+  }
+ ],
+ "agency": {
+  "name": "Pusat Respons Scam Nasional (NSRC) / Jabatan Perhubungan Perusahaan Malaysia (JPPM) dan Polis Diraja Malaysia (PDRM)",
+  "how": "Hubungi 997 dalam masa 24 jam (8 pagi hingga 8 malam). Buat laporan polis di balai polis terdekat. Hubungi hotline scam bank anda."
+ },
+ "documents": [
+  "Tangkapan skrin semua mesej daripada penipu",
+  "Butiran transaksi bank (tarikh, masa, amaun, akaun penerima)",
+  "Slip bank-in atau bukti pemindahan",
+  "Nombor telefon dan akaun yang digunakan oleh penipu",
+  "Rekod semua panggilan atau komunikasi dengan bank",
+  "Laporan polis (selepas dibuat)"
+ ],
+ "law_refs": [
+  "Bank Negara Malaysia FAQ on scams",
+  "Bank Negara Malaysia, Scams and Fraud",
+  "Financial Markets Ombudsman Service"
+ ],
+ "letter": "Kepada Pusat Respons Scam Nasional (NSRC) / Balai Polis Terdekat\n\nPerkara: Laporan Penipuan dan Pemindahan Dana Tanpa Kebenaran\n\nSaya ingin melaporkan insiden penipuan yang melibatkan akaun bank saya.\n\nApa yang berlaku: Seseorang menyamar sebagai pegawai bank dan menipu saya. Mereka memindahkan RM8,000 daripada akaun saya sejam yang lalu tanpa kebenaran saya. Saya tidak memberikan persetujuan untuk pemindahan ini dan ini adalah transaksi tanpa kebenaran.\n\nPerkara yang saya pohon: Saya memohon agar tindakan segera diambil untuk menghentikan pemindahan dana lanjut, mengesan dana yang dicuri, dan memulihkan wang saya. Saya juga meminta laporan rasmi untuk tujuan aduan kepada bank saya.\n\nSaya lampirkan salinan dokumen yang ada: tangkapan skrin mesej daripada penipu, butiran transaksi bank, dan rekod komunikasi dengan bank saya. Sila sahkan secara bertulis penerimaan laporan ini dan maklumkan langkah seterusnya.\n\nYang benar,\n[NAME]",
+ "whatsapp": "HAK AKU: Anda telah ditipu. Hubungi bank anda dan 997 SEKARANG (dalam 24 jam, 8 pagi-8 malam). Buat laporan polis. Simpan semua bukti: tangkapan skrin, mesej, butiran transaksi. Failkan aduan rasmi dengan bank. Jika tidak berpuas hati dalam 60 hari, hubungi FMOS dalam 6 bulan.",
+ "deadline": {
+  "kind": "rule",
+  "status": "urgent",
+  "headline": "Penipuan: hubungi talian hotline bank anda (24 jam) dan Pusat Respons Scam Kebangsaan di 997 sekarang (panggilan 997 mesti dibuat dalam 24 jam selepas penipuan, 8 pagi hingga 8 malam setiap hari), kemudian buat laporan polis. Jika bank kemudian enggan membantu, anda boleh ke FMOS dalam 6 bulan dari keputusan akhir bank.",
+  "rule": "Penipuan: hubungi talian hotline bank anda (24 jam) dan Pusat Respons Scam Kebangsaan di 997 sekarang (panggilan 997 mesti dibuat dalam 24 jam selepas penipuan, 8 pagi hingga 8 malam setiap hari), kemudian buat laporan polis. Jika bank kemudian enggan membantu, anda boleh ke FMOS dalam 6 bulan dari keputusan akhir bank."
+ },
+ "today": "2026-12-06",
+ "language": "ms",
+ "disclaimer": "Maklumat undang-undang sahaja, bukan nasihat guaman. Bukan perkhidmatan rasmi kerajaan.",
+ "checklist": [
+  "Salinan kad pengenalan",
+  "Mesej dan e-mel berkaitan",
+  "Resit atau bukti bayaran",
+  "Gambar atau video"
+ ],
+ "process_id": ""
+}

@@ -1,1 +1,154 @@
-{"todo": "Replace this whole file with a real /analyze response for this example, then have a teammate check it."}
+{
+ "area": "consumer",
+ "issue_type": "consumer_claim",
+ "event_date": null,
+ "urgency": "medium",
+ "rights": [
+  {
+   "text": "Barang yang dibeli melalui kontrak mesti sepadan dengan penerangan dan berkualiti boleh jual, dan pembeli boleh menolak barang yang tidak memenuhi syarat ini.",
+   "fact_ids": [
+    "SOG-5",
+    "SOG-6"
+   ]
+  },
+  {
+   "text": "Pembeli yang menolak barang hanya perlu memberitahu penjual; tidak perlu mengembalikan barang kepada penjual.",
+   "fact_ids": [
+    "SOG-9"
+   ]
+  },
+  {
+   "text": "Tuntutan pengguna sehingga RM50,000 boleh difailkan di Tribunal Tuntutan Pengguna Malaysia, di mana tiada peguam dibenarkan di perbicaraan dan keputusan adalah muktamad.",
+   "fact_ids": [
+    "CON-1",
+    "CON-12",
+    "CON-15"
+   ]
+  },
+  {
+   "text": "Kontrak dalam talian dan tandatangan elektronik adalah sah jika memenuhi syarat undang-undang, dan penjual tidak boleh menolak tuntutan hanya kerana pembelian dilakukan dalam talian.",
+   "fact_ids": [
+    "ECA-3",
+    "ECA-4"
+   ]
+  }
+ ],
+ "rights_30s": "Barang yang dibeli melalui kontrak mesti sepadan dengan penerangan dan berkualiti boleh jual, dan pembeli boleh menolak barang yang tidak memenuhi syarat ini. Pembeli yang menolak barang hanya perlu memberitahu penjual; tidak perlu mengembalikan barang kepada penjual. Tuntutan pengguna sehingga RM50,000 boleh difailkan di Tribunal Tuntutan Pengguna Malaysia, di mana tiada peguam dibenarkan di perbicaraan dan keputusan adalah muktamad. Kontrak dalam talian dan tandatangan elektronik adalah sah jika memenuhi syarat undang-undang, dan penjual tidak boleh menolak tuntutan hanya kerana pembelian dilakukan dalam talian.",
+ "low_confidence": false,
+ "sources": [
+  {
+   "id": "SOG-5",
+   "title": "Sale of Goods Act 1957 (Act 382), reprint to 1 January 2006 s.15",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20382.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "SOG-6",
+   "title": "Sale of Goods Act 1957 (Act 382), reprint to 1 January 2006 s.16(1)",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20382.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "SOG-9",
+   "title": "Sale of Goods Act 1957 (Act 382), reprint to 1 January 2006 s.43",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20382.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "CON-1",
+   "title": "Consumer Protection Act 1999 s.98(1)",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1690994_BI/011121_Act%20599_final.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "CON-12",
+   "title": "Consumer Protection Act 1999 s.108(1)",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1690994_BI/011121_Act%20599_final.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "CON-15",
+   "title": "Consumer Protection Act 1999 s.116",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1690994_BI/011121_Act%20599_final.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "ECA-3",
+   "title": "Electronic Commerce Act 2006 (Act 658) s.6",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20658.pdf",
+   "verified_on": "2026-12-06"
+  },
+  {
+   "id": "ECA-4",
+   "title": "Electronic Commerce Act 2006 (Act 658) s.7",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20658.pdf",
+   "verified_on": "2026-12-06"
+  }
+ ],
+ "facts_checked": "2026-12-06",
+ "triage": "Ini ialah tuntutan pengguna untuk telefon yang rosak selepas pembelian dalam talian. Penjual enggan memberi bayaran balik, dan amaun RM1,200 berada dalam bidang kuasa Tribunal Tuntutan Pengguna.",
+ "action_plan": [
+  {
+   "step": "Tulis kepada penjual",
+   "detail": "Beritahu penjual secara bertulis bahawa anda menolak telefon kerana rosak dan minta bayaran balik penuh. Sertakan tarikh pembelian, harga, dan bukti kerosakan (gambar atau video). Berikan tempoh munasabah untuk penjual membalas, contohnya 7 hingga 14 hari."
+  },
+  {
+   "step": "Simpan semua bukti",
+   "detail": "Simpan resit pembelian, mesej daripada penjual, gambar atau video kerosakan, dan sebarang komunikasi lain. Ini penting untuk membuktikan tuntutan anda."
+  },
+  {
+   "step": "Kunjungi laman web Tribunal",
+   "detail": "Jika penjual tidak membalas atau enggan memberi bayaran balik, lawati https://ttpm.kpdn.gov.my/ untuk memahami proses dan memuat turun borang tuntutan."
+  },
+  {
+   "step": "Failkan tuntutan di Tribunal",
+   "detail": "Isi borang tuntutan dengan butiran lengkap: nama penjual, amaun RM1,200, tarikh pembelian, dan penjelasan kerosakan. Bayar yuran yang ditetapkan dan failkan melalui sistem e-Tribunal."
+  },
+  {
+   "step": "Hadiri perbicaraan",
+   "detail": "Tribunal akan memberitahu anda tarikh perbicaraan. Hadir dengan bukti (resit, gambar, mesej). Anda tidak boleh membawa peguam, tetapi boleh membawa saksi atau dokumen."
+  },
+  {
+   "step": "Tunggu keputusan",
+   "detail": "Tribunal akan membuat keputusan dalam tempoh 60 hari dari hari pertama perbicaraan jika boleh. Keputusan adalah muktamad dan boleh dikuatkuasakan seperti perintah Mahkamah Majistret."
+  }
+ ],
+ "agency": {
+  "name": "Tribunal Tuntutan Pengguna Malaysia (TTPM)",
+  "how": "Failkan tuntutan melalui sistem e-Tribunal di https://ttpm.kpdn.gov.my/ dengan borang yang ditetapkan dan yuran yang diperlukan. Tribunal ini diuruskan oleh Kementerian Perdagangan Dalam Negeri dan Kos Hidup (KPDN)."
+ },
+ "documents": [
+  "Resit atau bukti pembelian dalam talian (contohnya e-mel pengesahan, invois, atau tangkapan skrin)",
+  "Gambar atau video yang menunjukkan kerosakan pada telefon",
+  "Mesej atau e-mel daripada penjual (jika ada)",
+  "Salinan surat bertulis kepada penjual meminta bayaran balik",
+  "Salinan balasan penjual (jika ada)"
+ ],
+ "law_refs": [
+  "Sale of Goods Act 1957 (Act 382), reprint to 1 January 2006 s.15",
+  "Sale of Goods Act 1957 (Act 382), reprint to 1 January 2006 s.16(1)",
+  "Sale of Goods Act 1957 (Act 382), reprint to 1 January 2006 s.43",
+  "Consumer Protection Act 1999 s.98(1)",
+  "Consumer Protection Act 1999 s.108(1)",
+  "Consumer Protection Act 1999 s.116"
+ ],
+ "letter": "Nama saya: [NAME]\nNo. Kad Pengenalan: [IC NUMBER]\nAlamat: [ADDRESS]\n\n[DATE]\n\nKepada: [OTHER PARTY]\n\nPerkara: Permohonan bayaran balik untuk telefon yang rosak\n\nPada [tarikh pembelian] saya membeli satu unit telefon daripada pihak tuan melalui talian dengan harga RM1,200. Selepas 2 minggu, telefon tersebut rosak dan tidak berfungsi dengan baik.\n\nSaya telah memberitahu pihak tuan tentang kerosakan ini, tetapi pihak tuan enggan memberikan bayaran balik. Telefon ini tidak sepadan dengan penerangan yang dijanjikan dan tidak berkualiti boleh jual.\n\nSila kembalikan jumlah RM1,200 yang saya bayar dengan segera. Saya menyimpan resit pembelian, gambar kerosakan, dan semua komunikasi berkaitan perkara ini.\n\nSila balas secara bertulis sebelum [tarikh balasan, contohnya 14 hari dari surat ini]. Jika perkara ini tidak diselesaikan, saya akan membawa tuntutan ini kepada Tribunal Tuntutan Pengguna Malaysia.\n\nYang benar,\n[NAME]",
+ "whatsapp": "HAK AKU: Telefon RM1,200 rosak selepas 2 minggu. Penjual enggan bayar balik. Tulis kepada penjual meminta bayaran balik dengan bukti kerosakan. Jika penjual tidak membalas, failkan tuntutan di Tribunal Tuntutan Pengguna Malaysia (ttpm.kpdn.gov.my). Tribunal boleh mendengar tuntutan sehingga RM50,000, tiada peguam di perbicaraan, dan keputusan adalah muktamad.",
+ "deadline": {
+  "kind": "rule",
+  "status": "unknown",
+  "headline": "Tuntutan pengguna di Tribunal Tuntutan Pengguna Malaysia (TTPM): tuntut dalam tempoh 3 tahun.",
+  "rule": "Tuntutan pengguna di Tribunal Tuntutan Pengguna Malaysia (TTPM): tuntut dalam tempoh 3 tahun."
+ },
+ "today": "2026-12-06",
+ "language": "ms",
+ "disclaimer": "Maklumat undang-undang sahaja, bukan nasihat guaman. Bukan perkhidmatan rasmi kerajaan.",
+ "checklist": [
+  "Salinan kad pengenalan",
+  "Resit atau bukti bayaran",
+  "Kad waranti atau iklan",
+  "Gambar atau video",
+  "Mesej dan e-mel berkaitan"
+ ],
+ "process_id": "consumer_claim"
+}

@@ -1,1 +1,98 @@
-{"todo": "Replace this whole file with a real /analyze response for this example, then have a teammate check it."}
+{
+ "area": "harassment",
+ "issue_type": "domestic_violence",
+ "event_date": null,
+ "urgency": "high",
+ "rights": [
+  {
+   "text": "Anda boleh memohon perintah perlindungan kecemasan dari pegawai kebajikan sosial yang diberi kuasa, tanpa perlu laporan polis.",
+   "fact_ids": [
+    "DV-4"
+   ]
+  },
+  {
+   "text": "Perintah perlindungan kecemasan boleh dikeluarkan dalam masa dua jam jika boleh dilakukan, dan sah selama tujuh hari.",
+   "fact_ids": [
+    "DV-4"
+   ]
+  },
+  {
+   "text": "Anda boleh memohon perintah perlindungan dari mahkamah untuk menghalang suami daripada menggunakan kekerasan terhadap anda.",
+   "fact_ids": [
+    "DV-2"
+   ]
+  }
+ ],
+ "rights_30s": "Anda boleh memohon perintah perlindungan kecemasan dari pegawai kebajikan sosial yang diberi kuasa, tanpa perlu laporan polis. Perintah perlindungan kecemasan boleh dikeluarkan dalam masa dua jam jika boleh dilakukan, dan sah selama tujuh hari. Anda boleh memohon perintah perlindungan dari mahkamah untuk menghalang suami daripada menggunakan kekerasan terhadap anda.",
+ "low_confidence": false,
+ "sources": [
+  {
+   "id": "DV-4",
+   "title": "Domestic Violence (Amendment) Act 2017 s.3A",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20170921_A1538_BI_WJW009193%20BI.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "DV-2",
+   "title": "Domestic Violence Act 1994 s.5",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20521.pdf",
+   "verified_on": "2026-12-05"
+  }
+ ],
+ "facts_checked": "2026-12-06",
+ "triage": "Ini kes kekerasan dalam rumah tangga. Anda telah dipukul oleh suami dan takut pulang, jadi anda memerlukan perlindungan segera.",
+ "action_plan": [
+  {
+   "step": "Hubungi pegawai kebajikan sosial atau pejabat Jabatan Kebajikan Masyarakat terdekat sekarang juga",
+   "detail": "Beritahu mereka anda telah dipukul dan takut. Minta perintah perlindungan kecemasan. Anda tidak perlu laporan polis untuk ini."
+  },
+  {
+   "step": "Jika tidak dapat hubungi pegawai kebajikan sosial, hubungi polis",
+   "detail": "Buat laporan polis tentang kekerasan. Ini akan membantu anda mendapatkan perlindungan."
+  },
+  {
+   "step": "Minta tempat selamat untuk tinggal sementara",
+   "detail": "Pegawai kebajikan sosial atau polis boleh membantu anda mencari tempat selamat atau rumah perlindungan."
+  },
+  {
+   "step": "Mohon perintah perlindungan di mahkamah",
+   "detail": "Selepas perintah kecemasan, anda boleh memohon perintah perlindungan jangka panjang dari mahkamah untuk melindungi anda lebih lama."
+  },
+  {
+   "step": "Dapatkan bantuan guaman",
+   "detail": "Hubungi Jabatan Bantuan Guaman untuk mendapatkan nasihat undang-undang percuma dan bantuan dalam prosiding mahkamah."
+  }
+ ],
+ "agency": {
+  "name": "Jabatan Kebajikan Masyarakat (Kementerian Pembangunan Wanita, Keluarga dan Masyarakat)",
+  "how": "Hubungi pejabat terdekat atau hubungi polis untuk dirujuk. Permohonan perintah perlindungan kecemasan boleh dibuat di mana-mana daerah di mana anda tinggal, suami tinggal, kekerasan berlaku, atau anda ditempatkan sementara."
+ },
+ "documents": [
+  "Laporan polis (jika ada)",
+  "Bukti kecederaan (foto, laporan doktor)",
+  "Dokumen pengenalan diri",
+  "Bukti perkahwinan (sijil nikah)"
+ ],
+ "law_refs": [
+  "Domestic Violence (Amendment) Act 2017 s.3A",
+  "Domestic Violence Act 1994 s.5"
+ ],
+ "letter": "Kepada Jabatan Bantuan Guaman\n\nPerkara: Permohonan bantuan guaman bagi kes kekerasan dalam rumah tangga\n\nSaya memerlukan bantuan guaman bagi perkara berikut: Suami saya telah memukul saya malam tadi. Saya takut pulang dan memerlukan perlindungan segera.\n\nOrang yang terlibat ialah suami saya. Perkara yang saya bimbangkan sekarang: Saya memerlukan perintah perlindungan dari mahkamah untuk menghalang suami daripada menggunakan kekerasan terhadap saya, dan nasihat tentang hak-hak saya.\n\nSila maklumkan sama ada pihak tuan boleh membantu, dokumen yang perlu dibawa dan bila saya boleh berjumpa pegawai dengan segera.\n\nYang benar,\n______",
+ "whatsapp": "HAK AKU: Anda telah dipukul oleh suami. Hubungi pegawai kebajikan sosial atau polis sekarang untuk minta perintah perlindungan kecemasan—tidak perlu laporan polis. Perintah boleh dikeluarkan dalam dua jam. Hubungi juga Jabatan Bantuan Guaman untuk bantuan undang-undang percuma.",
+ "deadline": {
+  "kind": "rule",
+  "status": "urgent",
+  "headline": "Keganasan rumah tangga: anda boleh memohon Perintah Perlindungan Kecemasan daripada Jabatan Kebajikan Masyarakat pada bila-bila masa, tanpa laporan polis. Ia biasanya dikeluarkan dalam masa kira-kira 2 jam dan sah selama 7 hari (Akta Keganasan Rumah Tangga 1994 s.3A). Jika anda dalam bahaya, hubungi 999.",
+  "rule": "Keganasan rumah tangga: anda boleh memohon Perintah Perlindungan Kecemasan daripada Jabatan Kebajikan Masyarakat pada bila-bila masa, tanpa laporan polis. Ia biasanya dikeluarkan dalam masa kira-kira 2 jam dan sah selama 7 hari (Akta Keganasan Rumah Tangga 1994 s.3A). Jika anda dalam bahaya, hubungi 999."
+ },
+ "today": "2026-12-06",
+ "language": "ms",
+ "disclaimer": "Maklumat undang-undang sahaja, bukan nasihat guaman. Bukan perkhidmatan rasmi kerajaan.",
+ "checklist": [
+  "Salinan kad pengenalan",
+  "Laporan perubatan atau gambar kecederaan",
+  "Laporan polis, jika ada",
+  "Mesej dan e-mel berkaitan"
+ ],
+ "process_id": ""
+}

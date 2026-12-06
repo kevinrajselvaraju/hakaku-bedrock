@@ -1,1 +1,107 @@
-{"todo": "Replace this whole file with a real /analyze response for this example, then have a teammate check it."}
+{
+ "area": "family",
+ "issue_type": "domestic_violence",
+ "event_date": null,
+ "urgency": "high",
+ "rights": [
+  {
+   "text": "You can get an emergency protection order from a social welfare officer within two hours, without needing a police report.",
+   "fact_ids": [
+    "DV-4"
+   ]
+  },
+  {
+   "text": "You can ask the court for a protection order that stops your husband from using violence against you.",
+   "fact_ids": [
+    "DV-2"
+   ]
+  },
+  {
+   "text": "You can ask the court to order your husband to leave the shared home if needed for your safety.",
+   "fact_ids": [
+    "DV-3"
+   ]
+  }
+ ],
+ "rights_30s": "You can get an emergency protection order from a social welfare officer within two hours, without needing a police report. You can ask the court for a protection order that stops your husband from using violence against you. You can ask the court to order your husband to leave the shared home if needed for your safety.",
+ "low_confidence": false,
+ "sources": [
+  {
+   "id": "DV-4",
+   "title": "Domestic Violence (Amendment) Act 2017 s.3A",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/20170921_A1538_BI_WJW009193%20BI.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "DV-2",
+   "title": "Domestic Violence Act 1994 s.5",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20521.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "DV-3",
+   "title": "Domestic Violence Act 1994 s.6",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20521.pdf",
+   "verified_on": "2026-12-05"
+  }
+ ],
+ "facts_checked": "2026-12-06",
+ "triage": "This is a domestic violence case. You have been physically injured by your spouse and need immediate protection.",
+ "action_plan": [
+  {
+   "step": "Go to a social welfare office now",
+   "detail": "Ask for an emergency protection order. You do not need a police report. The officer can issue one within two hours and it lasts seven days."
+  },
+  {
+   "step": "Tell the social welfare officer or police where you are staying safely",
+   "detail": "They will help you stay safe while the order is in place."
+  },
+  {
+   "step": "Go to court to apply for a longer protection order",
+   "detail": "After the emergency order, you can ask the court for a protection order that lasts longer and may include an order for your husband to leave the home."
+  },
+  {
+   "step": "Bring documents to court",
+   "detail": "Bring the emergency protection order, any photos of injuries, medical records, messages or evidence of the violence, and witness names if anyone saw what happened."
+  },
+  {
+   "step": "Ask for legal help if you need it",
+   "detail": "Contact the nearest Legal Aid office (Jabatan Bantuan Guaman) to ask about free legal help for your court case."
+  }
+ ],
+ "agency": {
+  "name": "Social Welfare Department (Jabatan Kebajikan Masyarakat) or nearest police station",
+  "how": "Go in person to the nearest social welfare office to apply for an emergency protection order, or go to a police station to report the violence and ask for help."
+ },
+ "documents": [
+  "Photos of any injuries or bruises",
+  "Medical records or doctor's report if you have been treated",
+  "Messages, emails or recordings showing threats or violence",
+  "Names and contact details of witnesses who saw the violence",
+  "Emergency protection order (once issued)",
+  "Police report (if you make one)"
+ ],
+ "law_refs": [
+  "Domestic Violence (Amendment) Act 2017 s.3A",
+  "Domestic Violence Act 1994 s.5",
+  "Domestic Violence Act 1994 s.6"
+ ],
+ "letter": "I am writing to ask for urgent legal help.\n\nMy husband hit me last night. I am afraid to return home and do not know what protection I can get.\n\nI need help applying for a protection order and understanding my rights. I am worried about my immediate safety.\n\nPlease tell me whether you can help, what documents I should bring and when I can meet an officer.\n\nYours faithfully,\n[NAME]",
+ "whatsapp": "HAK AKU: Anda boleh dapat perintah perlindungan kecemasan daripada pegawai kebajikan dalam dua jam, tanpa laporan polis. Ia berlaku selama tujuh hari. Kemudian mohon perintah perlindungan jangka panjang di mahkamah. Hubungi Jabatan Kebajikan Masyarakat atau balai polis sekarang.",
+ "deadline": {
+  "kind": "rule",
+  "status": "urgent",
+  "headline": "Domestic violence: you can ask the Social Welfare Department for an Emergency Protection Order at any time, with no police report needed. It is normally issued within about 2 hours and lasts 7 days (Domestic Violence Act 1994 s.3A). If you are in danger, call 999.",
+  "rule": "Domestic violence: you can ask the Social Welfare Department for an Emergency Protection Order at any time, with no police report needed. It is normally issued within about 2 hours and lasts 7 days (Domestic Violence Act 1994 s.3A). If you are in danger, call 999."
+ },
+ "today": "2026-12-06",
+ "language": "en",
+ "disclaimer": "Legal information only, not legal advice. Not an official government service.",
+ "checklist": [
+  "Copy of your identity card",
+  "Medical report or photos of injuries",
+  "Police report, if one was made",
+  "Messages and emails about the matter"
+ ],
+ "process_id": ""
+}

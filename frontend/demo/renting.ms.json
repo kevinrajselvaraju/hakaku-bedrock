@@ -1,1 +1,94 @@
-{"todo": "Replace this whole file with a real /analyze response for this example, then have a teammate check it."}
+{
+ "area": "renting",
+ "issue_type": "deposit",
+ "event_date": null,
+ "urgency": "medium",
+ "rights": [
+  {
+   "text": "Penyewa berhak mendapatkan pampasan jika tuan rumah melanggar perjanjian sewa dengan menahan deposit tanpa alasan yang sah.",
+   "fact_ids": [
+    "TEN-1"
+   ]
+  },
+  {
+   "text": "Perjanjian sewa mesti dibuat dengan persetujuan bebas kedua-dua pihak dan tidak boleh mengandungi syarat yang tidak adil atau menyalahi undang-undang.",
+   "fact_ids": [
+    "CTR-1"
+   ]
+  }
+ ],
+ "rights_30s": "Penyewa berhak mendapatkan pampasan jika tuan rumah melanggar perjanjian sewa dengan menahan deposit tanpa alasan yang sah. Perjanjian sewa mesti dibuat dengan persetujuan bebas kedua-dua pihak dan tidak boleh mengandungi syarat yang tidak adil atau menyalahi undang-undang.",
+ "low_confidence": false,
+ "sources": [
+  {
+   "id": "TEN-1",
+   "title": "Contracts Act 1950 s.74(1)",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20136.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "CTR-1",
+   "title": "Contracts Act 1950 (Act 136), reprint to 1 January 2006 s.10(1)",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20136.pdf",
+   "verified_on": "2026-12-05"
+  }
+ ],
+ "facts_checked": "2026-12-06",
+ "triage": "Ini kes deposit sewa yang ditahan tanpa penjelasan. Penyewa telah berpindah keluar dua bulan lalu tetapi tuan rumah masih menahan deposit RM1,500 tanpa memberikan senarai terperinci atau bukti kerosakan.",
+ "action_plan": [
+  {
+   "step": "Kumpul bukti",
+   "detail": "Simpan perjanjian sewa yang ditandatangani, resit pembayaran deposit, gambar premis semasa pindah keluar, dan semua mesej atau surat daripada tuan rumah."
+  },
+  {
+   "step": "Tulis surat kepada tuan rumah",
+   "detail": "Minta pulangan deposit secara bertulis dengan tarikh akhir yang munasabah (contohnya 14 hari). Jika tuan rumah hendak menahan sebahagian, minta senarai terperinci dengan resit atau gambar kerosakan."
+  },
+  {
+   "step": "Tunggu respons",
+   "detail": "Berikan tuan rumah masa yang munasabah untuk membalas. Simpan semua surat dan bukti."
+  },
+  {
+   "step": "Pertimbangkan tuntutan kecil",
+   "detail": "Jika deposit tidak dikembalikan, anda boleh memfailkan tuntutan di Mahkamah Magistrat melalui prosedur tuntutan kecil (Order 93) kerana jumlah RM1,500 tidak melebihi RM5,000."
+  },
+  {
+   "step": "Dapatkan nasihat undang-undang",
+   "detail": "Hubungi Jabatan Bantuan Guaman (JBG) untuk nasihat percuma jika anda tidak mampu membayar peguam. Bawa perjanjian sewa, resit, gambar dan surat-surat."
+  }
+ ],
+ "agency": {
+  "name": "Jabatan Bantuan Guaman (JBG)",
+  "how": "Hubungi pejabat JBG terdekat dengan membawa deklarasi bersumpah, perjanjian sewa, resit pembayaran deposit, gambar premis, dan semua surat daripada tuan rumah. Anda juga boleh memfailkan tuntutan kecil di Mahkamah Magistrat tanpa peguam."
+ },
+ "documents": [
+  "Perjanjian sewa yang ditandatangani",
+  "Resit pembayaran deposit",
+  "Gambar premis semasa pindah keluar",
+  "Semua mesej, surat e-mel atau surat daripada tuan rumah tentang deposit",
+  "Deklarasi bersumpah tentang keadaan premis semasa pindah keluar"
+ ],
+ "law_refs": [
+  "Contracts Act 1950 s.74(1)",
+  "Contracts Act 1950 (Act 136), reprint to 1 January 2006 s.10(1)"
+ ],
+ "letter": "[NAMA]\n[NO. KP]\n[ALAMAT]\n\n[TARIKH]\n\nKepada: [NAMA TUAN RUMAH]\n\nPerkara: Permohonan Pemulangan Deposit Sewa\n\nSaya telah menyewa [alamat premis sewa] daripada pihak tuan dan telah berpindah keluar pada [tarikh pindah keluar]. Deposit saya sebanyak RM1,500 masih dipegang oleh pihak tuan tanpa penjelasan.\n\nSila pulangkan deposit tersebut dengan segera. Jika pihak tuan hendak menahan sebahagian daripada deposit, sila berikan senarai bertulis yang terperinci berserta resit atau gambar kerosakan yang menjadi alasan penahanan.\n\nSila balas secara bertulis sebelum [tarikh balasan, contohnya 14 hari dari surat ini]. Saya menyimpan perjanjian sewa, resit pembayaran deposit, gambar premis dan semua surat-surat berkaitan.\n\nYang benar,\n[NAMA]",
+ "whatsapp": "HAK AKU: Deposit RM1,500 ditahan tanpa penjelasan. Tiada peraturan tertentu tentang deposit dalam undang-undang yang disahkan. Simpan perjanjian sewa, resit, gambar. Tulis surat kepada tuan rumah minta pulangan. Jika tidak dikembalikan, boleh tuntut di Mahkamah Magistrat (tuntutan kecil). Hubungi JBG untuk nasihat percuma.",
+ "deadline": {
+  "kind": "none",
+  "status": "info",
+  "headline": "Tiada tarikh akhir pemfailan dinyatakan dalam fakta disahkan kami untuk isu ini. Bertindak awal dan simpan bukti.",
+  "rule": "Tiada tarikh akhir pemfailan dinyatakan dalam fakta disahkan kami untuk isu ini. Bertindak awal dan simpan bukti."
+ },
+ "today": "2026-12-06",
+ "language": "ms",
+ "disclaimer": "Maklumat undang-undang sahaja, bukan nasihat guaman. Bukan perkhidmatan rasmi kerajaan.",
+ "checklist": [
+  "Salinan kad pengenalan",
+  "Perjanjian sewa",
+  "Resit atau rekod pindahan deposit",
+  "Gambar atau video",
+  "Mesej dan e-mel berkaitan"
+ ],
+ "process_id": "deposit_dispute"
+}
