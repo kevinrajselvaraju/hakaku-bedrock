@@ -374,3 +374,7 @@ html:not([data-theme=light]) .chip{background:var(--gloss),var(--glass);border-c
 html:not([data-theme=light]) :is(#out .card,main.wrap section)::after{display:block!important}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
 html:not([data-theme=light]) :is(footer details,#out .card,main.wrap section,#step1,#step2,.hero .panel){background:#0f2440!important}}
+
+/* Skip link: hidden by clipping, not by a negative offset, so iPad and iPhone rubber-band scrolling never reveals it above the page. */
+.skip{top:8px!important;clip-path:inset(50%)!important;width:1px!important;height:1px!important;padding:0!important;overflow:hidden!important;white-space:nowrap}
+.skip:focus{clip-path:none!important;width:auto!important;height:auto!important;padding:12px 16px!important;overflow:visible!important}

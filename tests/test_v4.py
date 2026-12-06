@@ -273,3 +273,9 @@ class TestLightTextColour(unittest.TestCase):
         self.assertIn("html[data-theme=light] .src{color:#13406F!important", css)
         self.assertIn("html[data-theme=light] .step{color:#13406F!important}", css)
         self.assertIn("html[data-theme=light] .tag{background:#e3ecf8!important;color:#0B1D33!important}", css)
+
+class TestSkipLink(unittest.TestCase):
+    def test_skip_link_is_clipped_not_pushed_off_the_top(self):
+        css = read("v4.css")
+        self.assertIn(".skip{top:8px!important;clip-path:inset(50%)!important", css)
+        self.assertIn(".skip:focus{clip-path:none!important", css)
