@@ -1,6 +1,6 @@
 // Courtroom intro: a wooden gavel strikes its sound block under one warm lamp, then the HAK AKU logo settles into the header.
 // Pure SVG, CSS and the Web Animations API. About 3 s, first visit in a session only. No sparks, no glow, no particles.
-// The sound is a synthesized wooden knock. Browsers keep sound blocked until the visitor has touched the page, so on a first visit it may stay silent; the button turns it on or off.
+// No sound: one strike, then the logo.
 // Skip with the button, Esc, Enter or a tap. Reduced motion, low memory or Save-Data get a 300 ms fade instead.
 (function () {
   'use strict';
@@ -11,10 +11,10 @@
   if (!document.body || !document.body.animate) return uncover();
 
   var T = {
-    en: { skip: 'Skip intro', on: 'Sound on', off: 'Sound off', label: 'HAK AKU intro', tag: 'Hak · Aduan · Kuatkuasa' },
-    ms: { skip: 'Langkau pengenalan', on: 'Bunyi hidup', off: 'Bunyi mati', label: 'Pengenalan HAK AKU', tag: 'Hak · Aduan · Kuatkuasa' },
-    zh: { skip: '跳过片头', on: '开启声音', off: '关闭声音', label: 'HAK AKU 片头', tag: 'Hak · Aduan · Kuatkuasa' },
-    ta: { skip: 'அறிமுகத்தைத் தவிர்', on: 'ஒலி இயக்கு', off: 'ஒலி நிறுத்து', label: 'HAK AKU அறிமுகம்', tag: 'Hak · Aduan · Kuatkuasa' }
+    en: { skip: 'Skip intro', label: 'HAK AKU intro', tag: 'Hak · Aduan · Kuatkuasa' },
+    ms: { skip: 'Langkau pengenalan', label: 'Pengenalan HAK AKU', tag: 'Hak · Aduan · Kuatkuasa' },
+    zh: { skip: '跳过片头', label: 'HAK AKU 片头', tag: 'Hak · Aduan · Kuatkuasa' },
+    ta: { skip: 'அறிமுகத்தைத் தவிர்', label: 'HAK AKU அறிமுகம்', tag: 'Hak · Aduan · Kuatkuasa' }
   };
   var lg = (document.documentElement.lang || navigator.language || 'en').slice(0, 2);
   var t = T[lg] || T.en;
@@ -54,20 +54,20 @@
     '<linearGradient id="bl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4b2c15"/><stop offset=".35" stop-color="#8f5d2f"/><stop offset=".7" stop-color="#6c4421"/><stop offset="1" stop-color="#3a2210"/></linearGradient>' +
     '<radialGradient id="bt" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#b9824a"/><stop offset="1" stop-color="#6b4220"/></radialGradient>' +
     '<filter id="sb" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="7"/></filter></defs>';
-  var shadow = '<svg viewBox="0 0 420 320" aria-hidden="true" focusable="false">' + defs + '<ellipse cx="150" cy="284" rx="112" ry="14" fill="#000" opacity=".55" filter="url(#sb)"/></svg>';
+  var shadow = '<svg viewBox="0 0 420 320" aria-hidden="true" focusable="false">' + defs + '<ellipse cx="150" cy="284" rx="140" ry="16" fill="#000" opacity=".55" filter="url(#sb)"/></svg>';
   var block = '<svg viewBox="0 0 420 320" aria-hidden="true" focusable="false">' +
-    '<path d="M82 244v34a68 12 0 0 0 136 0v-34z" fill="url(#bl)"/>' +
-    '<ellipse cx="150" cy="244" rx="68" ry="12" fill="url(#bt)"/>' +
-    '<ellipse cx="150" cy="244" rx="68" ry="12" fill="none" stroke="#2c1a0b" stroke-width="1" opacity=".5"/>' +
-    '<path d="M92 252v22M120 258v22M150 260v22M180 258v22M208 252v22" stroke="#2c1a0b" stroke-width="1" opacity=".18"/></svg>';
+    '<path d="M56 244v34a94 15 0 0 0 188 0v-34z" fill="url(#bl)"/>' +
+    '<ellipse cx="150" cy="244" rx="94" ry="15" fill="url(#bt)"/>' +
+    '<ellipse cx="150" cy="244" rx="94" ry="15" fill="none" stroke="#2c1a0b" stroke-width="1" opacity=".5"/>' +
+    '<path d="M72 254v22M104 260v22M150 262v22M196 260v22M228 254v22" stroke="#2c1a0b" stroke-width="1" opacity=".18"/></svg>';
   var gavel = '<svg viewBox="0 0 420 320" aria-hidden="true" focusable="false">' +
     '<path d="M148 194L296 46l12 12-148 148z" fill="url(#hn)"/>' +
     '<path d="M300 40l16 16-14 14-16-16z" fill="#2f1a0b"/>' +
     '<path d="M152 196L298 50" stroke="#e0b078" stroke-width="1.4" opacity=".35"/>' +
-    '<rect x="84" y="190" width="132" height="52" rx="9" fill="url(#hd)"/>' +
-    '<rect x="108" y="190" width="9" height="52" fill="#2d1a0b" opacity=".55"/><rect x="183" y="190" width="9" height="52" fill="#2d1a0b" opacity=".55"/>' +
-    '<rect x="90" y="196" width="120" height="6" rx="3" fill="#f4d29d" opacity=".32"/>' +
-    '<rect x="84" y="190" width="132" height="52" rx="9" fill="none" stroke="#25140a" stroke-width="1.2" opacity=".6"/></svg>';
+    '<rect x="98" y="192" width="104" height="50" rx="9" fill="url(#hd)"/>' +
+    '<rect x="116" y="192" width="8" height="50" fill="#2d1a0b" opacity=".55"/><rect x="176" y="192" width="8" height="50" fill="#2d1a0b" opacity=".55"/>' +
+    '<rect x="104" y="198" width="92" height="6" rx="3" fill="#f4d29d" opacity=".32"/>' +
+    '<rect x="98" y="192" width="104" height="50" rx="9" fill="none" stroke="#25140a" stroke-width="1.2" opacity=".6"/></svg>';
 
   root.innerHTML =
     '<div class="in-scene"><div class="in-desk"></div><div class="in-lamp"></div>' +
@@ -75,12 +75,12 @@
     '<div class="in-vig"></div></div>' +
     '<div class="in-lg"><img src="assets/logo.svg" alt=""></div>' +
     '<div class="in-word" aria-hidden="true">HAK AKU</div><div class="in-tag" aria-hidden="true">' + t.tag + '</div>' +
-    '<div class="in-btns"><button type="button" class="in-snd" aria-pressed="true">' + t.on + '</button><button type="button" class="in-skip">' + t.skip + '</button></div>';
+    '<div class="in-btns"><button type="button" class="in-skip">' + t.skip + '</button></div>';
   document.body.insertBefore(root, document.body.firstChild);
   uncover();
 
   function q(s) { return root.querySelector(s); }
-  var lgEl = q('.in-lg'), scene = q('.in-scene'), anims = [], timers = [], done = false, sound = true, ac = null;
+  var lgEl = q('.in-lg'), scene = q('.in-scene'), anims = [], timers = [], done = false;
   var brandImg = null;
   function brand() { return brandImg || (brandImg = document.querySelector('header .brand img')); }
   function hideBrand() { if (brand()) brandImg.style.visibility = 'hidden'; }
@@ -116,36 +116,7 @@
   document.addEventListener('keydown', keys, true);
   q('.in-skip').onclick = function (e) { e.stopPropagation(); finish(); };
   root.addEventListener('click', function () { finish(); });
-  q('.in-snd').onclick = function (e) {
-    e.stopPropagation();
-    sound = !sound;
-    this.setAttribute('aria-pressed', String(sound));
-    this.textContent = sound ? t.on : t.off;
-    if (sound) knock();
-  };
   q('.in-skip').focus();
-
-  // A dull wooden knock: a short burst of filtered noise for the crack, a low thump for the body and a brief resonance of the block.
-  function knock() {
-    try {
-      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-      if (ac.state === 'suspended') ac.resume();
-      if (ac.state !== 'running') return;
-      var n = ac.currentTime, len = Math.floor(ac.sampleRate * 0.12), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0), i;
-      for (i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 4);
-      var src = ac.createBufferSource(), bp = ac.createBiquadFilter(), g1 = ac.createGain();
-      src.buffer = buf; bp.type = 'bandpass'; bp.frequency.value = 1500; bp.Q.value = 0.7; g1.gain.value = 0.8;
-      src.connect(bp); bp.connect(g1); g1.connect(ac.destination); src.start(n);
-      var o = ac.createOscillator(), g2 = ac.createGain();
-      o.type = 'sine'; o.frequency.setValueAtTime(190, n); o.frequency.exponentialRampToValueAtTime(62, n + 0.16);
-      g2.gain.setValueAtTime(0.9, n); g2.gain.exponentialRampToValueAtTime(0.001, n + 0.3);
-      o.connect(g2); g2.connect(ac.destination); o.start(n); o.stop(n + 0.32);
-      var r = ac.createOscillator(), g3 = ac.createGain();
-      r.type = 'triangle'; r.frequency.value = 420;
-      g3.gain.setValueAtTime(0.22, n); g3.gain.exponentialRampToValueAtTime(0.001, n + 0.09);
-      r.connect(g3); g3.connect(ac.destination); r.start(n); r.stop(n + 0.1);
-    } catch (e) { /* no audio: fine */ }
-  }
 
   function fly() {
     var to = brand() && brandImg.getBoundingClientRect(), from = lgEl.getBoundingClientRect();
@@ -172,26 +143,22 @@
   go(q('.in-stage'), [{ transform: 'translate(-50%,-50%) scale(1)' }, { transform: 'translate(-50%,-50%) scale(1.045)' }], { duration: 2600, easing: 'linear' });
   // 0.35 s: the gavel is lifted, a hair of overshoot, and held.
   go(gv, [{ transform: 'rotate(34deg)', opacity: 0 }, { transform: 'rotate(50deg)', opacity: 1, offset: 0.55 }, { transform: 'rotate(47deg)', opacity: 1 }], { duration: 650, delay: 350, easing: 'cubic-bezier(.3,.6,.3,1)' });
-  // Three strikes, like a judge calling a court to order: 0.85 s, 1.28 s and 1.71 s. Each one speeds up all the way down, hits, and rebounds a little.
-  [850, 1280, 1710].forEach(function (d, k) {
-    var from = k ? 36 : 47, lift = k < 2 ? 36 : 0;
-    go(gv, [
-      { transform: 'rotate(' + from + 'deg)', easing: 'cubic-bezier(.55,0,.9,.55)' },
-      { transform: 'rotate(0deg)', offset: 0.36, easing: 'ease-out' },
-      { transform: 'rotate(7deg)', offset: 0.52, easing: 'ease-in' },
-      { transform: 'rotate(0deg)', offset: 0.64, easing: 'ease-out' },
-      { transform: 'rotate(' + lift + 'deg)' }
-    ], { duration: 430, delay: d, easing: 'linear', composite: 'replace' });
-    // The wood takes the blow: the block sinks a hair, the shadow tightens.
-    go(blk, [{ transform: 'translateY(0)' }, { transform: 'translateY(2.5px)', offset: 0.3 }, { transform: 'translateY(0)' }], { duration: 160, delay: d + 155, easing: 'ease-out', fill: 'none' });
-    go(shd, [{ transform: 'scaleX(1)', opacity: 1 }, { transform: 'scaleX(.93)', opacity: 0.8, offset: 0.3 }, { transform: 'scaleX(1)', opacity: 1 }], { duration: 240, delay: d + 155, easing: 'ease-out', fill: 'none' });
-    at(d + 155, function () { if (sound) knock(); });
-  });
-  // 2.1 s: the room falls dark and the logo comes up.
-  go(scene, [{ opacity: 1 }, { opacity: 0 }], { duration: 450, delay: 2100, easing: 'ease-in', composite: 'replace' });
-  go(lgEl, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 420, delay: 2150, easing: 'cubic-bezier(.2,.7,.2,1)' });
-  go(q('.in-word'), [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 380, delay: 2250 });
-  go(q('.in-tag'), [{ opacity: 0 }, { opacity: 1 }], { duration: 360, delay: 2350 });
-  // 2.6 s: the logo moves into the header while the rest dissolves.
-  at(2600, fly);
+  // One strike at 1.0 s: the gavel is raised, comes down fast, rests a moment on the block and settles back with a small rebound.
+  go(gv, [
+    { transform: 'rotate(47deg)', easing: 'cubic-bezier(.55,0,.9,.55)' },
+    { transform: 'rotate(0deg)', offset: 0.36, easing: 'ease-out' },
+    { transform: 'rotate(5deg)', offset: 0.55, easing: 'ease-in' },
+    { transform: 'rotate(0deg)', offset: 0.72, easing: 'ease-out' },
+    { transform: 'rotate(0deg)' }
+  ], { duration: 520, delay: 1000, easing: 'linear', composite: 'replace' });
+  // The wood takes the blow: the block sinks a hair, the shadow tightens.
+  go(blk, [{ transform: 'translateY(0)' }, { transform: 'translateY(2.5px)', offset: 0.3 }, { transform: 'translateY(0)' }], { duration: 160, delay: 1155, easing: 'ease-out', fill: 'none' });
+  go(shd, [{ transform: 'scaleX(1)', opacity: 1 }, { transform: 'scaleX(.93)', opacity: 0.8, offset: 0.3 }, { transform: 'scaleX(1)', opacity: 1 }], { duration: 240, delay: 1155, easing: 'ease-out', fill: 'none' });
+  // 1.9 s: the room falls dark and the logo comes up.
+  go(scene, [{ opacity: 1 }, { opacity: 0 }], { duration: 450, delay: 1900, easing: 'ease-in', composite: 'replace' });
+  go(lgEl, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 420, delay: 1950, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  go(q('.in-word'), [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 380, delay: 2050 });
+  go(q('.in-tag'), [{ opacity: 0 }, { opacity: 1 }], { duration: 360, delay: 2150 });
+  // 2.4 s: the logo moves into the header while the rest dissolves.
+  at(2400, fly);
 })();

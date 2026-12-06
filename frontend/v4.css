@@ -230,16 +230,16 @@ from{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,50% 0,50% 0,50% 1
 to{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,0 0,100% 0,100% 100%,0 100%,0 0)}}
 }
 
-/* ---- Lady Justice in the background (built by scales.js): gold line art; only the scales move, by transforms ---- */
+/* ---- Scales of justice in the background (built by scales.js): gold line art; only the scales move, by transforms ---- */
 .bg{z-index:-2!important}
-:root{--sc-fill:rgba(232,196,74,.10)}
+:root{--sc-fill:rgba(232,196,74,.16)}
 html[data-theme=light]{--sc-fill:rgba(19,64,111,.07)}
 .bgscale{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;display:flex;align-items:center;justify-content:flex-end;opacity:.5}
 html[data-theme=light] .bgscale{opacity:.34}
-.sc{height:min(68vh,600px);width:auto;aspect-ratio:175/205;overflow:visible;margin-right:max(1vw,calc((100vw - 1180px)/2 - 150px))}
-.sc-sil{fill:var(--v-scale);fill-opacity:.46;stroke:none}.sc-limb{fill:none;stroke:var(--v-scale);stroke-opacity:.46;stroke-width:7;stroke-linecap:round}.sc-limb2{fill:none;stroke:var(--v-scale);stroke-opacity:.46;stroke-width:2.6;stroke-linecap:round}
-.sc-s{fill:none;stroke:var(--v-scale);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
-.sc-thin{stroke-width:.7}.sc-thick{stroke-width:1.6}.sc-hub{fill:var(--v-bg)}
+.sc{height:min(64vh,560px);width:auto;aspect-ratio:120/150;overflow:visible;margin-right:max(1vw,calc((100vw - 1180px)/2 - 150px))}
+.sc-sil{fill:var(--sc-fill);stroke:var(--v-scale);stroke-width:1.4}.sc-limb{fill:none;stroke:var(--v-scale);stroke-opacity:.46;stroke-width:7;stroke-linecap:round}.sc-limb2{fill:none;stroke:var(--v-scale);stroke-opacity:.46;stroke-width:2.6;stroke-linecap:round}
+.sc-s{fill:none;stroke:var(--v-scale);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sc-thin{stroke-width:.8}.sc-thick{stroke-width:2}.sc-hub{fill:var(--v-bg)}
 .sc-fill{fill:var(--sc-fill)}.sc-dot{fill:var(--v-scale);stroke:none}
 .sc-chain{stroke-dasharray:2 2.4}
 .sc-body{fill:url(#scBody)}.sc-face{fill:url(#scFace)}.sc-stone{fill:url(#scStone)}.sc-hair{fill:var(--v-scale);fill-opacity:.38}.sc-band{fill:var(--v-scale);fill-opacity:.55}
