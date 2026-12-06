@@ -14,7 +14,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "backend"))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 
-import factpick  # noqa: E402
 import factsload  # noqa: E402
 
 OUT = os.path.join(ROOT, "frontend", "data", "laws.json")
