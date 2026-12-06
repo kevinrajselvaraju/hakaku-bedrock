@@ -2750,7 +2750,7 @@ class TestSolidWasteForeignJudgments(unittest.TestCase):
         except ModuleNotFoundError:
             self.skipTest("boto3 not installed")
         p = app.system_prompt("en", TODAY)
-        for marker, name in (("10dz.", "Solid Waste entries"), ("10ea.", "Foreign Judgments entries")):
+        for marker, name in (("10fi.", "Solid Waste entries"), ("10fj.", "Foreign Judgments entries")):
             self.assertIn(marker, p)
             self.assertIn(name, p)
 
