@@ -215,7 +215,7 @@ html.theme-vt *{transition:none!important}
 #out [data-tab]{animation:vIn .36s cubic-bezier(.2,.8,.2,1) both}
 @keyframes vIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* Changing page: the header and the background stay put, the content fades and rises gently. */
-@view-transition{navigation:none}
+@view-transition{navigation:auto}
 @keyframes vOut{to{opacity:0}}
 @keyframes vRise{from{opacity:0}}
 .leaving main.wrap>*{transition:opacity .16s ease!important;transform:none!important;transition-delay:0s!important}
@@ -410,17 +410,17 @@ html[data-theme=light] .a-court .w{fill:#ffd978;fill-opacity:.22}
 .opts{gap:10px}
 
 /* ---- Every tile is clear glass, like the question form, and responds to touch ---- */
-html:not([data-theme=light]) :is(.chip,.badges li,.howbtn,.cards article,.stats div,#out .card,main.wrap section,footer details){
+html:not([data-theme=light]) :is(.badges li,.howbtn,.cards article,.stats div,#out .card,main.wrap section,footer details){
 -webkit-backdrop-filter:blur(8px) saturate(190%) brightness(1.08);backdrop-filter:blur(8px) saturate(190%) brightness(1.08);
 background:var(--gloss),var(--glass);border:1px solid rgba(255,255,255,.24);box-shadow:0 12px 28px rgba(2,10,24,.3),var(--rim)}
-html:not([data-theme=light]) :is(#out .card,main.wrap section,.cards article,.stats div,.chip,.howbtn){background:var(--gloss),var(--glass)!important}
+html:not([data-theme=light]) :is(#out .card,main.wrap section,.cards article,.stats div,.howbtn){background:var(--gloss),var(--glass)!important}
 @media(prefers-reduced-motion:no-preference){
 .chip,.howbtn,.cards article,.stats div,.btn,.opt,.cta{transition:transform .28s cubic-bezier(.2,.9,.25,1),box-shadow .28s,background-color .28s,border-color .28s,filter .28s}
 .chip:hover,.howbtn:hover,.cards article:hover{transform:translateY(-3px)}
 .chip:active,.howbtn:active,.cards article:active,.btn:active,.cta:active{transform:translateY(0) scale(.965);transition-duration:.12s}
 }
 .chip:hover,.howbtn:hover,.cards article:hover{border-color:rgba(255,255,255,.45)}
-html:not([data-theme=light]) :is(.chip,.howbtn,.cards article,.btn):active{filter:brightness(1.22);box-shadow:inset 0 3px 16px rgba(255,255,255,.3),0 3px 8px rgba(2,10,24,.3)}
+html:not([data-theme=light]) :is(.howbtn,.cards article,.btn):active{filter:brightness(1.22);box-shadow:inset 0 3px 16px rgba(255,255,255,.3),0 3px 8px rgba(2,10,24,.3)}
 
 /* ---- Bento on the Laws page: some topic cards are wide or tall, the rest fill in around them ---- */
 @media(min-width:900px){
@@ -441,3 +441,53 @@ html[data-theme=light] .deadline.passed .ring{color:#a31d22!important}
 html[data-theme=light] .ring .track{stroke:rgba(19,64,111,.14)!important}
 html[data-theme=light] .ringtxt b{color:#0B1D33!important}
 html[data-theme=light] .ringtxt span{color:#43556b!important}
+
+/* ---- "Or start from an example" and "Learn your rights": solid navy tiles with gold text, like the form's buttons ---- */
+html:not([data-theme=light]) .chip{background:var(--v-surface2)!important;background-image:none!important;border:1px solid var(--v-line)!important;border-radius:16px;
+-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 6px 16px rgba(2,10,24,.28)!important;color:#E8C44A!important;font-weight:700}
+html:not([data-theme=light]) .chip svg{stroke:#E8C44A}
+html:not([data-theme=light]) .chip::after{display:none!important}
+html:not([data-theme=light]) .chip:hover{background:#1b4272!important;border-color:#E8C44A!important}
+html:not([data-theme=light]) .chip:active{background:#0f2a4c!important;filter:none;box-shadow:inset 0 3px 12px rgba(0,0,0,.4)!important}
+
+/* ---- Changing page: no blink. The first paint waits for the header and background (pageend marker), then the page cross-fades while the header and background stay in place. ---- */
+@media(prefers-reduced-motion:no-preference){
+::view-transition-old(root){animation:.18s ease-in both vt-out}
+::view-transition-new(root){animation:.32s ease-out both vt-in}
+::view-transition-group(hdr),::view-transition-group(bg),::view-transition-group(side){animation-duration:0s}
+}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0}}
+/* Footer notice stays readable over the courthouse lines */
+footer .wrap{background:linear-gradient(to bottom,rgba(7,18,31,0),rgba(7,18,31,.88) 38%);border-radius:0}
+html[data-theme=light] footer .wrap{background:linear-gradient(to bottom,rgba(243,246,251,0),rgba(243,246,251,.92) 38%)}
+
+/* ---- Top bar: glass bar and glass buttons, each one moves smoothly on hover and press (dark mode) ---- */
+html:not([data-theme=light]) header{background:rgba(9,26,50,.5)!important;border-bottom:1px solid rgba(255,255,255,.16)!important;box-shadow:0 1px 0 rgba(232,196,74,.55),0 8px 24px rgba(2,10,24,.25)!important;isolation:isolate}
+html:not([data-theme=light]) header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;-webkit-backdrop-filter:blur(14px) saturate(190%) brightness(1.08);backdrop-filter:blur(14px) saturate(190%) brightness(1.08);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0) 60%)}
+html:not([data-theme=light]):not(.menu-open) :is(.navlink,.navtour,.themebtn,.menubtn,.has-nav .langsel,.navbar .langsel){
+background:var(--gloss),var(--glass)!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:999px;box-shadow:var(--rim),0 4px 12px rgba(2,10,24,.22)!important;
+-webkit-backdrop-filter:blur(10px) saturate(190%);backdrop-filter:blur(10px) saturate(190%);
+transition:background-color .25s ease,border-color .25s ease,color .25s ease,box-shadow .25s ease,transform .25s cubic-bezier(.2,.8,.2,1),filter .25s ease}
+html:not([data-theme=light]):not(.menu-open) :is(.navlink,.navtour,.themebtn,.menubtn,.langsel):hover{transform:translateY(-2px);filter:brightness(1.25);border-color:rgba(232,196,74,.7)!important;box-shadow:var(--rim),0 8px 18px rgba(2,10,24,.32)!important}
+html:not([data-theme=light]):not(.menu-open) :is(.navlink,.navtour,.themebtn,.menubtn,.langsel):active{transform:scale(.95);filter:brightness(.9);box-shadow:inset 0 3px 10px rgba(0,0,0,.4)!important}
+html:not([data-theme=light]):not(.menu-open) .navlink[aria-current=page]{background:linear-gradient(rgba(232,196,74,.2),rgba(232,196,74,.2)),var(--gloss),var(--glass)!important;border-color:rgba(232,196,74,.65)!important}
+@media(prefers-reduced-motion:reduce){html:not([data-theme=light]) :is(.navlink,.navtour,.themebtn,.menubtn,.langsel){transition:none!important}}
+
+/* ---- Side menu (phone and tablet): glass sheet with glass buttons that slide in one by one; the step tabs are glass too (dark mode) ---- */
+html:not([data-theme=light]).menu-open header{background:rgba(9,26,50,.5)!important}
+html:not([data-theme=light]).menu-open .nav{background:linear-gradient(180deg,rgba(9,26,50,.8),rgba(7,18,31,.9))!important;-webkit-backdrop-filter:blur(30px) saturate(190%)!important;backdrop-filter:blur(30px) saturate(190%)!important}
+html:not([data-theme=light]).menu-open :is(.navlink,.navtour){background:var(--gloss),var(--glass)!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:18px;box-shadow:var(--rim),0 6px 16px rgba(2,10,24,.25)!important;-webkit-backdrop-filter:blur(10px) saturate(190%);backdrop-filter:blur(10px) saturate(190%);color:var(--v-ink)!important;
+transition:background-color .25s ease,border-color .25s ease,box-shadow .25s ease,transform .25s cubic-bezier(.2,.8,.2,1),filter .25s ease}
+html:not([data-theme=light]).menu-open :is(.navlink,.navtour):hover{transform:translateX(4px);filter:brightness(1.25);border-color:rgba(232,196,74,.7)!important}
+html:not([data-theme=light]).menu-open :is(.navlink,.navtour):active{transform:scale(.97);filter:brightness(.9);box-shadow:inset 0 3px 10px rgba(0,0,0,.4)!important}
+html:not([data-theme=light]).menu-open .navlink[aria-current=page]{background:linear-gradient(rgba(232,196,74,.2),rgba(232,196,74,.2)),var(--gloss),var(--glass)!important;border-color:rgba(232,196,74,.65)!important;color:#E8C44A!important}
+@media(prefers-reduced-motion:no-preference){
+.menu-open .nav>*{animation:mnIn .45s cubic-bezier(.2,.8,.2,1) backwards}
+.menu-open .nav>*:nth-child(1){animation-delay:.04s}.menu-open .nav>*:nth-child(2){animation-delay:.09s}.menu-open .nav>*:nth-child(3){animation-delay:.14s}
+.menu-open .nav>*:nth-child(4){animation-delay:.19s}.menu-open .nav>*:nth-child(5){animation-delay:.24s}.menu-open .nav>*:nth-child(6){animation-delay:.29s}
+}
+@keyframes mnIn{from{opacity:0;transform:translateX(-24px)}}
+html:not([data-theme=light]) .tabs button:not([aria-selected=true]){background:var(--gloss),var(--glass)!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:var(--rim),0 4px 12px rgba(2,10,24,.22)!important;-webkit-backdrop-filter:blur(10px) saturate(190%);backdrop-filter:blur(10px) saturate(190%)}
+html:not([data-theme=light]) .tabs button:not([aria-selected=true]):hover{filter:brightness(1.25);border-color:rgba(232,196,74,.7)!important;transform:translateY(-2px)}
