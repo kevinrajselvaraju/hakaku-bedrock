@@ -3181,5 +3181,31 @@ class TestTourismArbitration(unittest.TestCase):
             self.assertIn(marker, p)
             self.assertIn(name, p)
 
+class TestStudentDisciplineEmblems(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_facts_citable_and_exact(self):
+        for pfx, n in (("EID-", 11), ("NEM-", 6)):
+            ids = [k for k in self.idx if k.startswith(pfx)]
+            self.assertGreaterEqual(len(ids), n, pfx)
+            for k in ids:
+                self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("Students' Affairs Officer", self.idx["EID-2"]["text"])
+        self.assertIn("ten students", self.idx["EID-4"]["text"])
+        self.assertIn("charged with a criminal offence", self.idx["EID-9"]["text"])
+        self.assertIn("Public Prosecutor", self.idx["NEM-6"]["text"])
+        self.assertIn("does NOT cover the Malaysian flag", open("backend/facts/national_emblems.md", encoding="utf-8").read())
+
+    def test_prompt_rules(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        for marker, name in (("10em.", "Student Discipline entries"), ("10en.", "National Emblems entries")):
+            self.assertIn(marker, p)
+            self.assertIn(name, p)
+
 if __name__ == "__main__":
     unittest.main()
