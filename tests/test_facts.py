@@ -2677,6 +2677,32 @@ class TestInnkeepersIndecentAdsBillsOfSale(unittest.TestCase):
             self.assertIn(name, p)
 
 
+class TestAnthemStatisticsTolls(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_facts_citable_and_exact(self):
+        for pfx, n in (("NTA-", 6), ("STA-", 7), ("TRB-", 6)):
+            ids = [k for k in self.idx if k.startswith(pfx)]
+            self.assertGreaterEqual(len(ids), n, pfx)
+            for k in ids:
+                self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("stand to attention", self.idx["NTA-4"]["text"])
+        self.assertIn("identity", self.idx["STA-4"]["text"])
+        self.assertIn("barrier", self.idx["TRB-4"]["text"])
+        self.assertIn("Peninsular Malaysia only", self.idx["TRB-1"]["text"])
+
+    def test_prompt_rules(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        for marker, name in (("10eq.", "National Anthem entries"), ("10er.", "Statistics entries"), ("10es.", "Federal Road Tolls entries")):
+            self.assertIn(marker, p)
+            self.assertIn(name, p)
+
+
 class TestCriminalJusticeLibraryQuranic(unittest.TestCase):
     def setUp(self):
         self.idx = F.load_index()
