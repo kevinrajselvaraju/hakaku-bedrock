@@ -249,3 +249,67 @@ background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,tran
 ::view-transition-new(step){animation:.3s ease-out both fadein}
 @keyframes fadeout{to{opacity:0}}@keyframes fadein{from{opacity:0}}
 }
+
+/* ---- v3 layout: 8 px spacing, a 4-column phone grid and a 12-column desktop grid ---- */
+:root{--cols:4;--gut:16px;--hdr:64px}
+@media(min-width:768px){:root{--cols:8;--gut:24px}}
+@media(min-width:1024px){:root{--cols:12;--gut:24px;--hdr:72px}}
+.tabs,.quickbar,.empty{display:none}
+
+/* Phone and tablet (0 to 1023): one column, the answer in tabs, a bottom action bar */
+@media(max-width:1023px){
+.tabs{display:flex;position:sticky;top:var(--hdr);z-index:20;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px 14px;margin:0 -14px 8px;grid-column:1/-1;
+background:rgba(11,29,51,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(232,196,74,.25)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid rgba(232,196,74,.45);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.tabs button[aria-selected=true]{background:#E8C44A;color:#0B1D33;box-shadow:0 0 16px rgba(232,196,74,.45)}
+.tabs button:focus-visible,.quickbar button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#out .pane{display:block}
+#out[data-active=deadline] [data-tab]:not([data-tab~=deadline]),#out[data-active=rights] [data-tab]:not([data-tab~=rights]),#out[data-active=plan] [data-tab]:not([data-tab~=plan]),
+#out[data-active=where] [data-tab]:not([data-tab~=where]),#out[data-active=letter] [data-tab]:not([data-tab~=letter]),#out[data-active=share] [data-tab]:not([data-tab~=share]){display:none!important}
+#out>*,#out .top>.card{grid-column:1/-1!important}
+body.has-quickbar .quickbar{display:grid}
+.quickbar{position:fixed;left:0;right:0;bottom:0;z-index:40;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));
+background:rgba(11,29,51,.9);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border-top:1px solid rgba(232,196,74,.35)}
+.quickbar button{min-height:48px;border-radius:14px;border:1px solid rgba(232,196,74,.5);background:rgba(255,255,255,.07);color:#fff;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+.quickbar button:active{transform:scale(.97)}.quickbar button:disabled{opacity:.4}
+body.has-quickbar{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+}
+/* 48 px touch targets on touch screens */
+@media(max-width:1023px){.hero .opt,.hero .link,.hero .play,.btn,.chip{min-height:48px}}
+/* Examples: 3 columns on a phone, 2 on a tablet */
+@media(max-width:767px){
+#chips{grid-template-columns:repeat(3,minmax(0,1fr))}
+#chips .chip,#chips .chip:first-child,#chips .chip:last-child{grid-column:span 1!important;grid-row:span 1!important;flex-direction:column!important;font-size:.8rem;padding:6px;gap:4px}
+#chips .chip:first-child svg{width:28px;height:28px}
+}
+@media(min-width:768px) and (max-width:1023px){
+#chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+#chips .chip,#chips .chip:first-child,#chips .chip:last-child{grid-column:span 1!important;grid-row:span 1!important;flex-direction:row!important;gap:12px}
+}
+
+/* Desktop (1024 and up): the step card on the left stays in view, the live answer panel on the right */
+@media(min-width:1024px){
+.deco,.side{display:none!important}
+.learn{display:block!important}
+main#main{display:grid;grid-template-columns:minmax(380px,460px) minmax(0,1fr);column-gap:var(--gut);align-items:start;max-width:var(--max);margin:0 auto;padding:0 var(--gut) 40px}
+main#main>.hero{grid-column:1;grid-row:1;position:sticky;top:calc(var(--hdr) + 16px);padding-top:16px}
+main#main .hero .wrap{max-width:none;padding:0}
+main#main>.content{display:contents}
+.content>.badges,.content>.badgenote,.content>.notice{grid-column:1}
+.content>#spin,.content>#out,.content>#empty{grid-column:2;grid-row:1/span 3}
+.content>#examples,.content>.learn,.content>#how{grid-column:1/-1}
+.content>#examples{margin-top:24px}
+#out{grid-template-columns:repeat(2,minmax(0,1fr))}
+.empty:not([hidden]){display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:420px;padding:32px;border-radius:24px;
+border:1px dashed rgba(232,196,74,.4);background:rgba(14,40,76,.3)}
+.empty svg{width:120px;height:100px}.empty h2{margin:12px 0 6px;font-size:1.35rem;color:#E8C44A}.empty p{max-width:420px;margin:0;color:#bccadb}
+.empty .ln{display:flex;flex-direction:column;gap:8px;width:min(320px,80%);margin-top:22px}.empty .ln i{height:10px;border-radius:6px;background:rgba(255,255,255,.1)}
+.empty .ln i:nth-child(2){width:80%}.empty .ln i:nth-child(3){width:60%}
+}
+@media(min-width:1024px) and (prefers-reduced-motion:no-preference){
+.empty .sway{transform-origin:60px 14px;animation:sway 5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.empty .ln i{animation:pulse 2.2s ease-in-out infinite}.empty .ln i:nth-child(2){animation-delay:.3s}.empty .ln i:nth-child(3){animation-delay:.6s}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:.9}}
+}
