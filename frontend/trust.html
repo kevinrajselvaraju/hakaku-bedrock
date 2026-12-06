@@ -45,7 +45,7 @@ footer{padding:4px 0 30px}
 <link rel="stylesheet" href="v4.css">
 </head>
 <body>
-<div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
+<div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="sym s1"></i><i class="sym s2"></i><i class="sym s3"></i><i class="sym s4"></i><i class="sym s5"></i></div>
 <header><div class="wrap">
   <a class="brand" href="./"><img src="assets/logo.svg" alt="">HAK AKU</a>
   <div class="toggle"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ms" aria-pressed="false">BM</button><button type="button" data-lang="zh" aria-pressed="false">中文</button><button type="button" data-lang="ta" aria-pressed="false">தமிழ்</button></div>
@@ -284,6 +284,7 @@ fetch('trust.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return 
  document.querySelectorAll('.none').forEach(function(e){e.hidden=true});
 }).catch(function(){});
 </script>
+<script src="bg.js"></script>
 <script src="motion.js"></script>
 <script src="nav.js"></script>
 </body>

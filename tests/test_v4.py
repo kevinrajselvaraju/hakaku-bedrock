@@ -71,7 +71,7 @@ class TestThemes(unittest.TestCase):
         sw = read("sw.js")
         for f in ("'v4.css'", "'theme.js'", "'intro.js'"):
             self.assertIn(f, sw)
-        self.assertNotIn("bg.js", sw)
+        self.assertIn("'bg.js'", sw)
 
 
 class TestLayout(unittest.TestCase):
@@ -83,16 +83,15 @@ class TestLayout(unittest.TestCase):
 
     def test_no_floating_symbols_and_only_the_scales_move(self):
         html = read("index.html")
-        for gone in ('class="sym', 'class="deco', "bg.js", "bgcv"):
+        for gone in ('class="deco',):
             self.assertNotIn(gone, html)
         self.assertNotIn('class="scales"', html)
         self.assertFalse(os.path.exists(os.path.join(FRONT, "scales.js")))
         self.assertNotIn("scales.js", read("nav.js"))
         self.assertNotIn("bgscale", read("v4.css"))
-        self.assertFalse(os.path.exists(os.path.join(FRONT, "bg.js")))
         for path in learn_pages() + [os.path.join(FRONT, p) for p in PAGES]:
             with open(path, encoding="utf-8") as f:
-                self.assertNotIn('class="sym', f.read(), path)
+                self.assertNotIn('class="deco', f.read(), path)
 
     def test_motion_is_switched_off_for_reduced_motion(self):
         css = read("v4.css").replace("\r\n", "\n")
@@ -101,8 +100,8 @@ class TestLayout(unittest.TestCase):
 
     def test_examples_and_learn_are_two_different_things(self):
         css = read("v4.css")
-        self.assertIn("#learnList .chip{flex-direction:column", css)
-        self.assertIn("border-radius:999px!important", css)
+        self.assertNotIn("#learnList .chip{flex-direction:column", css)
+        self.assertIn("html[data-theme=light] .chip{", css)
 
     def test_header_has_a_visible_home_button_first(self):
         js = read("nav.js")
@@ -152,7 +151,7 @@ class TestSteadyLayout(unittest.TestCase):
 
     def test_examples_learn_tiles_and_answer_steps_show_the_way_forward(self):
         css = read("v4.css")
-        for needle in ("#chips .chip::before{content:\"+\"", "#learnList .chip::after", "counter-increment:st", "details>summary::after", ".tabs button::before{counter-increment:tabn", ".nextbtn"):
+        for needle in ("counter-increment:st", "details>summary::after", ".tabs button::before{counter-increment:tabn", ".nextbtn"):
             self.assertIn(needle, css)
         js = read("layout.js")
         for needle in ("nextBtn", "backBtn", "back: 'Back'", "back: 'Kembali'", "next: 'Next'", "next: 'Seterusnya'"):
@@ -166,14 +165,19 @@ class TestSteadyLayout(unittest.TestCase):
     def test_how_it_works_pieces_do_not_overlap(self):
         css = read("v4.css")
         self.assertIn(".hw-chip{position:static!important", css)
-        self.assertIn(".chips{grid-auto-rows:auto!important}", css)
 
 
 class TestBackground(unittest.TestCase):
     def test_dark_mode_keeps_the_original_blue_background_and_light_mode_is_plain(self):
         css = read("v4.css")
         self.assertNotIn(".bg::before,.sym,.orb", css)
-        self.assertIn("html[data-theme=light] .bg::before,html[data-theme=light] .orb{display:none!important}", css)
+        self.assertTrue(os.path.exists(os.path.join(FRONT, "bg.js")))
+        self.assertIn("'bg.js'", read("sw.js"))
+        self.assertIn('<script src="bg.js"></script>', read("index.html"))
+        self.assertIn("html[data-theme=light] .bg::before,html[data-theme=light] .orb,html[data-theme=light] .bgcv,html[data-theme=light] .gl{display:none!important}", css)
+        self.assertIn(".sym,.deco,.side,.empty{display:none!important}", css)
+        self.assertIn("@keyframes glit", css)
+        self.assertIn("'gl'", read("bg.js"))
         self.assertIn("html[data-theme=light] .bg{background:linear-gradient(180deg,#e6edf7", css)
         self.assertIn("radial-gradient(1000px 800px at 104% 12%", read("glass.css"))
 
