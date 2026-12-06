@@ -164,6 +164,10 @@ transition:transform .45s cubic-bezier(.2,.9,.25,1),width .45s cubic-bezier(.2,.
 .side.has-pill a.on::after{display:none}
 @media(prefers-reduced-motion:reduce){.sidepill{transition:none}}
 
+/* ---- Cards slide away when you change topic ---- */
+.leaving main.wrap>*{transition:opacity .28s ease,transform .34s cubic-bezier(.5,0,.9,.4);transition-delay:calc(var(--o,0)*40ms);opacity:0!important;transform:translateX(-28px) scale(.97)!important}
+@media(prefers-reduced-motion:reduce){.leaving main.wrap>*{transition:none}}
+
 /* ---- Words, lines and tiles arrive one after another ---- */
 @media(prefers-reduced-motion:no-preference){
 .w{display:inline-block}
