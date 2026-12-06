@@ -692,7 +692,7 @@ function calendar(dl){
  var stamp=new Date().toISOString().replace(/[-:]|\.\d{3}/g,'');
  var lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//HAK AKU//Deadline//EN','BEGIN:VEVENT','UID:'+start+'-'+stamp+'@hakaku','DTSTAMP:'+stamp,
   'DTSTART;VALUE=DATE:'+start,'DTEND;VALUE=DATE:'+end,'SUMMARY:'+icsText(title),'DESCRIPTION:'+icsText(dl.rule||'')];
- ['-P7D','-P1D'].forEach(function(when){lines.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsText(title),'TRIGGER:'+when,'END:VALARM')});
+ [30,14,7,1].filter(function(n){return n===1||n<(dl.days_left||0)}).map(function(n){return '-P'+n+'D'}).forEach(function(when){lines.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsText(title),'TRIGGER:'+when,'END:VALARM')});
  lines.push('END:VEVENT','END:VCALENDAR');
  $('icsLink').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(lines.map(icsFold).join('\r\n')+'\r\n');
  $('gcalLink').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+start+'/'+end+'&details='+encodeURIComponent(dl.rule||'');
