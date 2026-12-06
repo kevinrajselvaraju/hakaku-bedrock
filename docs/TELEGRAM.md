@@ -29,9 +29,9 @@ Invoke-RestMethod -Method Post -Uri "https://api.telegram.org/bot$token/setWebho
 
 ## Use
 
-- `/start` and `/help`: how it works and the disclaimer, in English and Malay. `/bm /help` gives Malay only.
+- `/start` and `/help`: how it works and the disclaimer, in English and Malay. `/bm /help`, `/zh /help` and `/ta /help` give Malay, Chinese or Tamil only.
 - Any other message: answered in English.
-- `/bm` before the message: answered in Malay. The choice is not remembered, because nothing is stored.
+- `/bm`, `/zh` or `/ta` before the message: answered in Malay, Chinese or Tamil (`/en` for English). The choice is not remembered, because nothing is stored.
 - Include the date it happened to get a countdown, for example `I was fired on 1 December`.
 
 ## Check it
