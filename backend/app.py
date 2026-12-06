@@ -625,7 +625,8 @@ def finish(ctx, data, usage, model_used, t0):
     notice_end = deadlines.parse_notice_end(ctx["notice_end_date"], today)
     # One deadline per issue in the story; the most urgent one is the headline deadline.
     issues = list(data.get("issue_types") or [data["issue_type"]])
-    if data["area"] == "work" and intake.dismissed(ctx.get("situation", "")) and "unfair_dismissal" not in issues:
+    # An "unsure" area is cleaned to "other"; a dismissal story must still get its dismissal deadline.
+    if data["area"] in ("work", "other") and intake.dismissed(ctx.get("situation", "")) and "unfair_dismissal" not in issues:
         issues.append("unfair_dismissal")
     found = []
     for issue in issues[:3]:

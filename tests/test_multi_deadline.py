@@ -28,6 +28,15 @@ class TestMultiDeadline(unittest.TestCase):
         self.assertIn("unfair_dismissal", r["issue_types"])
         self.assertEqual(r["issue_type"], "wage_claim")  # the primary issue is unchanged
 
+    def test_code_adds_dismissal_when_the_area_came_back_unsure(self):
+        r = ask("My boss sacked me last week and also kept my deposit. [Location: Peninsular]", model_answer(area="unsure", issue_type="other", issue_types=["other"]), exact_date="2026-11-16")
+        self.assertIn("unfair_dismissal", r["issue_types"])
+        self.assertEqual(r["deadline"]["last_day"], "2027-01-15")
+
+    def test_unsure_story_without_dismissal_words_gets_no_dismissal(self):
+        r = ask("My landlord kept my deposit. [Location: Peninsular]", model_answer(area="unsure", issue_type="other", issue_types=["other"]))
+        self.assertNotIn("unfair_dismissal", r["issue_types"])
+
     def test_late_salary_stays_wage_only(self):
         r = ask("My salary is two weeks late and I want to know my options. [Location: Peninsular]", exact_date="2026-11-16")
         self.assertEqual(r["issue_types"], ["wage_claim"])
