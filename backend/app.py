@@ -468,6 +468,8 @@ def clean(d):
         "rights": rights,
         "rights_30s": " ".join(r["text"] for r in rights),
         "low_confidence": any(not r["fact_ids"] for r in rights),
+        # Off-topic, or a topic with no verified law: the page then shows one short "not covered" card.
+        "not_covered": area == "other" and not cited,
         "sources": [source(i) for i in cited],
         "facts_checked": FACTS_CHECKED,
         "triage": s(d.get("triage"), 500),
