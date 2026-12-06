@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 2273" width="1000" role="img" aria-label="513 automated tests across 191 areas"><style>text{font-family:Segoe UI,Arial,sans-serif}.t{font-size:20px;font-weight:700;fill:#fff}.s{font-size:12px;fill:#9fb3c8}.l{font-size:12px;fill:#dbe7f3}.a{font-size:12px;font-weight:700;fill:#E8C44A}.n{fill:#9fb3c8;font-weight:400}</style><rect width="1000" height="2273" rx="12" fill="#0B1D33"/><text x="20" y="32" class="t">513 automated tests across 191 areas</text><text x="20" y="50" class="s">Each bordered box is one area of the app. Each square is one automated check.</text><rect x="20" y="64" width="12" height="12" rx="3" fill="#2EAD6B"/><text x="38" y="74" class="l">Passed: 513</text><rect x="131" y="64" width="12" height="12" rx="3" fill="#E5484D"/><text x="149" y="74" class="l">Failed: 0</text><rect x="228" y="64" width="12" height="12" rx="3" fill="#6B7A8C"/><text x="246" y="74" class="l">Skipped: 0</text><rect x="12" y="92" width="206" height="91" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 2273" width="1000" role="img" aria-label="518 automated tests across 192 areas"><style>text{font-family:Segoe UI,Arial,sans-serif}.t{font-size:20px;font-weight:700;fill:#fff}.s{font-size:12px;fill:#9fb3c8}.l{font-size:12px;fill:#dbe7f3}.a{font-size:12px;font-weight:700;fill:#E8C44A}.n{fill:#9fb3c8;font-weight:400}</style><rect width="1000" height="2273" rx="12" fill="#0B1D33"/><text x="20" y="32" class="t">518 automated tests across 192 areas</text><text x="20" y="50" class="s">Each bordered box is one area of the app. Each square is one automated check.</text><rect x="20" y="64" width="12" height="12" rx="3" fill="#2EAD6B"/><text x="38" y="74" class="l">Passed: 517</text><rect x="131" y="64" width="12" height="12" rx="3" fill="#E5484D"/><text x="149" y="74" class="l">Failed: 0</text><rect x="228" y="64" width="12" height="12" rx="3" fill="#6B7A8C"/><text x="246" y="74" class="l">Skipped: 1</text><rect x="12" y="92" width="206" height="91" rx="6" fill="#0f2742" stroke="#2c5282"/>
 <text x="20" y="109" class="a">Deadline calculator <tspan class="n">22</tspan></text>
 <rect x="20" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>consumer three years and leap day</title></rect>
 <rect x="39" y="118" width="16" height="16" rx="3" fill="#2EAD6B"><title>dismissal last day today</title></rect>
@@ -150,148 +150,155 @@
 <rect x="683" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>today line and names are injected</title></rect>
 <rect x="702" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>verified facts with ids are injected</title></rect>
 <rect x="843" y="252" width="111" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="851" y="269" class="a">Letters <tspan class="n">5</tspan></text>
-<rect x="851" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>every language labels the new builder fields</title></rect>
-<rect x="870" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>finish turns round gaps into placeholders and computes the reply date</title></rect>
-<rect x="889" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>handler letter has no round gap and no iso date</title></rect>
-<rect x="908" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>templates use square brackets only and the page knows each one</title></rect>
-<rect x="927" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>the prompt tells the model not to use round brackets</title></rect>
-<rect x="12" y="313" width="92" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="330" class="a">Smoke <tspan class="n">4</tspan></text>
-<rect x="20" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>broken answers fail</title></rect>
-<rect x="39" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>expects the same keys as the demo files</title></rect>
-<rect x="58" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>good answers pass</title></rect>
-<rect x="77" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>unreachable api fails</title></rect>
-<rect x="112" y="313" width="137" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="120" y="330" class="a">Extract Text <tspan class="n">4</tspan></text>
-<rect x="120" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>names and addresses never come back from a file</title></rect>
-<rect x="139" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>photo text is masked and cut to the box</title></rect>
-<rect x="158" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>word file is masked before the model and returned</title></rect>
-<rect x="177" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>wrong type of text from the model is ignored</title></rect>
-<rect x="257" y="313" width="210" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="265" y="330" class="a">Employment, EPF, SOCSO <tspan class="n">4</tspan></text>
-<rect x="265" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>core entries present</title></rect>
-<rect x="284" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10g</title></rect>
-<rect x="303" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>entries and exclusions</title></rect>
-<rect x="322" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
-<rect x="475" y="313" width="123" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="483" y="330" class="a">Plain Code <tspan class="n">4</tspan></text>
-<rect x="483" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>dates on 29 february</title></rect>
-<rect x="502" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>deployment permissions and limits</title></rect>
-<rect x="521" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>invented links and numbers are removed</title></rect>
-<rect x="540" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>masking long input stays fast</title></rect>
-<rect x="606" y="313" width="92" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="614" y="330" class="a">Stats <tspan class="n">4</tspan></text>
-<rect x="614" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>build</title></rect>
-<rect x="633" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>deploy keeps the published file</title></rect>
-<rect x="652" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>no feedback gives no rate</title></rect>
-<rect x="671" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>query results become counts</title></rect>
-<rect x="706" y="313" width="93" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="714" y="330" class="a">Routes <tspan class="n">4</tspan></text>
-<rect x="714" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>extract validates input and logs no content</title></rect>
-<rect x="733" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>followup uses known facts and logs no text</title></rect>
-<rect x="752" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>oversized request is refused</title></rect>
-<rect x="771" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>sabah work case without location asks before calling the model</title></rect>
-<rect x="807" y="313" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="815" y="330" class="a">Kept Answer <tspan class="n">4</tspan></text>
-<rect x="815" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>every language has the words</title></rect>
-<rect x="834" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>it expires after 30 minutes</title></rect>
-<rect x="853" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>saving happens only on the button</title></rect>
-<rect x="872" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>the key cannot be exported and nothing uses a cookie</title></rect>
-<rect x="12" y="374" width="108" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="391" class="a">Evidence <tspan class="n">4</tspan></text>
-<rect x="20" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>answers carry the merged list</title></rect>
-<rect x="39" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>chinese lines are compared by character</title></rect>
-<rect x="58" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>fixed items first then only new model items</title></rect>
-<rect x="77" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>page shows one checklist</title></rect>
-<rect x="128" y="374" width="115" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="136" y="391" class="a">Redaction <tspan class="n">4</tspan></text>
-<rect x="136" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>hostile input stays fast</title></rect>
-<rect x="155" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>ordinary wording and places survive</title></rect>
-<rect x="174" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>personal details are hidden</title></rect>
-<rect x="193" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>the eval situations are not changed</title></rect>
-<rect x="251" y="374" width="93" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="259" y="391" class="a">Stream <tspan class="n">4</tspan></text>
-<rect x="259" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>deltas build the rights text at any chunk size</title></rect>
-<rect x="278" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>final is identical to analyze</title></rect>
-<rect x="297" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>model failure sends error event</title></rect>
-<rect x="316" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>server streams lines and rejects short text</title></rect>
-<rect x="352" y="374" width="115" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="360" y="391" class="a">Templates <tspan class="n">4</tspan></text>
-<rect x="360" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>each template exists in both languages with the same placeholders</title></rect>
-<rect x="379" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>handler sends the matching template</title></rect>
-<rect x="398" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>pick</title></rect>
-<rect x="417" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>templates state no sections limits or amounts</title></rect>
-<rect x="475" y="374" width="196" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="483" y="391" class="a">Boundaries Surveyors <tspan class="n">3</tspan></text>
-<rect x="483" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
-<rect x="502" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>no claim about fences in the facts</title></rect>
-<rect x="521" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>rule reaches the prompt and is filtered by its prefix</title></rect>
-<rect x="679" y="374" width="181" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="687" y="391" class="a">Calendar Reminders <tspan class="n">3</tspan></text>
-<rect x="687" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>last day still gets a reminder</title></rect>
-<rect x="706" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>long deadline gets four reminders</title></rect>
-<rect x="725" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>short deadline skips reminders already past</title></rect>
-<rect x="12" y="435" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="452" class="a">Chinese And Tamil <tspan class="n">3</tspan></text>
-<rect x="20" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>countdown headline is translated</title></rect>
-<rect x="39" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>every key exists and keeps the same numbers</title></rect>
-<rect x="58" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>same dates as english</title></rect>
-<rect x="194" y="435" width="86" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="202" y="452" class="a">Evals <tspan class="n">3</tspan></text>
-<rect x="202" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>cases are valid and cover what was asked</title></rect>
-<rect x="221" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>scorer passes a good answer and names each failure</title></rect>
-<rect x="240" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>summary numbers</title></rect>
-<rect x="288" y="435" width="115" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="296" y="452" class="a">Child Act <tspan class="n">3</tspan></text>
-<rect x="296" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>child facts citable and exact</title></rect>
-<rect x="315" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>no hotline in verified text</title></rect>
-<rect x="334" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10n</title></rect>
-<rect x="411" y="435" width="123" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="419" y="452" class="a">Defamation <tspan class="n">3</tspan></text>
-<rect x="419" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>def facts citable and exact</title></rect>
-<rect x="438" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>no time limit or damages figures</title></rect>
-<rect x="457" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10aa</title></rect>
-<rect x="542" y="435" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="550" y="452" class="a">Inheritance <tspan class="n">3</tspan></text>
-<rect x="550" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>inheritance facts citable and exact</title></rect>
-<rect x="569" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10s</title></rect>
-<rect x="588" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>small estate limit not recorded</title></rect>
-<rect x="680" y="435" width="115" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="688" y="452" class="a">Insurance <tspan class="n">3</tspan></text>
-<rect x="688" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>insurance facts citable and exact</title></rect>
-<rect x="707" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>no unverified limits or duties</title></rect>
-<rect x="726" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10q</title></rect>
-<rect x="803" y="435" width="101" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="811" y="452" class="a">Jpj Aes <tspan class="n">3</tspan></text>
-<rect x="811" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>jpj facts citable and exact</title></rect>
-<rect x="830" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>no points numbers or discounts</title></rect>
-<rect x="849" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules 10k and 10t agree on deadline</title></rect>
-<rect x="12" y="496" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="20" y="513" class="a">Migrant Workers <tspan class="n">3</tspan></text>
-<rect x="20" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>migrant facts citable and exact</title></rect>
-<rect x="39" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>passport fact does not accuse employers</title></rect>
-<rect x="58" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10p</title></rect>
-<rect x="179" y="496" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="187" y="513" class="a">Scams and lending <tspan class="n">3</tspan></text>
-<rect x="187" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>entries present and unverified excluded</title></rect>
-<rect x="206" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10h</title></rect>
-<rect x="225" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>scam facts</title></rect>
-<rect x="361" y="496" width="123" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="369" y="513" class="a">Neighbours <tspan class="n">3</tspan></text>
-<rect x="369" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>neighbour facts citable and exact</title></rect>
-<rect x="388" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>no fine amounts from old reprints</title></rect>
-<rect x="407" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10r</title></rect>
-<rect x="492" y="496" width="232" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="500" y="513" class="a">Housing, family, consumer <tspan class="n">3</tspan></text>
-<rect x="500" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>gig facts from act 872</title></rect>
-<rect x="519" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>sarawak has no six year limit</title></rect>
-<rect x="538" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>tenancy facts present and unverified excluded</title></rect>
-<rect x="732" y="496" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
-<text x="740" y="513" class="a">Online Safety <tspan class="n">3</tspan></text>
-<rect x="740" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>no invented periods or channels</title></rect>
-<rect x="759" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>online safety facts citable</title></rect>
-<rect x="778" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10o</title></rect>
+<text x="851" y="269" class="a">Header <tspan class="n">5</tspan></text>
+<rect x="851" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>every page loads the shared header script</title></rect>
+<rect x="870" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>header is sticky</title></rect>
+<rect x="889" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>home button is a link on the home page</title></rect>
+<rect x="908" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>nav labels exist in four languages</title></rect>
+<rect x="927" y="278" width="16" height="16" rx="3" fill="#2EAD6B"><title>no larger text buttons anywhere</title></rect>
+<rect x="12" y="313" width="111" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="330" class="a">Letters <tspan class="n">5</tspan></text>
+<rect x="20" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>every language labels the new builder fields</title></rect>
+<rect x="39" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>finish turns round gaps into placeholders and computes the reply date</title></rect>
+<rect x="58" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>handler letter has no round gap and no iso date</title></rect>
+<rect x="77" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>templates use square brackets only and the page knows each one</title></rect>
+<rect x="96" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>the prompt tells the model not to use round brackets</title></rect>
+<rect x="131" y="313" width="92" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="139" y="330" class="a">Smoke <tspan class="n">4</tspan></text>
+<rect x="139" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>broken answers fail</title></rect>
+<rect x="158" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>expects the same keys as the demo files</title></rect>
+<rect x="177" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>good answers pass</title></rect>
+<rect x="196" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>unreachable api fails</title></rect>
+<rect x="231" y="313" width="137" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="239" y="330" class="a">Extract Text <tspan class="n">4</tspan></text>
+<rect x="239" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>names and addresses never come back from a file</title></rect>
+<rect x="258" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>photo text is masked and cut to the box</title></rect>
+<rect x="277" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>word file is masked before the model and returned</title></rect>
+<rect x="296" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>wrong type of text from the model is ignored</title></rect>
+<rect x="376" y="313" width="210" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="384" y="330" class="a">Employment, EPF, SOCSO <tspan class="n">4</tspan></text>
+<rect x="384" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>core entries present</title></rect>
+<rect x="403" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10g</title></rect>
+<rect x="422" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>entries and exclusions</title></rect>
+<rect x="441" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules</title></rect>
+<rect x="594" y="313" width="123" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="602" y="330" class="a">Plain Code <tspan class="n">4</tspan></text>
+<rect x="602" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>dates on 29 february</title></rect>
+<rect x="621" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>deployment permissions and limits</title></rect>
+<rect x="640" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>invented links and numbers are removed</title></rect>
+<rect x="659" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>masking long input stays fast</title></rect>
+<rect x="725" y="313" width="92" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="733" y="330" class="a">Stats <tspan class="n">4</tspan></text>
+<rect x="733" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>build</title></rect>
+<rect x="752" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>deploy keeps the published file</title></rect>
+<rect x="771" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>no feedback gives no rate</title></rect>
+<rect x="790" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>query results become counts</title></rect>
+<rect x="825" y="313" width="93" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="833" y="330" class="a">Routes <tspan class="n">4</tspan></text>
+<rect x="833" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>extract validates input and logs no content</title></rect>
+<rect x="852" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>followup uses known facts and logs no text</title></rect>
+<rect x="871" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>oversized request is refused</title></rect>
+<rect x="890" y="339" width="16" height="16" rx="3" fill="#2EAD6B"><title>sabah work case without location asks before calling the model</title></rect>
+<rect x="12" y="374" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="391" class="a">Kept Answer <tspan class="n">4</tspan></text>
+<rect x="20" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>every language has the words</title></rect>
+<rect x="39" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>it expires after 30 minutes</title></rect>
+<rect x="58" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>saving happens only on the button</title></rect>
+<rect x="77" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>the key cannot be exported and nothing uses a cookie</title></rect>
+<rect x="150" y="374" width="108" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="158" y="391" class="a">Evidence <tspan class="n">4</tspan></text>
+<rect x="158" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>answers carry the merged list</title></rect>
+<rect x="177" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>chinese lines are compared by character</title></rect>
+<rect x="196" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>fixed items first then only new model items</title></rect>
+<rect x="215" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>page shows one checklist</title></rect>
+<rect x="266" y="374" width="115" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="274" y="391" class="a">Redaction <tspan class="n">4</tspan></text>
+<rect x="274" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>hostile input stays fast</title></rect>
+<rect x="293" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>ordinary wording and places survive</title></rect>
+<rect x="312" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>personal details are hidden</title></rect>
+<rect x="331" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>the eval situations are not changed</title></rect>
+<rect x="389" y="374" width="93" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="397" y="391" class="a">Stream <tspan class="n">4</tspan></text>
+<rect x="397" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>deltas build the rights text at any chunk size</title></rect>
+<rect x="416" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>final is identical to analyze</title></rect>
+<rect x="435" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>model failure sends error event</title></rect>
+<rect x="454" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>server streams lines and rejects short text</title></rect>
+<rect x="490" y="374" width="115" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="498" y="391" class="a">Templates <tspan class="n">4</tspan></text>
+<rect x="498" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>each template exists in both languages with the same placeholders</title></rect>
+<rect x="517" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>handler sends the matching template</title></rect>
+<rect x="536" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>pick</title></rect>
+<rect x="555" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>templates state no sections limits or amounts</title></rect>
+<rect x="613" y="374" width="196" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="621" y="391" class="a">Boundaries Surveyors <tspan class="n">3</tspan></text>
+<rect x="621" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>facts citable and exact</title></rect>
+<rect x="640" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>no claim about fences in the facts</title></rect>
+<rect x="659" y="400" width="16" height="16" rx="3" fill="#2EAD6B"><title>rule reaches the prompt and is filtered by its prefix</title></rect>
+<rect x="12" y="435" width="181" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="452" class="a">Calendar Reminders <tspan class="n">3</tspan></text>
+<rect x="20" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>last day still gets a reminder</title></rect>
+<rect x="39" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>long deadline gets four reminders</title></rect>
+<rect x="58" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>short deadline skips reminders already past</title></rect>
+<rect x="201" y="435" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="209" y="452" class="a">Chinese And Tamil <tspan class="n">3</tspan></text>
+<rect x="209" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>countdown headline is translated</title></rect>
+<rect x="228" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>every key exists and keeps the same numbers</title></rect>
+<rect x="247" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>same dates as english</title></rect>
+<rect x="383" y="435" width="86" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="391" y="452" class="a">Evals <tspan class="n">3</tspan></text>
+<rect x="391" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>cases are valid and cover what was asked</title></rect>
+<rect x="410" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>scorer passes a good answer and names each failure</title></rect>
+<rect x="429" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>summary numbers</title></rect>
+<rect x="477" y="435" width="115" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="485" y="452" class="a">Child Act <tspan class="n">3</tspan></text>
+<rect x="485" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>child facts citable and exact</title></rect>
+<rect x="504" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>no hotline in verified text</title></rect>
+<rect x="523" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10n</title></rect>
+<rect x="600" y="435" width="123" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="608" y="452" class="a">Defamation <tspan class="n">3</tspan></text>
+<rect x="608" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>def facts citable and exact</title></rect>
+<rect x="627" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>no time limit or damages figures</title></rect>
+<rect x="646" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10aa</title></rect>
+<rect x="731" y="435" width="130" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="739" y="452" class="a">Inheritance <tspan class="n">3</tspan></text>
+<rect x="739" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>inheritance facts citable and exact</title></rect>
+<rect x="758" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10s</title></rect>
+<rect x="777" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>small estate limit not recorded</title></rect>
+<rect x="869" y="435" width="115" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="877" y="452" class="a">Insurance <tspan class="n">3</tspan></text>
+<rect x="877" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>insurance facts citable and exact</title></rect>
+<rect x="896" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>no unverified limits or duties</title></rect>
+<rect x="915" y="461" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10q</title></rect>
+<rect x="12" y="496" width="101" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="20" y="513" class="a">Jpj Aes <tspan class="n">3</tspan></text>
+<rect x="20" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>jpj facts citable and exact</title></rect>
+<rect x="39" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>no points numbers or discounts</title></rect>
+<rect x="58" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rules 10k and 10t agree on deadline</title></rect>
+<rect x="121" y="496" width="159" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="129" y="513" class="a">Migrant Workers <tspan class="n">3</tspan></text>
+<rect x="129" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>migrant facts citable and exact</title></rect>
+<rect x="148" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>passport fact does not accuse employers</title></rect>
+<rect x="167" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10p</title></rect>
+<rect x="288" y="496" width="174" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="296" y="513" class="a">Scams and lending <tspan class="n">3</tspan></text>
+<rect x="296" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>entries present and unverified excluded</title></rect>
+<rect x="315" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10h</title></rect>
+<rect x="334" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>scam facts</title></rect>
+<rect x="470" y="496" width="123" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="478" y="513" class="a">Neighbours <tspan class="n">3</tspan></text>
+<rect x="478" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>neighbour facts citable and exact</title></rect>
+<rect x="497" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>no fine amounts from old reprints</title></rect>
+<rect x="516" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10r</title></rect>
+<rect x="601" y="496" width="232" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="609" y="513" class="a">Housing, family, consumer <tspan class="n">3</tspan></text>
+<rect x="609" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>gig facts from act 872</title></rect>
+<rect x="628" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>sarawak has no six year limit</title></rect>
+<rect x="647" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>tenancy facts present and unverified excluded</title></rect>
+<rect x="841" y="496" width="144" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
+<text x="849" y="513" class="a">Online Safety <tspan class="n">3</tspan></text>
+<rect x="849" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>no invented periods or channels</title></rect>
+<rect x="868" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>online safety facts citable</title></rect>
+<rect x="887" y="522" width="16" height="16" rx="3" fill="#2EAD6B"><title>prompt rule 10o</title></rect>
 <rect x="12" y="557" width="247" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
 <text x="20" y="574" class="a">Penal Code Fraud Defamation <tspan class="n">3</tspan></text>
 <rect x="20" y="583" width="16" height="16" rx="3" fill="#2EAD6B"><title>no punishments recorded</title></rect>
@@ -345,7 +352,7 @@
 <rect x="310" y="618" width="123" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
 <text x="318" y="635" class="a">Trust Json <tspan class="n">3</tspan></text>
 <rect x="318" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>api run writes trust json with its source</title></rect>
-<rect x="337" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>no invented numbers are committed</title></rect>
+<rect x="337" y="644" width="16" height="16" rx="3" fill="#6B7A8C"><title>no invented numbers are committed</title></rect>
 <rect x="356" y="644" width="16" height="16" rx="3" fill="#2EAD6B"><title>unreachable model writes nothing</title></rect>
 <rect x="441" y="618" width="93" height="53" rx="6" fill="#0f2742" stroke="#2c5282"/>
 <text x="449" y="635" class="a">Region <tspan class="n">3</tspan></text>

@@ -55,7 +55,7 @@ class TestResultFirst(unittest.TestCase):
 
     def test_mobile_header_is_one_row(self):
         self.assertIn('<select id="uiLangSel" class="langsel"', self.html)
-        self.assertIn("@media(max-width:899px){header .wrap{flex-wrap:nowrap}.tools{width:auto}}", self.html)
+        self.assertIn("@media(max-width:899px){header .wrap{flex-wrap:nowrap}}", self.html)
         self.assertIn("@media(max-width:560px){.toggle{display:none}.langsel{display:block", self.html)
         self.assertIn("@media(max-width:359px){.brand small{display:none}}", self.html)
 

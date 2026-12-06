@@ -28,7 +28,7 @@ Green facts are used in answers. Gold points were found but are **not** used unt
 ## Features
 
 - **Check my situation:** guided questions, then rights with sources, a deadline, an action plan, the agency, documents to bring, a draft letter and a WhatsApp summary. One round of clarifying questions and follow-up questions.
-- **Ease of use:** four interface languages (Chinese and Tamil still need review by a native speaker), plain-words mode, bigger text, voice typing and read aloud where the browser supports them.
+- **Ease of use:** four interface languages (Chinese and Tamil still need review by a native speaker), plain-words mode, voice typing and read aloud where the browser supports them.
 - **Photo, PDF or Word file:** reads the words, dates and amounts, for you to check and edit instead of typing.
 - **Where to go:** verified office details by state, process stages and calendar reminders.
 - **Learn pages:** one page per topic, built from the verified facts (`frontend/learn/`).
