@@ -2467,5 +2467,98 @@ class TestDistress(unittest.TestCase):
         self.assertIn("Distress Act", p)
 
 
+class TestPreventionOfCrimeAndCoops(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_pca_and_cos_facts_citable_and_exact(self):
+        for prefix, n in (("PCA-", 16), ("COS-", 15)):
+            ids = [k for k in self.idx if k.startswith(prefix)]
+            self.assertGreaterEqual(len(ids), n, prefix)
+            for k in ids:
+                self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("twenty-four hours", self.idx["PCA-1"]["text"])
+        self.assertIn("solely for their political belief", self.idx["PCA-3"]["text"])
+        self.assertIn("fifty-nine days", self.idx["PCA-4"]["text"])
+        self.assertIn("one-fifth", self.idx["COS-8"]["text"])
+        self.assertIn("two years", self.idx["COS-12"]["text"])
+
+    def test_prompt_rules_10da_10db(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10da.", p)
+        self.assertIn("Prevention of Crime Act 1959", p)
+        self.assertIn("10db.", p)
+        self.assertIn("Co-operative societies", p)
+
+class TestPrisons(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_prn_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("PRN-")]
+        self.assertGreaterEqual(len(ids), 11)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("more than one month", self.idx["PRN-4"]["text"])
+        self.assertIn("make their defence", self.idx["PRN-6"]["text"])
+        self.assertIn("at least half", self.idx["PRN-8"]["text"])
+
+    def test_prompt_rule_10dc(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10dc.", p)
+        self.assertIn("Prison Act 1995", p)
+
+class TestGamingHouses(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_gha_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("GHA-")]
+        self.assertGreaterEqual(len(ids), 13)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("eight or more persons", self.idx["GHA-2"]["text"])
+        self.assertIn("arrest without warrant", self.idx["GHA-7"]["text"])
+        self.assertIn("recoverable", self.idx["GHA-10"]["text"])
+
+    def test_prompt_rule_10dd(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10dd.", p)
+        self.assertIn("Common Gaming Houses", p)
+
+class TestOffensiveWeapons(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_owa_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("OWA-")]
+        self.assertGreaterEqual(len(ids), 9)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("lawful purpose", self.idx["OWA-4"]["text"])
+        self.assertIn("kapak kecil", self.idx["OWA-5"]["text"])
+        self.assertIn("A woman may only be searched by a woman", self.idx["OWA-8"]["text"])
+
+    def test_prompt_rule_10de(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10de.", p)
+        self.assertIn("Offensive Weapons Act 1958", p)
+
 if __name__ == "__main__":
     unittest.main()
