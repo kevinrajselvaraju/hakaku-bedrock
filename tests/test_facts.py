@@ -2560,5 +2560,27 @@ class TestOffensiveWeapons(unittest.TestCase):
         self.assertIn("10de.", p)
         self.assertIn("Offensive Weapons Act 1958", p)
 
+class TestElectricity(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_els_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("ELS-")]
+        self.assertGreaterEqual(len(ids), 12)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("seven days", self.idx["ELS-4"]["text"])
+        self.assertIn("Sarawak", self.idx["ELS-1"]["text"])
+        self.assertIn("twenty-four hours", self.idx["ELS-11"]["text"])
+
+    def test_prompt_rule_10dh(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10dh.", p)
+        self.assertIn("Electricity Supply Act 1990", p)
+
 if __name__ == "__main__":
     unittest.main()
