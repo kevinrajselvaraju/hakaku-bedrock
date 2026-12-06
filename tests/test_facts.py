@@ -2729,5 +2729,30 @@ class TestSpecialMeasuresDrainage(unittest.TestCase):
             self.assertIn(marker, p)
             self.assertIn(name, p)
 
+class TestInfectiousEstateAgents(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_facts_citable_and_exact(self):
+        for pfx, n in (("IDA-", 14), ("EAG-", 10)):
+            ids = [k for k in self.idx if k.startswith(pfx)]
+            self.assertGreaterEqual(len(ids), n, pfx)
+            for k in ids:
+                self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("infected local area", self.idx["IDA-3"]["text"])
+        self.assertIn("quarantine station", self.idx["IDA-5"]["text"])
+        self.assertIn("recover in any court", self.idx["EAG-4"]["text"])
+        self.assertIn("power of attorney", self.idx["EAG-5"]["text"])
+
+    def test_prompt_rules(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        for marker, name in (("10ee.", "Infectious Diseases entries"), ("10ef.", "Estate Agents entries")):
+            self.assertIn(marker, p)
+            self.assertIn(name, p)
+
 if __name__ == "__main__":
     unittest.main()
