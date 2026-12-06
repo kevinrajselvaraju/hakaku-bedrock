@@ -2651,5 +2651,30 @@ class TestWaterSupply(unittest.TestCase):
         self.assertIn("not yet in force", p)
 
 
+class TestWitnessesSecondHand(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_facts_citable_and_exact(self):
+        for pfx, n in (("ACI-", 7), ("SHD-", 11)):
+            ids = [k for k in self.idx if k.startswith(pfx)]
+            self.assertGreaterEqual(len(ids), n, pfx)
+            for k in ids:
+                self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("course of justice", self.idx["ACI-3"]["text"])
+        self.assertIn("fourteen years", self.idx["ACI-5"]["text"])
+        self.assertIn("7 p.m. and 7 a.m.", self.idx["SHD-5"]["text"])
+        self.assertIn("without warrant", self.idx["SHD-9"]["text"])
+
+    def test_prompt_rules(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        for marker, name in (("10ek.", "Witness entries"), ("10el.", "Second-hand Dealers entries")):
+            self.assertIn(marker, p)
+            self.assertIn(name, p)
+
 if __name__ == "__main__":
     unittest.main()
