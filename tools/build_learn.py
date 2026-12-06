@@ -45,8 +45,8 @@ def files_for(area):
 
 SONGKET = 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'56\' height=\'56\' viewBox=\'0 0 56 56\'%3E%3Cg fill=\'none\' stroke=\'%23E8C44A\' stroke-width=\'1.2\' stroke-linejoin=\'round\'%3E%3Cpath d=\'M0 56 28 0 56 56Z\'/%3E%3Cpath d=\'M14 56 28 28 42 56\'/%3E%3Cpath d=\'M28 56V28\'/%3E%3C/g%3E%3C/svg%3E")'
 
-STYLE = """@font-face{font-family:Ubuntu;font-style:normal;font-weight:400;font-display:swap;src:url(../assets/fonts/ubuntu-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Ubuntu;font-style:normal;font-weight:500 900;font-display:swap;src:url(../assets/fonts/ubuntu-latin-700-normal.woff2) format("woff2")}
+STYLE = """@font-face{font-family:Ubuntu;font-style:normal;font-weight:400;font-display:block;src:url(../assets/fonts/ubuntu-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Ubuntu;font-style:normal;font-weight:500 900;font-display:block;src:url(../assets/fonts/ubuntu-latin-700-normal.woff2) format("woff2")}
 :root{color-scheme:dark;--navy:#0B1D33;--gold:#E8C44A;--bg:#07121f;--card:rgba(15,36,64,.58);--ink:#eef3f9;--mute:#a9b8ca;--line:rgba(232,196,74,.28);--accent:#E8C44A}
 *{box-sizing:border-box}
 body{margin:0;font-family:Ubuntu,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;overflow-wrap:anywhere;position:relative}
@@ -188,6 +188,8 @@ def page(area, index, titles, offices):
 <html lang="en">
 <head>
 <link rel="expect" href="#pageend" blocking="render">
+<link rel="preload" href="../assets/fonts/ubuntu-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ubuntu-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HAK AKU – {esc(name_en)}: your rights</title>
