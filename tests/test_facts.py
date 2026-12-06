@@ -2902,6 +2902,55 @@ class TestStampDuty(unittest.TestCase):
         self.assertIn("10eg.", p)
         self.assertIn("Stamp Duty entries", p)
 
+class TestInterpretationActs(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("INA-")]
+        self.assertGreaterEqual(len(ids), 14)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("next day", self.idx["INA-2"]["text"])
+        self.assertIn("six days", self.idx["INA-3"]["text"])
+        self.assertIn("1 March", self.idx["INA-6"]["text"])
+        self.assertIn("registered post", self.idx["INA-7"]["text"])
+
+    def test_prompt_rule(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10ed.", p)
+        self.assertIn("Interpretation entries", p)
+
+class TestCriminalJusticeLibraryQuranic(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_facts_citable_and_exact(self):
+        for pfx, n in (("CJU-", 4), ("DLM-", 6), ("PQT-", 10)):
+            ids = [k for k in self.idx if k.startswith(pfx)]
+            self.assertGreaterEqual(len(ids), n, pfx)
+            for k in ids:
+                self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("rattan", self.idx["CJU-4"]["text"])
+        self.assertIn("one month", self.idx["DLM-3"]["text"])
+        self.assertIn("Lembaga", self.idx["PQT-3"]["text"])
+        self.assertNotIn("twenty years", " ".join(v["text"] for k, v in self.idx.items() if k.startswith("CJU-")))
+
+    def test_prompt_rules(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        for marker, name in (("10ew.", "Criminal Justice entries"), ("10ex.", "Library Deposit entries"), ("10ey.", "Qur'anic Texts entries")):
+            self.assertIn(marker, p)
+            self.assertIn(name, p)
+
+
 class TestPlantQuarantineMartialArts(unittest.TestCase):
     def setUp(self):
         self.idx = F.load_index()
