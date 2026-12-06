@@ -43,7 +43,9 @@ else { Deploy @(); $Origin = SiteUrl; Check "site url"; Deploy @("AllowedOrigin=
 
 $out = aws cloudformation describe-stacks --region $Region --stack-name $Stack --query "Stacks[0].Outputs" --output json | ConvertFrom-Json; Check "describe-stacks"
 $o = @{}; $out | ForEach-Object { $o[$_.OutputKey] = $_.OutputValue }
-"window.HAKAKU_API = '$($o.ApiUrl)';`nwindow.HAKAKU_STREAM = '$($o.StreamUrl)';" | Set-Content -Encoding ascii "$Root\frontend\config.js"
+# impact.html says "Counting started on <date>" until the first stats.json exists; the date is when this stack was first created.
+$Started = (aws cloudformation describe-stacks --region $Region --stack-name $Stack --query "Stacks[0].CreationTime" --output text).Substring(0, 10); Check "stack creation time"
+"window.HAKAKU_API = '$($o.ApiUrl)';`nwindow.HAKAKU_STREAM = '$($o.StreamUrl)';`nwindow.HAKAKU_STARTED = '$Started';" | Set-Content -Encoding ascii "$Root\frontend\config.js"
 
 aws s3 sync "$Root\frontend" "s3://$($o.BucketName)" --region $Region --delete --exclude "stats.json" --cache-control "no-cache"; Check "s3 sync"
 # WhatsApp link previews need an absolute image URL, known only after deploy.
@@ -58,6 +60,13 @@ foreach ($f in @(@("sitemap.xml", "application/xml"), @("robots.txt", "text/plai
   [IO.File]::WriteAllText($tmp, $text)
   aws s3 cp $tmp "s3://$($o.BucketName)/$($f[0])" --region $Region --content-type $f[1] --cache-control "no-cache"; Check "upload $($f[0])"
 }
+# Run the stats function once so stats.json exists (it is excluded from the sync delete above, so later deploys keep it).
+$StatsFn = aws cloudformation describe-stack-resource --region $Region --stack-name $Stack --logical-resource-id StatsFunction --query "StackResourceDetail.PhysicalResourceId" --output text
+if ($LASTEXITCODE -eq 0 -and $StatsFn) {
+  $StatsOut = Join-Path ([IO.Path]::GetTempPath()) "hakaku-stats-out.json"
+  aws lambda invoke --region $Region --function-name $StatsFn $StatsOut | Out-Null
+  if ($LASTEXITCODE -ne 0) { Write-Host "WARNING: the stats function did not run; impact.html shows the counting-started note until it does." }
+} else { Write-Host "WARNING: no stats function found in stack $Stack." }
 aws cloudfront create-invalidation --distribution-id $o.DistributionId --paths "/*" | Out-Null; Check "invalidation"
 Write-Host "API : $($o.ApiUrl)"
 Write-Host "SITE: $($o.SiteUrl)"

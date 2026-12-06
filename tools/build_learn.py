@@ -33,7 +33,15 @@ AREAS = {
     "land": ("Land", "Tanah", (), ("NLC-2", "NLC-10", "LAND-5")),
     "scam": ("Online scam or bank fraud", "Penipuan dalam talian atau bank", (), ("SCAM-10",)),
     "privacy": ("Personal data (PDPA)", "Data peribadi (PDPA)", ("pdpc",), ("PDPA-1",)),
+    "harassment": ("Harassment and online harm", "Gangguan dan bahaya dalam talian", (), ()),
 }
+# The law files a learn page lists. Most pages use the files the answer prompt uses for that area; harassment lists
+# only its own two Acts, not the whole Employment Act file the answer prompt also reads for it.
+LEARN_FILES = {"harassment": ("sexual_harassment", "online_safety")}
+
+
+def files_for(area):
+    return LEARN_FILES.get(area) or factpick.AREA_FILES[area]
 
 SONGKET = 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'56\' height=\'56\' viewBox=\'0 0 56 56\'%3E%3Cg fill=\'none\' stroke=\'%23E8C44A\' stroke-width=\'1.2\' stroke-linejoin=\'round\'%3E%3Cpath d=\'M0 56 28 0 56 56Z\'/%3E%3Cpath d=\'M14 56 28 28 42 56\'/%3E%3Cpath d=\'M28 56V28\'/%3E%3C/g%3E%3C/svg%3E")'
 
@@ -132,7 +140,7 @@ def office(o):
 
 def page(area, index, titles, offices):
     name_en, name_ms, agencies, mistakes = AREAS[area]
-    files = factpick.AREA_FILES[area]
+    files = files_for(area)
     facts = {i: f for i, f in index.items() if f["file"][:-3] in files}
     under = headings(files)
 

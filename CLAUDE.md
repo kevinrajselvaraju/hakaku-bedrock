@@ -8,10 +8,9 @@ Models: Claude Haiku 4.5, fallback Nova 2 Lite. Both IDs are `global.` inference
 Deployed with `infra/template.yaml` via `deploy.ps1` using short-lived SSO credentials. Never create IAM users or access keys.
 
 ## Layout
-- `backend/app.py` - handler, system prompt, `give_answer` tool schema, answer validation
+- `backend/app.py` - handler, system prompt (it gets only the TODAY line, the Malay names and the verified facts with IDs), `give_answer` tool schema, answer validation
 - `backend/deadlines.py` - deadline arithmetic and deadline card text (en, ms)
 - `backend/facts/*.md` - verified legal facts with IDs and sources; `factsload.py` loads them
-- `backend/facts_box.md` - older summary that is also sent to the model; it has no source links
 - `frontend/` - `index.html`, `sw.js`, `manifest.webmanifest`, `assets/`
 - `tests/` - unittest
 
@@ -24,7 +23,7 @@ Deployed with `infra/template.yaml` via `deploy.ps1` using short-lived SSO crede
 ### Legal content
 - Deadlines are computed only in `backend/deadlines.py`, never by the model.
 - Add or change legal facts only in `backend/facts/*.md`, each with an official source URL and a verified date. Never from memory.
-- `facts_box.md` and the text in `deadlines.py` also state law: keep them consistent with `backend/facts/`, and add nothing there that is not verified in it.
+- The text in `deadlines.py` and the `MALAY_NAMES` list in `app.py` also appear in the prompt: keep them consistent with `backend/facts/`, and add nothing there that is not verified in it.
 - `frontend/learn/*.html`, `sitemap.xml` and `robots.txt` are generated. After changing facts or `backend/data/agencies.json`, run `python tools/build_learn.py` and commit the result (CI checks this). Never edit them by hand.
 - Unverified content goes under `## Not yet verified`; `factsload.py` strips it.
 - Each verified top-level bullet has a unique ID (`[EMP-4]`) under a `<!-- src: Act | URL -->` comment. Never renumber or reuse an ID.

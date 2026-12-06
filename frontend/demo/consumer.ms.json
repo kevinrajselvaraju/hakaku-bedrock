@@ -138,7 +138,8 @@
   "kind": "rule",
   "status": "unknown",
   "headline": "Tuntutan pengguna di Tribunal Tuntutan Pengguna Malaysia (TTPM): tuntut dalam tempoh 3 tahun.",
-  "rule": "Tuntutan pengguna di Tribunal Tuntutan Pengguna Malaysia (TTPM): tuntut dalam tempoh 3 tahun."
+  "rule": "Tuntutan pengguna di Tribunal Tuntutan Pengguna Malaysia (TTPM): tuntut dalam tempoh 3 tahun.",
+  "issue": "consumer_claim"
  },
  "today": "2026-12-06",
  "language": "ms",
@@ -150,5 +151,26 @@
   "Gambar atau video",
   "Mesej dan e-mel berkaitan"
  ],
- "process_id": "consumer_claim"
+ "process_id": "consumer_claim",
+ "issue_types": [
+  "consumer_claim"
+ ],
+ "deadlines": [
+  {
+   "kind": "rule",
+   "status": "unknown",
+   "headline": "Tuntutan pengguna di Tribunal Tuntutan Pengguna Malaysia (TTPM): tuntut dalam tempoh 3 tahun.",
+   "rule": "Tuntutan pengguna di Tribunal Tuntutan Pengguna Malaysia (TTPM): tuntut dalam tempoh 3 tahun.",
+   "issue": "consumer_claim"
+  }
+ ],
+ "evidence": [
+  "Salinan kad pengenalan",
+  "Resit atau bukti bayaran",
+  "Kad waranti atau iklan",
+  "Gambar atau video",
+  "Mesej dan e-mel berkaitan",
+  "Salinan surat bertulis kepada penjual meminta bayaran balik",
+  "Salinan balasan penjual (jika ada)"
+ ]
 }

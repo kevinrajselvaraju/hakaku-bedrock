@@ -66,7 +66,9 @@ DIST="$(output DistributionId)"
 STREAM="$(output StreamUrl)"
 if [ "$STREAM" = "None" ]; then STREAM=; fi
 
-printf "window.HAKAKU_API = '%s';\nwindow.HAKAKU_STREAM = '%s';\n" "$API" "$STREAM" > "$ROOT/frontend/config.js"
+# impact.html says "Counting started on <date>" until the first stats.json exists; the date is when this stack was first created.
+STARTED="$(aws cloudformation describe-stacks --region "$REGION" --stack-name "$STACK" --query "Stacks[0].CreationTime" --output text | cut -c1-10)"
+printf "window.HAKAKU_API = '%s';\nwindow.HAKAKU_STREAM = '%s';\nwindow.HAKAKU_STARTED = '%s';\n" "$API" "$STREAM" "$STARTED" >"$ROOT/frontend/config.js"
 
 # --delete would otherwise remove the file the daily function writes.
 aws s3 sync "$ROOT/frontend" "s3://$BUCKET" --region "$REGION" --delete --exclude "stats.json" --cache-control "no-cache"
@@ -80,6 +82,13 @@ for f in sitemap.xml:application/xml robots.txt:text/plain; do
   aws s3 cp "$TMP" "s3://$BUCKET/${f%%:*}" --region "$REGION" --content-type "${f#*:}" --cache-control "no-cache"
 done
 rm -f "$TMP"
+# Run the stats function once so stats.json exists (it is excluded from the sync delete above, so later deploys keep it).
+STATS_FN="$(aws cloudformation describe-stack-resource --region "$REGION" --stack-name "$STACK" --logical-resource-id StatsFunction --query "StackResourceDetail.PhysicalResourceId" --output text || true)"
+if [ -n "$STATS_FN" ] && [ "$STATS_FN" != "None" ]; then
+  aws lambda invoke --region "$REGION" --function-name "$STATS_FN" /dev/null >/dev/null || echo "WARNING: the stats function did not run; impact.html shows the counting-started note until it does."
+else
+  echo "WARNING: no stats function found in stack $STACK."
+fi
 aws cloudfront create-invalidation --distribution-id "$DIST" --paths "/*" >/dev/null
 echo "API : $API"
 echo "SITE: $SITE"

@@ -78,7 +78,8 @@
   "kind": "none",
   "status": "info",
   "headline": "Tiada tarikh akhir pemfailan dinyatakan dalam fakta disahkan kami untuk isu ini. Bertindak awal dan simpan bukti.",
-  "rule": "Tiada tarikh akhir pemfailan dinyatakan dalam fakta disahkan kami untuk isu ini. Bertindak awal dan simpan bukti."
+  "rule": "Tiada tarikh akhir pemfailan dinyatakan dalam fakta disahkan kami untuk isu ini. Bertindak awal dan simpan bukti.",
+  "issue": "deposit"
  },
  "today": "2026-12-06",
  "language": "ms",
@@ -90,5 +91,25 @@
   "Gambar atau video",
   "Mesej dan e-mel berkaitan"
  ],
- "process_id": "deposit_dispute"
+ "process_id": "deposit_dispute",
+ "issue_types": [
+  "deposit"
+ ],
+ "deadlines": [
+  {
+   "kind": "none",
+   "status": "info",
+   "headline": "Tiada tarikh akhir pemfailan dinyatakan dalam fakta disahkan kami untuk isu ini. Bertindak awal dan simpan bukti.",
+   "rule": "Tiada tarikh akhir pemfailan dinyatakan dalam fakta disahkan kami untuk isu ini. Bertindak awal dan simpan bukti.",
+   "issue": "deposit"
+  }
+ ],
+ "evidence": [
+  "Salinan kad pengenalan",
+  "Perjanjian sewa",
+  "Resit atau rekod pindahan deposit",
+  "Gambar atau video",
+  "Mesej dan e-mel berkaitan",
+  "Gambar premis semasa pindah keluar"
+ ]
 }

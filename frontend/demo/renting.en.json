@@ -115,12 +115,13 @@
   "Legal Aid Act 1971 (Act 26), updated text as at 1 November 2013 s.12(1)"
  ],
  "letter": "[NAME]\n[IC NUMBER]\n[ADDRESS]\n\n[DATE]\n\nTo: [OTHER PARTY]\n\nSubject: Request for refund of my rental deposit\n\nI rented [ADDRESS OF PROPERTY] from you and moved out on [MOVE-OUT DATE]. You are still holding my deposit of RM1,500.\n\nPlease refund the deposit. If you intend to keep any part of it, please give me a written, itemised list with receipts or photographs.\n\nPlease reply in writing by [REPLY DATE]. I am keeping the tenancy agreement, receipts and photographs.\n\nYours faithfully,\n[NAME]",
- "whatsapp": "HAK AKU: Deposit tidak dikembalikan. Tiada peraturan yang disahkan tentang deposit dalam fakta kami. Periksa perjanjian sewa, kumpul bukti (resit, foto), tulis kepada tuan tanah meminta pengembalian dengan senarai potongan terperinci. Jika tidak dibalas, hubungi Jabatan Bantuan Guaman atau pertimbangkan tuntutan kecil di Mahkamah Magistrat.</whatsapp>",
+ "whatsapp": "HAK AKU: Deadline: No filing deadline is stated in our verified facts for this issue. Act early and keep your evidence. Next steps: 1) Check your tenancy agreement; 2) Gather evidence; 3) Write to the landlord. Where to go: Legal Aid Department (Jabatan Bantuan Guaman).",
  "deadline": {
   "kind": "none",
   "status": "info",
   "headline": "No filing deadline is stated in our verified facts for this issue. Act early and keep your evidence.",
-  "rule": "No filing deadline is stated in our verified facts for this issue. Act early and keep your evidence."
+  "rule": "No filing deadline is stated in our verified facts for this issue. Act early and keep your evidence.",
+  "issue": "deposit"
  },
  "today": "2026-12-06",
  "language": "en",
@@ -132,5 +133,28 @@
   "Photos or videos",
   "Messages and emails about the matter"
  ],
- "process_id": "deposit_dispute"
+ "process_id": "deposit_dispute",
+ "issue_types": [
+  "deposit"
+ ],
+ "deadlines": [
+  {
+   "kind": "none",
+   "status": "info",
+   "headline": "No filing deadline is stated in our verified facts for this issue. Act early and keep your evidence.",
+   "rule": "No filing deadline is stated in our verified facts for this issue. Act early and keep your evidence.",
+   "issue": "deposit"
+  }
+ ],
+ "evidence": [
+  "Copy of your identity card",
+  "Tenancy agreement",
+  "Deposit receipt or transfer record",
+  "Photos or videos",
+  "Messages and emails about the matter",
+  "Receipts for the deposit payment",
+  "Photographs of the property condition when you moved out",
+  "Your written request letter to the landlord",
+  "Any reply from the landlord"
+ ]
 }

@@ -87,12 +87,13 @@
   "Domestic Violence Act 1994 s.6"
  ],
  "letter": "I am writing to ask for urgent legal help.\n\nMy husband hit me last night. I am afraid to return home and do not know what protection I can get.\n\nI need help applying for a protection order and understanding my rights. I am worried about my immediate safety.\n\nPlease tell me whether you can help, what documents I should bring and when I can meet an officer.\n\nYours faithfully,\n[NAME]",
- "whatsapp": "HAK AKU: Anda boleh dapat perintah perlindungan kecemasan daripada pegawai kebajikan dalam dua jam, tanpa laporan polis. Ia berlaku selama tujuh hari. Kemudian mohon perintah perlindungan jangka panjang di mahkamah. Hubungi Jabatan Kebajikan Masyarakat atau balai polis sekarang.",
+ "whatsapp": "HAK AKU: Deadline: Domestic violence: you can ask the Social Welfare Department for an Emergency Protection Order at any time, with no police report needed. It is normally issued within about 2 hours and lasts 7 days (Domestic Violence Act 1994 s.3A). If you are in danger, call 999. Next steps: 1) Go to a social welfare office now; 2) Tell the social welfare officer or police where you are staying safely; 3) Go to court to apply for a longer protection order. Where to go: Social Welfare Department (Jabatan Kebajikan Masyarakat) or nearest police station.",
  "deadline": {
   "kind": "rule",
   "status": "urgent",
   "headline": "Domestic violence: you can ask the Social Welfare Department for an Emergency Protection Order at any time, with no police report needed. It is normally issued within about 2 hours and lasts 7 days (Domestic Violence Act 1994 s.3A). If you are in danger, call 999.",
-  "rule": "Domestic violence: you can ask the Social Welfare Department for an Emergency Protection Order at any time, with no police report needed. It is normally issued within about 2 hours and lasts 7 days (Domestic Violence Act 1994 s.3A). If you are in danger, call 999."
+  "rule": "Domestic violence: you can ask the Social Welfare Department for an Emergency Protection Order at any time, with no police report needed. It is normally issued within about 2 hours and lasts 7 days (Domestic Violence Act 1994 s.3A). If you are in danger, call 999.",
+  "issue": "domestic_violence"
  },
  "today": "2026-12-06",
  "language": "en",
@@ -103,5 +104,27 @@
   "Police report, if one was made",
   "Messages and emails about the matter"
  ],
- "process_id": ""
+ "process_id": "",
+ "issue_types": [
+  "domestic_violence"
+ ],
+ "deadlines": [
+  {
+   "kind": "rule",
+   "status": "urgent",
+   "headline": "Domestic violence: you can ask the Social Welfare Department for an Emergency Protection Order at any time, with no police report needed. It is normally issued within about 2 hours and lasts 7 days (Domestic Violence Act 1994 s.3A). If you are in danger, call 999.",
+   "rule": "Domestic violence: you can ask the Social Welfare Department for an Emergency Protection Order at any time, with no police report needed. It is normally issued within about 2 hours and lasts 7 days (Domestic Violence Act 1994 s.3A). If you are in danger, call 999.",
+   "issue": "domestic_violence"
+  }
+ ],
+ "evidence": [
+  "Copy of your identity card",
+  "Medical report or photos of injuries",
+  "Police report, if one was made",
+  "Messages and emails about the matter",
+  "Medical records or doctor's report if you have been treated",
+  "Messages, emails or recordings showing threats or violence",
+  "Names and contact details of witnesses who saw the violence",
+  "Emergency protection order (once issued)"
+ ]
 }

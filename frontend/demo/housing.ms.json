@@ -102,7 +102,8 @@
   "kind": "rule",
   "status": "info",
   "headline": "Tuntutan pembeli rumah di Tribunal Tuntutan Pembeli Rumah: failkan dalam tempoh 12 bulan. Tempoh 12 bulan dikira dari tarikh CCC (lewat penyerahan), dari akhir tempoh tanggungan kecacatan (kecacatan), atau dari tarikh perjanjian jual beli ditamatkan, bergantung pada tuntutan anda.",
-  "rule": "Tuntutan pembeli rumah di Tribunal Tuntutan Pembeli Rumah: failkan dalam tempoh 12 bulan. Tempoh 12 bulan dikira dari tarikh CCC (lewat penyerahan), dari akhir tempoh tanggungan kecacatan (kecacatan), atau dari tarikh perjanjian jual beli ditamatkan, bergantung pada tuntutan anda."
+  "rule": "Tuntutan pembeli rumah di Tribunal Tuntutan Pembeli Rumah: failkan dalam tempoh 12 bulan. Tempoh 12 bulan dikira dari tarikh CCC (lewat penyerahan), dari akhir tempoh tanggungan kecacatan (kecacatan), atau dari tarikh perjanjian jual beli ditamatkan, bergantung pada tuntutan anda.",
+  "issue": "homebuyer_claim"
  },
  "today": "2026-12-06",
  "language": "ms",
@@ -114,5 +115,29 @@
   "Dokumen serahan atau siap",
   "Gambar atau video"
  ],
- "process_id": "homebuyer_claim"
+ "process_id": "homebuyer_claim",
+ "issue_types": [
+  "homebuyer_claim"
+ ],
+ "deadlines": [
+  {
+   "kind": "rule",
+   "status": "info",
+   "headline": "Tuntutan pembeli rumah di Tribunal Tuntutan Pembeli Rumah: failkan dalam tempoh 12 bulan. Tempoh 12 bulan dikira dari tarikh CCC (lewat penyerahan), dari akhir tempoh tanggungan kecacatan (kecacatan), atau dari tarikh perjanjian jual beli ditamatkan, bergantung pada tuntutan anda.",
+   "rule": "Tuntutan pembeli rumah di Tribunal Tuntutan Pembeli Rumah: failkan dalam tempoh 12 bulan. Tempoh 12 bulan dikira dari tarikh CCC (lewat penyerahan), dari akhir tempoh tanggungan kecacatan (kecacatan), atau dari tarikh perjanjian jual beli ditamatkan, bergantung pada tuntutan anda.",
+   "issue": "homebuyer_claim"
+  }
+ ],
+ "evidence": [
+  "Salinan kad pengenalan",
+  "Perjanjian jual beli",
+  "Resit atau bukti bayaran",
+  "Dokumen serahan atau siap",
+  "Gambar atau video",
+  "Sijil Kelengkapan dan Pematuhan (CCC)",
+  "Resit pembayaran",
+  "Surat daripada pemaju (jika ada)",
+  "Foto atau video kecacatan",
+  "Surat bertulis kepada pemaju meminta pembaikan"
+ ]
 }
