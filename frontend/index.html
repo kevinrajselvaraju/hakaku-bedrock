@@ -262,12 +262,14 @@ body.has-result .hero h1,body.has-result .prog,body.has-result .stepno,body.has-
 @keyframes strike{0%,100%{transform:rotate(30deg)}45%{transform:rotate(38deg)}55%,62%{transform:rotate(0)}}
 @keyframes knock{0%,54%,72%,100%{opacity:0}56%,66%{opacity:1}}
 </style>
+<script src="theme.js"></script>
 <link rel="stylesheet" href="glass.css">
+<link rel="stylesheet" href="v4.css">
 </head>
 <body>
 <script>try{if(!sessionStorage.getItem("hakaku_intro_seen")){document.write('<div id="introcover" style="position:fixed;inset:0;z-index:9998;background:#000"></div>');setTimeout(function(){var c=document.getElementById("introcover");if(c)c.remove()},5000)}}catch(e){}</script>
 <script src="intro.js" defer></script>
-<div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="sym s1"></i><i class="sym s2"></i><i class="sym s3"></i><i class="sym s4"></i><i class="sym s5"></i></div>
+<div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
 <a class="skip" href="#main" data-i="skip">Skip to content</a>
 <header><div class="wrap">
   <a class="brand" href="./">
@@ -280,22 +282,11 @@ body.has-result .hero h1,body.has-result .prog,body.has-result .stepno,body.has-
   <select id="uiLangSel" class="langsel" aria-label="Language"><option value="en">EN</option><option value="ms">BM</option><option value="zh">中文</option><option value="ta">தமிழ்</option></select>
 </div></header>
 <nav class="side" aria-labelledby="sideT"><h2 id="sideT" data-i="learnTitle">Learn your rights</h2><div id="sideList"></div></nav>
-<svg class="deco left" viewBox="0 0 180 180" aria-hidden="true" focusable="false">
-  <path d="M90 40V150M62 162h56M72 150h36"/><circle cx="90" cy="32" r="7"/>
-  <path class="beam" d="M30 40H150"/>
-  <g class="pan-l"><path d="M30 40 12 92M30 40l18 52M8 92h44a22 14 0 0 1-44 0z"/></g>
-  <g class="pan-r"><path d="M150 40l-18 52M150 40l18 52M128 92h44a22 14 0 0 1-44 0z"/></g>
-</svg>
-<svg class="deco right" viewBox="0 0 180 180" aria-hidden="true" focusable="false">
-  <g class="gavel"><rect x="34" y="96" width="32" height="56" rx="6"/><path d="M34 108h32M34 140h32M66 124h84v8H66"/></g>
-  <path d="M24 154h52v10H24zM14 164h72"/>
-  <path class="knock" d="M18 150 6 142M82 150l12-8M22 138l-6-11M78 138l6-11"/>
-</svg>
 <main id="main" tabindex="-1">
 <section class="hero"><div class="wrap">
-  <h1 data-i="hero">Know your rights.
+  <div class="herohead"><div><h1 data-i="hero">Know your rights.
 Act before the deadline.</h1>
-  <p class="lawstat" id="lawStat" hidden></p>
+  <p class="lawstat" id="lawStat" hidden></p></div><svg class="scales" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path class="sc-line" d="M100 44V166M66 176h68M80 166h40"/><circle class="sc-line" cx="100" cy="34" r="7"/><g class="sc-beam"><path class="sc-line" d="M36 44H164"/><g class="sc-pl"><path class="sc-line" d="M36 44 18 100M36 44l18 56"/><path class="sc-line sc-pan" d="M12 100h48a24 15 0 0 1-48 0z"/></g><g class="sc-pr"><path class="sc-line" d="M164 44l-18 56M164 44l18 56"/><path class="sc-line sc-pan" d="M140 100h48a24 15 0 0 1-48 0z"/></g></g></svg></div>
   <ol class="prog" aria-hidden="true"><li class="on"></li><li></li><li></li></ol>
   <p class="stepno" id="stepNo" aria-live="polite">Step 1 of 3</p>
   <div id="step1">
@@ -1189,7 +1180,6 @@ window.hakakuHome=function(msg){var dirty=$('out').style.display==='grid'||$('si
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 </script>
 <script src="motion.js"></script>
-<script src="bg.js"></script>
 <script src="nav.js"></script>
 <script src="how.js"></script>
 <script src="layout.js"></script>

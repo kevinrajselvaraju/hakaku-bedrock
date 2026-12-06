@@ -1,4 +1,4 @@
-"""Part 7 layouts: tokens, phone tabs with a bottom action bar, desktop two columns."""
+"""Layouts: tokens, answer tabs with a phone action bar. The old desktop two columns are overridden by v4.css (see test_v4)."""
 import os
 import re
 import unittest
@@ -34,10 +34,11 @@ class TestLayouts(unittest.TestCase):
         self.assertNotRegex(self.css, r"(?m)^#out \[data-tab\][^{]*\{display:none")
         self.assertIn("data-active", self.css)
 
-    def test_desktop_two_columns_with_sticky_step_card_and_empty_state(self):
+    def test_base_desktop_rules_exist_but_v4_makes_the_page_one_column(self):
         self.assertRegex(self.css, r"@media\(min-width:1024px\)\{[^@]*main#main\{display:grid;grid-template-columns:minmax\(380px,460px\)")
         self.assertIn("position:sticky", self.css)
         self.assertIn("id=\"emptyT\"", self.js)
+        self.assertIn("main#main{display:block!important", read("v4.css"))
 
     def test_examples_columns(self):
         self.assertRegex(self.css, r"@media\(max-width:767px\)\{\s*#chips\{grid-template-columns:repeat\(3")

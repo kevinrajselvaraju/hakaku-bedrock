@@ -103,11 +103,26 @@
     tip.style.top = top + 'px';
     tip.style.left = Math.max(12, Math.min(vw - tw - 12, r.left + r.width / 2 - tw / 2)) + 'px';
   }
+  // The answer is in tabs: open the tab that holds the lit card, so the step never points at something hidden.
+  function ensureTab(target) {
+    var out = document.getElementById('out'), card = target.closest('[data-tab]');
+    if (!out || !card) return;
+    var keys = card.getAttribute('data-tab').split(' ');
+    if (keys.indexOf(out.getAttribute('data-active')) >= 0) return;
+    var b = document.querySelector('.tabs button[data-k="' + keys[0] + '"]');
+    if (b) b.click();
+  }
+  // Every step scrolls by itself so the lit part and its tip are both in view: the person never has to scroll.
+  // The sticky header and the answer tabs cover the top of the page, so the lit part is placed below them.
   function reveal(target) {
     var r = target.getBoundingClientRect(), th = tip.offsetHeight;
-    var tall = r.height > innerHeight - th - 24 - 80;
-    if (tall) window.scrollTo({ top: Math.max(0, r.top + window.scrollY - 84), behavior: calm ? 'auto' : 'smooth' });
-    else if (r.top < 80 || r.bottom > innerHeight - th - 30) target.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
+    var h = document.querySelector('header'), tabs = document.querySelector('.tabs');
+    var safe = (h ? h.offsetHeight : 68) + 16;
+    if (tabs && target.closest('#out') && getComputedStyle(tabs).position === 'sticky') safe += tabs.offsetHeight;
+    var room = innerHeight - th - 24 - safe;
+    if (r.top >= safe && r.bottom <= innerHeight - th - 40) return;
+    var want = r.height > room ? safe : safe + (room - r.height) / 2;
+    window.scrollTo({ top: Math.max(0, window.scrollY + r.top - want), behavior: calm ? 'auto' : 'smooth' });
   }
 
   function show(i) {
@@ -126,9 +141,12 @@
       [].forEach.call(tip.querySelectorAll('.tr-dots i'), function (d, k) { d.className = k === i ? 'on' : ''; });
       tip.querySelector('.back').hidden = i === 0;
       tip.querySelector('.nx').textContent = i === 6 ? t.done : t.next;
+      ensureTab(target);
       reveal(target);
       place();
-      setTimeout(place, 450);
+      // the page may still be changing (a new step card, the sample answer): look again once it settles
+      setTimeout(function () { reveal(target); place(); }, 420);
+      setTimeout(place, 900);
       (tip.querySelector('.nx')).focus({ preventScroll: true });
     });
   }
