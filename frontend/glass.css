@@ -85,14 +85,12 @@ background:linear-gradient(112deg,transparent 28%,rgba(255,255,255,.13) 42%,tran
 @media(max-width:699px){#out .top>.card{grid-column:1/-1}}
 #out .top:has(#first[hidden])>.card{grid-column:1/-1}
 
-/* ---- Side menu: every topic visible at once, no scroll bar ---- */
+/* ---- Side menu: all topics always shown, never its own scroll bar. On short windows it moves with the page, so the page's one scroll bar reaches every option ---- */
 @media(min-width:1240px){
-.side{top:clamp(96px,13vh,140px);max-height:none;overflow:visible}
-.side #sideList{gap:clamp(4px,.9vh,8px)}
-.side .chip,.side a{min-height:clamp(34px,calc((100vh - 270px)/10),46px);margin-bottom:clamp(4px,.9vh,8px);padding-top:4px;padding-bottom:4px}
-.side #sideList .chip{margin-bottom:0}
+.side{top:140px;max-height:none;overflow:visible}
+.side #sideList{gap:8px}
 }
-@media(min-width:1240px) and (max-height:700px){.side .chip svg{width:18px;height:18px}.side .chip,.side a{font-size:.82rem}}
+@media(min-width:1240px) and (max-height:790px){.side{position:absolute}}
 
 /* ---- The question box: no resize grip and no scroll bar; it grows with the text ---- */
 textarea{resize:none;field-sizing:content;min-height:130px;max-height:50vh;scrollbar-width:none}
