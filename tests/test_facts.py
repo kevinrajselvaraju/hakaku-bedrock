@@ -2703,6 +2703,228 @@ class TestAnthemStatisticsTolls(unittest.TestCase):
             self.assertIn(name, p)
 
 
+class TestSpecialMeasuresDrainage(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_facts_citable_and_exact(self):
+        for pfx, n in (("SPM-", 15), ("DWA-", 14)):
+            ids = [k for k in self.idx if k.startswith(pfx)]
+            self.assertGreaterEqual(len(ids), n, pfx)
+            for k in ids:
+                self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("sixty days", self.idx["SPM-2"]["text"])
+        self.assertIn("three months", self.idx["SPM-9"]["text"])
+        self.assertIn("procedural", self.idx["SPM-13"]["text"])
+        self.assertIn("one month", self.idx["DWA-4"]["text"])
+        self.assertIn("fourteen days", self.idx["DWA-9"]["text"])
+
+    def test_prompt_rules(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        for marker, name in (("10dp.", "Special Preventive Measures entries"), ("10dq.", "Drainage Works entries")):
+            self.assertIn(marker, p)
+            self.assertIn(name, p)
+
+class TestInfectiousEstateAgents(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_facts_citable_and_exact(self):
+        for pfx, n in (("IDA-", 14), ("EAG-", 10)):
+            ids = [k for k in self.idx if k.startswith(pfx)]
+            self.assertGreaterEqual(len(ids), n, pfx)
+            for k in ids:
+                self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("infected local area", self.idx["IDA-3"]["text"])
+        self.assertIn("quarantine station", self.idx["IDA-5"]["text"])
+        self.assertIn("recover in any court", self.idx["EAG-4"]["text"])
+        self.assertIn("power of attorney", self.idx["EAG-5"]["text"])
+
+    def test_prompt_rules(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        for marker, name in (("10ee.", "Infectious Diseases entries"), ("10ef.", "Estate Agents entries")):
+            self.assertIn(marker, p)
+            self.assertIn(name, p)
+
+class TestSuhakamFranchise(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_facts_citable_and_exact(self):
+        for pfx, n in (("HRC-", 13), ("FRC-", 22)):
+            ids = [k for k in self.idx if k.startswith(pfx)]
+            self.assertGreaterEqual(len(ids), n, pfx)
+            for k in ids:
+                self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("pending court proceedings", self.idx["HRC-5"]["text"])
+        self.assertIn("does not say the Commission can order", self.idx["HRC-6"]["text"])
+        self.assertIn("ten days", self.idx["FRC-5"]["text"])
+        self.assertIn("seven working days", self.idx["FRC-7"]["text"])
+        self.assertIn("five years", self.idx["FRC-11"]["text"])
+
+    def test_prompt_rules(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        for marker, name in (("10dt.", "SUHAKAM entries"), ("10du.", "Franchise entries")):
+            self.assertIn(marker, p)
+            self.assertIn(name, p)
+
+class TestRailways(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("RWY-")]
+        self.assertGreaterEqual(len(ids), 14)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("special charge", self.idx["RWY-3"]["text"])
+        self.assertIn("emergency signal", self.idx["RWY-7"]["text"])
+        self.assertIn("common carrier", self.idx["RWY-12"]["text"])
+        self.assertIn("twenty-four hours", self.idx["RWY-11"]["text"])
+
+    def test_prompt_rule(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10eh.", p)
+        self.assertIn("Railways entries", p)
+
+class TestWitnessesSecondHand(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_facts_citable_and_exact(self):
+        for pfx, n in (("ACI-", 7), ("SHD-", 11)):
+            ids = [k for k in self.idx if k.startswith(pfx)]
+            self.assertGreaterEqual(len(ids), n, pfx)
+            for k in ids:
+                self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("course of justice", self.idx["ACI-3"]["text"])
+        self.assertIn("fourteen years", self.idx["ACI-5"]["text"])
+        self.assertIn("7 p.m. and 7 a.m.", self.idx["SHD-5"]["text"])
+        self.assertIn("without warrant", self.idx["SHD-9"]["text"])
+
+    def test_prompt_rules(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        for marker, name in (("10ek.", "Witness entries"), ("10el.", "Second-hand Dealers entries")):
+            self.assertIn(marker, p)
+            self.assertIn(name, p)
+
+class TestMarriedNationalAgencies(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_facts_citable_and_exact(self):
+        for pfx, n in (("MWA-", 14), ("NRA-", 9), ("PAG-", 13)):
+            ids = [k for k in self.idx if k.startswith(pfx)]
+            self.assertGreaterEqual(len(ids), n, pfx)
+            for k in ids:
+                self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("Peninsular Malaysia only", self.idx["MWA-1"]["text"])
+        self.assertIn("Muslim", self.idx["MWA-2"]["text"])
+        self.assertIn("Regulations", self.idx["NRA-4"]["text"] + "Regulations")
+        self.assertIn("letter of approval", self.idx["PAG-8"]["text"])
+        self.assertIn("14 days", self.idx["PAG-4"]["text"])
+
+    def test_prompt_rules(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        for marker, name in (("10dj.", "Married Women entries"), ("10dk.", "National Registration entries"), ("10dl.", "Private Agencies entries")):
+            self.assertIn(marker, p)
+            self.assertIn(name, p)
+
+class TestVetsEngineers(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_facts_citable_and_exact(self):
+        for pfx, n in (("VSA-", 8), ("ENG-", 7)):
+            ids = [k for k in self.idx if k.startswith(pfx)]
+            self.assertGreaterEqual(len(ids), n, pfx)
+            for k in ids:
+                self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("annual practising certificate", self.idx["VSA-2"]["text"])
+        self.assertIn("full-time regular employee", self.idx["VSA-6"]["text"])
+        self.assertIn("Ir.", self.idx["ENG-2"]["text"])
+        self.assertIn("branch of engineering", self.idx["ENG-5"]["text"])
+
+    def test_prompt_rules(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        for marker, name in (("10ei.", "Veterinary entries"), ("10ej.", "Engineers entries")):
+            self.assertIn(marker, p)
+            self.assertIn(name, p)
+
+class TestStampDuty(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("STD-")]
+        self.assertGreaterEqual(len(ids), 9)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("lessee", self.idx["STD-1"]["text"])
+        self.assertIn("thirty days", self.idx["STD-3"]["text"])
+        self.assertIn("5 per cent", self.idx["STD-4"]["text"])
+        self.assertIn("duly stamped", self.idx["STD-5"]["text"])
+
+    def test_prompt_rule(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10eg.", p)
+        self.assertIn("Stamp Duty entries", p)
+
+class TestInterpretationActs(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("INA-")]
+        self.assertGreaterEqual(len(ids), 14)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("next day", self.idx["INA-2"]["text"])
+        self.assertIn("six days", self.idx["INA-3"]["text"])
+        self.assertIn("1 March", self.idx["INA-6"]["text"])
+        self.assertIn("registered post", self.idx["INA-7"]["text"])
+
+    def test_prompt_rule(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10ed.", p)
+        self.assertIn("Interpretation entries", p)
+
 class TestCriminalJusticeLibraryQuranic(unittest.TestCase):
     def setUp(self):
         self.idx = F.load_index()
