@@ -86,8 +86,8 @@ class TestLayout(unittest.TestCase):
         for gone in ('class="sym', 'class="deco', "bg.js", "bgcv"):
             self.assertNotIn(gone, html)
         self.assertNotIn('class="scales"', html)
-        js = read("scales3d.js")
-        for needle in ("sc3-beam", "sc3-pan", "sc3-top", "aria-hidden"):
+        js = read("scales.js")
+        for needle in ("sc-beam", "sc-pan", "bgscale", "aria-hidden"):
             self.assertIn(needle, js)
         self.assertFalse(os.path.exists(os.path.join(FRONT, "bg.js")))
         for path in learn_pages() + [os.path.join(FRONT, p) for p in PAGES]:
@@ -96,8 +96,8 @@ class TestLayout(unittest.TestCase):
 
     def test_motion_is_switched_off_for_reduced_motion(self):
         css = read("v4.css").replace("\r\n", "\n")
-        self.assertIn("@media(prefers-reduced-motion:no-preference){\n.sc3-o{animation:sc3Sway", css)
-        self.assertIn("@keyframes sc3Beam", css)
+        self.assertIn("@keyframes scIdle", css)
+        self.assertIn("prefers-reduced-motion:no-preference", css)
         self.assertIn("scroll-behavior:smooth", css)
 
     def test_examples_and_learn_are_two_different_things(self):
@@ -146,12 +146,12 @@ class TestSteadyLayout(unittest.TestCase):
         self.assertFalse(os.path.exists(os.path.join(FRONT, "assets", "logo-light.svg")))
         self.assertNotIn("logo-light", read("nav.js"))
         self.assertIn("html[data-theme=light] header .brand img{background:#0B1D33", read("v4.css"))
-        self.assertIn("scales3d.js", read("sw.js"))
+        self.assertIn("'scales.js'", read("sw.js"))
 
     def test_background_scales_stay_faint(self):
         css = read("v4.css")
-        self.assertIn("justify-content:flex-end;opacity:.2}", css)
-        self.assertIn("html[data-theme=light] .bg3d{opacity:.13}", css)
+        self.assertIn("justify-content:flex-end;opacity:.5}", css)
+        self.assertIn("html[data-theme=light] .bgscale{opacity:.34}", css)
 
     def test_privacy_notice_opens_in_the_same_tab(self):
         self.assertNotRegex(read("index.html"), r'id="agreeLink"[^>]*target=')
@@ -161,7 +161,7 @@ class TestSteadyLayout(unittest.TestCase):
         for needle in ("#chips .chip::before{content:\"+\"", "#learnList .chip::after", "counter-increment:st", "details>summary::after", ".tabs button::before{counter-increment:tabn", ".nextbtn"):
             self.assertIn(needle, css)
         js = read("layout.js")
-        for needle in ("nextBtn", "next: 'Next'", "next: 'Seterusnya'"):
+        for needle in ("nextBtn", "backBtn", "back: 'Back'", "back: 'Kembali'", "next: 'Next'", "next: 'Seterusnya'"):
             self.assertIn(needle, js)
 
     def test_the_intro_is_the_gavel_then_the_logo(self):
@@ -184,8 +184,8 @@ class TestMotion(unittest.TestCase):
 
     def test_page_changes_keep_the_header_and_background_in_place(self):
         css = read("v4.css")
-        self.assertIn("::view-transition-new(root){animation:.4s", css)
-        self.assertIn(".bg3d{view-transition-name:bg3d}", css)
+        self.assertIn("::view-transition-new(root){animation:.22s", css)
+        self.assertIn("html.theme-vt header,html.theme-vt .bg,html.theme-vt .bgscale{view-transition-name:none}", css)
 
 
 class TestAnswerActions(unittest.TestCase):
@@ -207,6 +207,35 @@ class TestAnswerActions(unittest.TestCase):
         for needle in ("function bestVoice", "v.localService", "u.rate=0.97", "chunks.forEach"):
             self.assertIn(needle, page)
 
+
+
+class TestTrustLanguages(unittest.TestCase):
+    def test_trust_page_has_all_four_languages_and_a_four_way_switch(self):
+        page = read("trust.html")
+        for lang in ("en", "ms", "zh", "ta"):
+            self.assertIn('data-page="%s"' % lang, page)
+            self.assertIn('data-lang="%s"' % lang, page)
+        nav = read("nav.js")
+        self.assertIn("['zh', '中文']", nav)
+        self.assertIn("['ta', 'தமிழ்']", nav)
+
+    def test_every_language_block_has_the_same_sections_and_numbers(self):
+        page = read("trust.html")
+        blocks = re.findall(r'<div lang="(\w+)" data-page="\w+"[^>]*>(.*?)\s</div>\s*(?=<div lang|</main>)', page, re.S)
+        self.assertEqual([b[0] for b in blocks], ["en", "ms", "zh", "ta"])
+        for lang, body in blocks:
+            self.assertEqual(body.count("<section>"), 5, lang)
+            self.assertEqual(body.count("data-n="), 5, lang)
+
+
+class TestBackButton(unittest.TestCase):
+    def test_answer_steps_have_back_and_next_in_four_languages(self):
+        js = read("layout.js")
+        for needle in ("backBtn", "back: 'Back'", "back: 'Kembali'", "back: '上一步'", "back: 'பின்'"):
+            self.assertIn(needle, js)
+        css = read("v4.css")
+        self.assertIn(".backbtn", css)
+        self.assertIn(".nextrow [hidden]{display:none!important}", css)
 
 class TestTour(unittest.TestCase):
     def test_every_step_scrolls_by_itself_below_the_sticky_header_and_opens_its_tab(self):

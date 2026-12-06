@@ -215,14 +215,13 @@ html.theme-vt *{transition:none!important}
 #out [data-tab]{animation:vIn .36s cubic-bezier(.2,.8,.2,1) both}
 @keyframes vIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* Changing page: the header and the background stay put, the content fades and rises gently. */
-::view-transition-old(root){animation:.2s ease both vOut}
-::view-transition-new(root){animation:.4s cubic-bezier(.2,.7,.2,1) both vRise}
+::view-transition-old(root){animation:.12s ease both vOut}
+::view-transition-new(root){animation:.22s ease-out both vRise}
 @keyframes vOut{to{opacity:0}}
-@keyframes vRise{from{opacity:0;transform:translateY(12px)}}
-.bg3d{view-transition-name:bg3d}
+@keyframes vRise{from{opacity:0}}
 .leaving main.wrap>*{transition:opacity .16s ease!important;transform:none!important;transition-delay:0s!important}
 /* Light and dark: the old colours part from the middle like a curtain and the new ones are underneath. */
-html.theme-vt header,html.theme-vt .bg,html.theme-vt .bg3d{view-transition-name:none}
+html.theme-vt header,html.theme-vt .bg,html.theme-vt .bgscale{view-transition-name:none}
 html.theme-vt::view-transition-old(root),html.theme-vt::view-transition-new(root){animation:none;mix-blend-mode:normal}
 html.theme-vt::view-transition-new(root){z-index:1}
 html.theme-vt::view-transition-old(root){z-index:2;animation:.85s cubic-bezier(.65,0,.3,1) both curtain}
@@ -231,26 +230,31 @@ from{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,50% 0,50% 0,50% 1
 to{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,0 0,100% 0,100% 100%,0 100%,0 0)}}
 }
 
-/* ---- 3D scales of justice in the background (built by scales3d.js) ---- */
+/* ---- Scales of justice in the background (built by scales.js): flat gold line art, moved only by transforms ---- */
 .bg{z-index:-2!important}
-.bg3d{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;display:flex;align-items:center;justify-content:flex-end;opacity:.2}
-html[data-theme=light] .bg3d{opacity:.13}
-.sc3{position:relative;height:min(86vh,760px);aspect-ratio:400/520;margin-right:max(1vw,calc((100vw - 1180px)/2 - 120px));perspective:1100px;--px:0;--py:0;
-transform:rotateY(calc(var(--px)*9deg)) rotateX(calc(var(--py)*-5deg));transition:transform .6s ease-out}
-.sc3-o{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(4deg) rotateY(-14deg)}
-.sc3-l{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.sc3-base{transform:translateZ(0)}.sc3-col{transform:translateZ(18px)}.sc3-top{transform:translateZ(40px)}
-.sc3-chain path{fill:none;stroke:var(--g2);stroke-width:1.7;stroke-dasharray:3 2.2;stroke-linecap:round}
-@media(max-width:900px){.bg3d{justify-content:center;opacity:.12}html[data-theme=light] .bg3d{opacity:.09}.sc3{margin-right:0;height:min(80vh,620px)}}
+:root{--sc-fill:rgba(232,196,74,.16)}
+html[data-theme=light]{--sc-fill:rgba(19,64,111,.1)}
+.bgscale{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;display:flex;align-items:center;justify-content:flex-end;opacity:.5}
+html[data-theme=light] .bgscale{opacity:.34}
+.sc{position:relative;height:min(88vh,780px);aspect-ratio:400/520;margin-right:max(1vw,calc((100vw - 1180px)/2 - 120px))}
+.sc-l{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sc-s{fill:none;stroke:var(--v-scale);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sc-thin{stroke-width:1.6}.sc-thick{stroke-width:5}.sc-hub{fill:var(--v-bg)}.sc-hex{opacity:.45}
+.sc-fill{fill:var(--sc-fill)}.sc-dot{fill:var(--v-scale);stroke:none}
+.sc-beam,.sc-beami,.sc-pan,.sc-pani{position:absolute;inset:0;will-change:transform}
+.sc-beam,.sc-beami{transform-origin:50% 17.7%}
+.sc-beam{transform:rotate(calc(var(--a,0)*1deg))}
+.sc-pl,.sc-pl .sc-pani{transform-origin:17.5% 18.65%}
+.sc-pr,.sc-pr .sc-pani{transform-origin:82.5% 18.65%}
+.sc-pan{transform:rotate(calc(var(--a,0)*-1deg))}
+@media(max-width:900px){.bgscale{justify-content:center;opacity:.2}html[data-theme=light] .bgscale{opacity:.16}.sc{margin-right:0;height:min(80vh,620px)}}
 @media(prefers-reduced-motion:no-preference){
-.sc3-o{animation:sc3Sway 26s ease-in-out infinite alternate}
-.sc3-beam{animation:sc3Beam 20s ease-in-out infinite}
-.sc3-pan{animation:sc3Pan 20s ease-in-out .16s infinite}
-@keyframes sc3Sway{from{transform:rotateX(4deg) rotateY(-20deg)}to{transform:rotateX(2deg) rotateY(20deg)}}
-@keyframes sc3Beam{0%{transform:rotate(7deg)}5%{transform:rotate(-5deg)}10%{transform:rotate(3.4deg)}15%{transform:rotate(-2.2deg)}20%{transform:rotate(1.3deg)}25%{transform:rotate(-.6deg)}30%,48%{transform:rotate(0)}66%{transform:rotate(-4deg)}84%{transform:rotate(4deg)}100%{transform:rotate(7deg)}}
-@keyframes sc3Pan{0%{transform:rotate(-7deg)}5%{transform:rotate(5.6deg)}10%{transform:rotate(-3.6deg)}15%{transform:rotate(2.4deg)}20%{transform:rotate(-1.4deg)}25%{transform:rotate(.7deg)}30%,48%{transform:rotate(0)}66%{transform:rotate(4.2deg)}84%{transform:rotate(-4.2deg)}100%{transform:rotate(-7deg)}}
+.sc-beami{animation:scIdle 9s ease-in-out infinite alternate}
+.sc-pani{animation:scIdleR 9s ease-in-out infinite alternate}
+@keyframes scIdle{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+@keyframes scIdleR{from{transform:rotate(2.5deg)}to{transform:rotate(-2.5deg)}}
 }
-@media print{.bg3d{display:none}}
+@media print{.bgscale{display:none}}
 /* Headlines keep a steady size whatever the language: Tamil and Chinese letters are taller, so they get a little less. */
 .herohead h1{font-size:clamp(1.9rem,4.4vw,2.7rem)}
 html[lang=ta] .herohead h1{font-size:clamp(1.55rem,3.3vw,2.05rem);line-height:1.25}
@@ -261,7 +265,7 @@ html[lang=zh] .herohead h1{font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.2}
 /* ================= v4.2 ================= */
 
 /* ---- Same logo in both themes: on light pages it sits on a navy badge so its white strokes stay visible ---- */
-html[data-theme=light] header .brand img{background:#0B1D33;border-radius:12px;padding:5px;box-sizing:border-box}
+html[data-theme=light] header .brand img{background:#0B1D33;border-radius:10px;outline:4px solid #0B1D33}
 
 /* ---- Laws page: even bento spacing (16 px everywhere) ---- */
 main.wide .stats{gap:16px!important;margin:0 0 16px!important}
@@ -324,3 +328,13 @@ main.wrap:has(>.homebar)>.cta{justify-self:start;display:inline-flex;align-items
 #agency,#dlT,#ncT{scroll-margin-top:calc(var(--hdr) + 92px)}
 html body.print-letter>*:not(#printDoc){display:none!important}
 html body.print-letter>#printDoc{display:block!important}
+
+/* ---- v4.4: calm tabs (no dark strip), Back and Next, steady logo ---- */
+.tabs{position:static!important;background:transparent!important;border:0!important;padding:0!important;margin:0 0 14px!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.tabs button::before{flex:none;min-width:22px}
+.nextrow{justify-content:space-between;gap:12px;flex-wrap:wrap}
+.nextrow .nextbtn:only-child,.nextrow [hidden]~.nextbtn{margin-left:auto}
+.backbtn{min-height:52px;padding:0 22px;border-radius:999px;border:1.5px solid var(--v-link);background:transparent;color:var(--v-link);font:inherit;font-weight:700;cursor:pointer}
+.backbtn:hover{background:#E8C44A;color:#0B1D33;border-color:#E8C44A}
+.nextrow [hidden]{display:none!important}
+@media(max-width:560px){.nextrow{flex-direction:column-reverse}.nextrow button{width:100%}}

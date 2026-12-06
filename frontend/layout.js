@@ -6,10 +6,10 @@
   var out = document.getElementById('out');
   if (!out) return;
   var T = {
-    en: { tabs: ['Deadline', 'Rights', 'Plan', 'Where to go', 'Letter', 'Share'], bar: ['Copy', 'PDF', 'Calendar', 'WhatsApp'], next: 'Next', tabsLabel: 'Parts of your answer', barLabel: 'Quick actions', et: 'Your answer will appear here', eb: 'Tell us what happened on the left. You get your rights, a deadline worked out by code, and a letter you can send.' },
-    ms: { tabs: ['Tarikh akhir', 'Hak', 'Pelan', 'Ke mana', 'Surat', 'Kongsi'], bar: ['Salin', 'PDF', 'Kalendar', 'WhatsApp'], next: 'Seterusnya', tabsLabel: 'Bahagian jawapan anda', barLabel: 'Tindakan pantas', et: 'Jawapan anda akan muncul di sini', eb: 'Ceritakan apa yang berlaku di sebelah kiri. Anda dapat hak anda, tarikh akhir yang dikira oleh kod, dan surat yang boleh dihantar.' },
-    zh: { tabs: ['期限', '权利', '计划', '去哪里', '信函', '分享'], bar: ['复制', 'PDF', '日历', 'WhatsApp'], next: '下一步', tabsLabel: '答案的各个部分', barLabel: '快捷操作', et: '您的答案会显示在这里', eb: '请在左侧说明发生了什么。您将得到您的权利、由代码计算的期限，以及可以寄出的信函。' },
-    ta: { tabs: ['கெடு', 'உரிமைகள்', 'திட்டம்', 'எங்கே செல்வது', 'கடிதம்', 'பகிர்'], bar: ['நகல்', 'PDF', 'நாட்காட்டி', 'WhatsApp'], next: 'அடுத்து', tabsLabel: 'உங்கள் பதிலின் பகுதிகள்', barLabel: 'விரைவு செயல்கள்', et: 'உங்கள் பதில் இங்கே தோன்றும்', eb: 'இடதுபுறம் என்ன நடந்தது என்று சொல்லுங்கள். உங்கள் உரிமைகள், குறியீட்டால் கணக்கிடப்பட்ட கெடு, அனுப்பக்கூடிய கடிதம் கிடைக்கும்.' }
+    en: { tabs: ['Deadline', 'Rights', 'Plan', 'Where to go', 'Letter', 'Share'], bar: ['Copy', 'PDF', 'Calendar', 'WhatsApp'], next: 'Next', back: 'Back', tabsLabel: 'Parts of your answer', barLabel: 'Quick actions', et: 'Your answer will appear here', eb: 'Tell us what happened on the left. You get your rights, a deadline worked out by code, and a letter you can send.' },
+    ms: { tabs: ['Tarikh akhir', 'Hak', 'Pelan', 'Ke mana', 'Surat', 'Kongsi'], bar: ['Salin', 'PDF', 'Kalendar', 'WhatsApp'], next: 'Seterusnya', back: 'Kembali', tabsLabel: 'Bahagian jawapan anda', barLabel: 'Tindakan pantas', et: 'Jawapan anda akan muncul di sini', eb: 'Ceritakan apa yang berlaku di sebelah kiri. Anda dapat hak anda, tarikh akhir yang dikira oleh kod, dan surat yang boleh dihantar.' },
+    zh: { tabs: ['期限', '权利', '计划', '去哪里', '信函', '分享'], bar: ['复制', 'PDF', '日历', 'WhatsApp'], next: '下一步', back: '上一步', tabsLabel: '答案的各个部分', barLabel: '快捷操作', et: '您的答案会显示在这里', eb: '请在左侧说明发生了什么。您将得到您的权利、由代码计算的期限，以及可以寄出的信函。' },
+    ta: { tabs: ['கெடு', 'உரிமைகள்', 'திட்டம்', 'எங்கே செல்வது', 'கடிதம்', 'பகிர்'], bar: ['நகல்', 'PDF', 'நாட்காட்டி', 'WhatsApp'], next: 'அடுத்து', back: 'பின்', tabsLabel: 'உங்கள் பதிலின் பகுதிகள்', barLabel: 'விரைவு செயல்கள்', et: 'உங்கள் பதில் இங்கே தோன்றும்', eb: 'இடதுபுறம் என்ன நடந்தது என்று சொல்லுங்கள். உங்கள் உரிமைகள், குறியீட்டால் கணக்கிடப்பட்ட கெடு, அனுப்பக்கூடிய கடிதம் கிடைக்கும்.' }
   };
   var KEYS = ['deadline', 'rights', 'plan', 'where', 'letter', 'share'];
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -40,7 +40,7 @@
     ['ready', 'follow', 'fb', 'keepBox', 'sample', 'disc'].forEach(function (id) { tag($(id), 'share'); });
   }
 
-  var tabs, bar, nextRow, nextBtn, tabBtns = [], barBtns = [];
+  var tabs, bar, nextRow, nextBtn, backBtn, tabBtns = [], barBtns = [];
   function select(key, focus, user) {
     out.setAttribute('data-active', key);
     nextLabel(key);
@@ -55,10 +55,15 @@
   function nextLabel(key) {
     if (!nextRow) return;
     var i = KEYS.indexOf(key), t = L();
-    nextRow.hidden = i < 0 || i >= KEYS.length - 1;
-    if (!nextRow.hidden) {
+    nextBtn.hidden = i < 0 || i >= KEYS.length - 1;
+    backBtn.hidden = i <= 0;
+    if (!nextBtn.hidden) {
       nextBtn.textContent = t.next + ': ' + (i + 2) + '. ' + t.tabs[i + 1] + ' →';
       nextBtn.setAttribute('data-to', KEYS[i + 1]);
+    }
+    if (!backBtn.hidden) {
+      backBtn.textContent = '← ' + t.back + ': ' + i + '. ' + t.tabs[i - 1];
+      backBtn.setAttribute('data-to', KEYS[i - 1]);
     }
   }
   function build() {
@@ -77,6 +82,9 @@
     out.insertBefore(tabs, out.firstChild);
     nextRow = el('div', 'nextrow'); nextBtn = el('button', 'nextbtn'); nextBtn.type = 'button';
     nextBtn.onclick = function () { select(nextBtn.getAttribute('data-to'), false, true); };
+    backBtn = el('button', 'backbtn'); backBtn.type = 'button';
+    backBtn.onclick = function () { select(backBtn.getAttribute('data-to'), false, true); };
+    nextRow.appendChild(backBtn);
     nextRow.appendChild(nextBtn);
     out.appendChild(nextRow);
     bar = el('div', 'quickbar'); bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', t.barLabel); bar.hidden = true;

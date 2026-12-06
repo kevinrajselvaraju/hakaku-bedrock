@@ -73,7 +73,7 @@
   if (!sel && toggle) {
     sel = el('select', 'langsel');
     sel.id = 'navLang';
-    [['en', 'EN'], ['ms', 'BM']].forEach(function (o) {
+    [['en', 'EN'], ['ms', 'BM'], ['zh', '中文'], ['ta', 'தமிழ்']].forEach(function (o) {
       var op = el('option', '', o[1]);
       op.value = o[0];
       sel.appendChild(op);
@@ -144,7 +144,7 @@
     nav.setAttribute('aria-label', t.nav);
     if (sel) sel.setAttribute('aria-label', t.lang);
     menu.setAttribute('aria-label', menu.getAttribute('aria-expanded') === 'true' ? t.close : t.menu);
-    if (sel && sel.id === 'navLang') sel.value = lang() === 'ms' ? 'ms' : 'en';
+    if (sel && sel.id === 'navLang') sel.value = lang();
   }
   label();
   document.addEventListener('hakaku:theme', label);
@@ -189,7 +189,7 @@
 
   // The 3D scales of justice behind every page (decoration only; the page works without it).
   var s3 = document.createElement('script');
-  s3.src = up + 'scales3d.js';
+  s3.src = up + 'scales.js';
   s3.defer = true;
   document.body.appendChild(s3);
 })();
