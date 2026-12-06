@@ -740,6 +740,12 @@ function showWhere(d){
  placeData=d;stageAt=0;$('where').hidden=true;
  loadPlaces().then(function(x){if(placeData===d)drawWhere(x[0],x[1])}).catch(function(){});
 }
+// Used only until the user picks a state: the form's answer (Sabah, Sarawak), else a state named in the text.
+function guessState(){
+ if(form.loc==='Sabah'||form.loc==='Sarawak')return form.loc;
+ var text=($('situation').value+' '+(placeData&&placeData.area||'')).toLowerCase().replace('pulau pinang','penang'),found=STATES.filter(function(s){return text.indexOf(s.toLowerCase())>=0});
+ return found.length===1?found[0]:'';
+}
 function drawWhere(offices,processes){
  var d=placeData,l=UI[d.language]?d.language:cur,t=UI[l],ms=l==='ms';
  var proc=processes.filter(function(p){return p.id===d.process_id})[0];
@@ -748,6 +754,7 @@ function drawWhere(offices,processes){
  $('where').hidden=false;
  var sel=$('state'),state='';
  try{state=sessionStorage.getItem('hakaku-state')||''}catch(e){state=sel.value}
+ if(!state)state=guessState();
  sel.innerHTML='';[''].concat(STATES).forEach(function(s){var o=node('option',s||t.statePick);o.value=s;sel.appendChild(o)});
  sel.value=state;
  sel.onchange=function(){try{sessionStorage.setItem('hakaku-state',sel.value)}catch(e){}drawWhere(offices,processes)};
@@ -789,6 +796,13 @@ function drawWhere(offices,processes){
  });
  steps.appendChild(list);
 }
+// A long rule becomes a short first sentence plus the rest as detail.
+function splitHead(dl){
+ var h=dl.headline||'',rule=dl.rule&&dl.rule!==h?dl.rule:'';
+ if(rule||h.length<110)return [h,rule];
+ var m=/^(.{20,}?(?:[.](?=\s|$)|。))\s*([\s\S]*)$/.exec(h);
+ return m&&m[2]?[m[1],m[2]]:[h,''];
+}
 function render(d,sample){
  stopReading();answerLang=UI[d.language]?d.language:cur;drawRead();
  document.querySelectorAll('.readbtn+p').forEach(function(n){n.textContent=''});
@@ -796,7 +810,7 @@ function render(d,sample){
  lastAnswer=sample?null:d;$('keepBox').hidden=!!sample||!canKeep();$('keep').disabled=false;$('keepMsg').textContent='';
  var t=UI[d.language]||UI[cur];
  var dl=d.deadline||{};$('dl').className='card deadline '+(dl.status||'info');
- $('dlHead').textContent=dl.headline||'';$('dlRule').textContent=dl.rule&&dl.rule!==dl.headline?dl.rule:'';
+ var head=splitHead(dl);$('dlHead').textContent=head[0];$('dlRule').textContent=head[1];
  showRights(d,t);
  var tg=$('tags');tg.innerHTML='';[[t.ex[d.area]||t.other,''],[t.urg[d.urgency]||d.urgency,d.urgency]].forEach(function(x){var s=document.createElement('span');s.className='tag '+x[1];s.textContent=x[0];tg.appendChild(s)});
  $('triage').textContent=d.triage;

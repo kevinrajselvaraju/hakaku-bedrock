@@ -39,6 +39,26 @@ PLACES = {"en": ["Peninsular", "Sabah", "Sarawak"], "ms": ["Semenanjung", "Sabah
           "zh": ["西马", "沙巴", "砂拉越"], "ta": ["தீபகற்பம்", "சபா", "சரவாக்"]}
 
 
+REGION_WORDS = (
+    ("Sabah", re.compile(r"\bsabah\b|\bkota kinabalu\b|沙巴|சபா", re.I)),
+    ("Sarawak", re.compile(r"\bsarawak\b|\bkuching\b|砂拉越|சரவாக்", re.I)),
+    ("Peninsular", re.compile(r"\b(peninsular|semenanjung|selangor|johor|kuala lumpur|penang|pulau pinang|perak|kedah|"
+                              r"kelantan|terengganu|pahang|melaka|negeri sembilan|perlis|putrajaya)\b|西马|தீபகற்ப", re.I)),
+)
+
+
+def region(situation):
+    """"Sabah", "Sarawak" or "Peninsular" when the text names exactly one of them, else "".
+
+    The form's own answer arrives as "[Location: X]" and wins over words in the text.
+    """
+    chosen = re.search(r"\[Location: (Peninsular|Sabah|Sarawak)\]", situation)
+    if chosen:
+        return chosen.group(1)
+    found = [name for name, pattern in REGION_WORDS if pattern.search(situation)]
+    return found[0] if len(found) == 1 else ""
+
+
 def needs(area, situation, exact, lang):
     """Up to three questions about key facts that are missing."""
     keys = []

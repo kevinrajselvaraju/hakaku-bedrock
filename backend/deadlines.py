@@ -32,6 +32,8 @@ TEXT = {
         "dv_rule": "Domestic violence: you can ask the Social Welfare Department for an Emergency Protection Order at any time, with no police report needed. It is normally issued within about 2 hours and lasts 7 days (Domestic Violence Act 1994 s.3A). If you are in danger, call 999.",
         "homebuyer_rule": "Homebuyer claim at the Tribunal for Homebuyer Claims: file within 12 months. The 12 months run from the CCC date (late delivery), from the end of the defect liability period (defects), or from the date the sale agreement ended, depending on your claim.",
         "wage_rule": "Unpaid wages: the time limit depends on where you work. Sabah: no complaint after six years from when the claim arose (Labour Ordinance Sabah s.129B). Peninsular Malaysia and Sarawak: no wage-claim time limit is stated in our verified facts, so act early and keep your payslips.",
+        "wage_rule_sabah": "Sabah: no complaint after six years from when the claim arose (Labour Ordinance Sabah s.129B).",
+        "wage_rule_other": "Peninsular Malaysia and Sarawak: no wage-claim time limit is stated in our verified facts, so act early and keep your payslips.",
         "land_rule": "Native customary rights: read the date in your official notice and act before it. Sarawak: send your compensation claim to the Superintendent within the period in the Minister's direction (not less than 60 days from publication), and you have 21 days from receiving the decision to ask for arbitration (Land Code s.5(3), s.5(4)). Sabah: the Collector's notice states the date by which you must make your claim (Land Ordinance s.13).",
         "scam_rule": "Scam: call your bank's 24-hour hotline and the National Scam Response Centre on 997 right now (997 calls must be made within 24 hours of the scam, 8am to 8pm daily), then make a police report. If the bank later refuses to help, you can go to FMOS within 6 months of the bank's final decision.",
         "privacy_rule": "Personal data: an organisation must answer your access or correction request within 21 days (it may take up to 14 more days only if it tells you in writing within the 21 days). No deadline for complaining to the Commissioner is stated in our verified facts, so act early.",
@@ -51,6 +53,8 @@ TEXT = {
         "dv_rule": "Keganasan rumah tangga: anda boleh memohon Perintah Perlindungan Kecemasan daripada Jabatan Kebajikan Masyarakat pada bila-bila masa, tanpa laporan polis. Ia biasanya dikeluarkan dalam masa kira-kira 2 jam dan sah selama 7 hari (Akta Keganasan Rumah Tangga 1994 s.3A). Jika anda dalam bahaya, hubungi 999.",
         "homebuyer_rule": "Tuntutan pembeli rumah di Tribunal Tuntutan Pembeli Rumah: failkan dalam tempoh 12 bulan. Tempoh 12 bulan dikira dari tarikh CCC (lewat penyerahan), dari akhir tempoh tanggungan kecacatan (kecacatan), atau dari tarikh perjanjian jual beli ditamatkan, bergantung pada tuntutan anda.",
         "wage_rule": "Gaji tertunggak: had masa bergantung pada tempat anda bekerja. Sabah: tiada aduan selepas enam tahun dari tarikh tuntutan timbul (Ordinan Buruh Sabah s.129B). Semenanjung Malaysia dan Sarawak: tiada had masa tuntutan gaji dinyatakan dalam fakta disahkan kami, jadi bertindak awal dan simpan slip gaji anda.",
+        "wage_rule_sabah": "Sabah: tiada aduan selepas enam tahun dari tarikh tuntutan timbul (Ordinan Buruh Sabah s.129B).",
+        "wage_rule_other": "Semenanjung Malaysia dan Sarawak: tiada had masa tuntutan gaji dinyatakan dalam fakta disahkan kami, jadi bertindak awal dan simpan slip gaji anda.",
         "land_rule": "Hak adat bumiputera: baca tarikh dalam notis rasmi anda dan bertindak sebelum tarikh itu. Sarawak: hantar tuntutan pampasan kepada Penguasa dalam tempoh dalam arahan Menteri (tidak kurang daripada 60 hari dari penerbitan), dan anda ada 21 hari dari menerima keputusan untuk meminta timbang tara (Kod Tanah s.5(3), s.5(4)). Sabah: notis Pemungut menyatakan tarikh anda mesti membuat tuntutan (Ordinan Tanah s.13).",
         "scam_rule": "Penipuan: hubungi talian hotline bank anda (24 jam) dan Pusat Respons Scam Kebangsaan di 997 sekarang (panggilan 997 mesti dibuat dalam 24 jam selepas penipuan, 8 pagi hingga 8 malam setiap hari), kemudian buat laporan polis. Jika bank kemudian enggan membantu, anda boleh ke FMOS dalam 6 bulan dari keputusan akhir bank.",
         "privacy_rule": "Data peribadi: organisasi mesti menjawab permintaan akses atau pembetulan anda dalam 21 hari (ia hanya boleh mengambil 14 hari lagi jika memberitahu anda secara bertulis dalam tempoh 21 hari). Tiada tarikh akhir mengadu kepada Pesuruhjaya dinyatakan dalam fakta disahkan kami, jadi bertindak awal.",
@@ -71,6 +75,8 @@ TEXT = {
         "dv_rule": "家庭暴力：您可随时向 Social Welfare Department（社会福利局）申请紧急保护令，无需先向警方报案。通常约2小时内发出，有效期7天（Domestic Violence Act 1994《1994年家庭暴力法令》s.3A）。如有危险，请拨打999。",
         "homebuyer_rule": "向 Tribunal for Homebuyer Claims（购房者索赔仲裁庭）提出索赔：须在12个月内提交。视索赔类型，12个月从 CCC（完工合格证书）日期（延迟交房）、缺陷责任期结束日（房屋缺陷）或买卖合约终止日起计算。",
         "wage_rule": "拖欠工资：时限取决于您的工作地点。沙巴：索赔事由发生满六年后不得投诉（Labour Ordinance Sabah《沙巴劳工法令》s.129B）。西马与砂拉越：我们已核实的资料中没有列明工资索赔时限，请尽早行动并保留工资单。",
+        "wage_rule_sabah": "沙巴：索赔事由发生满六年后不得投诉（Labour Ordinance Sabah《沙巴劳工法令》s.129B）。",
+        "wage_rule_other": "西马与砂拉越：我们已核实的资料中没有列明工资索赔时限，请尽早行动并保留工资单。",
         "land_rule": "原住民习俗地权：请查看官方通知上的日期，并在该日期前行动。砂拉越：须在部长指示的期限内（自公布起不少于60天）向 Superintendent（土地测量局局长）提交赔偿申索，收到决定后有21天可要求仲裁（Land Code《土地法典》s.5(3)、s.5(4)）。沙巴：Collector（土地税收官）的通知会写明提出申索的截止日期（Land Ordinance《土地法令》s.13）。",
         "scam_rule": "诈骗：请立即致电银行的24小时热线及 National Scam Response Centre（全国诈骗应对中心）997（须在受骗后24小时内致电997，每日上午8时至晚上8时），然后向警方报案。若银行之后拒绝协助，您可在银行作出最终决定后6个月内向 FMOS（金融市场申诉服务机构）投诉。",
         "privacy_rule": "个人资料：机构必须在21天内答复您的查阅或更正请求（只有在这21天内书面通知您，才可再延长最多14天）。我们已核实的资料中没有列明向专员投诉的期限，请尽早行动。",
@@ -91,6 +97,8 @@ TEXT = {
         "dv_rule": "குடும்ப வன்முறை: காவல் புகார் இல்லாமலேயே எந்த நேரத்திலும் Social Welfare Department (சமூக நலத்துறை) இடம் அவசரப் பாதுகாப்பு உத்தரவு கேட்கலாம். இது பொதுவாக சுமார் 2 மணிநேரத்தில் வழங்கப்பட்டு 7 நாட்கள் செல்லுபடியாகும் (Domestic Violence Act 1994 (1994 குடும்ப வன்முறைச் சட்டம்) s.3A). ஆபத்தில் இருந்தால் 999 ஐ அழையுங்கள்.",
         "homebuyer_rule": "Tribunal for Homebuyer Claims (வீடு வாங்குவோர் கோரிக்கைத் தீர்ப்பாயம்) கோரிக்கை: 12 மாதங்களுக்குள் மனு செய்யுங்கள். உங்கள் கோரிக்கையைப் பொறுத்து, 12 மாதங்கள் CCC (நிறைவு மற்றும் இணக்கச் சான்றிதழ்) தேதியிலிருந்து (தாமத ஒப்படைப்பு), குறைபாட்டுப் பொறுப்புக் காலம் முடிவிலிருந்து (குறைபாடுகள்), அல்லது விற்பனை ஒப்பந்தம் முடிந்த தேதியிலிருந்து ஓடும்.",
         "wage_rule": "செலுத்தப்படாத ஊதியம்: கால வரம்பு நீங்கள் வேலை செய்யும் இடத்தைப் பொறுத்தது. சபா: கோரிக்கை எழுந்து ஆறு ஆண்டுகளுக்குப் பிறகு புகார் செய்ய முடியாது (Labour Ordinance Sabah (சபா தொழிலாளர் அவசரச் சட்டம்) s.129B). தீபகற்ப மலேசியா மற்றும் சரவாக்: ஊதியக் கோரிக்கைக்கான கால வரம்பு எங்கள் சரிபார்க்கப்பட்ட தகவல்களில் இல்லை, எனவே விரைவாகச் செயல்பட்டு ஊதியச் சீட்டுகளை வைத்திருங்கள்.",
+        "wage_rule_sabah": "சபா: கோரிக்கை எழுந்து ஆறு ஆண்டுகளுக்குப் பிறகு புகார் செய்ய முடியாது (Labour Ordinance Sabah (சபா தொழிலாளர் அவசரச் சட்டம்) s.129B).",
+        "wage_rule_other": "தீபகற்ப மலேசியா மற்றும் சரவாக்: ஊதியக் கோரிக்கைக்கான கால வரம்பு எங்கள் சரிபார்க்கப்பட்ட தகவல்களில் இல்லை, எனவே விரைவாகச் செயல்பட்டு ஊதியச் சீட்டுகளை வைத்திருங்கள்.",
         "land_rule": "பூர்வகுடி மரபுவழி நில உரிமை: அதிகாரப்பூர்வ அறிவிப்பில் உள்ள தேதியைப் படித்து அதற்கு முன் செயல்படுங்கள். சரவாக்: அமைச்சரின் உத்தரவில் உள்ள காலத்திற்குள் (வெளியீட்டிலிருந்து 60 நாட்களுக்குக் குறையாது) Superintendent (நில அளவைக் கண்காணிப்பாளர்) இடம் இழப்பீட்டுக் கோரிக்கையை அனுப்புங்கள்; முடிவைப் பெற்றதிலிருந்து நடுவர் தீர்ப்பைக் கேட்க 21 நாட்கள் உள்ளன (Land Code (நிலச் சட்டத் தொகுப்பு) s.5(3), s.5(4)). சபா: உங்கள் கோரிக்கையைச் செய்ய வேண்டிய தேதியை Collector (நில வருவாய் ஆட்சியர்) அறிவிப்பு குறிப்பிடும் (Land Ordinance (நில அவசரச் சட்டம்) s.13).",
         "scam_rule": "மோசடி: உங்கள் வங்கியின் 24 மணிநேர அவசர எண்ணையும் National Scam Response Centre (தேசிய மோசடி எதிர்ப்பு மையம்) 997 ஐயும் உடனே அழையுங்கள் (மோசடி நடந்த 24 மணிநேரத்திற்குள், தினமும் காலை 8 முதல் இரவு 8 வரை 997 ஐ அழைக்க வேண்டும்), பிறகு காவல் புகார் செய்யுங்கள். வங்கி பின்னர் உதவ மறுத்தால், வங்கியின் இறுதி முடிவிலிருந்து 6 மாதங்களுக்குள் FMOS (நிதிச் சந்தை குறைதீர்ப்புச் சேவை) ஐ அணுகலாம்.",
         "privacy_rule": "தனிப்பட்ட தரவு: உங்கள் அணுகல் அல்லது திருத்தக் கோரிக்கைக்கு ஒரு நிறுவனம் 21 நாட்களுக்குள் பதிலளிக்க வேண்டும் (அந்த 21 நாட்களுக்குள் எழுத்தில் தெரிவித்தால் மட்டுமே மேலும் 14 நாட்கள் வரை எடுக்கலாம்). ஆணையரிடம் புகார் செய்வதற்கான காலக்கெடு எங்கள் சரிபார்க்கப்பட்ட தகவல்களில் இல்லை, எனவே விரைவாகச் செயல்படுங்கள்.",
@@ -128,11 +136,12 @@ def _dated(rule_key, event_date, today, days=None, years=None, lang="en"):
     }
 
 
-def compute_deadline(issue_type, event_date, today, lang="en", notice_end=None):
+def compute_deadline(issue_type, event_date, today, lang="en", notice_end=None, region=""):
     """Return a deadline dict. event_date and notice_end are datetime.date or None.
 
     notice_end only matters for unfair dismissal: if the worker was dismissed with
     notice, the 60 days run from the end of the notice period (IR Act s.20(1A)).
+    region ("Sabah", "Sarawak", "Peninsular" or "") only matters for unpaid wages: a known region gets its own line.
     """
     lang = lang if lang in TEXT else "en"
     t = TEXT[lang]
@@ -159,7 +168,8 @@ def compute_deadline(issue_type, event_date, today, lang="en", notice_end=None):
     if issue_type == "privacy_request":
         return {"kind": "rule", "status": "info", "headline": t["privacy_rule"], "rule": t["privacy_rule"]}
     if issue_type == "wage_claim":
-        return {"kind": "rule", "status": "info", "headline": t["wage_rule"], "rule": t["wage_rule"]}
+        key = {"Sabah": "wage_rule_sabah", "Sarawak": "wage_rule_other", "Peninsular": "wage_rule_other"}.get(region, "wage_rule")
+        return {"kind": "rule", "status": "info", "headline": t[key], "rule": t[key]}
     if issue_type in ("gig_deactivation", "gig_dispute"):
         return {"kind": "rule", "status": "info", "headline": t["gig_rule"], "rule": t["gig_rule"]}
     return {"kind": "none", "status": "info", "headline": t["none"], "rule": t["none"]}
