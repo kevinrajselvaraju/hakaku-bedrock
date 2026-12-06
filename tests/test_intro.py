@@ -25,10 +25,10 @@ class TestIntro(unittest.TestCase):
         for other in ("trust.html", "laws.html", "impact.html", "privacy.html"):
             self.assertNotIn("intro.js", read(other))
 
-    def test_total_time_is_under_3_2_seconds(self):
+    def test_total_time_is_under_4_seconds(self):
         fly = int(re.search(r"at\((\d+), fly\)", self.js).group(1))
         end = fly + int(re.search(r"at\((\d+), function \(\) \{ finish\(false\)", self.js).group(1))
-        self.assertLess(end, 3200)
+        self.assertLess(end, 4000)
 
     def test_can_be_skipped_by_key_and_tap_and_shows_no_buttons(self):
         for needle in ("'Escape'", "'Enter'", "root.addEventListener('click'"):

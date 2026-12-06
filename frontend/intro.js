@@ -191,6 +191,6 @@
   });
   type(q('.in-word'), 'HAK AKU', 380, 1900);
   type(q('.in-tag'), t.tag, 450, 2050);
-  // 2.5 s: the logo flies into the header while the intro dissolves.
-  at(2500, fly);
+  // 3.3 s: after the name and the tagline have been read, the logo flies into the header while the intro dissolves.
+  at(3300, fly);
 })();
