@@ -2538,5 +2538,27 @@ class TestGamingHouses(unittest.TestCase):
         self.assertIn("10dd.", p)
         self.assertIn("Common Gaming Houses", p)
 
+class TestOffensiveWeapons(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_owa_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("OWA-")]
+        self.assertGreaterEqual(len(ids), 9)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("lawful purpose", self.idx["OWA-4"]["text"])
+        self.assertIn("kapak kecil", self.idx["OWA-5"]["text"])
+        self.assertIn("A woman may only be searched by a woman", self.idx["OWA-8"]["text"])
+
+    def test_prompt_rule_10de(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10de.", p)
+        self.assertIn("Offensive Weapons Act 1958", p)
+
 if __name__ == "__main__":
     unittest.main()
