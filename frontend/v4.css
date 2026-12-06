@@ -390,16 +390,13 @@ html:not([data-theme=light]) .howbtn{background:var(--gloss),var(--glass);border
 
 /* ---- Background: one still courthouse, no moving symbols ---- */
 .art{position:absolute;inset:0;overflow:hidden;color:#f1d77a;pointer-events:none}
-.a-court{position:absolute;left:0;bottom:0;width:100%;height:64vh;display:block;opacity:.3}
-.a-court .f{fill:currentColor;fill-opacity:.05}
-.a-court .w{fill:#ffd978;fill-opacity:.1;stroke:currentColor}
+.a-court{position:absolute;left:0;bottom:0;width:100%;height:64vh;display:block;opacity:.5}
 @media(prefers-reduced-motion:no-preference){.a-court .w{animation:a-glow 9s ease-in-out infinite alternate}}
 @keyframes a-glow{from{fill-opacity:.05}to{fill-opacity:.2}}
 .gl,.sym{display:none!important}
 .bg::before{animation:none!important}
 html[data-theme=light] .art{color:#13406F}
 html[data-theme=light] .a-court{opacity:.2}
-html[data-theme=light] .a-court .w{fill:#ffd978;fill-opacity:.22}
 @media(max-width:760px){.a-court{height:52vh}}
 @media print{.art{display:none}}
 
@@ -491,3 +488,14 @@ html:not([data-theme=light]).menu-open .navlink[aria-current=page]{background:li
 @keyframes mnIn{from{opacity:0;transform:translateX(-24px)}}
 html:not([data-theme=light]) .tabs button:not([aria-selected=true]){background:var(--gloss),var(--glass)!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:var(--rim),0 4px 12px rgba(2,10,24,.22)!important;-webkit-backdrop-filter:blur(10px) saturate(190%);backdrop-filter:blur(10px) saturate(190%)}
 html:not([data-theme=light]) .tabs button:not([aria-selected=true]):hover{box-shadow:var(--rim),inset 0 0 0 999px rgba(255,255,255,.1)!important;border-color:rgba(232,196,74,.7)!important;transform:translateY(-2px)}
+
+/* Courthouse picture: lit stone built from gradients, thin edge lines, a window glow that breathes */
+.a-court *{vector-effect:non-scaling-stroke;stroke:currentColor;stroke-width:1px;stroke-opacity:.5}
+.a-court .st{fill:url(#as)}.a-court .wl{fill:url(#aw);stroke:none}.a-court .col{fill:url(#ac)}.a-court .sh{fill:url(#ash);stroke:none}.a-court .tm{fill:url(#aw)}
+.a-court .dn{fill:currentColor;fill-opacity:.2;stroke-opacity:.3}.a-court .vo{fill:currentColor;fill-opacity:.18}
+.a-court .cs{stroke-opacity:.14}.a-court .fl{stroke-opacity:.28}.a-court .ln{stroke-opacity:.4}.a-court .sc{stroke-opacity:.7;stroke-width:1.4px;fill:currentColor;fill-opacity:.15}
+.a-court .w{fill:#ffd978;fill-opacity:.16;stroke-opacity:.55}
+.a-court ellipse{stroke:none}
+@media(prefers-reduced-motion:no-preference){.a-court .w{animation:a-glow 9s ease-in-out infinite alternate}}
+html[data-theme=light] .a-court .w{fill:#ffd978;fill-opacity:.3}
+html[data-theme=light] .a-court{opacity:.4}
