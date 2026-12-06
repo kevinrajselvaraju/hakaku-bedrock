@@ -3258,5 +3258,33 @@ class TestWeeklyHolidaysParksCivilDefence(unittest.TestCase):
             self.assertIn(marker, p)
             self.assertIn(name, p)
 
+class TestAttorneyHillLandEmployment(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_facts_citable_and_exact(self):
+        for pfx, n in (("PWA-", 11), ("LNC-", 14), ("ERS-", 13)):
+            ids = [k for k in self.idx if k.startswith(pfx)]
+            self.assertGreaterEqual(len(ids), n, pfx)
+            for k in ids:
+                self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("Peninsular Malaysia only", self.idx["PWA-1"]["text"])
+        self.assertIn("true copy", self.idx["PWA-4"]["text"])
+        self.assertIn("fifteen days", self.idx["LNC-6"]["text"])
+        self.assertIn("fourteen days", self.idx["LNC-11"]["text"])
+        self.assertIn("twenty-one days", self.idx["ERS-4"]["text"])
+        self.assertIn("thirty days", self.idx["ERS-6"]["text"])
+
+    def test_prompt_rules(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        for marker, name in (("10fk.", "Powers of Attorney entries"), ("10fl.", "Land Conservation entries"), ("10fm.", "Employment Restriction entries")):
+            self.assertIn(marker, p)
+            self.assertIn(name, p)
+
+
 if __name__ == "__main__":
     unittest.main()
