@@ -160,7 +160,9 @@ def page(area, index, titles, offices):
 <style>
 {STYLE}
 </style>
+<script src="../theme.js"></script>
 <link rel="stylesheet" href="../glass.css">
+<link rel="stylesheet" href="../v4.css">
 </head>
 <body>
 <div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="sym s1"></i><i class="sym s2"></i><i class="sym s3"></i><i class="sym s4"></i><i class="sym s5"></i></div>
@@ -170,6 +172,7 @@ def page(area, index, titles, offices):
 </div></header>
 
 {side}<main class="wrap">
+<div class="homebar"><a class="homebtn" href="../"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-5h4v5"/></svg>{both("Home", "Utama")}</a><span class="crumb">{both("Learn your rights", "Ketahui hak anda")} / {both(name_en, name_ms)}</span></div>
 <h1>{both(name_en, name_ms)}</h1>
 <p class="small">{both("Each point below is copied from our verified notes, with its official source. This is legal information, not legal advice. No lawyer has reviewed it.",
                        "Setiap perkara di bawah disalin daripada nota kami yang disahkan, bersama sumber rasminya. Ia maklumat undang-undang, bukan nasihat guaman. Tiada peguam menyemaknya. Nota tersebut dalam Bahasa Inggeris sahaja.")}</p>
@@ -226,7 +229,9 @@ def page(area, index, titles, offices):
 <script>
 {SCRIPT}
 </script>
+<script src="../bg.js"></script>
 <script src="../motion.js"></script>
+<script src="../nav.js"></script>
 </body>
 </html>
 """)

@@ -28,6 +28,24 @@ class TestMultiDeadline(unittest.TestCase):
         self.assertIn("unfair_dismissal", r["issue_types"])
         self.assertEqual(r["issue_type"], "wage_claim")  # the primary issue is unchanged
 
+    def test_code_adds_dismissal_when_the_area_came_back_unsure(self):
+        r = ask("My boss sacked me last week and also kept my deposit. [Location: Peninsular]", model_answer(area="unsure", issue_type="other", issue_types=["other"]), exact_date="2026-11-16")
+        self.assertIn("unfair_dismissal", r["issue_types"])
+        self.assertEqual(r["deadline"]["last_day"], "2027-01-15")
+        self.assertEqual(r["issue_type"], "unfair_dismissal")  # the main issue, so checklist and process match
+        self.assertEqual(r["area"], "work")
+
+    def test_main_issue_is_not_left_as_other_when_the_model_listed_real_issues(self):
+        r = ask("I was sacked last week and my landlord is also refusing to return my deposit. [Location: Peninsular]",
+                model_answer(area="other", issue_type="other", issue_types=["unfair_dismissal", "deposit"]), exact_date="2026-11-16")
+        self.assertEqual(r["issue_type"], "unfair_dismissal")
+        self.assertEqual(r["process_id"], "unfair_dismissal")
+
+
+    def test_unsure_story_without_dismissal_words_gets_no_dismissal(self):
+        r = ask("My landlord kept my deposit. [Location: Peninsular]", model_answer(area="unsure", issue_type="other", issue_types=["other"]))
+        self.assertNotIn("unfair_dismissal", r["issue_types"])
+
     def test_late_salary_stays_wage_only(self):
         r = ask("My salary is two weeks late and I want to know my options. [Location: Peninsular]", exact_date="2026-11-16")
         self.assertEqual(r["issue_types"], ["wage_claim"])

@@ -46,7 +46,9 @@ footer{padding:4px 0 30px}
 }
 [hidden]{display:none!important}
 </style>
+<script src="../theme.js"></script>
 <link rel="stylesheet" href="../glass.css">
+<link rel="stylesheet" href="../v4.css">
 </head>
 <body>
 <div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="sym s1"></i><i class="sym s2"></i><i class="sym s3"></i><i class="sym s4"></i><i class="sym s5"></i></div>
@@ -57,6 +59,7 @@ footer{padding:4px 0 30px}
 
 <nav class="side" aria-labelledby="sideT"><h2 id="sideT"><span data-t="en">Learn your rights</span><span data-t="ms" lang="ms" hidden>Ketahui hak anda</span></h2><a href="work.html" aria-current="page"><span data-t="en">Work</span><span data-t="ms" lang="ms" hidden>Kerja</span></a><a href="gig.html"><span data-t="en">Gig work</span><span data-t="ms" lang="ms" hidden>Kerja gig</span></a><a href="renting.html"><span data-t="en">Renting</span><span data-t="ms" lang="ms" hidden>Sewaan</span></a><a href="consumer.html"><span data-t="en">Consumer</span><span data-t="ms" lang="ms" hidden>Pengguna</span></a><a href="police.html"><span data-t="en">Police</span><span data-t="ms" lang="ms" hidden>Polis</span></a><a href="family.html"><span data-t="en">Family or domestic violence</span><span data-t="ms" lang="ms" hidden>Keluarga atau keganasan rumah tangga</span></a><a href="housing.html"><span data-t="en">Buying a home</span><span data-t="ms" lang="ms" hidden>Membeli rumah</span></a><a href="land.html"><span data-t="en">Land</span><span data-t="ms" lang="ms" hidden>Tanah</span></a><a href="scam.html"><span data-t="en">Online scam or bank fraud</span><span data-t="ms" lang="ms" hidden>Penipuan dalam talian atau bank</span></a><a href="privacy.html"><span data-t="en">Personal data (PDPA)</span><span data-t="ms" lang="ms" hidden>Data peribadi (PDPA)</span></a><a href="harassment.html"><span data-t="en">Harassment and online harm</span><span data-t="ms" lang="ms" hidden>Gangguan dan bahaya dalam talian</span></a></nav>
 <main class="wrap">
+<div class="homebar"><a class="homebtn" href="../"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-5h4v5"/></svg><span data-t="en">Home</span><span data-t="ms" lang="ms" hidden>Utama</span></a><span class="crumb"><span data-t="en">Learn your rights</span><span data-t="ms" lang="ms" hidden>Ketahui hak anda</span> / <span data-t="en">Work</span><span data-t="ms" lang="ms" hidden>Kerja</span></span></div>
 <h1><span data-t="en">Work</span><span data-t="ms" lang="ms" hidden>Kerja</span></h1>
 <p class="small"><span data-t="en">Each point below is copied from our verified notes, with its official source. This is legal information, not legal advice. No lawyer has reviewed it.</span><span data-t="ms" lang="ms" hidden>Setiap perkara di bawah disalin daripada nota kami yang disahkan, bersama sumber rasminya. Ia maklumat undang-undang, bukan nasihat guaman. Tiada peguam menyemaknya. Nota tersebut dalam Bahasa Inggeris sahaja.</span></p>
 <a class="cta" data-area="work" href="../?area=work"><span data-t="en">Check my situation</span><span data-t="ms" lang="ms" hidden>Semak situasi saya</span></a>
@@ -239,6 +242,8 @@ function show(lang){
 document.querySelectorAll('[data-lang]').forEach(function(b){b.onclick=function(){show(b.getAttribute('data-lang'))}});
 show(location.hash==='#ms'?'ms':'en');
 </script>
+<script src="../bg.js"></script>
 <script src="../motion.js"></script>
+<script src="../nav.js"></script>
 </body>
 </html>

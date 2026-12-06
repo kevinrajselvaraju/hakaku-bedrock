@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-label="HAK AKU: know your rights in Malaysia">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1D33"/><stop offset=".6" stop-color="#12335c"/><stop offset="1" stop-color="#0B1D33"/></linearGradient>
+    <radialGradient id="glow" cx=".78" cy=".45" r=".5"><stop offset="0" stop-color="#E8C44A" stop-opacity=".35"/><stop offset="1" stop-color="#E8C44A" stop-opacity="0"/></radialGradient>
+    <pattern id="songket" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M28 6l22 22-22 22L6 28z" fill="none" stroke="#E8C44A" stroke-opacity=".09" stroke-width="1.5"/></pattern>
+  </defs>
+  <rect width="1280" height="400" fill="url(#bg)"/><rect width="1280" height="400" fill="url(#songket)"/><rect width="1280" height="400" fill="url(#glow)"/>
+  <g transform="translate(960 70)" fill="none" stroke="#E8C44A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="130,0 244,66 244,198 130,264 16,198 16,66" stroke-width="6"/>
+    <rect x="66" y="92" width="64" height="104" rx="14" fill="#E8C44A" fill-opacity=".18" transform="rotate(-38 98 144)"/>
+    <path d="M118 150l90 70" stroke-width="12"/><path d="M96 232h96" stroke-width="8"/>
+  </g>
+  <text x="80" y="170" font-family="Ubuntu,Segoe UI,Arial,sans-serif" font-size="96" font-weight="700" fill="#E8C44A" letter-spacing="10">HAK AKU</text>
+  <text x="84" y="228" font-family="Ubuntu,Segoe UI,Arial,sans-serif" font-size="34" fill="#eef3f9">Know your rights in Malaysia. Act before the deadline.</text>
+  <text x="84" y="282" font-family="Ubuntu,Segoe UI,Arial,sans-serif" font-size="24" fill="#bccadb" letter-spacing="3">Hak · Aduan · Kuatkuasa</text>
+  <text x="84" y="340" font-family="Ubuntu,Segoe UI,Arial,sans-serif" font-size="20" fill="#bccadb">Verified law · deadlines worked out by code · four languages · nothing stored</text>
+</svg>
