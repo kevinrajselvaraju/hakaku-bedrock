@@ -378,3 +378,12 @@ html:not([data-theme=light]) :is(footer details,#out .card,main.wrap section,#st
 /* Skip link: hidden by clipping, not by a negative offset, so iPad and iPhone rubber-band scrolling never reveals it above the page. */
 .skip{top:8px!important;clip-path:inset(50%)!important;width:1px!important;height:1px!important;padding:0!important;overflow:hidden!important;white-space:nowrap}
 .skip:focus{clip-path:none!important;width:auto!important;height:auto!important;padding:12px 16px!important;overflow:visible!important}
+/* A selected filter keeps its count readable on the gold. */
+button[aria-pressed=true] small{color:inherit!important;opacity:.8}
+/* Light mode: the deadline ring and its numbers are dark enough to read on white. */
+html[data-theme=light] .ring{color:#13406F!important}
+html[data-theme=light] .deadline.open .ring{color:#13663c!important}
+html[data-theme=light] .deadline.passed .ring{color:#a31d22!important}
+html[data-theme=light] .ring .track{stroke:rgba(19,64,111,.14)!important}
+html[data-theme=light] .ringtxt b{color:#0B1D33!important}
+html[data-theme=light] .ringtxt span{color:#43556b!important}
