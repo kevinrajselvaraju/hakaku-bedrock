@@ -17,6 +17,7 @@ import factsload
 import intake
 import letters
 import mask
+import quota
 import scrub
 
 MODEL_ID = os.environ.get("MODEL_ID", "global.anthropic.claude-haiku-4-5-20251001-v1:0")
@@ -781,6 +782,10 @@ def handler(event, context=None, now=None):
             return resp(400, {"error": "bad_event", "message": "Invalid request."})
         print(json.dumps({"event": "action", "action": body["action"], "area": body["area"]}))
         return resp(200, {"ok": True})
+
+    if quota.over_limit():
+        lang = one_of(body.get("language"), LANG_NAME, "en")
+        return resp(503, {"error": "daily_limit", "message": BUSY[lang]})
 
     if path.endswith("/extract"):
         return extract(body, now)

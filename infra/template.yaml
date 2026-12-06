@@ -43,6 +43,10 @@ Parameters:
   MonthlyBudgetUsd:
     Type: Number
     Default: 20
+  DailyCallLimit:
+    Type: Number
+    Default: 600
+    Description: Most calls to the main function in any 24 hours before it refuses new work. 0 turns the cap off. At about US$0.02 an answer, 600 is about US$12 a day at most.
   # Optional custom domain (see README). Uncomment these two and the lines marked "custom domain" below.
   # The certificate must be an ACM certificate in us-east-1, whatever region the stack is in.
   # DomainName:
@@ -101,10 +105,14 @@ Resources:
           FALLBACK_MODEL_ID: !Ref FallbackModelId
           BEDROCK_REGION: !Ref AWS::Region
           ALLOWED_ORIGIN: !Ref AllowedOrigin
+          DAILY_CALL_LIMIT: !Ref DailyCallLimit
           GUARDRAIL_ID: !If [GuardrailOn, !GetAtt Guardrail.GuardrailId, '']
           GUARDRAIL_VERSION: !If [GuardrailOn, !GetAtt GuardrailVersion.Version, '']
       Policies:
         - Statement:
+            - Effect: Allow
+              Action: cloudwatch:GetMetricStatistics
+              Resource: '*'
             - !If
               - GuardrailOn
               - Effect: Allow
