@@ -32,7 +32,7 @@ class TestContrast(unittest.TestCase):
     BG = rgb("#07121f")
     AURORA = over(rgb("#E8C44A"), 0.10, BG)
     BLUE = over(rgb("#286ebe"), 0.20, BG)
-    GLASS = over((24, 62, 110), 0.34, BG)   # --glass over the background
+    GLASS = over((14, 40, 76), 0.26, BG)   # --glass over the background
     GLOSS = over((255, 255, 255), 0.22, GLASS)  # brightest point of the gloss layer
     CARD = rgb("#0f2440")
 
@@ -56,11 +56,11 @@ class TestContrast(unittest.TestCase):
     def test_the_colours_tested_are_the_ones_in_the_css(self):
         css = open(os.path.join(ROOT, "frontend", "glass.css"), encoding="utf-8").read()
         trust = open(os.path.join(ROOT, "frontend", "trust.html"), encoding="utf-8").read()
-        self.assertIn("rgba(24,62,110,.34)", css)
+        self.assertIn("rgba(14,40,76,.26)", css)
         self.assertIn("--mute:#bccadb", css)
         for hex_ in ("#eef3f9", "#E8C44A", "#07121f"):
             self.assertIn(hex_, trust)
-        self.assertIn("blur(18px) saturate(140%)", css)
+        self.assertIn("blur(10px) saturate(190%)", css)
         self.assertRegex(css, r"@supports not")
 
 
