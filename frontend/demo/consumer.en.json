@@ -1,1 +1,133 @@
-{"todo": "Replace this whole file with a real /analyze response for this example, then have a teammate check it."}
+{
+ "area": "consumer",
+ "issue_type": "consumer_claim",
+ "event_date": null,
+ "urgency": "medium",
+ "rights": [
+  {
+   "text": "Goods bought must be of merchantable quality and fit for their purpose, unless you examined them and the defect was visible.",
+   "fact_ids": [
+    "SOG-6"
+   ]
+  },
+  {
+   "text": "You can reject faulty goods by telling the seller in writing, without needing to return them first.",
+   "fact_ids": [
+    "SOG-9"
+   ]
+  },
+  {
+   "text": "You can claim for a refund or damages through the Tribunal for Consumer Claims for claims up to RM50,000.",
+   "fact_ids": [
+    "CON-1",
+    "CON-14"
+   ]
+  },
+  {
+   "text": "An award from the Tribunal is final and can be enforced like a court order.",
+   "fact_ids": [
+    "CON-15"
+   ]
+  }
+ ],
+ "rights_30s": "Goods bought must be of merchantable quality and fit for their purpose, unless you examined them and the defect was visible. You can reject faulty goods by telling the seller in writing, without needing to return them first. You can claim for a refund or damages through the Tribunal for Consumer Claims for claims up to RM50,000. An award from the Tribunal is final and can be enforced like a court order.",
+ "low_confidence": false,
+ "sources": [
+  {
+   "id": "SOG-6",
+   "title": "Sale of Goods Act 1957 (Act 382), reprint to 1 January 2006 s.16(1)",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20382.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "SOG-9",
+   "title": "Sale of Goods Act 1957 (Act 382), reprint to 1 January 2006 s.43",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/LOM/EN/Act%20382.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "CON-1",
+   "title": "Consumer Protection Act 1999 s.98(1)",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1690994_BI/011121_Act%20599_final.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "CON-14",
+   "title": "Consumer Protection Act 1999 s.112(1)",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1690994_BI/011121_Act%20599_final.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "CON-15",
+   "title": "Consumer Protection Act 1999 s.116",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1690994_BI/011121_Act%20599_final.pdf",
+   "verified_on": "2026-12-05"
+  }
+ ],
+ "facts_checked": "2026-12-06",
+ "triage": "This is a consumer claim about a faulty phone bought online. The seller has refused a refund, so you need to know your rights and how to pursue the claim through the proper channel.",
+ "action_plan": [
+  {
+   "step": "Write to the seller",
+   "detail": "Send a written message (email or letter) rejecting the phone and asking for a refund. Keep a copy and all evidence: receipt, photos, messages, proof of purchase."
+  },
+  {
+   "step": "Give the seller time to respond",
+   "detail": "Wait a reasonable time (for example 7–14 days) for the seller to reply. Keep all messages."
+  },
+  {
+   "step": "Gather your evidence",
+   "detail": "Collect the receipt, proof of payment, photos of the phone and the fault, messages with the seller, and any warranty or guarantee documents."
+  },
+  {
+   "step": "Lodge a claim with the Tribunal for Consumer Claims",
+   "detail": "If the seller refuses, file a claim through the e-Tribunal website at ttpm.kpdn.gov.my. Your claim is within the Tribunal's limit (RM1,200 is under RM50,000). You will need to pay a filing fee and complete the prescribed form."
+  },
+  {
+   "step": "Attend the Tribunal hearing",
+   "detail": "The Tribunal will notify you and the seller of the hearing date. You can attend without a lawyer and present your evidence. The Tribunal may help you settle or will decide the claim."
+  },
+  {
+   "step": "Enforce the award if you win",
+   "detail": "If the Tribunal awards you a refund and the seller does not pay, you can enforce the award through the Magistrate's Court."
+  }
+ ],
+ "agency": {
+  "name": "Tribunal for Consumer Claims (Tribunal Tuntutan Pengguna Malaysia)",
+  "how": "Lodge your claim through the e-Tribunal system at https://ttpm.kpdn.gov.my/ using the prescribed form and pay the filing fee."
+ },
+ "documents": [
+  "Receipt or proof of purchase",
+  "Proof of payment (bank transfer, credit card statement, etc.)",
+  "Photos of the phone showing the fault",
+  "Written messages or emails with the seller",
+  "Warranty or guarantee documents (if any)",
+  "Your written rejection letter to the seller"
+ ],
+ "law_refs": [
+  "Sale of Goods Act 1957 (Act 382), reprint to 1 January 2006 s.16(1)",
+  "Sale of Goods Act 1957 (Act 382), reprint to 1 January 2006 s.43",
+  "Consumer Protection Act 1999 s.98(1)",
+  "Consumer Protection Act 1999 s.112(1)",
+  "Consumer Protection Act 1999 s.116"
+ ],
+ "letter": "[NAME]\n[IC NUMBER]\n[ADDRESS]\n\n[DATE]\n\nTo: [OTHER PARTY]\n\nSubject: Rejection of faulty phone and request for refund\n\nOn (purchase date) I bought a phone from you online for RM1,200. After 2 weeks, the phone stopped working. The problem is that the phone is faulty and does not work as it should.\n\nI reject this phone and request a full refund of RM1,200.\n\nPlease refund the amount I paid in writing by (reply date, for example 14 days from today). I am keeping the receipt, proof of payment, photographs of the phone, and all messages between us. If this is not resolved, I intend to lodge a claim with the Tribunal for Consumer Claims.\n\nYours faithfully,\n[NAME]",
+ "whatsapp": "HAK AKU: Telefon anda rosak selepas 2 minggu. Anda boleh menolak barang cacat dengan memberitahu penjual secara bertulis. Simpan resit, bukti bayaran, dan foto. Jika penjual enggan, failkan tuntutan di Tribunal Tuntutan Pengguna (ttpm.kpdn.gov.my). Had RM50,000. Tiada peguam di perbicaraan. Keputusan muktamad.",
+ "deadline": {
+  "kind": "rule",
+  "status": "unknown",
+  "headline": "Consumer claim at the Tribunal for Consumer Claims (TTPM): claim within 3 years.",
+  "rule": "Consumer claim at the Tribunal for Consumer Claims (TTPM): claim within 3 years."
+ },
+ "today": "2026-12-06",
+ "language": "en",
+ "disclaimer": "Legal information only, not legal advice. Not an official government service.",
+ "checklist": [
+  "Copy of your identity card",
+  "Receipt or proof of payment",
+  "Warranty card or advertisement",
+  "Photos or videos",
+  "Messages and emails about the matter"
+ ],
+ "process_id": "consumer_claim"
+}

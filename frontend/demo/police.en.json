@@ -1,1 +1,125 @@
-{"todo": "Replace this whole file with a real /analyze response for this example, then have a teammate check it."}
+{
+ "area": "police",
+ "issue_type": "arrest",
+ "event_date": null,
+ "urgency": "high",
+ "rights": [
+  {
+   "text": "Your brother has the right to be told the grounds of his arrest as soon as possible.",
+   "fact_ids": [
+    "POL-3"
+   ]
+  },
+  {
+   "text": "Your brother has the right to contact a relative or friend to tell them where he is, and to contact and consult a lawyer of his choice.",
+   "fact_ids": [
+    "POL-4"
+   ]
+  },
+  {
+   "text": "The police must allow your brother to make contact and consult a lawyer as soon as may be, and must allow reasonable time for the lawyer to attend.",
+   "fact_ids": [
+    "POL-5"
+   ]
+  },
+  {
+   "text": "Your brother cannot be detained longer than 24 hours without a Magistrate's order for further detention.",
+   "fact_ids": [
+    "POL-2"
+   ]
+  }
+ ],
+ "rights_30s": "Your brother has the right to be told the grounds of his arrest as soon as possible. Your brother has the right to contact a relative or friend to tell them where he is, and to contact and consult a lawyer of his choice. The police must allow your brother to make contact and consult a lawyer as soon as may be, and must allow reasonable time for the lawyer to attend. Your brother cannot be detained longer than 24 hours without a Magistrate's order for further detention.",
+ "low_confidence": false,
+ "sources": [
+  {
+   "id": "POL-3",
+   "title": "Criminal Procedure Code (Act 593) s.28A(1)",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1688322_BI/ACT%20593_CRIMINAL%20%20PROCEDURE%20CODE_18.10.2021.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "POL-4",
+   "title": "Criminal Procedure Code (Act 593) s.28A(2)",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1688322_BI/ACT%20593_CRIMINAL%20%20PROCEDURE%20CODE_18.10.2021.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "POL-5",
+   "title": "Criminal Procedure Code (Act 593) s.28A(3)",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1688322_BI/ACT%20593_CRIMINAL%20%20PROCEDURE%20CODE_18.10.2021.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "POL-2",
+   "title": "Criminal Procedure Code (Act 593) s.28(3)",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1688322_BI/ACT%20593_CRIMINAL%20%20PROCEDURE%20CODE_18.10.2021.pdf",
+   "verified_on": "2026-12-05"
+  }
+ ],
+ "facts_checked": "2026-12-06",
+ "triage": "This is an arrest and police detention case. Your brother has a right to contact a lawyer and a relative, and the police must allow this as soon as possible unless they have special grounds to delay it.",
+ "action_plan": [
+  {
+   "step": "Contact a lawyer immediately",
+   "detail": "A lawyer can go to the police station and demand to see your brother and consult with him. The police must allow this."
+  },
+  {
+   "step": "Ask the police for the grounds of arrest",
+   "detail": "The police must tell your brother why he was arrested. Ask them to confirm this in writing."
+  },
+  {
+   "step": "Request contact with your brother",
+   "detail": "Tell the police you want to contact your brother. They must allow him to tell you where he is, unless they have special grounds to delay this (which must be authorised by a senior officer)."
+  },
+  {
+   "step": "Check the 24-hour limit",
+   "detail": "If your brother is still detained after 24 hours without a Magistrate's order, this may be unlawful. A lawyer can help you challenge this."
+  },
+  {
+   "step": "Apply for legal aid if needed",
+   "detail": "If you cannot afford a lawyer, contact the nearest Jabatan Bantuan Guaman (Legal Aid Department) office urgently. You can apply within 14 days of charge or committal."
+  },
+  {
+   "step": "Keep records",
+   "detail": "Write down the time of arrest, the police station, the names of officers you speak to, and what they tell you. This will help a lawyer."
+  }
+ ],
+ "agency": {
+  "name": "Jabatan Bantuan Guaman (Legal Aid Department)",
+  "how": "Contact the nearest JBG office urgently in person or by phone. Bring a statutory declaration about your brother's case and your family's income. You can apply for legal aid within 14 days of his charge or committal. For immediate help, ask the police which lawyer is on duty or contact the Malaysian Bar."
+ },
+ "documents": [
+  "Written record of the time and place of arrest",
+  "Names and badge numbers of police officers involved",
+  "Any written statement from police about the grounds of arrest",
+  "Contact details of any witnesses to the arrest",
+  "Your brother's identification documents",
+  "Statutory declaration about your family's financial situation (for legal aid)"
+ ],
+ "law_refs": [
+  "Criminal Procedure Code (Act 593) s.28(1)",
+  "Criminal Procedure Code (Act 593) s.28(3)",
+  "Criminal Procedure Code (Act 593) s.28A(1)",
+  "Criminal Procedure Code (Act 593) s.28A(2)",
+  "Criminal Procedure Code (Act 593) s.28A(3)",
+  "Criminal Procedure Code (Act 593) s.28A(8)"
+ ],
+ "letter": "[NAME]\n[IC NUMBER]\n[ADDRESS]\n\n[DATE]\n\nTo: Jabatan Bantuan Guaman (Legal Aid Department)\n\nSubject: Urgent request for legal aid – arrest of [BROTHER'S NAME]\n\nI am writing to request urgent legal aid for my brother, [BROTHER'S NAME], who was arrested last night by police. I do not know the grounds for his arrest, and the police will not allow me to contact him.\n\nMy brother has the right to contact a lawyer and a relative. I am concerned that the police are preventing this unlawfully. I need a lawyer to go to the police station immediately to see my brother, find out what he is charged with, and ensure his rights are protected.\n\nI cannot afford to pay for a lawyer. Please tell me what documents I need to bring and when I can meet an officer urgently.\n\nYours faithfully,\n[NAME]",
+ "whatsapp": "HAK AKU: Abang anda berhak diberitahu alasan penangkapan, menghubungi keluarga dan berjumpa peguam. Polis mesti membenarkan ini secepat mungkin. Tidak boleh ditahan lebih 24 jam tanpa perintah Hakim. Hubungi Jabatan Bantuan Guaman segera atau cari peguam.",
+ "deadline": {
+  "kind": "rule",
+  "status": "urgent",
+  "headline": "Police can hold a person for up to 24 hours. After that a Magistrate must issue a remand order (CPC s.117). Act now.",
+  "rule": "Police can hold a person for up to 24 hours. After that a Magistrate must issue a remand order (CPC s.117). Act now."
+ },
+ "today": "2026-12-06",
+ "language": "en",
+ "disclaimer": "Legal information only, not legal advice. Not an official government service.",
+ "checklist": [
+  "Copy of your identity card",
+  "Time and place of the arrest, written down",
+  "Police station and officer details"
+ ],
+ "process_id": ""
+}

@@ -1,1 +1,103 @@
-{"todo": "Replace this whole file with a real /analyze response for this example, then have a teammate check it."}
+{
+ "area": "harassment",
+ "issue_type": "other",
+ "event_date": null,
+ "urgency": "high",
+ "rights": [
+  {
+   "text": "Anda berhak untuk tidak digangu secara seksual melalui ucapan atau sentuhan yang tidak diingini.",
+   "fact_ids": [
+    "SH-1"
+   ]
+  },
+  {
+   "text": "Anda boleh membuat aduan gangguan seksual kepada Tribunal Antigangguan Seksual.",
+   "fact_ids": [
+    "SH-2"
+   ]
+  },
+  {
+   "text": "Anda juga boleh membuat laporan polis untuk kesalahan yang berkaitan dengan gangguan seksual di bawah mana-mana undang-undang bertulis.",
+   "fact_ids": [
+    "SH-13"
+   ]
+  }
+ ],
+ "rights_30s": "Anda berhak untuk tidak digangu secara seksual melalui ucapan atau sentuhan yang tidak diingini. Anda boleh membuat aduan gangguan seksual kepada Tribunal Antigangguan Seksual. Anda juga boleh membuat laporan polis untuk kesalahan yang berkaitan dengan gangguan seksual di bawah mana-mana undang-undang bertulis.",
+ "low_confidence": false,
+ "sources": [
+  {
+   "id": "SH-1",
+   "title": "Anti-Sexual Harassment Act 2022 (Act 840) s.2",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1745931_BI/WJW220000%20BI.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "SH-2",
+   "title": "Anti-Sexual Harassment Act 2022 (Act 840) s.3",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1745931_BI/WJW220000%20BI.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "SH-13",
+   "title": "Anti-Sexual Harassment Act 2022 (Act 840) s.27",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1745931_BI/WJW220000%20BI.pdf",
+   "verified_on": "2026-12-05"
+  }
+ ],
+ "facts_checked": "2026-12-06",
+ "triage": "Ini adalah kes gangguan seksual. Orang itu membuat ucapan lucah dan menyentuh anda tanpa izin walaupun anda sudah suruh berhenti, yang merupakan kelakuan seksual yang tidak diingini dan mengganggu.",
+ "action_plan": [
+  {
+   "step": "Simpan bukti",
+   "detail": "Catat tarikh, masa, tempat dan apa yang berlaku. Jika ada saksi, catat nama mereka. Simpan mesej, e-mel atau bukti lain tentang gangguan itu."
+  },
+  {
+   "step": "Hubungi Tribunal Antigangguan Seksual",
+   "detail": "Anda boleh membuat aduan kepada Tribunal. Aduan mesti dibuat dalam bentuk yang ditetapkan dengan bayaran RM30. Tribunal akan mendengar kes anda dan boleh memerintahkan permintaan maaf, pampasan sehingga RM250,000, atau tindakan lain."
+  },
+  {
+   "step": "Pertimbangkan laporan polis",
+   "detail": "Jika gangguan itu adalah jenayah (contohnya sentuhan tanpa izin), anda boleh membuat laporan polis. Laporan polis tidak menghalang aduan kepada Tribunal."
+  },
+  {
+   "step": "Dapatkan bantuan undang-undang",
+   "detail": "Hubungi Jabatan Bantuan Guaman untuk mendapatkan nasihat undang-undang percuma atau bantuan dalam membuat aduan. Bawa surat perakuan bersumpah dan bukti kes anda."
+  }
+ ],
+ "agency": {
+  "name": "Tribunal Antigangguan Seksual",
+  "how": "Buat aduan dalam Borang 1 dengan bayaran RM30, dalam empat salinan, ditandatangani atau dicap ibu jari. Selepas Tribunal mengembalikan salinan yang ditandatangani dan diseal, anda mesti menyampaikan satu salinan kepada orang yang mengganggu anda dalam tempoh 14 hari bekerja."
+ },
+ "documents": [
+  "Catatan tarikh, masa, tempat dan butiran gangguan",
+  "Nama dan maklumat hubungan saksi",
+  "Mesej, e-mel, atau bukti komunikasi tentang gangguan",
+  "Foto atau video bukti (jika ada)",
+  "Surat perakuan bersumpah tentang apa yang berlaku"
+ ],
+ "law_refs": [
+  "Anti-Sexual Harassment Act 2022 (Act 840) s.2",
+  "Anti-Sexual Harassment Act 2022 (Act 840) s.3",
+  "Anti-Sexual Harassment Act 2022 (Act 840) s.27",
+  "Anti-Sexual Harassment (Tribunal for Anti-Sexual Harassment) Regulations 2024 (P.U. (A) 80/2024)"
+ ],
+ "letter": "Kepada Tribunal Antigangguan Seksual\n\nPerkara: Aduan Gangguan Seksual\n\nSaya ingin membuat aduan gangguan seksual terhadap [OTHER PARTY].\n\nApa yang berlaku: Pada [DATE], orang ini membuat ucapan lucah kepada saya dan menyentuh saya tanpa izin. Saya sudah suruh berhenti tetapi kelakuan ini terus berlanjutan. Ini telah menyebabkan saya merasa terancam dan terganggu.\n\nPerkara yang saya pohon: Saya memohon Tribunal untuk mengeluarkan perintah permintaan maaf, pampasan, atau tindakan lain yang sesuai.\n\nSaya lampirkan salinan dokumen yang ada: catatan gangguan, nama saksi, dan bukti komunikasi. Sila sahkan secara bertulis penerimaan aduan ini dan maklumkan langkah seterusnya.\n\nYang benar,\n[NAME]",
+ "whatsapp": "HAK AKU: Ucapan lucah dan sentuhan tanpa izin adalah gangguan seksual. Anda boleh aduan kepada Tribunal Antigangguan Seksual (bayaran RM30) atau lapor polis. Simpan bukti: tarikh, masa, tempat, nama saksi. Hubungi Jabatan Bantuan Guaman untuk nasihat percuma.",
+ "deadline": {
+  "kind": "none",
+  "status": "info",
+  "headline": "Tiada tarikh akhir pemfailan dinyatakan dalam fakta disahkan kami untuk isu ini. Bertindak awal dan simpan bukti.",
+  "rule": "Tiada tarikh akhir pemfailan dinyatakan dalam fakta disahkan kami untuk isu ini. Bertindak awal dan simpan bukti."
+ },
+ "today": "2026-12-06",
+ "language": "ms",
+ "disclaimer": "Maklumat undang-undang sahaja, bukan nasihat guaman. Bukan perkhidmatan rasmi kerajaan.",
+ "checklist": [
+  "Salinan kad pengenalan",
+  "Mesej dan e-mel berkaitan",
+  "Resit atau bukti bayaran",
+  "Gambar atau video"
+ ],
+ "process_id": ""
+}

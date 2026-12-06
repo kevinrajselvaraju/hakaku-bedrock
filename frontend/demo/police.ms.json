@@ -1,1 +1,119 @@
-{"todo": "Replace this whole file with a real /analyze response for this example, then have a teammate check it."}
+{
+ "area": "police",
+ "issue_type": "arrest",
+ "event_date": null,
+ "urgency": "high",
+ "rights": [
+  {
+   "text": "Orang yang ditangkap mesti diberitahu alasan tangkapan dengan segera.",
+   "fact_ids": [
+    "POL-3"
+   ]
+  },
+  {
+   "text": "Sebelum soal siasat, polis mesti memberitahu bahawa abang boleh menghubungi saudara atau rakan untuk memberitahu di mana dia berada.",
+   "fact_ids": [
+    "POL-4"
+   ]
+  },
+  {
+   "text": "Polis mesti membenarkan hubungan itu secepat mungkin dan memberikan masa yang munasabah.",
+   "fact_ids": [
+    "POL-5"
+   ]
+  },
+  {
+   "text": "Tahanan tanpa perintah Magistrat tidak boleh melebihi 24 jam, tidak termasuk masa perjalanan ke Magistrat.",
+   "fact_ids": [
+    "POL-2"
+   ]
+  }
+ ],
+ "rights_30s": "Orang yang ditangkap mesti diberitahu alasan tangkapan dengan segera. Sebelum soal siasat, polis mesti memberitahu bahawa abang boleh menghubungi saudara atau rakan untuk memberitahu di mana dia berada. Polis mesti membenarkan hubungan itu secepat mungkin dan memberikan masa yang munasabah. Tahanan tanpa perintah Magistrat tidak boleh melebihi 24 jam, tidak termasuk masa perjalanan ke Magistrat.",
+ "low_confidence": false,
+ "sources": [
+  {
+   "id": "POL-3",
+   "title": "Criminal Procedure Code (Act 593) s.28A(1)",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1688322_BI/ACT%20593_CRIMINAL%20%20PROCEDURE%20CODE_18.10.2021.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "POL-4",
+   "title": "Criminal Procedure Code (Act 593) s.28A(2)",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1688322_BI/ACT%20593_CRIMINAL%20%20PROCEDURE%20CODE_18.10.2021.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "POL-5",
+   "title": "Criminal Procedure Code (Act 593) s.28A(3)",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1688322_BI/ACT%20593_CRIMINAL%20%20PROCEDURE%20CODE_18.10.2021.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "POL-2",
+   "title": "Criminal Procedure Code (Act 593) s.28(3)",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1688322_BI/ACT%20593_CRIMINAL%20%20PROCEDURE%20CODE_18.10.2021.pdf",
+   "verified_on": "2026-12-05"
+  }
+ ],
+ "facts_checked": "2026-12-06",
+ "triage": "Abang anda ditangkap malam tadi dan polis tidak benarkan hubungan. Ini adalah perkara mendesak kerana hak untuk menghubungi orang lain adalah hak asas dalam tahanan polis.",
+ "action_plan": [
+  {
+   "step": "Hubungi balai polis tempat abang ditahan",
+   "detail": "Minta untuk bercakap dengan pegawai yang bertanggungjawab dan nyatakan bahawa anda ingin menghubungi abang anda. Catat nama pegawai dan waktu panggilan anda."
+  },
+  {
+   "step": "Minta maklumat tentang alasan tangkapan",
+   "detail": "Tanya apa kesalahan yang didakwa dan di mana abang akan dibawa. Catat semua maklumat ini."
+  },
+  {
+   "step": "Hubungi Jabatan Bantuan Guaman dengan segera",
+   "detail": "Minta bantuan guaman untuk abang anda. Sediakan nombor kad pengenalan, alamat dan butiran tangkapan. Permohonan boleh dibuat dalam 14 hari selepas tangkapan."
+  },
+  {
+   "step": "Sediakan dokumen penting",
+   "detail": "Kumpulkan kad pengenalan abang, alamat rumah, dan sebarang dokumen yang berkaitan dengan kes. Bawa ini ke pejabat Jabatan Bantuan Guaman."
+  },
+  {
+   "step": "Pantau status tahanan",
+   "detail": "Jika abang ditahan lebih daripada 24 jam tanpa perintah Magistrat, ini mungkin melanggar hak. Hubungi Jabatan Bantuan Guaman atau SUHAKAM untuk nasihat lanjut."
+  }
+ ],
+ "agency": {
+  "name": "Jabatan Bantuan Guaman (Legal Aid Department)",
+  "how": "Hubungi pejabat Jabatan Bantuan Guaman yang terdekat dengan alamat anda. Permohonan boleh dibuat dalam 14 hari selepas tangkapan, kesalahan atau sabitan. Bawa surat pengisytiharan bersumpah dan dokumen tentang kes serta pendapatan abang."
+ },
+ "documents": [
+  "Kad pengenalan abang",
+  "Alamat rumah abang",
+  "Surat pengisytiharan bersumpah (statutory declaration) tentang keadaan kewangan abang",
+  "Nama dan butiran balai polis tempat ditahan",
+  "Catatan waktu dan nama pegawai polis yang anda bercakap dengannya"
+ ],
+ "law_refs": [
+  "Criminal Procedure Code (Act 593) s.28(3)",
+  "Criminal Procedure Code (Act 593) s.28A(1)",
+  "Criminal Procedure Code (Act 593) s.28A(2)",
+  "Criminal Procedure Code (Act 593) s.28A(3)",
+  "Legal Aid Act 1971 (Act 26), updated text as at 1 November 2013 s.10(3)"
+ ],
+ "letter": "Saya memohon bantuan guaman mendesak untuk abang saya yang ditangkap malam tadi oleh polis. Beliau ditahan di [NAMA BALAI POLIS] dan polis tidak membenarkan kami menghubunginya. Saya tidak tahu alasan tangkapan yang tepat atau di mana beliau akan dibawa seterusnya. Beliau memerlukan peguam untuk memastikan haknya dilindungi semasa tahanan. Sila maklumkan sama ada pihak tuan boleh memberikan bantuan guaman dengan segera, dokumen yang perlu dibawa dan bila saya boleh berjumpa pegawai.",
+ "whatsapp": "HAK AKU: Abang ditangkap dan polis halang hubungan. Hak abang: diberitahu alasan tangkapan, boleh hubungi saudara/rakan sebelum soal siasat, tahanan maksimum 24 jam tanpa perintah Magistrat. Hubungi Jabatan Bantuan Guaman segera untuk bantuan guaman dalam 14 hari tangkapan.",
+ "deadline": {
+  "kind": "rule",
+  "status": "urgent",
+  "headline": "Polis boleh menahan seseorang sehingga 24 jam. Selepas itu Majistret mesti mengeluarkan perintah reman (KTJ s.117). Bertindak sekarang.",
+  "rule": "Polis boleh menahan seseorang sehingga 24 jam. Selepas itu Majistret mesti mengeluarkan perintah reman (KTJ s.117). Bertindak sekarang."
+ },
+ "today": "2026-12-06",
+ "language": "ms",
+ "disclaimer": "Maklumat undang-undang sahaja, bukan nasihat guaman. Bukan perkhidmatan rasmi kerajaan.",
+ "checklist": [
+  "Salinan kad pengenalan",
+  "Masa dan tempat tangkapan, ditulis",
+  "Butiran balai polis dan pegawai"
+ ],
+ "process_id": ""
+}

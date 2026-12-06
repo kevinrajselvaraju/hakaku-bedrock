@@ -1,1 +1,111 @@
-{"todo": "Replace this whole file with a real /analyze response for this example, then have a teammate check it."}
+{
+ "area": "harassment",
+ "issue_type": "other",
+ "event_date": null,
+ "urgency": "high",
+ "rights": [
+  {
+   "text": "You have the right to complain to the Tribunal for Anti-Sexual Harassment about unwanted sexual conduct that is offensive or humiliating.",
+   "fact_ids": [
+    "SH-1",
+    "SH-2"
+   ]
+  },
+  {
+   "text": "The Tribunal can order an apology, compensation up to RM250,000, or other remedies.",
+   "fact_ids": [
+    "SH-10"
+   ]
+  },
+  {
+   "text": "You can also make a police report if the conduct is a crime under any law.",
+   "fact_ids": [
+    "SH-13"
+   ]
+  }
+ ],
+ "rights_30s": "You have the right to complain to the Tribunal for Anti-Sexual Harassment about unwanted sexual conduct that is offensive or humiliating. The Tribunal can order an apology, compensation up to RM250,000, or other remedies. You can also make a police report if the conduct is a crime under any law.",
+ "low_confidence": false,
+ "sources": [
+  {
+   "id": "SH-1",
+   "title": "Anti-Sexual Harassment Act 2022 (Act 840) s.2",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1745931_BI/WJW220000%20BI.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "SH-2",
+   "title": "Anti-Sexual Harassment Act 2022 (Act 840) s.3",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1745931_BI/WJW220000%20BI.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "SH-10",
+   "title": "Anti-Sexual Harassment Act 2022 (Act 840) s.20(1)",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1745931_BI/WJW220000%20BI.pdf",
+   "verified_on": "2026-12-05"
+  },
+  {
+   "id": "SH-13",
+   "title": "Anti-Sexual Harassment Act 2022 (Act 840) s.27",
+   "url": "https://lom.agc.gov.my/ilims/upload/portal/akta/outputaktap/1745931_BI/WJW220000%20BI.pdf",
+   "verified_on": "2026-12-05"
+  }
+ ],
+ "facts_checked": "2026-12-06",
+ "triage": "This is sexual harassment—unwanted sexual remarks and touching after you said stop. Malaysia has a law against sexual harassment with a Tribunal to hear complaints, and you may also have other options depending on where the harassment is happening.",
+ "action_plan": [
+  {
+   "step": "Gather evidence",
+   "detail": "Write down dates, times, what was said or done, who saw it, and keep any messages or photos. Keep a record of when you told the person to stop."
+  },
+  {
+   "step": "Decide where to complain",
+   "detail": "If this is happening at work, your employer may have a process to handle it. You can also complain to the Tribunal for Anti-Sexual Harassment or make a police report."
+  },
+  {
+   "step": "Contact the Tribunal",
+   "detail": "Lodge a complaint in writing on Form 1 with a RM30 fee. The Tribunal will hear your case and can order remedies. There is a time limit under the Limitation Act 1953, so complain soon."
+  },
+  {
+   "step": "Get help if needed",
+   "detail": "If you cannot afford a lawyer or need legal advice, contact the Legal Aid Department (Jabatan Bantuan Guaman) at your nearest office. Bring a statutory declaration and documents about your case."
+  }
+ ],
+ "agency": {
+  "name": "Tribunal for Anti-Sexual Harassment (Tribunal Antigangguan Seksual)",
+  "how": "Lodge a written complaint on Form 1 in four copies, signed or thumb-printed, with a RM30 fee. Serve a copy on the other person within 14 working days after the Tribunal returns the sealed copies."
+ },
+ "documents": [
+  "A record of dates, times, what was said or done, and who witnessed it",
+  "Any messages, emails, photos or other evidence of the harassment",
+  "A record of when and how you told the person to stop",
+  "Any documents from your employer if this happened at work"
+ ],
+ "law_refs": [
+  "Anti-Sexual Harassment Act 2022 (Act 840) s.2",
+  "Anti-Sexual Harassment Act 2022 (Act 840) s.3",
+  "Anti-Sexual Harassment Act 2022 (Act 840) s.7(3)",
+  "Anti-Sexual Harassment Act 2022 (Act 840) s.20(1)",
+  "Anti-Sexual Harassment Act 2022 (Act 840) s.27",
+  "Anti-Sexual Harassment (Tribunal for Anti-Sexual Harassment) Regulations 2024 (P.U. (A) 80/2024)"
+ ],
+ "letter": "[NAME]\n[IC NUMBER]\n[ADDRESS]\n\n[DATE]\n\nTo: [OTHER PARTY]\n\nSubject: Complaint of Sexual Harassment\n\nI wish to make a complaint about sexual harassment.\n\nWhat happened: You have made unwanted sexual remarks to me and touched me without my consent on multiple occasions. I have told you to stop, but the conduct has continued. This is causing me distress and affecting my well-being.\n\nWhat I am asking for: I am asking you to stop this conduct immediately. I am also considering lodging a formal complaint with the Tribunal for Anti-Sexual Harassment and may pursue other legal remedies.\n\nI attach copies of the documents I have: (record of dates and times, any messages or evidence, record of when I told you to stop).\n\nPlease confirm in writing that you have received this complaint and tell me what action you will take to stop this harassment.\n\nYours faithfully,\n[NAME]",
+ "whatsapp": "HAK AKU: Sexual harassment—unwanted sexual remarks and touching—is illegal. You can complain to the Tribunal for Anti-Sexual Harassment (RM30 fee, Form 1). The Tribunal can order an apology, compensation up to RM250,000, or other remedies. You can also report to police. Write down dates, times, witnesses and keep evidence. Complain soon—there is a time limit. Get free legal advice from Jabatan Bantuan Guaman if you need help.",
+ "deadline": {
+  "kind": "none",
+  "status": "info",
+  "headline": "No filing deadline is stated in our verified facts for this issue. Act early and keep your evidence.",
+  "rule": "No filing deadline is stated in our verified facts for this issue. Act early and keep your evidence."
+ },
+ "today": "2026-12-06",
+ "language": "en",
+ "disclaimer": "Legal information only, not legal advice. Not an official government service.",
+ "checklist": [
+  "Copy of your identity card",
+  "Messages and emails about the matter",
+  "Receipt or proof of payment",
+  "Photos or videos"
+ ],
+ "process_id": ""
+}
