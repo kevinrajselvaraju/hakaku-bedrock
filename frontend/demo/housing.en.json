@@ -105,7 +105,8 @@
   "kind": "rule",
   "status": "info",
   "headline": "Homebuyer claim at the Tribunal for Homebuyer Claims: file within 12 months. The 12 months run from the CCC date (late delivery), from the end of the defect liability period (defects), or from the date the sale agreement ended, depending on your claim.",
-  "rule": "Homebuyer claim at the Tribunal for Homebuyer Claims: file within 12 months. The 12 months run from the CCC date (late delivery), from the end of the defect liability period (defects), or from the date the sale agreement ended, depending on your claim."
+  "rule": "Homebuyer claim at the Tribunal for Homebuyer Claims: file within 12 months. The 12 months run from the CCC date (late delivery), from the end of the defect liability period (defects), or from the date the sale agreement ended, depending on your claim.",
+  "issue": "homebuyer_claim"
  },
  "today": "2026-12-06",
  "language": "en",
@@ -117,5 +118,17 @@
   "Handover or completion documents",
   "Photos or videos"
  ],
- "process_id": "homebuyer_claim"
+ "process_id": "homebuyer_claim",
+ "issue_types": [
+  "homebuyer_claim"
+ ],
+ "deadlines": [
+  {
+   "kind": "rule",
+   "status": "info",
+   "headline": "Homebuyer claim at the Tribunal for Homebuyer Claims: file within 12 months. The 12 months run from the CCC date (late delivery), from the end of the defect liability period (defects), or from the date the sale agreement ended, depending on your claim.",
+   "rule": "Homebuyer claim at the Tribunal for Homebuyer Claims: file within 12 months. The 12 months run from the CCC date (late delivery), from the end of the defect liability period (defects), or from the date the sale agreement ended, depending on your claim.",
+   "issue": "homebuyer_claim"
+  }
+ ]
 }

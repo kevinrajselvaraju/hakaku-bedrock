@@ -97,7 +97,8 @@
   "kind": "rule",
   "status": "urgent",
   "headline": "Penipuan: hubungi talian hotline bank anda (24 jam) dan Pusat Respons Scam Kebangsaan di 997 sekarang (panggilan 997 mesti dibuat dalam 24 jam selepas penipuan, 8 pagi hingga 8 malam setiap hari), kemudian buat laporan polis. Jika bank kemudian enggan membantu, anda boleh ke FMOS dalam 6 bulan dari keputusan akhir bank.",
-  "rule": "Penipuan: hubungi talian hotline bank anda (24 jam) dan Pusat Respons Scam Kebangsaan di 997 sekarang (panggilan 997 mesti dibuat dalam 24 jam selepas penipuan, 8 pagi hingga 8 malam setiap hari), kemudian buat laporan polis. Jika bank kemudian enggan membantu, anda boleh ke FMOS dalam 6 bulan dari keputusan akhir bank."
+  "rule": "Penipuan: hubungi talian hotline bank anda (24 jam) dan Pusat Respons Scam Kebangsaan di 997 sekarang (panggilan 997 mesti dibuat dalam 24 jam selepas penipuan, 8 pagi hingga 8 malam setiap hari), kemudian buat laporan polis. Jika bank kemudian enggan membantu, anda boleh ke FMOS dalam 6 bulan dari keputusan akhir bank.",
+  "issue": "other"
  },
  "today": "2026-12-06",
  "language": "ms",
@@ -108,5 +109,17 @@
   "Resit atau bukti bayaran",
   "Gambar atau video"
  ],
- "process_id": ""
+ "process_id": "",
+ "issue_types": [
+  "other"
+ ],
+ "deadlines": [
+  {
+   "kind": "rule",
+   "status": "urgent",
+   "headline": "Penipuan: hubungi talian hotline bank anda (24 jam) dan Pusat Respons Scam Kebangsaan di 997 sekarang (panggilan 997 mesti dibuat dalam 24 jam selepas penipuan, 8 pagi hingga 8 malam setiap hari), kemudian buat laporan polis. Jika bank kemudian enggan membantu, anda boleh ke FMOS dalam 6 bulan dari keputusan akhir bank.",
+   "rule": "Penipuan: hubungi talian hotline bank anda (24 jam) dan Pusat Respons Scam Kebangsaan di 997 sekarang (panggilan 997 mesti dibuat dalam 24 jam selepas penipuan, 8 pagi hingga 8 malam setiap hari), kemudian buat laporan polis. Jika bank kemudian enggan membantu, anda boleh ke FMOS dalam 6 bulan dari keputusan akhir bank.",
+   "issue": "other"
+  }
+ ]
 }

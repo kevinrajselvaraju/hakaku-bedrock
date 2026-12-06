@@ -175,6 +175,22 @@ def compute_deadline(issue_type, event_date, today, lang="en", notice_end=None, 
     return {"kind": "none", "status": "info", "headline": t["none"], "rule": t["none"]}
 
 
+def urgency(dl):
+    """Sort key: the most urgent deadline first.
+
+    Dated and still open (fewest days first), then urgent rules (police, violence, scams), then a passed
+    date, then a date we still need, then plain information."""
+    if dl.get("kind") == "date" and dl.get("status") in ("open", "today"):
+        return (0, dl.get("days_left", 0))
+    if dl.get("status") == "urgent":
+        return (1, 0)
+    if dl.get("kind") == "date":
+        return (2, 0)
+    if dl.get("kind") == "need_date":
+        return (3, 0)
+    return (4, 0)
+
+
 def parse_date(value, today):
     """Parse YYYY-MM-DD. Reject future dates and dates older than 10 years."""
     if not value or not isinstance(value, str):

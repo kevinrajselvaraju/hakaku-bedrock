@@ -97,7 +97,8 @@
   "kind": "rule",
   "status": "urgent",
   "headline": "Scam: call your bank's 24-hour hotline and the National Scam Response Centre on 997 right now (997 calls must be made within 24 hours of the scam, 8am to 8pm daily), then make a police report. If the bank later refuses to help, you can go to FMOS within 6 months of the bank's final decision.",
-  "rule": "Scam: call your bank's 24-hour hotline and the National Scam Response Centre on 997 right now (997 calls must be made within 24 hours of the scam, 8am to 8pm daily), then make a police report. If the bank later refuses to help, you can go to FMOS within 6 months of the bank's final decision."
+  "rule": "Scam: call your bank's 24-hour hotline and the National Scam Response Centre on 997 right now (997 calls must be made within 24 hours of the scam, 8am to 8pm daily), then make a police report. If the bank later refuses to help, you can go to FMOS within 6 months of the bank's final decision.",
+  "issue": "other"
  },
  "today": "2026-12-06",
  "language": "en",
@@ -108,5 +109,17 @@
   "Receipt or proof of payment",
   "Photos or videos"
  ],
- "process_id": ""
+ "process_id": "",
+ "issue_types": [
+  "other"
+ ],
+ "deadlines": [
+  {
+   "kind": "rule",
+   "status": "urgent",
+   "headline": "Scam: call your bank's 24-hour hotline and the National Scam Response Centre on 997 right now (997 calls must be made within 24 hours of the scam, 8am to 8pm daily), then make a police report. If the bank later refuses to help, you can go to FMOS within 6 months of the bank's final decision.",
+   "rule": "Scam: call your bank's 24-hour hotline and the National Scam Response Centre on 997 right now (997 calls must be made within 24 hours of the scam, 8am to 8pm daily), then make a police report. If the bank later refuses to help, you can go to FMOS within 6 months of the bank's final decision.",
+   "issue": "other"
+  }
+ ]
 }

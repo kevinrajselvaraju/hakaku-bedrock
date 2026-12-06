@@ -129,7 +129,8 @@ def _object(**props):
 # The model must answer through this tool, so the reply is always structured.
 SCHEMA = _object(
     area={"type": "string", "enum": sorted(OUT_AREAS)},
-    issue_type={"type": "string", "enum": sorted(ISSUES)},
+    issue_type={"type": "string", "enum": sorted(ISSUES), "description": "the primary issue"},
+    issue_types=_list({"type": "string", "enum": sorted(ISSUES)}, 3),
     event_date=_text("YYYY-MM-DD only if the user states a specific date, else an empty string"),
     urgency={"type": "string", "enum": ["high", "medium", "low"]},
     rights=_list(_object(
@@ -169,6 +170,7 @@ RULES
 8. If the situation is outside the areas covered by the facts, set area to other, say plainly that this topic is not covered yet, and refer to Legal Aid (Jabatan Bantuan Guaman). Never answer a legal question from memory.
 9. Sabah and Sarawak: if the user says they are in Sabah, use the Sabah entries (Labour Ordinance Sabah Cap. 67) and do NOT apply Peninsular Employment Act rules to them. If the user is in Sarawak, use only the Sarawak entries (Labour Ordinance Sarawak Cap. 76): do not apply Peninsular Employment Act section numbers or the Sabah six-year limit to Sarawak, and note that the only verified Sarawak deadline is the 60 days for complaining about a disciplinary decision; for any other Sarawak deadline say none is verified and point to the Sarawak Labour Department and Legal Aid. If the user does not say where they are and the matter is a work issue, mention that Sabah and Sarawak have their own Labour Ordinances.
 10. Sources: when you use a verified fact, put its ID in law_refs (never the Act name). Name the Act and section in the text where it helps. Prefer the ADDITIONAL VERIFIED FACTS over older general statements if they differ.
+10-issues. issue_types lists every issue in the story (1 to 3 values), with issue_type as the main one. When an employee says they were fired, dismissed, terminated, sacked or let go (also dipecat, diberhentikan, dibuang kerja, ditamatkan, 解雇, 开除, பணிநீக்கம்), include unfair_dismissal in issue_types, and also wage_claim if pay is owed. The app computes one deadline per issue and shows the most urgent first.
 10b. Keep qualifiers exactly as the facts give them: if a fact says "where practicable", "may", "normally" or "within X of Y", never turn it into a guarantee. For example, an emergency protection order is issued "where practicable within two hours", not always within two hours. For law_refs list only Acts and sections, not summaries.
 10d. Land and native customary rights (NCR): use only the Sabah Land Ordinance (Cap. 68) and Sarawak Land Code (Cap. 81) entries, and only for Sabah or Sarawak. Never invent a deadline: tell the user to read the date in their notice (Sabah) or note the Sarawak minimum of 60 days from publication for compensation claims and 21 days from the decision to ask for arbitration. If the land is in Peninsular Malaysia, or the question is not covered by the entries: the FIRST item of rights must say this tool has no verified law on that land topic yet; do NOT describe any legal remedy, claim, court route or damages (none is verified), leave law_refs empty, and limit the action plan to keeping evidence (title, survey, photos, messages) and contacting Legal Aid (Jabatan Bantuan Guaman), the state Land Office and a lawyer. Set issue_type to "other" for land. The agencies for land are the Land and Survey Department or State Land Office, the District Office and Legal Aid: NEVER mention the Labour Department in a land answer.
 10e. Scams and bank disputes: use only the scams entries. FIRST tell the user to call their bank hotline and 997 immediately AND make a police report (never write "or" between them: they are separate steps, and 997 is not a police report); mention the 24-hour guidance and the 8am-8pm hours exactly as the facts give them, but present 24 hours as the outer limit for the 997 call only (never as a reason to wait): tell the user to act immediately. Then explain the bank complaint and the Financial Markets Ombudsman Service route with its 6-month and 60-day limits. Never promise the money will come back, never name criminal offences, penalties or other laws that are not in the facts, and set issue_type to "other".
@@ -421,6 +423,9 @@ def clean(d):
     ag = d.get("agency") if isinstance(d.get("agency"), dict) else {}
     area = one_of(d.get("area"), OUT_AREAS, "other")
     issue = one_of(d.get("issue_type"), ISSUES, "other")
+    issues = [issue] + [i for i in (d.get("issue_types") if isinstance(d.get("issue_types"), list) else [])
+                        if isinstance(i, str) and i in ISSUES]
+    issues = [i for i in dict.fromkeys(issues) if i != "other"][:3] or [issue]
     rights = []
     for x in (d.get("rights") if isinstance(d.get("rights"), list) else [])[:4]:
         if isinstance(x, dict) and s(x.get("text"), 400):
@@ -432,7 +437,7 @@ def clean(d):
     cited = list(dict.fromkeys(i for r in rights for i in r["fact_ids"]))
     refs = known_ids(d.get("law_refs"), 6)
     out = {
-        "area": area, "issue_type": issue,
+        "area": area, "issue_type": issue, "issue_types": issues,
         "event_date": d.get("event_date") if isinstance(d.get("event_date"), str) else None,
         "urgency": one_of(d.get("urgency"), {"high", "medium", "low"}, "medium"),
         "rights": rights,
@@ -570,7 +575,7 @@ def prepare(body, now=None):
         "lang": lang, "today": today, "exact": exact, "notice_end_date": body.get("notice_end_date"),
         "region": intake.region(situation), "started": time.time(), "retry_until": begun + RETRY_WINDOW, "smoke": body.get("smoke") is True,
         "simple_mode": body.get("simple") is True, "has_attachment": body.get("has_attachment") is True, "consent": body.get("consent") is True,
-        "system": system, "user": user_message(situation, area, when, exact.isoformat() if exact else ""),
+        "situation": situation, "system": system, "user": user_message(situation, area, when, exact.isoformat() if exact else ""),
     }, None
 
 
@@ -579,11 +584,21 @@ def finish(ctx, data, usage, model_used, t0):
     lang, today, exact = ctx["lang"], ctx["today"], ctx["exact"]
     event_date = exact or deadlines.parse_date(data.get("event_date"), today)
     notice_end = deadlines.parse_notice_end(ctx["notice_end_date"], today)
-    # Land, scam and privacy answers use issue_type "other", so pick their deadline card from the area.
-    dl_issue = data["issue_type"]
-    if dl_issue == "other":
-        dl_issue = {"land": "land_ncr", "scam": "scam", "privacy": "privacy_request"}.get(data["area"], "other")
-    deadline = deadlines.compute_deadline(dl_issue, event_date, today, lang, notice_end, ctx.get("region", ""))
+    # One deadline per issue in the story; the most urgent one is the headline deadline.
+    issues = list(data.get("issue_types") or [data["issue_type"]])
+    if data["area"] == "work" and intake.dismissed(ctx.get("situation", "")) and "unfair_dismissal" not in issues:
+        issues.append("unfair_dismissal")
+    found = []
+    for issue in issues[:3]:
+        # Land, scam and privacy answers use issue_type "other", so pick their deadline card from the area.
+        dl_issue = issue
+        if dl_issue == "other":
+            dl_issue = {"land": "land_ncr", "scam": "scam", "privacy": "privacy_request"}.get(data["area"], "other")
+        found.append(dict(deadlines.compute_deadline(dl_issue, event_date, today, lang, notice_end, ctx.get("region", "")), issue=issue))
+    found.sort(key=deadlines.urgency)
+    deadline = found[0]
+    data["issue_types"] = issues[:3]
+    data["deadlines"] = found
     data["event_date"] = event_date.isoformat() if event_date else None
     data["deadline"] = deadline
     data["today"] = today.isoformat()

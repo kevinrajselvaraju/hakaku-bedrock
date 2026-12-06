@@ -105,7 +105,8 @@
   "kind": "rule",
   "status": "urgent",
   "headline": "Polis boleh menahan seseorang sehingga 24 jam. Selepas itu Majistret mesti mengeluarkan perintah reman (KTJ s.117). Bertindak sekarang.",
-  "rule": "Polis boleh menahan seseorang sehingga 24 jam. Selepas itu Majistret mesti mengeluarkan perintah reman (KTJ s.117). Bertindak sekarang."
+  "rule": "Polis boleh menahan seseorang sehingga 24 jam. Selepas itu Majistret mesti mengeluarkan perintah reman (KTJ s.117). Bertindak sekarang.",
+  "issue": "arrest"
  },
  "today": "2026-12-06",
  "language": "ms",
@@ -115,5 +116,17 @@
   "Masa dan tempat tangkapan, ditulis",
   "Butiran balai polis dan pegawai"
  ],
- "process_id": ""
+ "process_id": "",
+ "issue_types": [
+  "arrest"
+ ],
+ "deadlines": [
+  {
+   "kind": "rule",
+   "status": "urgent",
+   "headline": "Polis boleh menahan seseorang sehingga 24 jam. Selepas itu Majistret mesti mengeluarkan perintah reman (KTJ s.117). Bertindak sekarang.",
+   "rule": "Polis boleh menahan seseorang sehingga 24 jam. Selepas itu Majistret mesti mengeluarkan perintah reman (KTJ s.117). Bertindak sekarang.",
+   "issue": "arrest"
+  }
+ ]
 }

@@ -117,7 +117,8 @@
   "kind": "rule",
   "status": "unknown",
   "headline": "Consumer claim at the Tribunal for Consumer Claims (TTPM): claim within 3 years.",
-  "rule": "Consumer claim at the Tribunal for Consumer Claims (TTPM): claim within 3 years."
+  "rule": "Consumer claim at the Tribunal for Consumer Claims (TTPM): claim within 3 years.",
+  "issue": "consumer_claim"
  },
  "today": "2026-12-06",
  "language": "en",
@@ -129,5 +130,17 @@
   "Photos or videos",
   "Messages and emails about the matter"
  ],
- "process_id": "consumer_claim"
+ "process_id": "consumer_claim",
+ "issue_types": [
+  "consumer_claim"
+ ],
+ "deadlines": [
+  {
+   "kind": "rule",
+   "status": "unknown",
+   "headline": "Consumer claim at the Tribunal for Consumer Claims (TTPM): claim within 3 years.",
+   "rule": "Consumer claim at the Tribunal for Consumer Claims (TTPM): claim within 3 years.",
+   "issue": "consumer_claim"
+  }
+ ]
 }

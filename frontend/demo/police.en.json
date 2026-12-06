@@ -111,7 +111,8 @@
   "kind": "rule",
   "status": "urgent",
   "headline": "Police can hold a person for up to 24 hours. After that a Magistrate must issue a remand order (CPC s.117). Act now.",
-  "rule": "Police can hold a person for up to 24 hours. After that a Magistrate must issue a remand order (CPC s.117). Act now."
+  "rule": "Police can hold a person for up to 24 hours. After that a Magistrate must issue a remand order (CPC s.117). Act now.",
+  "issue": "arrest"
  },
  "today": "2026-12-06",
  "language": "en",
@@ -121,5 +122,17 @@
   "Time and place of the arrest, written down",
   "Police station and officer details"
  ],
- "process_id": ""
+ "process_id": "",
+ "issue_types": [
+  "arrest"
+ ],
+ "deadlines": [
+  {
+   "kind": "rule",
+   "status": "urgent",
+   "headline": "Police can hold a person for up to 24 hours. After that a Magistrate must issue a remand order (CPC s.117). Act now.",
+   "rule": "Police can hold a person for up to 24 hours. After that a Magistrate must issue a remand order (CPC s.117). Act now.",
+   "issue": "arrest"
+  }
+ ]
 }

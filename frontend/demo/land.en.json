@@ -110,7 +110,8 @@
   "kind": "rule",
   "status": "info",
   "headline": "Native customary rights: read the date in your official notice and act before it. Sarawak: send your compensation claim to the Superintendent within the period in the Minister's direction (not less than 60 days from publication), and you have 21 days from receiving the decision to ask for arbitration (Land Code s.5(3), s.5(4)). Sabah: the Collector's notice states the date by which you must make your claim (Land Ordinance s.13).",
-  "rule": "Native customary rights: read the date in your official notice and act before it. Sarawak: send your compensation claim to the Superintendent within the period in the Minister's direction (not less than 60 days from publication), and you have 21 days from receiving the decision to ask for arbitration (Land Code s.5(3), s.5(4)). Sabah: the Collector's notice states the date by which you must make your claim (Land Ordinance s.13)."
+  "rule": "Native customary rights: read the date in your official notice and act before it. Sarawak: send your compensation claim to the Superintendent within the period in the Minister's direction (not less than 60 days from publication), and you have 21 days from receiving the decision to ask for arbitration (Land Code s.5(3), s.5(4)). Sabah: the Collector's notice states the date by which you must make your claim (Land Ordinance s.13).",
+  "issue": "other"
  },
  "today": "2026-12-06",
  "language": "en",
@@ -121,5 +122,17 @@
   "Receipt or proof of payment",
   "Photos or videos"
  ],
- "process_id": ""
+ "process_id": "",
+ "issue_types": [
+  "other"
+ ],
+ "deadlines": [
+  {
+   "kind": "rule",
+   "status": "info",
+   "headline": "Native customary rights: read the date in your official notice and act before it. Sarawak: send your compensation claim to the Superintendent within the period in the Minister's direction (not less than 60 days from publication), and you have 21 days from receiving the decision to ask for arbitration (Land Code s.5(3), s.5(4)). Sabah: the Collector's notice states the date by which you must make your claim (Land Ordinance s.13).",
+   "rule": "Native customary rights: read the date in your official notice and act before it. Sarawak: send your compensation claim to the Superintendent within the period in the Minister's direction (not less than 60 days from publication), and you have 21 days from receiving the decision to ask for arbitration (Land Code s.5(3), s.5(4)). Sabah: the Collector's notice states the date by which you must make your claim (Land Ordinance s.13).",
+   "issue": "other"
+  }
+ ]
 }

@@ -96,7 +96,8 @@
   "kind": "none",
   "status": "info",
   "headline": "No filing deadline is stated in our verified facts for this issue. Act early and keep your evidence.",
-  "rule": "No filing deadline is stated in our verified facts for this issue. Act early and keep your evidence."
+  "rule": "No filing deadline is stated in our verified facts for this issue. Act early and keep your evidence.",
+  "issue": "other"
  },
  "today": "2026-12-06",
  "language": "en",
@@ -107,5 +108,17 @@
   "Receipt or proof of payment",
   "Photos or videos"
  ],
- "process_id": ""
+ "process_id": "",
+ "issue_types": [
+  "other"
+ ],
+ "deadlines": [
+  {
+   "kind": "none",
+   "status": "info",
+   "headline": "No filing deadline is stated in our verified facts for this issue. Act early and keep your evidence.",
+   "rule": "No filing deadline is stated in our verified facts for this issue. Act early and keep your evidence.",
+   "issue": "other"
+  }
+ ]
 }

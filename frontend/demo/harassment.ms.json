@@ -88,7 +88,8 @@
   "kind": "none",
   "status": "info",
   "headline": "Tiada tarikh akhir pemfailan dinyatakan dalam fakta disahkan kami untuk isu ini. Bertindak awal dan simpan bukti.",
-  "rule": "Tiada tarikh akhir pemfailan dinyatakan dalam fakta disahkan kami untuk isu ini. Bertindak awal dan simpan bukti."
+  "rule": "Tiada tarikh akhir pemfailan dinyatakan dalam fakta disahkan kami untuk isu ini. Bertindak awal dan simpan bukti.",
+  "issue": "other"
  },
  "today": "2026-12-06",
  "language": "ms",
@@ -99,5 +100,17 @@
   "Resit atau bukti bayaran",
   "Gambar atau video"
  ],
- "process_id": ""
+ "process_id": "",
+ "issue_types": [
+  "other"
+ ],
+ "deadlines": [
+  {
+   "kind": "none",
+   "status": "info",
+   "headline": "Tiada tarikh akhir pemfailan dinyatakan dalam fakta disahkan kami untuk isu ini. Bertindak awal dan simpan bukti.",
+   "rule": "Tiada tarikh akhir pemfailan dinyatakan dalam fakta disahkan kami untuk isu ini. Bertindak awal dan simpan bukti.",
+   "issue": "other"
+  }
+ ]
 }

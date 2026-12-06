@@ -28,6 +28,16 @@ PLACE = re.compile(
     r"kelantan|terengganu|pahang|melaka|negeri sembilan|perlis|putrajaya|kuching|kota kinabalu)\b|沙巴|砂拉越|西马|"
     r"சபா|சரவாக்|தீபகற்ப", re.I)
 DISMISSED = re.compile(r"\b(fired|dismiss\w*|sacked|terminat\w*|dipecat|dibuang kerja|diberhentikan|ditamatkan)\b|解雇|பணிநீக்க", re.I)
+# Code, not only the model, decides that a story is about a dismissal (it is added to the deadlines).
+DISMISSAL = re.compile(
+    r"\b(fired|sacked|dismissed|dismissal|terminated|let go|laid off|dipecat|diberhentikan|dibuang kerja|ditamatkan|dihentikan kerja)\b"
+    r"|let me go|解雇|开除|辞退|炒鱿鱼|被炒|பணிநீக்க|வேலையிலிருந்து நீக்க", re.I)
+
+
+def dismissed(text):
+    return bool(DISMISSAL.search(text or ""))
+
+
 AMOUNT = re.compile(r"\[Amount:|\bRM\s?\d|马币|令吉|ரிங்கிட்", re.I)
 
 QUESTIONS = {

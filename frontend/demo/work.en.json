@@ -93,10 +93,15 @@
  "letter": "[NAME]\n[IC NUMBER]\n[ADDRESS]\n\n[DATE]\n\nTo: [OTHER PARTY]\n\nSubject: Demand for unpaid final salary\n\nI was employed by you as (job title) and my employment ended on 16 November 2026. My final salary for (period) has not been paid.\n\nThe unpaid amount is (amount). Please pay this in full and provide a written breakdown of the payment.\n\nPlease reply in writing by (date: suggest 7 days from sending this letter).\n\nI am keeping my payslips, bank records and all documents relating to my employment. If this is not resolved, I will lodge a complaint with the Labour Department (Jabatan Tenaga Kerja).\n\nYours faithfully,\n[NAME]",
  "whatsapp": "HAK AKU: Gaji akhir anda mesti dibayar pada hari kontrak kerja tamat. Kumpul bukti: kontrak, slip gaji, penyata bank. Hantar surat tuntutan kepada majikan. Jika tidak dibayar, adukan ke Jabatan Tenaga Kerja (JTK) atau mahkamah tuntutan kecil jika jumlah ≤RM5,000.</whatsapp>\n</invoke>",
  "deadline": {
-  "kind": "rule",
-  "status": "info",
-  "headline": "Unpaid wages: the time limit depends on where you work. Sabah: no complaint after six years from when the claim arose (Labour Ordinance Sabah s.129B). Peninsular Malaysia and Sarawak: no wage-claim time limit is stated in our verified facts, so act early and keep your payslips.",
-  "rule": "Unpaid wages: the time limit depends on where you work. Sabah: no complaint after six years from when the claim arose (Labour Ordinance Sabah s.129B). Peninsular Malaysia and Sarawak: no wage-claim time limit is stated in our verified facts, so act early and keep your payslips."
+  "kind": "date",
+  "status": "open",
+  "headline": "40 day(s) left. Last day: 15 Jan 2027.",
+  "rule": "Unfair dismissal: file a written representation with JPPM within 60 days of the dismissal date (Industrial Relations Act 1967 s.20).",
+  "last_day": "2027-01-15",
+  "last_day_label": "15 Jan 2027",
+  "days_left": 40,
+  "event_date": "2026-11-16",
+  "issue": "unfair_dismissal"
  },
  "today": "2026-12-06",
  "language": "en",
@@ -108,5 +113,29 @@
   "Bank statements showing payments",
   "Record of days and hours worked"
  ],
- "process_id": "wage_claim"
+ "process_id": "wage_claim",
+ "issue_types": [
+  "wage_claim",
+  "unfair_dismissal"
+ ],
+ "deadlines": [
+  {
+   "kind": "date",
+   "status": "open",
+   "headline": "40 day(s) left. Last day: 15 Jan 2027.",
+   "rule": "Unfair dismissal: file a written representation with JPPM within 60 days of the dismissal date (Industrial Relations Act 1967 s.20).",
+   "last_day": "2027-01-15",
+   "last_day_label": "15 Jan 2027",
+   "days_left": 40,
+   "event_date": "2026-11-16",
+   "issue": "unfair_dismissal"
+  },
+  {
+   "kind": "rule",
+   "status": "info",
+   "headline": "Unpaid wages: the time limit depends on where you work. Sabah: no complaint after six years from when the claim arose (Labour Ordinance Sabah s.129B). Peninsular Malaysia and Sarawak: no wage-claim time limit is stated in our verified facts, so act early and keep your payslips.",
+   "rule": "Unpaid wages: the time limit depends on where you work. Sabah: no complaint after six years from when the claim arose (Labour Ordinance Sabah s.129B). Peninsular Malaysia and Sarawak: no wage-claim time limit is stated in our verified facts, so act early and keep your payslips.",
+   "issue": "wage_claim"
+  }
+ ]
 }

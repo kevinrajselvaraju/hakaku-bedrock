@@ -101,7 +101,8 @@
   "kind": "rule",
   "status": "info",
   "headline": "Personal data: an organisation must answer your access or correction request within 21 days (it may take up to 14 more days only if it tells you in writing within the 21 days). No deadline for complaining to the Commissioner is stated in our verified facts, so act early.",
-  "rule": "Personal data: an organisation must answer your access or correction request within 21 days (it may take up to 14 more days only if it tells you in writing within the 21 days). No deadline for complaining to the Commissioner is stated in our verified facts, so act early."
+  "rule": "Personal data: an organisation must answer your access or correction request within 21 days (it may take up to 14 more days only if it tells you in writing within the 21 days). No deadline for complaining to the Commissioner is stated in our verified facts, so act early.",
+  "issue": "other"
  },
  "today": "2026-12-06",
  "language": "en",
@@ -112,5 +113,17 @@
   "Receipt or proof of payment",
   "Photos or videos"
  ],
- "process_id": "pdpa_complaint"
+ "process_id": "pdpa_complaint",
+ "issue_types": [
+  "other"
+ ],
+ "deadlines": [
+  {
+   "kind": "rule",
+   "status": "info",
+   "headline": "Personal data: an organisation must answer your access or correction request within 21 days (it may take up to 14 more days only if it tells you in writing within the 21 days). No deadline for complaining to the Commissioner is stated in our verified facts, so act early.",
+   "rule": "Personal data: an organisation must answer your access or correction request within 21 days (it may take up to 14 more days only if it tells you in writing within the 21 days). No deadline for complaining to the Commissioner is stated in our verified facts, so act early.",
+   "issue": "other"
+  }
+ ]
 }

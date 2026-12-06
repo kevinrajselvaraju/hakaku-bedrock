@@ -120,7 +120,8 @@
   "kind": "none",
   "status": "info",
   "headline": "No filing deadline is stated in our verified facts for this issue. Act early and keep your evidence.",
-  "rule": "No filing deadline is stated in our verified facts for this issue. Act early and keep your evidence."
+  "rule": "No filing deadline is stated in our verified facts for this issue. Act early and keep your evidence.",
+  "issue": "deposit"
  },
  "today": "2026-12-06",
  "language": "en",
@@ -132,5 +133,17 @@
   "Photos or videos",
   "Messages and emails about the matter"
  ],
- "process_id": "deposit_dispute"
+ "process_id": "deposit_dispute",
+ "issue_types": [
+  "deposit"
+ ],
+ "deadlines": [
+  {
+   "kind": "none",
+   "status": "info",
+   "headline": "No filing deadline is stated in our verified facts for this issue. Act early and keep your evidence.",
+   "rule": "No filing deadline is stated in our verified facts for this issue. Act early and keep your evidence.",
+   "issue": "deposit"
+  }
+ ]
 }

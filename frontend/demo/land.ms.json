@@ -114,7 +114,8 @@
   "kind": "rule",
   "status": "info",
   "headline": "Hak adat bumiputera: baca tarikh dalam notis rasmi anda dan bertindak sebelum tarikh itu. Sarawak: hantar tuntutan pampasan kepada Penguasa dalam tempoh dalam arahan Menteri (tidak kurang daripada 60 hari dari penerbitan), dan anda ada 21 hari dari menerima keputusan untuk meminta timbang tara (Kod Tanah s.5(3), s.5(4)). Sabah: notis Pemungut menyatakan tarikh anda mesti membuat tuntutan (Ordinan Tanah s.13).",
-  "rule": "Hak adat bumiputera: baca tarikh dalam notis rasmi anda dan bertindak sebelum tarikh itu. Sarawak: hantar tuntutan pampasan kepada Penguasa dalam tempoh dalam arahan Menteri (tidak kurang daripada 60 hari dari penerbitan), dan anda ada 21 hari dari menerima keputusan untuk meminta timbang tara (Kod Tanah s.5(3), s.5(4)). Sabah: notis Pemungut menyatakan tarikh anda mesti membuat tuntutan (Ordinan Tanah s.13)."
+  "rule": "Hak adat bumiputera: baca tarikh dalam notis rasmi anda dan bertindak sebelum tarikh itu. Sarawak: hantar tuntutan pampasan kepada Penguasa dalam tempoh dalam arahan Menteri (tidak kurang daripada 60 hari dari penerbitan), dan anda ada 21 hari dari menerima keputusan untuk meminta timbang tara (Kod Tanah s.5(3), s.5(4)). Sabah: notis Pemungut menyatakan tarikh anda mesti membuat tuntutan (Ordinan Tanah s.13).",
+  "issue": "other"
  },
  "today": "2026-12-06",
  "language": "ms",
@@ -125,5 +126,17 @@
   "Resit atau bukti bayaran",
   "Gambar atau video"
  ],
- "process_id": ""
+ "process_id": "",
+ "issue_types": [
+  "other"
+ ],
+ "deadlines": [
+  {
+   "kind": "rule",
+   "status": "info",
+   "headline": "Hak adat bumiputera: baca tarikh dalam notis rasmi anda dan bertindak sebelum tarikh itu. Sarawak: hantar tuntutan pampasan kepada Penguasa dalam tempoh dalam arahan Menteri (tidak kurang daripada 60 hari dari penerbitan), dan anda ada 21 hari dari menerima keputusan untuk meminta timbang tara (Kod Tanah s.5(3), s.5(4)). Sabah: notis Pemungut menyatakan tarikh anda mesti membuat tuntutan (Ordinan Tanah s.13).",
+   "rule": "Hak adat bumiputera: baca tarikh dalam notis rasmi anda dan bertindak sebelum tarikh itu. Sarawak: hantar tuntutan pampasan kepada Penguasa dalam tempoh dalam arahan Menteri (tidak kurang daripada 60 hari dari penerbitan), dan anda ada 21 hari dari menerima keputusan untuk meminta timbang tara (Kod Tanah s.5(3), s.5(4)). Sabah: notis Pemungut menyatakan tarikh anda mesti membuat tuntutan (Ordinan Tanah s.13).",
+   "issue": "other"
+  }
+ ]
 }
