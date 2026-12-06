@@ -121,6 +121,7 @@
     e.hidden = out.style.display === 'grid' || (spin && spin.style.display === 'block');
   }
 
+  window.hakakuSelectTab = select;
   build();
   empty();
   sync(); empties();

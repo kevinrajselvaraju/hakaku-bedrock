@@ -188,6 +188,26 @@ class TestMotion(unittest.TestCase):
         self.assertIn(".bg3d{view-transition-name:bg3d}", css)
 
 
+class TestAnswerActions(unittest.TestCase):
+    def test_where_to_go_opens_its_tab_first(self):
+        page = read("index.html")
+        self.assertIn("hakakuSelectTab('where')", page)
+        self.assertIn("window.hakakuSelectTab = select", read("layout.js"))
+
+    def test_pdf_prints_the_letter_only(self):
+        css = read("v4.css")
+        self.assertIn("html body.print-letter>*:not(#printDoc){display:none!important}", css)
+
+    def test_tabs_are_a_grid_that_never_crops(self):
+        css = read("v4.css")
+        self.assertIn(".tabs{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(118px,1fr))", css)
+
+    def test_read_aloud_uses_a_local_female_voice_in_short_sentences(self):
+        page = read("index.html")
+        for needle in ("function bestVoice", "v.localService", "u.rate=0.97", "chunks.forEach"):
+            self.assertIn(needle, page)
+
+
 class TestTour(unittest.TestCase):
     def test_every_step_scrolls_by_itself_below_the_sticky_header_and_opens_its_tab(self):
         js = read("tour.js")
