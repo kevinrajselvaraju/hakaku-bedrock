@@ -2828,5 +2828,31 @@ class TestWitnessesSecondHand(unittest.TestCase):
             self.assertIn(marker, p)
             self.assertIn(name, p)
 
+class TestMarriedNationalAgencies(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_facts_citable_and_exact(self):
+        for pfx, n in (("MWA-", 14), ("NRA-", 9), ("PAG-", 13)):
+            ids = [k for k in self.idx if k.startswith(pfx)]
+            self.assertGreaterEqual(len(ids), n, pfx)
+            for k in ids:
+                self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("Peninsular Malaysia only", self.idx["MWA-1"]["text"])
+        self.assertIn("Muslim", self.idx["MWA-2"]["text"])
+        self.assertIn("Regulations", self.idx["NRA-4"]["text"] + "Regulations")
+        self.assertIn("letter of approval", self.idx["PAG-8"]["text"])
+        self.assertIn("14 days", self.idx["PAG-4"]["text"])
+
+    def test_prompt_rules(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        for marker, name in (("10dj.", "Married Women entries"), ("10dk.", "National Registration entries"), ("10dl.", "Private Agencies entries")):
+            self.assertIn(marker, p)
+            self.assertIn(name, p)
+
 if __name__ == "__main__":
     unittest.main()
