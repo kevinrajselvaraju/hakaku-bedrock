@@ -2494,5 +2494,27 @@ class TestPreventionOfCrimeAndCoops(unittest.TestCase):
         self.assertIn("10db.", p)
         self.assertIn("Co-operative societies", p)
 
+class TestPrisons(unittest.TestCase):
+    def setUp(self):
+        self.idx = F.load_index()
+
+    def test_prn_facts_citable_and_exact(self):
+        ids = [k for k in self.idx if k.startswith("PRN-")]
+        self.assertGreaterEqual(len(ids), 11)
+        for k in ids:
+            self.assertTrue(self.idx[k]["source_url"].startswith("https://lom.agc.gov.my/"), k)
+        self.assertIn("more than one month", self.idx["PRN-4"]["text"])
+        self.assertIn("make their defence", self.idx["PRN-6"]["text"])
+        self.assertIn("at least half", self.idx["PRN-8"]["text"])
+
+    def test_prompt_rule_10dc(self):
+        try:
+            import app  # noqa: E402
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        p = app.system_prompt("en", TODAY)
+        self.assertIn("10dc.", p)
+        self.assertIn("Prison Act 1995", p)
+
 if __name__ == "__main__":
     unittest.main()
