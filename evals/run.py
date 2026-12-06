@@ -4,7 +4,7 @@
     python evals/run.py --api https://...    a deployed API
     python evals/run.py --validate           check cases.yaml only (this is what CI runs)
 
-Writes evals/report.md and frontend/trust.json. Nothing is written if the model cannot be reached,
+Writes evals/report.md and frontend/trust.json (the page reads it; see docs/EVALS.md). Nothing is written if the model cannot be reached,
 so the published numbers always come from a real run.
 """
 import argparse
@@ -255,6 +255,7 @@ def main(argv=None):
 
     model = ", ".join(sorted(m for m in models if m)) or "deployed API (model not reported)"
     totals = summary(rows, model, today.isoformat())
+    totals["source"] = "deployed API" if args.api else "local handler"
     print(json.dumps(totals))
     if not args.only:
         with open(os.path.join(ROOT, "evals", "report.md"), "w", encoding="utf-8", newline="\n") as f:

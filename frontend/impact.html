@@ -58,7 +58,7 @@ svg .track{fill:var(--line)}
   <h1 data-t="title"></h1>
   <p><span class="tagline" data-t="pilot"></span></p>
   <p class="small" id="range"></p>
-  <section id="none"><p data-t="none"></p></section>
+  <section id="none"><p data-t="none"></p><p id="since" hidden></p></section>
   <div id="charts" hidden>
     <section><dl>
       <div><dt data-t="total"></dt><dd id="total"></dd></div>
@@ -78,17 +78,20 @@ svg .track{fill:var(--line)}
 
 <footer><div class="wrap"><a href="./">← HAK AKU</a></div></footer>
 
+<script src="config.js"></script>
 <script>
 var T={
- en:{title:'Impact',pilot:'Pilot data',none:'No figures have been published yet. They are counted once a day.',range:'{from} to {to}',total:'Answers given',found:'Dated deadlines found',passed:'Deadlines already passed',helpful:'Rated helpful',perDay:'Answers per day',areas:'Top topics',live:'Cases with a deadline still open',languages:'Answers by language',actions:'Buttons used',noData:'No data yet.',of:'{n} of {total}',how:'Counts only. Nothing anyone typed is stored or counted. Helpful rate is yes answers out of all yes or no answers. Counts are anonymous and not authenticated, so they can be inflated.',
+ en:{title:'Impact',pilot:'Pilot data',none:'No figures have been published yet. They are counted once a day.',since:'Counting started on {date}.',range:'{from} to {to}',total:'Answers given',found:'Dated deadlines found',passed:'Deadlines already passed',helpful:'Rated helpful',perDay:'Answers per day',areas:'Top topics',live:'Cases with a deadline still open',languages:'Answers by language',actions:'Buttons used',noData:'No data yet.',of:'{n} of {total}',how:'Counts only. Nothing anyone typed is stored or counted. Helpful rate is yes answers out of all yes or no answers. Counts are anonymous and not authenticated, so they can be inflated.',
   area:{work:'Work',gig:'Gig work',renting:'Renting',consumer:'Consumer',police:'Police',family:'Family',housing:'Housing',land:'Land',scam:'Scams',privacy:'Personal data',harassment:'Harassment',other:'Other'},
   act:{letter_pdf:'Letter saved as PDF',calendar_add:'Added to calendar',whatsapp_share:'Shared on WhatsApp',copy_letter:'Letter copied'}},
- ms:{title:'Impak',pilot:'Data rintis',none:'Belum ada angka diterbitkan. Ia dikira sekali sehari.',range:'{from} hingga {to}',total:'Jawapan diberikan',found:'Tarikh akhir bertarikh dikesan',passed:'Tarikh akhir sudah tamat',helpful:'Dinilai membantu',perDay:'Jawapan sehari',areas:'Topik teratas',live:'Kes dengan tarikh akhir masih terbuka',languages:'Jawapan mengikut bahasa',actions:'Butang digunakan',noData:'Belum ada data.',of:'{n} daripada {total}',how:'Kiraan sahaja. Apa yang ditaip tidak disimpan atau dikira. Kadar membantu ialah jawapan ya daripada semua jawapan ya atau tidak. Kiraan ini tanpa nama dan tanpa pengesahan, jadi ia boleh dinaikkan secara palsu.',
+ ms:{title:'Impak',pilot:'Data rintis',none:'Belum ada angka diterbitkan. Ia dikira sekali sehari.',since:'Pengiraan bermula pada {date}.',range:'{from} hingga {to}',total:'Jawapan diberikan',found:'Tarikh akhir bertarikh dikesan',passed:'Tarikh akhir sudah tamat',helpful:'Dinilai membantu',perDay:'Jawapan sehari',areas:'Topik teratas',live:'Kes dengan tarikh akhir masih terbuka',languages:'Jawapan mengikut bahasa',actions:'Butang digunakan',noData:'Belum ada data.',of:'{n} daripada {total}',how:'Kiraan sahaja. Apa yang ditaip tidak disimpan atau dikira. Kadar membantu ialah jawapan ya daripada semua jawapan ya atau tidak. Kiraan ini tanpa nama dan tanpa pengesahan, jadi ia boleh dinaikkan secara palsu.',
   area:{work:'Kerja',gig:'Kerja gig',renting:'Sewaan',consumer:'Pengguna',police:'Polis',family:'Keluarga',housing:'Perumahan',land:'Tanah',scam:'Penipuan',privacy:'Data peribadi',harassment:'Gangguan',other:'Lain-lain'},
   act:{letter_pdf:'Surat disimpan sebagai PDF',calendar_add:'Ditambah ke kalendar',whatsapp_share:'Dikongsi di WhatsApp',copy_letter:'Surat disalin'}}
 };
 var LANGS={en:'English',ms:'Bahasa Malaysia',zh:'中文',ta:'தமிழ்'};
 var lang=location.hash==='#ms'?'ms':'en',data=null;
+var MONTHS={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ms:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis']};
+function fmtDate(v){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(v);return m?(+m[3])+' '+MONTHS[lang][+m[2]-1]+' '+m[1]:''}
 function $(i){return document.getElementById(i)}
 function svg(tag,attrs,text){var n=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.keys(attrs).forEach(function(k){n.setAttribute(k,attrs[k])});if(text!==undefined)n.textContent=text;return n}
 // Drawn at the box's own width, so label text stays at its real size on a phone.
@@ -131,7 +134,7 @@ function draw(){
  document.documentElement.lang=lang;
  document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=t[e.getAttribute('data-t')]});
  document.querySelectorAll('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===lang))});
- if(!data)return;
+ if(!data){var s=window.HAKAKU_STARTED?fmtDate(window.HAKAKU_STARTED):'';$('since').hidden=!s;$('since').textContent=s?t.since.replace('{date}',s):'';return}
  var f=data.feedback,votes=f.helpful+f.not_helpful;
  $('none').hidden=true;$('charts').hidden=false;
  $('range').textContent=t.range.replace('{from}',data.from).replace('{to}',data.to);
