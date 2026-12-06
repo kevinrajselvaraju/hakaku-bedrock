@@ -244,7 +244,7 @@ class TestTour(unittest.TestCase):
             self.assertIn(needle, js)
 
     def test_the_app_scroll_to_the_answer_lands_below_header_and_tabs(self):
-        self.assertIn("scroll-margin-top:calc(var(--hdr) + 92px)", read("v4.css"))
+        self.assertIn("scroll-margin-top:calc(var(--hdr) + 20px)", read("v4.css"))
         self.assertIn("--hdr", read("nav.js"))
 
 
