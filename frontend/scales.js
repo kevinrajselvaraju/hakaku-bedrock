@@ -6,61 +6,39 @@
   if (document.querySelector('.bgscale')) return;
 
   function pan(side) {
-    var l = side === 'l', cx = l ? 22 : 98, ex = l ? 20 : 100;
+    var l = side === 'l', cx = l ? 40 : 80;
     return '<g class="sc-pan sc-p' + side + '"><g class="sc-pani">' +
-      '<path class="sc-s sc-thin sc-chain" d="M' + ex + ' 88L' + (cx - 22) + ' 178M' + ex + ' 88L' + (cx + 22) + ' 178M' + ex + ' 88V176"/>' +
-      '<path class="sc-s sc-fill" d="M' + (cx - 24) + ' 178h48a24 12 0 0 1-48 0z"/></g></g>';
+      '<path class="sc-s sc-thin sc-chain" d="M' + cx + ' 46L' + (cx - 10) + ' 81M' + cx + ' 46L' + (cx + 10) + ' 81"/>' +
+      '<path class="sc-sil" d="M' + (cx - 11) + ' 81h22a11 5.5 0 0 1-22 0z"/></g></g>';
   }
 
-  // A stone statue on a plinth: soft gradients and fold shading in one colour, so it looks lit from the left instead of flat.
+  // A silhouette in the style of a classic Lady Justice emblem: a long gown, one arm raised with the scales, the other resting on a sword, standing in a pool.
   var fig =
-    '<defs>' +
-    '<linearGradient id="scBody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--v-scale);stop-opacity:.05"/><stop offset=".28" style="stop-color:var(--v-scale);stop-opacity:.36"/><stop offset=".52" style="stop-color:var(--v-scale);stop-opacity:.14"/><stop offset=".84" style="stop-color:var(--v-scale);stop-opacity:.32"/><stop offset="1" style="stop-color:var(--v-scale);stop-opacity:.06"/></linearGradient>' +
-    '<radialGradient id="scFace" cx=".38" cy=".4" r=".7"><stop offset="0" style="stop-color:var(--v-scale);stop-opacity:.34"/><stop offset="1" style="stop-color:var(--v-scale);stop-opacity:.1"/></radialGradient>' +
-    '<linearGradient id="scStone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--v-scale);stop-opacity:.3"/><stop offset="1" style="stop-color:var(--v-scale);stop-opacity:.08"/></linearGradient></defs>' +
-    // plinth
-    '<path class="sc-s sc-stone" d="M84 586h152l14 10v36H70v-36z"/><path class="sc-s sc-thin" d="M70 596h180M84 586l-14 10"/>' +
-    // robe body first, so the lines sit on top of it
-    '<path class="sc-s sc-body" d="M152 112C140 150 134 200 130 260 126 340 118 460 108 560 150 580 230 582 264 560 268 460 270 340 266 260 262 200 262 160 252 120L216 104 204 150 192 108z"/>' +
-    '<path class="sc-sh" d="M150 258C146 340 140 460 134 572L154 574C160 470 164 340 168 264zM194 268C196 372 196 480 196 586L214 586C214 480 212 372 214 268zM240 256C248 352 252 460 252 568L264 562C266 460 264 350 260 252z"/>' +
-    '<path class="sc-sh sc-sh2" d="M138 232C170 252 230 252 266 226L266 242C232 266 170 266 136 248zM170 122c14 24 34 36 66 32L230 164C196 168 176 150 160 128z"/>' +
-    // cloak that falls from the raised arm
-    '<path class="sc-s sc-body" d="M160 156C140 190 104 236 100 330c-2 40 4 70 10 82 8-40 14-70 20-110 4-30 10-70 30-146z"/>' +
-    '<path class="sc-s sc-thin" d="M124 240c-12 34-16 84-8 130M142 200c-12 40-14 70-12 100"/>' +
-    '<path class="sc-sh" d="M142 200c-12 40-14 70-12 100L140 300c0-30 2-60 12-96zM124 240c-12 34-16 84-8 130l8-4c-4-40 0-80 10-122z"/>' +
-    // head, hair and bun, blindfold with its tail, neck
-    '<path class="sc-s" d="M192 90v18M216 90v14"/>' +
-    '<path class="sc-s sc-face" d="M176 54c0-24 12-38 28-38s26 14 26 38c0 22-12 38-26 38s-28-16-28-38z"/>' +
-    '<path class="sc-s sc-hair" d="M175 48c-5-26 10-44 30-44 20 0 32 16 26 44-6-14-20-22-28-22s-22 8-28 22z"/>' +
-    '<path class="sc-s" d="M196 8c4-10 18-10 22 0"/>' +
-    '<path class="sc-s sc-band" d="M175 44c12 5 44 5 56 0l2 12c-14 5-46 5-60 0z"/>' +
-    '<path class="sc-s sc-thin" d="M233 46c10 2 16 10 14 24M204 58c-2 8-3 12 1 14M198 78c4 3 10 3 14 0"/>' +
-    // raised arm, sleeve and fist; the hanger the scales swing from
-    '<path class="sc-s" d="M152 112C128 92 96 76 78 62M160 156C132 128 100 100 76 80"/>' +
-    '<path class="sc-sh" d="M160 156C132 128 100 100 76 80L84 70C106 92 134 114 156 126z"/>' +
-    '<path class="sc-s sc-face" d="M50 50c-2-12 6-20 16-20s16 8 14 20l-2 22c-6 6-20 6-26 0z"/>' +
-    '<path class="sc-s sc-thin" d="M56 46h20M56 56h20M62 74L60 88"/>' +
-    // feet, neckline, chest drape, belt, skirt folds
-    '<path class="sc-s" d="M170 576c-6 16 6 22 16 18M214 580c4 16 18 18 26 10"/>' +
-    '<path class="sc-s" d="M192 108L204 150 228 106M170 122c14 24 34 36 66 32M184 116c8 20 20 30 40 34"/>' +
-    '<path class="sc-s" d="M138 232C170 252 230 252 266 226M136 246C170 264 232 264 268 240"/>' +
-    '<path class="sc-s sc-thin" d="M150 258C146 340 140 460 134 570M172 266C170 360 168 470 166 582M194 268C196 372 196 480 196 584M216 266C222 372 226 482 228 582M240 256C248 352 252 460 252 566M160 300c-4 40 0 80-6 120M206 310c4 40 0 90 4 130M228 320c6 50 2 100 8 150"/>' +
-    '<path class="sc-s sc-hi" d="M158 270C154 340 150 420 146 500M180 276C178 350 176 420 176 490"/>' +
-    // right arm hanging down and the sword
-    '<path class="sc-s sc-body" d="M246 122C262 160 272 220 280 280L262 262C256 222 248 172 236 132z"/>' +
-    '<path class="sc-s sc-face" d="M262 262c0 14 4 28 14 30 9 1 13-10 11-22z"/>' +
-    '<path class="sc-s sc-stone" d="M268 296L224 424 238 420 286 296z"/><path class="sc-s" d="M258 296l36-6"/>';
+    // the pool she stands in
+    '<g class="sc-sil"><ellipse cx="105" cy="190" rx="52" ry="5"/>' +
+    '<rect x="26" y="186" width="42" height="2.2" rx="1.1"/><rect x="132" y="187" width="52" height="2.2" rx="1.1"/>' +
+    '<rect x="38" y="191" width="60" height="2.2" rx="1.1"/><rect x="112" y="192" width="64" height="2.2" rx="1.1"/>' +
+    '<rect x="52" y="196" width="40" height="2" rx="1"/><rect x="120" y="197" width="36" height="2" rx="1"/></g>' +
+    // the gown, the head and the hair knot
+    '<path class="sc-sil" d="M93 49C96 42 105 41 112 43L120 48C122 60 120 80 117 97C118 115 129 135 138 158C145 168 149 180 146 190L62 190C60 178 68 160 84 140C94 124 98 108 100 95C98 80 94 62 93 49z"/>' +
+    '<ellipse class="sc-sil" cx="108" cy="30" rx="9" ry="11.5"/><circle class="sc-sil" cx="115" cy="17.5" r="5.5"/>' +
+    '<path class="sc-sil" d="M102 38L104 46 112 46 114 38z"/>' +
+    // the raised arm and fist, with the ring the scales hang from
+    '<path class="sc-sil sc-limb" d="M97 52C84 46 72 36 64 24"/><ellipse class="sc-sil" cx="60" cy="19" rx="5" ry="7" transform="rotate(-18 60 19)"/>' +
+    '<ellipse class="sc-s" cx="60" cy="32" rx="3.4" ry="5.4"/>' +
+    // the other arm, and the sword held point-down
+    '<path class="sc-sil sc-limb" d="M118 52C132 66 144 84 150 104"/><circle class="sc-sil" cx="152" cy="106" r="3.6"/>' +
+    '<path class="sc-sil" d="M150 110L155 112 135 186 129 186z"/><path class="sc-sil sc-limb2" d="M142 121L158 128"/>';
 
   var beam =
     '<g class="sc-beam"><g class="sc-beami">' +
-    '<path class="sc-s sc-thick" d="M20 88H100"/><circle class="sc-dot" cx="20" cy="88" r="4"/><circle class="sc-dot" cx="100" cy="88" r="4"/>' +
-    '<circle class="sc-s sc-hub" cx="60" cy="88" r="7"/><circle class="sc-dot" cx="60" cy="88" r="2.5"/>' +
+    '<path class="sc-s sc-thin" d="M60 37V46"/><path class="sc-s sc-thick" d="M38 46H82"/><circle class="sc-dot" cx="40" cy="46" r="2.2"/><circle class="sc-dot" cx="80" cy="46" r="2.2"/><circle class="sc-dot" cx="60" cy="46" r="2.6"/>' +
     pan('l') + pan('r') + '</g></g>';
 
   var box = document.createElement('div');
   box.className = 'bgscale';
   box.setAttribute('aria-hidden', 'true');
-  box.innerHTML = '<svg class="sc" viewBox="0 0 320 640" aria-hidden="true" focusable="false"><g class="sc-fig">' + fig + '</g>' + beam + '</svg>';
+  box.innerHTML = '<svg class="sc" viewBox="15 0 175 205" aria-hidden="true" focusable="false"><g class="sc-fig">' + fig + '</g>' + beam + '</svg>';
   document.body.insertBefore(box, document.body.firstChild);
 
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -236,18 +236,19 @@ to{clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,0 0,100% 0,100% 100
 html[data-theme=light]{--sc-fill:rgba(19,64,111,.07)}
 .bgscale{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;display:flex;align-items:center;justify-content:flex-end;opacity:.5}
 html[data-theme=light] .bgscale{opacity:.34}
-.sc{height:min(94vh,840px);width:auto;aspect-ratio:320/640;overflow:visible;margin-right:max(1vw,calc((100vw - 1180px)/2 - 150px))}
-.sc-s{fill:none;stroke:var(--v-scale);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.sc-thin{stroke-width:1.2}.sc-thick{stroke-width:3.4}.sc-hub{fill:var(--v-bg)}
+.sc{height:min(68vh,600px);width:auto;aspect-ratio:175/205;overflow:visible;margin-right:max(1vw,calc((100vw - 1180px)/2 - 150px))}
+.sc-sil{fill:var(--v-scale);fill-opacity:.46;stroke:none}.sc-limb{fill:none;stroke:var(--v-scale);stroke-opacity:.46;stroke-width:7;stroke-linecap:round}.sc-limb2{fill:none;stroke:var(--v-scale);stroke-opacity:.46;stroke-width:2.6;stroke-linecap:round}
+.sc-s{fill:none;stroke:var(--v-scale);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.sc-thin{stroke-width:.7}.sc-thick{stroke-width:1.6}.sc-hub{fill:var(--v-bg)}
 .sc-fill{fill:var(--sc-fill)}.sc-dot{fill:var(--v-scale);stroke:none}
 .sc-chain{stroke-dasharray:2 2.4}
 .sc-body{fill:url(#scBody)}.sc-face{fill:url(#scFace)}.sc-stone{fill:url(#scStone)}.sc-hair{fill:var(--v-scale);fill-opacity:.38}.sc-band{fill:var(--v-scale);fill-opacity:.55}
 .sc-sh{fill:var(--v-scale);fill-opacity:.17;stroke:none}.sc-sh2{fill-opacity:.26}.sc-hi{stroke-width:1.6;stroke-opacity:.5;stroke:var(--v-scale)}
 .sc-beam,.sc-beami,.sc-pan,.sc-pani{will-change:transform}
-.sc-beam,.sc-beami{transform-origin:60px 88px}
+.sc-beam,.sc-beami{transform-origin:60px 46px}
 .sc-beam{transform:rotate(calc(var(--a,0)*1deg))}
-.sc-pl,.sc-pl .sc-pani{transform-origin:20px 88px}
-.sc-pr,.sc-pr .sc-pani{transform-origin:100px 88px}
+.sc-pl,.sc-pl .sc-pani{transform-origin:40px 46px}
+.sc-pr,.sc-pr .sc-pani{transform-origin:80px 46px}
 .sc-pan{transform:rotate(calc(var(--a,0)*-1deg))}
 @media(max-width:900px){.bgscale{justify-content:center;opacity:.2}html[data-theme=light] .bgscale{opacity:.16}.sc{margin-right:0;height:min(84vh,700px)}}
 @media(prefers-reduced-motion:no-preference){
