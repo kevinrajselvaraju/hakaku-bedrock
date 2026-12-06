@@ -424,6 +424,10 @@ def clean(d):
     for x in (d.get("rights") if isinstance(d.get("rights"), list) else [])[:4]:
         if isinstance(x, dict) and s(x.get("text"), 400):
             rights.append({"text": s(x.get("text"), 400), "fact_ids": known_ids(x.get("fact_ids"), 3)})
+    if not rights and s(d.get("triage"), 400):
+        # A topic the facts do not cover: the model may say so only in the triage. Show that as the one
+        # (uncited) right instead of rejecting a correct "not covered" answer; it is marked low confidence.
+        rights.append({"text": s(d.get("triage"), 400), "fact_ids": []})
     cited = list(dict.fromkeys(i for r in rights for i in r["fact_ids"]))
     refs = known_ids(d.get("law_refs"), 6)
     out = {
