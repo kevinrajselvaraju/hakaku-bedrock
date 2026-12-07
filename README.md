@@ -132,7 +132,7 @@ sequenceDiagram
   participant B as Bedrock
   P->>W: Types what happened and agrees to share
   W->>A: POST /analyze
-  A->>L: Request (throttled, WAF)
+  A->>L: Request (throttled, daily cap)
   L->>L: Picks verified facts for the topic
   L->>B: Facts and question, structured tool call, Guardrails
   B-->>L: Rights with fact IDs
@@ -177,7 +177,7 @@ Model: global.anthropic.claude-haiku-4-5-20251001-v1:0. Generated from `frontend
 - Nothing you type is stored. Logs hold counts and metadata only.
 - Your text goes only to Amazon Bedrock for the AI step, and only after you tick the consent box. The models are `global.` inference profiles, so that step may be processed outside Malaysia.
 - No accounts, no cookies for tracking, no third-party scripts or fonts. The content security policy allows only this site and its own API.
-- Amazon Bedrock Guardrails, API throttling and AWS WAF are on. See `docs/SECURITY.md`.
+- Amazon Bedrock Guardrails and API throttling are on, with a cap of 40 AI answers a day. AWS WAF is in the template but off on the live stack, because its fixed daily charge does not fit the USD 20 sandbox budget. See `docs/SECURITY.md`.
 
 ## Tech stack
 Static HTML, CSS and vanilla JavaScript (no build step) on CloudFront and a private S3 bucket; API Gateway; Python 3.12 on AWS Lambda (standard library and boto3 only); Amazon Bedrock (Claude Haiku 4.5, fallback Nova 2 Lite); AWS SAM/CloudFormation; unittest, ruff, html-validate and gitleaks in CI.
