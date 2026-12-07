@@ -1072,13 +1072,29 @@ function friendlyError(){
  $('err').appendChild(b);
 }
 // Used when the service cannot answer: a recorded sample for an example, otherwise a friendly error.
+// A saved sample was recorded on d.today. Move its case dates (event, deadline, letter, WhatsApp) forward to today, so they match the
+// example's "20 days ago" date. Law dates and source check dates are not touched; days_left stays right because both ends move.
+var SHIFT_MON=['January February March April May June July August September October November December','Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec','Januari Februari Mac April Mei Jun Julai Ogos September Oktober November Disember','Jan Feb Mac Apr Mei Jun Jul Ogo Sep Okt Nov Dis'].map(function(x){return x.split(' ')});
+function replay(d){
+ var t0=Date.parse((d.today||'')+'T00:00:00Z'),now=new Date(),k=Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-t0)/864e5);
+ if(!k||isNaN(k))return d;
+ function mv(y,m,x){return new Date(Date.UTC(y,m,x)+k*864e5)}
+ function pad(n){return (n<10?'0':'')+n}
+ function sh(v){
+  if(typeof v==='string')return v.replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g,function(a,y,m,x){var z=mv(+y,m-1,+x);return z.getUTCFullYear()+'-'+pad(z.getUTCMonth()+1)+'-'+pad(z.getUTCDate())})
+   .replace(/\b(\d{1,2}) ([A-Z][a-z]+) (20\d\d)\b/g,function(a,x,w,y){for(var i=0;i<SHIFT_MON.length;i++){var m=SHIFT_MON[i].indexOf(w);if(m>=0){var z=mv(+y,m,+x);return z.getUTCDate()+' '+SHIFT_MON[i][z.getUTCMonth()]+' '+z.getUTCFullYear()}}return a});
+  if(Array.isArray(v))return v.map(sh);
+  if(v&&typeof v==='object'){var o={};Object.keys(v).forEach(function(q){o[q]=sh(v[q])});return o}
+  return v}
+ ['today','event_date','deadline','deadlines','letter','whatsapp'].forEach(function(q){if(q in d)d[q]=sh(d[q])});
+ return d}
 function fallback(s){
  var k=exampleKey(s);
  if(!k){friendlyError();return}
  return fetch('demo/'+k+'.'+form.lang+'.json')
   .then(function(r){return r.ok?r:fetch('demo/'+k+'.en.json')})
   .then(function(r){if(!r.ok)throw 0;return r.json()})
-  .then(function(d){if(!d.rights_30s||!d.action_plan)throw 0;render(d,true)})
+  .then(function(d){if(!d.rights_30s||!d.action_plan)throw 0;render(replay(d),true)})
   .catch(friendlyError);
 }
 function done(){$('play').disabled=false;$('spin').style.display='none'}
