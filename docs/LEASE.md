@@ -26,7 +26,7 @@ The samples are served by the site itself, so they do not help when the whole si
 ## Spending cap
 API Gateway throttling limits how fast calls arrive, not how many arrive in total. The main function also counts its own calls over the last 24 hours (CloudWatch, read only, nothing stored) and answers HTTP 503 to `/analyze`, `/extract` and `/followup` once the count reaches `DailyCallLimit` (default 600, about US$12 a day at the estimated US$0.02 an answer; 0 turns it off). The site then shows the recorded sample for an unchanged example. Health, feedback and event calls still work. The count is rough (every call counts, and it is cached for two minutes), and it fails open if CloudWatch cannot be read. With about US$12 left on the lease, lower it at deploy time, for example `DailyCallLimit=150`, if you want a tighter cap.
 
-**Live stack since 7 December 2026:** `DailyCallLimit=40` and AWS WAF off, to make the last of the USD 20 last. A redeploy keeps the cap, but `deploy.ps1` turns WAF back on unless you pass `-NoWaf`, so deploy with `.\deploy.ps1 -Stage prod -NoWaf`.
+**Live stack since 7 December 2026:** `DailyCallLimit=200` and AWS WAF off, to make the last of the USD 20 last. The cap counts every call to the main function, not only answers: each page visit also sends small calls, so 40 (tried first) was used up by visits alone and blocked answers with HTTP 503. 200 allows at most about US$4 a day if every call were an answer. A redeploy keeps the cap, but `deploy.ps1` turns WAF back on unless you pass `-NoWaf`, so deploy with `.\deploy.ps1 -Stage prod -NoWaf`.
 
 ## Backup if the site is down
 PartyRock Flow: **TODO - paste the link here**

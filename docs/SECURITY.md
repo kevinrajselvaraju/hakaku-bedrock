@@ -27,7 +27,7 @@ Turn off with `deploy.ps1 -NoGuardrail`.
 Rate limit of 100 requests per 5 minutes per IP, plus the AWS common rule set. `SizeRestrictions_BODY` only
 counts, because it would block uploads. WAF has a monthly charge. If the sandbox blocks it, use `-NoWaf`.
 
-**Off on the live stack since 7 December 2026** (deployed with `-NoWaf`): its fixed charge (about US$0.25 to 0.30 a day at list prices) would have used up the USD 20 lease within a week. The API is still protected by API Gateway throttling and `DailyCallLimit=40` (see `docs/LEASE.md`).
+**Off on the live stack since 7 December 2026** (deployed with `-NoWaf`): its fixed charge (about US$0.25 to 0.30 a day at list prices) would have used up the USD 20 lease within a week. The API is still protected by API Gateway throttling and `DailyCallLimit=200` (see `docs/LEASE.md`).
 An evaluation run with `--api` sends 63 requests, close to the limit if the site is also in use.
 
 ## CORS and headers
