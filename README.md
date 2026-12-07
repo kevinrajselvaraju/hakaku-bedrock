@@ -24,7 +24,11 @@ The live site runs an earlier build. This repository is the latest version: it a
 | --- | --- |
 | ![Laws page on a phone](docs/screenshots/laws-375.png) | ![Laws page on a desktop](docs/screenshots/laws-1440.png) |
 
-Screenshots are made with `tools/screenshots.md`. The answer screen is not in the strip yet because it needs a typed case.
+| Answer for the Work example (phone) | Answer for the Work example (desktop) |
+| --- | --- |
+| ![Answer with the deadline countdown on a phone](docs/screenshots/answer-375.png) | ![Answer with the deadline countdown on a desktop](docs/screenshots/answer-1440.png) |
+
+Screenshots are made on localhost with `python tools/screenshots.py` (see `tools/screenshots.md`). The answer shows the recorded sample for the Work example.
 
 ## Contents
 - [What it does](#what-it-does)
