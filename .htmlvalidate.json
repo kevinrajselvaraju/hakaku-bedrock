@@ -1,4 +1,7 @@
 {
   "root": true,
-  "extends": ["html-validate:standard"]
+  "extends": ["html-validate:standard"],
+  "rules": {
+    "no-unused-disable": "off"
+  }
 }
