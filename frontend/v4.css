@@ -686,3 +686,23 @@ dl.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}
 html[data-theme=light]{--bar1:#13406F;--bar2:#3b7bc4}
 [data-page]>h1,[data-page]>.tiles,[data-page]>section{grid-column:1/-1}
 [data-page]>section{margin-bottom:0}
+
+/* ---- Small print on the home page: larger and brighter so it can be read ---- */
+html .badgenote,html .notice{font-size:1rem!important;line-height:1.5;opacity:1!important;color:var(--v-ink)!important;font-weight:500}
+html .stepno,html .micnote,html .count,html .hero .small,html .hero .count{font-size:.92rem!important;line-height:1.5;color:var(--v-ink)!important;font-weight:500}
+html .stepno{font-weight:700}
+html:not([data-theme=light]) :is(.badgenote,.notice,.stepno,.micnote,.count){text-shadow:0 1px 3px rgba(2,10,24,.65)}
+html:not([data-theme=light]) textarea::placeholder,html:not([data-theme=light]) input::placeholder{color:#a9bbd0;opacity:1}
+html[data-theme=light] textarea::placeholder,html[data-theme=light] input::placeholder{color:#55677d;opacity:1}
+
+/* ---- "Learn your rights" is a list of wide row tiles; the examples stay square icon tiles ---- */
+html #learnList{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:68px!important}
+html #learnList .chip,html #learnList .chip:nth-child(n){grid-column:span 1!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center;gap:14px!important;padding:0 18px!important;text-align:left;font-size:.95rem!important;border-radius:18px!important}
+html #learnList .chip:nth-child(5n+1){grid-column:span 2!important}
+html #learnList .chip:last-child:nth-child(5n+1){grid-column:1/-1!important}
+html #learnList .chip svg{flex:none;box-sizing:border-box;width:40px;height:40px;padding:9px;border-radius:50%;background:rgba(232,196,74,.14);border:1px solid rgba(232,196,74,.45);stroke:#E8C44A}
+html[data-theme=light] #learnList .chip svg{background:rgba(19,64,111,.08);border-color:rgba(19,64,111,.3);stroke:#13406F}
+@media(max-width:767px){
+html #learnList{grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:62px!important}
+html #learnList .chip,html #learnList .chip:nth-child(n),html #learnList .chip:last-child:nth-child(5n+1){grid-column:1/-1!important}
+}
