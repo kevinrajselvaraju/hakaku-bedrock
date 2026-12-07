@@ -723,3 +723,10 @@ html[data-theme=light] #learnList .chip:hover{background:rgba(19,64,111,.08)!imp
 @media(prefers-reduced-motion:reduce){html #learnList .chip::after{transition:none}}
 html header .navtour{margin-left:0!important}
 html #learnList .chip::after{position:static!important;inset:auto!important;width:auto!important;height:auto!important;background:none!important;opacity:1!important;flex:none}
+
+/* ---- Learn your rights pills: a soft dark fill so the words stay readable over the courthouse ---- */
+html:not([data-theme=light]) #learnList .chip,html:not([data-theme=light]) #learnList .chip:nth-child(n){background:rgba(8,22,42,.72)!important;color:#fff!important;font-weight:700}
+html:not([data-theme=light]) #learnList .chip:hover{background:rgba(40,52,40,.78)!important}
+html[data-theme=light] #learnList .chip,html[data-theme=light] #learnList .chip:nth-child(n){background:rgba(255,255,255,.82)!important}
+html[data-theme=light] #learnList .chip:hover{background:#fff!important}
+html #learnList .chip{text-shadow:none}
