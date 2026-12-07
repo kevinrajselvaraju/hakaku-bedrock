@@ -731,3 +731,7 @@ html:not([data-theme=light]) main.wide .tools :is(input,select):focus{border-col
 /* ---- How it works, "What happens to a request": the steps sit on the card itself, with no extra box around them ---- */
 /* The panel rules above list "#out .card" inside :is(), which gives them id-plus-class weight; "#hw-none .a .b" (never matches) lifts this rule above them. */
 html:is([data-theme],:not([data-theme])) :is(#hw-none .a .b,ol.hw-flow){background:none!important;border:0!important;box-shadow:none!important;padding:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important}
+
+/* ---- Header: one even gap between every item (links, tour, language, theme) ---- */
+html:not(.menu-open) header .nav{gap:8px!important}
+html:not(.menu-open) header .navtour{margin-left:0!important}
