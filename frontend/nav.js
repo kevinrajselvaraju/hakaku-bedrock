@@ -260,4 +260,21 @@
   hdrH();
   if (window.ResizeObserver) new ResizeObserver(hdrH).observe(header);
   else window.addEventListener('resize', hdrH);
+  // Remember the chosen language between pages (a preference kept in this browser only, never sent anywhere).
+  // A language named in the link (#ms or ?lang=ms) wins; otherwise the page switches to the saved one after it loads.
+  var LANG_KEY = 'hakaku_lang';
+  function savedLang() { try { return localStorage.getItem(LANG_KEY); } catch (e) { return null; } }
+  function keepLang() { try { localStorage.setItem(LANG_KEY, lang()); } catch (e) { /* storage blocked: nothing to remember */ } }
+  function restoreLang() {
+    var asked = [location.hash.replace('#', ''), new URLSearchParams(location.search).get('lang')].filter(function (x) { return x && T[x]; })[0];
+    var want = asked || savedLang();
+    if (want && T[want] && want !== lang() && sel && sel.querySelector('option[value="' + want + '"]')) {
+      sel.value = want;
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    new MutationObserver(keepLang).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    setTimeout(keepLang, 300); // after any switch above has finished
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(restoreLang, 0); });
+  else setTimeout(restoreLang, 0);
 })();
