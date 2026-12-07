@@ -730,3 +730,12 @@ html:not([data-theme=light]) #learnList .chip:hover{background:rgba(40,52,40,.78
 html[data-theme=light] #learnList .chip,html[data-theme=light] #learnList .chip:nth-child(n){background:rgba(255,255,255,.82)!important}
 html[data-theme=light] #learnList .chip:hover{background:#fff!important}
 html #learnList .chip{text-shadow:none}
+
+/* ---- "Or start from an example" and "Learn your rights" each sit on a big glass panel, like the question form ---- */
+html #examples,html .content>.learn{position:relative;padding:22px!important;border-radius:26px;margin-bottom:24px}
+html #examples h2,html .learn>h2{margin:0 0 14px}
+html #examples .chips,html .learn .chips{margin:0!important}
+html:not([data-theme=light]) :is(#examples,.content>.learn){background:var(--gloss),var(--glass)!important;border:1px solid rgba(255,255,255,.24);box-shadow:0 12px 28px rgba(2,10,24,.3),var(--rim);-webkit-backdrop-filter:blur(8px) saturate(190%) brightness(1.08);backdrop-filter:blur(8px) saturate(190%) brightness(1.08)}
+html[data-theme=light] :is(#examples,.content>.learn){background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.5))!important;border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 32px rgba(19,64,111,.14),inset 0 1px 0 #fff,inset 0 0 0 1px rgba(19,64,111,.06);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%)}
+html:not([data-theme=light]) #learnList .chip,html:not([data-theme=light]) #learnList .chip:nth-child(n){background:rgba(8,22,42,.5)!important}
+@media(max-width:560px){html #examples,html .content>.learn{padding:16px!important;border-radius:22px}}
