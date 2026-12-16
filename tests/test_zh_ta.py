@@ -93,7 +93,7 @@ class TestPageStrings(unittest.TestCase):
                   "if(v&&typeof v==='object'&&!Array.isArray(v))r=r.concat(flat(v,p+k+'.'));else r.push(p+k)});return r}\n"
                   "var out={};['en','ms','zh','ta'].forEach(function(l){out[l]=flat(UI[l],'')});"
                   "console.log(JSON.stringify(out));")
-        run = subprocess.run(["node", "-e", script], capture_output=True, text=True, timeout=60, check=True)
+        run = subprocess.run(["node"], input=script, capture_output=True, encoding="utf-8", timeout=60, check=True)
         keys = json.loads(run.stdout)
         for lang in ("ms", "zh", "ta"):
             self.assertEqual(sorted(set(keys["en"]) - set(keys[lang])), [], lang + " is missing strings")
