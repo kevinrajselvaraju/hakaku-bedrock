@@ -216,7 +216,18 @@ Regenerate with `python scripts/tests_map.py`. It runs the tests, so a red squar
 python -m unittest discover -s tests -v
 ```
 
-Every pull request also runs these tests, a Python compile check and lint (ruff), an HTML validity check and a secrets scan (gitleaks) (see `.github/workflows/ci.yml`).
+**616 automated tests** (16 December 2026). They run by themselves on every pull request and on every push to `main`; the CI badge at the top shows the latest result.
+
+| Check run automatically | What it catches |
+| --- | --- |
+| Unit tests (`tests/`) | wrong deadlines, broken citations, missing translations, danger words, over-long input, a backup model overruling a refusal, SOS links |
+| Generated pages | learn pages and the law table that no longer match the facts |
+| Eval cases | a malformed test case (the full 63-case run calls Bedrock and is run by hand) |
+| Python lint (ruff) and compile | code errors |
+| HTML validity | broken pages |
+| Secrets scan (gitleaks) | a key or password anywhere in the history |
+
+See `.github/workflows/ci.yml`.
 
 ## Adding law safely
 1. Read the official text. News and law-firm blogs are only leads.
