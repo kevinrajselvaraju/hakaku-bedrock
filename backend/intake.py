@@ -62,8 +62,14 @@ DISMISSAL = re.compile(
     r"|let me go|解雇|开除|辞退|炒鱿鱼|被炒|பணிநீக்க|வேலையிலிருந்து நீக்க", re.I)
 
 
+# "my subscription was terminated" needs a work word too, and "would not let me go" is never a dismissal.
+NOT_LET_GO = re.compile(r"(?:\bnot|n['’]t|\bnever)\s+let (?:me )?go\b", re.I)
+WORK = re.compile(r"\b(jobs?|work\w*|employ\w*|boss|salary|wages|staff|office|kerja|majikan|gaji|bos)\b|雇|老板|工作|上班|வேலை|முதலாளி", re.I)
+
+
 def dismissed(text):
-    return bool(DISMISSAL.search(text or ""))
+    text = NOT_LET_GO.sub("", text or "")
+    return any(m.group(0).lower() != "terminated" or WORK.search(text) for m in DISMISSAL.finditer(text))
 
 
 AMOUNT = re.compile(r"\[Amount:|\bRM\s?\d|马币|令吉|ரிங்கிட்", re.I)
