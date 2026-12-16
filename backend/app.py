@@ -464,9 +464,28 @@ def specific_ids(ids):
     return keep
 
 
+PACKED_FIELD = re.compile(r'(?:\A\s*|"(triage|action_plan|agency|documents|law_refs|letter|whatsapp)"\s*[:>=]+\s*)')
+
+
+def unpack(d):
+    """Haiku sometimes sends the rest of its answer as one string inside "rights", not always as valid JSON
+    (seen: "agency">{...). Each field is read on its own, so one bad separator does not lose the others."""
+    packed = d.get("rights")
+    if not (isinstance(packed, str) and packed.lstrip().startswith("[")):
+        return d
+    found, decoder = {}, json.JSONDecoder()
+    for m in PACKED_FIELD.finditer(packed):
+        try:
+            found[m.group(1) or "rights"] = decoder.raw_decode(packed, m.end())[0]
+        except ValueError:
+            pass
+    return {**d, **found}
+
+
 def clean(d):
     if not isinstance(d, dict):
         raise ValueError("not an object")
+    d = unpack(d)
     plan = []
     for x in (d.get("action_plan") or [])[:7]:
         if isinstance(x, dict):
@@ -912,7 +931,7 @@ def handler(event, context=None, now=None):
         body = json.loads(event.get("body") or "{}")
         if not isinstance(body, dict):
             raise ValueError
-    except ValueError:
+    except (ValueError, RecursionError):  # very deep nesting is a bad request, not a crash
         return resp(400, {"error": "bad_json", "message": "Invalid request."})
 
     if path.endswith("/feedback"):

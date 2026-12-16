@@ -97,7 +97,7 @@ class Handler(BaseHTTPRequestHandler):
             body = json.loads(self.rfile.read(length).decode("utf-8"))
             if not isinstance(body, dict):
                 raise ValueError
-        except ValueError:
+        except (ValueError, RecursionError):
             self.close_connection = True
             return self.send_json(400, '{"error": "bad_json", "message": "Invalid request."}')
         ctx, error = app.prepare(body)
