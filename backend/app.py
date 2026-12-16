@@ -668,12 +668,15 @@ def finish(ctx, data, usage, model_used, t0):
         data["issue_type"] = main
         if main == "unfair_dismissal" and data["area"] == "other":
             data["area"] = "work"
+    # Ah Long answers also use area "scam": the bank-and-997 card is only for answers that cite the scam entries.
+    cited = [x["id"] for x in data.get("sources", [])]
+    not_bank_scam = bool(cited) and not any(i.startswith("SCAM-") for i in cited)
     found = []
     for issue in issues[:3]:
         # Land, scam and privacy answers use issue_type "other", so pick their deadline card from the area.
         dl_issue = issue
         if dl_issue == "other":
-            dl_issue = {"land": "land_ncr", "scam": "scam", "privacy": "privacy_request"}.get(data["area"], "other")
+            dl_issue = {"land": "land_ncr", "scam": "other" if not_bank_scam else "scam", "privacy": "privacy_request"}.get(data["area"], "other")
         found.append(dict(deadlines.compute_deadline(dl_issue, event_date, today, lang, notice_end, ctx.get("region", "")), issue=issue))
     found.sort(key=deadlines.urgency)
     deadline = found[0]
