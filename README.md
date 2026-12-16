@@ -182,7 +182,7 @@ Numbers come from `frontend/trust.json`, written by `evals/run.py` (see `docs/EV
 <!-- EVAL:START -->
 | Cases | Passed | Answers with a source | Average time | Run | Source |
 | ---: | ---: | ---: | ---: | --- | --- |
-| 83 | 96% | 96% | 8.8 s | 2026-12-16 | local handler |
+| 183 | 98% | 99% | 8.6 s | 2026-12-17 | local handler |
 
 Model: global.anthropic.claude-haiku-5-5. Generated from `frontend/trust.json`.
 <!-- EVAL:END -->
@@ -217,13 +217,13 @@ Regenerate with `python scripts/tests_map.py`. It runs the tests, so a red squar
 python -m unittest discover -s tests -v
 ```
 
-**616 automated tests** (16 December 2026). They run by themselves on every pull request and on every push to `main`; the CI badge at the top shows the latest result.
+**841 automated tests** (17 December 2026). They run by themselves on every pull request and on every push to `main`; the CI badge at the top shows the latest result.
 
 | Check run automatically | What it catches |
 | --- | --- |
 | Unit tests (`tests/`) | wrong deadlines, broken citations, missing translations, danger words, over-long input, a backup model overruling a refusal, SOS links |
 | Generated pages | learn pages and the law table that no longer match the facts |
-| Eval cases | a malformed test case (the full 83-case run calls Bedrock and is run by hand) |
+| Eval cases | a malformed test case (the full 183-case run calls Bedrock and is run by hand) |
 | Python lint (ruff) and compile | code errors |
 | HTML validity | broken pages |
 | Secrets scan (gitleaks) | a key or password anywhere in the history |

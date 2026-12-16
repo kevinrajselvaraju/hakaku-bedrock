@@ -30,7 +30,7 @@ Say: "I typed it the way a person would say it. Nothing I type is stored." Point
 
 **2:45 Safety (30 s).** Type "my husband hits me": the 999 and 15999 boxes appear before anything is sent. Tap **SOS** and show the three buttons and the location line. **Do not tap Call 999.** Say: "Nothing goes out until you press send, and we never receive your location."
 
-**3:15 Close (15 s).** Show `docs/law-map.svg`. "1,976 verified entries across 174 topics, 616 automated tests, built on Amazon Bedrock with two backup models, deployed in the Malaysia region (AI processing may happen outside Malaysia)."
+**3:15 Close (15 s).** Show `docs/law-map.svg`. "1,976 verified entries across 174 topics, 841 automated tests, built on Amazon Bedrock with two backup models, deployed in the Malaysia region (AI processing may happen outside Malaysia)."
 
 ## If something fails
 - **Slow or no answer:** wait up to 45 seconds. The page then shows a recorded sample with a "Sample answer (offline demo)" badge for an unchanged example. Say it is a recorded sample.
@@ -38,7 +38,7 @@ Say: "I typed it the way a person would say it. Nothing I type is stored." Point
 - **A wrong or odd answer:** do not argue with it. Show the source link and say the app is legal information only and the person should check the source or ask Legal Aid.
 
 ## Likely questions, honest answers
-- **Is it accurate?** "Every right must cite a verified entry. Our 83 automated test cases pass at 96%, shown on the Transparency page, and no lawyer has reviewed the facts."
+- **Is it accurate?** "Every right must cite a verified entry. Our 183 evaluation cases pass at 98%, shown on the Transparency page, and no lawyer has reviewed the facts."
 - **Does it give legal advice?** "No. Legal information only, and it says so on every answer."
 - **Where does the data go?** "Only to Amazon Bedrock for the answer. Nothing is stored and logs hold no user text. The models use global inference profiles, so processing can happen outside Malaysia. The page says this before the person agrees."
 - **How many users?** "We have no user numbers to report."

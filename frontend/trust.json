@@ -1,27 +1,27 @@
 {
- "run_date": "2026-12-16",
- "cases": 83,
- "pass_rate": 0.964,
- "citation_rate": 0.961,
- "avg_latency_ms": 8806,
+ "run_date": "2026-12-17",
+ "cases": 183,
+ "pass_rate": 0.978,
+ "citation_rate": 0.988,
+ "avg_latency_ms": 8620,
  "model": "global.anthropic.claude-haiku-5-5",
- "slowest_ms": 19736,
+ "slowest_ms": 11990,
  "by_language": {
-  "ta": [
-   9,
-   10
-  ],
   "ms": [
-   27,
-   29
-  ],
-  "zh": [
-   10,
-   10
+   54,
+   54
   ],
   "en": [
-   34,
-   34
+   57,
+   59
+  ],
+  "zh": [
+   35,
+   35
+  ],
+  "ta": [
+   33,
+   35
   ]
  },
  "source": "local handler"
