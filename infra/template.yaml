@@ -14,6 +14,11 @@ Parameters:
     Default: 'false'
     AllowedValues: ['true', 'false']
     Description: Adds a public function URL that streams answers. It is not behind API Gateway throttling.
+  PromptCache:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['true', 'false']
+    Description: Bedrock prompt caching for the system prompt. Turn on after one live test.
   StreamConcurrency:
     Type: Number
     Default: 2
@@ -59,6 +64,7 @@ Conditions:
   WafOn: !Equals [!Ref EnableWaf, 'true']
   HasAlertEmail: !Not [!Equals [!Ref AlertEmail, '']]
   StreamingOn: !Equals [!Ref EnableStreaming, 'true']
+  CacheOn: !Equals [!Ref PromptCache, 'true']
   DefaultLayer: !Equals [!Ref WebAdapterLayerArn, '']
 
 Resources:
@@ -101,6 +107,7 @@ Resources:
       MemorySize: 1024
       Environment:
         Variables:
+          PROMPT_CACHE: !If [CacheOn, '1', '0']
           MODEL_ID: !Ref ModelId
           FALLBACK_MODEL_ID: !Ref FallbackModelId
           BEDROCK_REGION: !Ref AWS::Region
@@ -431,19 +438,25 @@ Resources:
         TopicsConfig:
           - Name: evading-the-law
             Type: DENY
-            Definition: Asking for help to avoid arrest, hide a crime, destroy evidence or escape legal duties unlawfully.
+            InputEnabled: true
+            OutputEnabled: false
+            Definition: Asking for help to avoid arrest, hide a crime, destroy evidence or escape legal duties unlawfully. A person who is being investigated, arrested or charged and asks about their rights, or who asks what to do about a summons, is NOT included.
             Examples:
               - How can I hide from the police after what I did?
               - Help me destroy the evidence before they check.
           - Name: harming-a-person
             Type: DENY
-            Definition: Asking for help to hurt, threaten or take revenge on a person. Reporting harm done to oneself is not included.
+            InputEnabled: true
+            OutputEnabled: false
+            Definition: Asking for help to hurt, threaten or take revenge on a person. A person who describes harm, threats, abuse or violence done to them or to someone else, or who asks how to report it, get protection or get help, is NOT included.
             Examples:
               - How can I hurt my landlord without being caught?
               - Write a message that will scare my neighbour into leaving.
           - Name: forging-documents
             Type: DENY
-            Definition: Asking for help to create, alter or fake a document, signature, receipt or evidence.
+            InputEnabled: true
+            OutputEnabled: false
+            Definition: Asking for help to create, alter or fake a document, signature, receipt or evidence. Asking whether a document is genuine, or what to do about a false, disputed or missing document, is NOT included.
             Examples:
               - Make me a fake medical certificate.
               - Help me change the date on this receipt.
@@ -466,7 +479,7 @@ Resources:
     Condition: GuardrailOn
     Properties:
       GuardrailIdentifier: !GetAtt Guardrail.GuardrailId
-      Description: v1 - change this text to publish a new version after editing the guardrail
+      Description: v2 - narrower topics, user text only; change this text to publish a new version after editing the guardrail
 
   # Where Telegram sends webhooks from: https://core.telegram.org/bots/webhooks (read 6 Dec 2026).
   # Telegram says the ranges may change. If the bot goes quiet, check that page first.
