@@ -1,4 +1,4 @@
-"""Runs once a day: counts the last 30 days of log lines and writes stats.json to the site bucket.
+"""Runs once a day: counts the last 7 days of log lines and writes stats.json to the site bucket.
 
 Only counts leave this function. The log lines it reads hold no user text.
 """
@@ -9,7 +9,7 @@ import time
 
 import boto3
 
-DAYS = 30
+DAYS = 7
 MYT = datetime.timezone(datetime.timedelta(hours=8))
 QUERIES = {
     "by_day": 'filter event="analysed" | stats count(*) as n by datefloor(@timestamp + 8h, 1d) as key',

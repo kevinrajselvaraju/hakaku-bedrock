@@ -118,6 +118,10 @@ TOO_SHORT = {"en": "Please describe what happened in a few more words.",
              "ms": "Sila terangkan apa yang berlaku dengan lebih lanjut.",
              "zh": "请多写几句，说明发生了什么事。",
              "ta": "என்ன நடந்தது என்பதை இன்னும் சில சொற்களில் விவரிக்கவும்."}
+TOO_LONG = {"en": "That is too long. Please shorten it to 2,000 characters.",
+            "ms": "Teks terlalu panjang. Sila pendekkan kepada 2,000 aksara.",
+            "zh": "内容太长。请缩短到 2,000 个字符以内。",
+            "ta": "உரை மிக நீளமாக உள்ளது. 2,000 எழுத்துகளுக்குள் சுருக்கவும்."}
 BUSY = {"en": "The AI service is busy. Please try again in a moment.",
         "ms": "Perkhidmatan AI sibuk. Sila cuba lagi sebentar.",
         "zh": "AI 服务繁忙，请稍后再试。",
@@ -637,6 +641,8 @@ def prepare(body, now=None):
     if len(situation) < MIN_SITUATION:
         msg = TOO_SHORT[lang]
         return None, resp(400, {"error": "too_short", "message": msg})
+    if len(situation) > MAX_SITUATION:
+        return None, resp(400, {"error": "too_long", "message": TOO_LONG[lang]})
     # Mask before cutting, so a number at the limit is not left half visible.
     situation = mask.mask(situation[:MASK_INPUT])[:MAX_SITUATION]
     area = one_of(body.get("area"), AREAS, "unsure")

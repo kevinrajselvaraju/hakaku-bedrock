@@ -1,0 +1,32 @@
+# Best-practice checklist: HAK AKU
+
+Team Spark Surge. Checked 16 December 2026 against the live stack `hakaku` (ap-southeast-5).
+
+Live app: https://d19uik703m3ers.cloudfront.net
+
+## Must (12)
+| ID | Check | Status | Evidence and how to show it |
+| --- | --- | --- | --- |
+| S1 | HTTPS | Done | Open the live link: padlock shown. [screenshot](evidence/s1-home.jpg) |
+| S2 | Guardrails on model calls | Done | Guardrail `hakaku-guardrail` (status READY). [screenshot](evidence/s2-ignore-instructions.jpg) (stays on task), [screenshot](evidence/s2-harmful.jpg) (refused). [settings](evidence/aws-settings.md) |
+| S3 | Empty and over-long input refused | Done | Empty [screenshot](evidence/s3-empty.jpg), over-long [screenshot](evidence/s3-too-long.jpg). The API refuses over 2,000 characters (`tests/test_hardening.py`). |
+| S4 | No secrets in the repository | Done | History searched for access keys, private keys and bot tokens: none. CI runs a secrets scan on every pull request. |
+| T1 | Clear message when the AI is slow or down; time limit | Done | Model read timeout 19 s, function 29 s, two backup models. With the service unreachable the page shows a plain message: [screenshot](evidence/t1-ai-unavailable.jpg) |
+| T2 | Throttling | Done | API Gateway: 5 requests a second, burst 10; lower on `/extract`, `/followup`, `/telegram`. [evidence](evidence/aws-settings.md) |
+| T3 | Go back to the last working version | Done | Version `v1.0-lock`, a git tag on GitHub. Steps: `git checkout v1.0-lock`, then `.\deploy.ps1 -Stage prod -NoWaf`. |
+| C1 | Budget alert | Done | AWS Budget `hakaku-35usd`: USD 35 a month, alerts at 50, 75 and 90%, credits excluded. |
+| C2 | Answer length capped | Done | `maxTokens`: answer 2,400, follow-up 800, file reading 300 or 2,500, file picking 200 (`backend/app.py`). |
+| C3 | Nothing billed by the hour while idle | Done | 0 EC2, RDS, NAT gateways, load balancers and static IPs. Lambda, API Gateway, S3, CloudFront and Bedrock are pay per use. |
+| O1 | Alarm sends an email | **Needs a team member** | Three alarms, each with one action. The email subscription is still PendingConfirmation: click "Confirm subscription" in the AWS email. |
+| O2 | README | Done | [README](../README.md): what it does, a picture of how it is built, how to redeploy. |
+
+## Should (7)
+| ID | Check | Status | Evidence |
+| --- | --- | --- | --- |
+| S5 | Minimal permissions | Done | The function can call only the three named models, apply its own guardrail, write logs and read its own call counts (`cloudwatch:GetMetricStatistics`). [evidence](evidence/aws-settings.md) |
+| S6 | AI notice on screen | Done | Home page and every answer say the answers are written by AI and may be wrong. [screenshot](evidence/s6-ai-notice.jpg) |
+| S7 | Short-lived deploy credentials | Partly | AWS SSO sandbox role, short-lived, no IAM users or access keys. Removal date: **fill in the lease end date.** |
+| T4 | Three typical uses after the final update | Done | 16 December 2026, 15:43, live: [screenshot](evidence/t4-use1-work.jpg) (dismissal), [screenshot](evidence/t4-use2-renting.jpg) (deposit), [screenshot](evidence/t4-use3-scam.jpg) (scam). Repeat if anything changes before the lock. |
+| C4 | Model chosen by testing | Done | [model-choice.md](model-choice.md). |
+| C5 | Logs 7 days or less, no personal data | Done | Log retention 7 days on the live stack `hakaku`. A sample line holds only area, language, timing and token counts. [sample](evidence/aws-settings.md) |
+| O3 | Small tracked changes, prompts in one place, Kiro spec | Partly | Git history and pull requests; the prompt is in `backend/app.py`. **No Kiro spec yet for the Day 2 improvement.** |
