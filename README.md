@@ -168,9 +168,9 @@ Numbers come from `frontend/trust.json`, written by `evals/run.py` (see `docs/EV
 <!-- EVAL:START -->
 | Cases | Passed | Answers with a source | Average time | Run | Source |
 | ---: | ---: | ---: | ---: | --- | --- |
-| 63 | 98% | 100% | 8.8 s | 2026-12-06 | local handler |
+| 63 | 98% | 98% | 8.4 s | 2026-12-16 | local handler |
 
-Model: global.anthropic.claude-haiku-4-5-20251001-v1:0. Generated from `frontend/trust.json`.
+Model: global.anthropic.claude-haiku-5-5. Generated from `frontend/trust.json`.
 <!-- EVAL:END -->
 
 ## Privacy and security

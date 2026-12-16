@@ -23,8 +23,8 @@ import summary
 
 MODEL_ID = os.environ.get("MODEL_ID", "global.anthropic.claude-haiku-5-5")
 FALLBACK_MODEL_ID = os.environ.get("FALLBACK_MODEL_ID", "global.amazon.nova-2-lite-v1:0")
-# The last resort: the cheapest model. frontend/trust.html names all three for users; keep them in step.
-LAST_MODEL_ID = os.environ.get("LAST_MODEL_ID", "apac.amazon.nova-lite-v1:0")
+# The last resort, from a third company. frontend/trust.html names all three for users; keep them in step.
+LAST_MODEL_ID = os.environ.get("LAST_MODEL_ID", "global.openai.gpt-6-luna")
 BACKUP_MODEL_IDS = (FALLBACK_MODEL_ID, LAST_MODEL_ID)
 REGION = os.environ.get("BEDROCK_REGION", os.environ.get("AWS_REGION", "ap-southeast-5"))
 
@@ -577,8 +577,8 @@ def tool_input(resp, name="give_answer"):
 
 
 def sampling(model_id, max_tokens, temperature):
-    """Claude 5 models refuse a temperature setting; the others, including the Nova fallback, keep theirs."""
-    if "claude-haiku-5" in model_id:
+    """Claude 5 and OpenAI models refuse a temperature setting; the Nova backup keeps its own."""
+    if "claude-haiku-5" in model_id or "openai." in model_id:
         return {"maxTokens": max_tokens}
     return {"maxTokens": max_tokens, "temperature": temperature}
 

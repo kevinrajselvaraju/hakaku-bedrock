@@ -110,7 +110,7 @@ Resources:
           PROMPT_CACHE: !If [CacheOn, '1', '0']
           MODEL_ID: !Ref ModelId
           FALLBACK_MODEL_ID: !Ref FallbackModelId
-          LAST_MODEL_ID: apac.amazon.nova-lite-v1:0
+          LAST_MODEL_ID: global.openai.gpt-6-luna
           BEDROCK_REGION: !Ref AWS::Region
           ALLOWED_ORIGIN: !Ref AllowedOrigin
           DAILY_CALL_LIMIT: !Ref DailyCallLimit
@@ -134,10 +134,10 @@ Resources:
               Resource:
                 - arn:aws:bedrock:*::foundation-model/anthropic.claude-haiku-5-5*
                 - arn:aws:bedrock:*::foundation-model/amazon.nova-2-lite-*
-                - arn:aws:bedrock:*::foundation-model/amazon.nova-lite-*
+                - arn:aws:bedrock:*::foundation-model/openai.gpt-6-luna*
                 - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.anthropic.claude-haiku-5-5*
                 - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.amazon.nova-2-lite-*
-                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/apac.amazon.nova-lite-*
+                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.openai.gpt-6-luna*
       Events:
         Analyze:
           Type: Api
@@ -202,7 +202,7 @@ Resources:
         Variables:
           MODEL_ID: !Ref ModelId
           FALLBACK_MODEL_ID: !Ref FallbackModelId
-          LAST_MODEL_ID: apac.amazon.nova-lite-v1:0
+          LAST_MODEL_ID: global.openai.gpt-6-luna
           BEDROCK_REGION: !Ref AWS::Region
           AWS_LAMBDA_EXEC_WRAPPER: /opt/bootstrap
           AWS_LWA_INVOKE_MODE: response_stream
@@ -297,7 +297,7 @@ Resources:
         Variables:
           MODEL_ID: !Ref ModelId
           FALLBACK_MODEL_ID: !Ref FallbackModelId
-          LAST_MODEL_ID: apac.amazon.nova-lite-v1:0
+          LAST_MODEL_ID: global.openai.gpt-6-luna
           BEDROCK_REGION: !Ref AWS::Region
           GUARDRAIL_ID: !If [GuardrailOn, !GetAtt Guardrail.GuardrailId, '']
           GUARDRAIL_VERSION: !If [GuardrailOn, !GetAtt GuardrailVersion.Version, '']
@@ -318,10 +318,10 @@ Resources:
               Resource:
                 - arn:aws:bedrock:*::foundation-model/anthropic.claude-haiku-5-5*
                 - arn:aws:bedrock:*::foundation-model/amazon.nova-2-lite-*
-                - arn:aws:bedrock:*::foundation-model/amazon.nova-lite-*
+                - arn:aws:bedrock:*::foundation-model/openai.gpt-6-luna*
                 - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.anthropic.claude-haiku-5-5*
                 - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.amazon.nova-2-lite-*
-                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/apac.amazon.nova-lite-*
+                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.openai.gpt-6-luna*
             - Effect: Allow
               Action: ssm:GetParameter
               Resource: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${AWS::StackName}/telegram/*
