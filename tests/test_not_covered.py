@@ -25,6 +25,14 @@ class TestNotCovered(unittest.TestCase):
         self.assertEqual(out["sources"], [])
         self.assertIn("public universities", out["rights_30s"])
 
+    def test_an_answer_packed_into_rights_is_read_back(self):
+        rest = '[{"text": "A right", "fact_ids": []}], "triage": "T", "action_plan": [{"step": "S", "detail": "D"}]'
+        for packed in (rest + "}", rest, rest.replace('"triage": ', '"triage">') + "}]"):
+            out = self.app.clean({"area": "gig", "rights": packed})
+            self.assertEqual((out["triage"], out["rights"][0]["text"], out["action_plan"][0]["step"]), ("T", "A right", "S"))
+        with self.assertRaises(ValueError):
+            self.app.clean({"area": "gig", "rights": "[broken"})
+
     def test_empty_rights_and_empty_triage_is_still_rejected(self):
         with self.assertRaises(ValueError):
             self.app.clean({"area": "other", "issue_type": "other", "rights": [], "action_plan": PLAN, "triage": ""})
