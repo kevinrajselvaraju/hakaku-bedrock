@@ -38,7 +38,7 @@ Say: "I typed it the way a person would say it. Nothing I type is stored." Point
 - **A wrong or odd answer:** do not argue with it. Show the source link and say the app is legal information only and the person should check the source or ask Legal Aid.
 
 ## Likely questions, honest answers
-- **Is it accurate?** "Every right must cite a verified entry. Our 63 automated test cases pass at 98%, shown on the Transparency page, and no lawyer has reviewed the facts."
+- **Is it accurate?** "Every right must cite a verified entry. Our 83 automated test cases pass at 96%, shown on the Transparency page, and no lawyer has reviewed the facts."
 - **Does it give legal advice?** "No. Legal information only, and it says so on every answer."
 - **Where does the data go?** "Only to Amazon Bedrock for the answer. Nothing is stored and logs hold no user text. The models use global inference profiles, so processing can happen outside Malaysia. The page says this before the person agrees."
 - **How many users?** "We have no user numbers to report."

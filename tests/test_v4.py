@@ -232,8 +232,8 @@ class TestTrustLanguages(unittest.TestCase):
         blocks = re.findall(r'<div lang="(\w+)" data-page="\w+"[^>]*>(.*?)\s</div>\s*(?=<div lang|</main>)', page, re.S)
         self.assertEqual([b[0] for b in blocks], ["en", "ms", "zh", "ta"])
         for lang, body in blocks:
-            self.assertEqual(body.count("<section>"), 6, lang)
-            self.assertEqual(body.count("data-n="), 5, lang)
+            self.assertEqual(body.count("<section>"), 5, lang)
+            self.assertEqual(body.count("data-n="), 6, lang)
 
 
 class TestBackButton(unittest.TestCase):
