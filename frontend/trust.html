@@ -13,6 +13,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <style>
+.tw{overflow-x:auto}.tw table{border-collapse:collapse;width:100%;font-size:.95rem}.tw th,.tw td{border:1px solid #8886;padding:6px 8px;text-align:left}
 @font-face{font-family:Ubuntu;font-style:normal;font-weight:400;font-display:block;src:url(assets/fonts/ubuntu-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Ubuntu;font-style:normal;font-weight:500 900;font-display:block;src:url(assets/fonts/ubuntu-latin-700-normal.woff2) format("woff2")}
 :root{color-scheme:dark;--navy:#0B1D33;--gold:#E8C44A;--bg:#07121f;--card:rgba(15,36,64,.58);--ink:#eef3f9;--mute:#a9b8ca;--line:rgba(232,196,74,.28);--accent:#E8C44A}
@@ -78,6 +79,20 @@ footer{padding:4px 0 30px}
         <li><b>If that is also unavailable:</b> GPT-6 Luna (OpenAI), a third company's model, takes over.</li>
       </ol>
       <p>Deadlines are calculated by our code, not by AI, whichever model answers. A backup model's answer may be less detailed or less accurate. If all three are unavailable, you are asked to try again.</p>
+      <h3>Why Claude Haiku 5.5</h3>
+      <p>US$1 buys about 10 million input tokens or 2 million output tokens of Haiku 5.5. We chose it because it passed 62 of our 63 test questions (the one failure was a service error that passed on a second try), answered in about 7 seconds, and costs about one seventh of the model we used before. GPT-6 Luna may be cheaper still, but its figure is less certain and we have not run our full test set on it.</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th scope="col">Model</th><th scope="col">Price per 1M tokens, in / out (US$)</th><th scope="col">Tokens per question, in / out</th><th scope="col">Cost per question (US$)</th><th scope="col">Questions per US$1</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Claude Haiku 5.5 (main)</th><td>0.10 / 0.50</td><td>24,000 / 1,640</td><td>0.003</td><td>310</td></tr>
+          <tr><th scope="row">Amazon Nova 2 Lite (backup 1)</th><td>0.30 / 2.50</td><td>16,200 / 680</td><td>0.007</td><td>150</td></tr>
+          <tr><th scope="row">GPT-6 Luna (backup 2)</th><td>0.10 / 0.50</td><td>12,600 / 1,600</td><td>0.002</td><td>480</td></tr>
+          <tr><th scope="row">Claude Haiku 4.5 (used before)</th><td>1.00 / 5.00</td><td>16,100 / 1,160</td><td>0.022</td><td>46</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><small>Measured on 16 December 2026 with five sample questions. Prices are published list prices (GPT-6 Luna: from third-party listings); the real bill can differ.</small></p>
     </section>
     <section>
       <h2>What HAK AKU will do</h2>
@@ -140,6 +155,20 @@ footer{padding:4px 0 30px}
         <li><b>Jika itu pun tidak tersedia:</b> GPT-6 Luna (OpenAI), model daripada syarikat ketiga, mengambil alih.</li>
       </ol>
       <p>Tarikh akhir dikira oleh kod kami, bukan oleh AI, walau model mana pun yang menjawab. Jawapan model sandaran mungkin kurang terperinci atau kurang tepat. Jika ketiga-tiganya tidak tersedia, anda diminta mencuba lagi.</p>
+      <h3>Mengapa Claude Haiku 5.5</h3>
+      <p>US$1 membeli kira-kira 10 juta token masuk atau 2 juta token keluar Haiku 5.5. Kami memilihnya kerana ia lulus 62 daripada 63 soalan ujian kami (satu kegagalan ialah ralat perkhidmatan yang lulus pada cubaan kedua), menjawab dalam kira-kira 7 saat, dan kosnya kira-kira satu pertujuh daripada model yang kami gunakan sebelum ini. GPT-6 Luna mungkin lebih murah, tetapi angkanya kurang pasti dan kami belum menjalankan set ujian penuh kami padanya.</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th scope="col">Model</th><th scope="col">Harga setiap 1 juta token, masuk / keluar (US$)</th><th scope="col">Token setiap soalan, masuk / keluar</th><th scope="col">Kos setiap soalan (US$)</th><th scope="col">Soalan bagi setiap US$1</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Claude Haiku 5.5 (utama)</th><td>0.10 / 0.50</td><td>24,000 / 1,640</td><td>0.003</td><td>310</td></tr>
+          <tr><th scope="row">Amazon Nova 2 Lite (sandaran 1)</th><td>0.30 / 2.50</td><td>16,200 / 680</td><td>0.007</td><td>150</td></tr>
+          <tr><th scope="row">GPT-6 Luna (sandaran 2)</th><td>0.10 / 0.50</td><td>12,600 / 1,600</td><td>0.002</td><td>480</td></tr>
+          <tr><th scope="row">Claude Haiku 4.5 (digunakan sebelum ini)</th><td>1.00 / 5.00</td><td>16,100 / 1,160</td><td>0.022</td><td>46</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><small>Diukur pada 16 Disember 2026 dengan lima soalan contoh. Harga ialah harga senarai yang diterbitkan (GPT-6 Luna: daripada senarai pihak ketiga); bil sebenar mungkin berbeza.</small></p>
     </section>
     <section>
       <h2>Apa yang HAK AKU lakukan</h2>
@@ -202,6 +231,20 @@ footer{padding:4px 0 30px}
         <li><b>如果它也无法使用：</b>由第三家公司的模型 GPT-6 Luna（OpenAI）接替。</li>
       </ol>
       <p>无论哪个模型回答，期限都由我们的代码计算，而不是人工智能。备用模型的回答可能较简略或较不准确。如果三个都无法使用，系统会请您稍后再试。</p>
+      <h3>为什么选择 Claude Haiku 5.5</h3>
+      <p>US$1 大约可购买 Haiku 5.5 的 1000 万个输入令牌或 200 万个输出令牌。我们选择它，是因为它通过了 63 个测试问题中的 62 个（唯一的失败是服务错误，重试后通过），约 7 秒作答，费用约为此前模型的七分之一。GPT-6 Luna 可能更便宜，但它的数字较不确定，我们也尚未用完整测试集测试它。</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th scope="col">模型</th><th scope="col">每百万令牌价格，输入 / 输出（US$）</th><th scope="col">每个问题的令牌数，输入 / 输出</th><th scope="col">每个问题的费用（US$）</th><th scope="col">每 US$1 可回答的问题数</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Claude Haiku 5.5 (主要)</th><td>0.10 / 0.50</td><td>24,000 / 1,640</td><td>0.003</td><td>310</td></tr>
+          <tr><th scope="row">Amazon Nova 2 Lite (备用 1)</th><td>0.30 / 2.50</td><td>16,200 / 680</td><td>0.007</td><td>150</td></tr>
+          <tr><th scope="row">GPT-6 Luna (备用 2)</th><td>0.10 / 0.50</td><td>12,600 / 1,600</td><td>0.002</td><td>480</td></tr>
+          <tr><th scope="row">Claude Haiku 4.5 (此前使用)</th><td>1.00 / 5.00</td><td>16,100 / 1,160</td><td>0.022</td><td>46</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><small>2026 年 12 月 16 日用五个示例问题测得。价格为公开标价（GPT-6 Luna 取自第三方列表）；实际账单可能不同。</small></p>
     </section>
     <section>
       <h2>HAK AKU 会做什么</h2>
@@ -264,6 +307,20 @@ footer{padding:4px 0 30px}
         <li><b>அதுவும் கிடைக்காவிட்டால்:</b> மூன்றாவது நிறுவனத்தின் மாதிரியான GPT-6 Luna (OpenAI) பொறுப்பேற்கிறது.</li>
       </ol>
       <p>எந்த மாதிரி பதிலளித்தாலும், காலக்கெடுவை எங்கள் குறியீடுதான் கணக்கிடுகிறது, AI அல்ல. மாற்று மாதிரியின் பதில் குறைவான விவரமாகவோ துல்லியம் குறைவாகவோ இருக்கலாம். மூன்றும் கிடைக்காவிட்டால், மீண்டும் முயலுமாறு கேட்கப்படுவீர்கள்.</p>
+      <h3>ஏன் Claude Haiku 5.5</h3>
+      <p>US$1-க்கு Haiku 5.5-இன் சுமார் 1 கோடி உள்ளீட்டு டோக்கன்கள் அல்லது 20 லட்சம் வெளியீட்டு டோக்கன்கள் கிடைக்கும். எங்கள் 63 சோதனைக் கேள்விகளில் 62-இல் அது தேர்ச்சி பெற்றது (ஒரே தோல்வி சேவைப் பிழை, மறுமுயற்சியில் தேர்ச்சி), சுமார் 7 வினாடிகளில் பதிலளித்தது, முன்பு பயன்படுத்திய மாதிரியில் ஏழில் ஒரு பங்கே செலவு. எனவே அதைத் தேர்ந்தெடுத்தோம். GPT-6 Luna இன்னும் மலிவாக இருக்கலாம், ஆனால் அதன் கணக்கு குறைவான உறுதியுடையது; முழுச் சோதனைத் தொகுப்பை அதில் இன்னும் இயக்கவில்லை.</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th scope="col">மாதிரி</th><th scope="col">10 லட்சம் டோக்கன் விலை, உள்ளீடு / வெளியீடு (US$)</th><th scope="col">ஒரு கேள்விக்கான டோக்கன்கள், உள்ளீடு / வெளியீடு</th><th scope="col">ஒரு கேள்விக்கான செலவு (US$)</th><th scope="col">US$1-க்கு எத்தனை கேள்விகள்</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Claude Haiku 5.5 (முதன்மை)</th><td>0.10 / 0.50</td><td>24,000 / 1,640</td><td>0.003</td><td>310</td></tr>
+          <tr><th scope="row">Amazon Nova 2 Lite (மாற்று 1)</th><td>0.30 / 2.50</td><td>16,200 / 680</td><td>0.007</td><td>150</td></tr>
+          <tr><th scope="row">GPT-6 Luna (மாற்று 2)</th><td>0.10 / 0.50</td><td>12,600 / 1,600</td><td>0.002</td><td>480</td></tr>
+          <tr><th scope="row">Claude Haiku 4.5 (முன்பு பயன்படுத்தியது)</th><td>1.00 / 5.00</td><td>16,100 / 1,160</td><td>0.022</td><td>46</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><small>2026 டிசம்பர் 16 அன்று ஐந்து மாதிரிக் கேள்விகளால் அளவிடப்பட்டது. விலைகள் வெளியிடப்பட்ட பட்டியல் விலைகள் (GPT-6 Luna: மூன்றாம் தரப்புப் பட்டியல்களிலிருந்து); உண்மையான கட்டணம் மாறுபடலாம்.</small></p>
     </section>
     <section>
       <h2>HAK AKU என்ன செய்யும்</h2>
