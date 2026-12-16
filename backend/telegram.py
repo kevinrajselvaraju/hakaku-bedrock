@@ -12,10 +12,11 @@ import urllib.request
 import boto3
 
 import app
+import danger
 
 # Telegram sends an update again when the webhook is slow, so give up and say so well before that.
 BUDGET_SECONDS = 22
-MAX_REPLY = 4000
+MAX_REPLY = 3400  # leaves room under Telegram's 4096 for the emergency notes
 
 TEXT = {
     "en": {
@@ -139,6 +140,12 @@ def analyse_message(text, lang):
 
 
 def reply_for(message):
+    """The reply, with the page's emergency notes first when the message calls for them, even if no answer came."""
+    _, lang, rest = parse(message.get("text") or "")
+    return danger.notes(rest, lang) + answer_for(message)
+
+
+def answer_for(message):
     command, lang, rest = parse(message.get("text") or "")
     t = TEXT[lang]
     if "text" not in message:

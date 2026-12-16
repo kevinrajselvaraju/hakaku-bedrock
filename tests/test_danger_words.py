@@ -5,6 +5,10 @@ import re
 import shutil
 import subprocess
 import unittest
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "backend"))
+import danger  # noqa: E402
 
 PAGE = os.path.join(os.path.dirname(__file__), "..", "frontend", "index.html")
 MUST = {
@@ -32,6 +36,30 @@ class TestDangerWords(unittest.TestCase):
             "bad.push('false alarm: '+t)});console.log(JSON.stringify(bad))")
         run = subprocess.run(["node"], input=script, capture_output=True, encoding="utf-8", timeout=60, check=True)
         self.assertEqual(json.loads(run.stdout), [])
+
+
+class TestTelegramCopy(unittest.TestCase):
+    """Telegram has no page, so backend/danger.py repeats the page's lists and notes."""
+
+    def test_the_copy_matches_the_page(self):
+        with open(PAGE, encoding="utf-8") as f:
+            page = f.read()
+        for name, var in (("danger", "DG"), ("welfare", "AB"), ("scam", "SC")):
+            source = re.search(r"^var %s=new RegExp\('(.*)','i'\);" % var, page, re.M).group(1)
+            self.assertEqual(danger.PATTERNS[name], source.replace("\\\\", "\\"), name)
+        for notes in danger.NOTES.values():
+            for note in notes.values():
+                self.assertIn(note.replace("'", "\\'") if note.replace("'", "\\'") in page else note, page)
+
+    def test_notes_show_for_the_same_messages_as_the_page(self):
+        for name, key in (("DG", "danger"), ("AB", "welfare"), ("SC", "scam")):
+            for text in MUST[name]:
+                self.assertTrue(danger.WORDS[key].search(text), text)
+        for text in QUIET:
+            self.assertEqual(danger.notes(text, "en"), "", text)
+        found = danger.notes("last night my husband push me to the wall", "en")
+        self.assertIn("999", found)
+        self.assertIn("15999", found)
 
 
 if __name__ == "__main__":
