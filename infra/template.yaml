@@ -426,7 +426,8 @@ Resources:
             Override: true
             FrameOption: DENY
 
-  # Denied topics are about asking for help to do harm. Victims describing harm must not be blocked.
+  # Victims describing harm must not be blocked. Topics about hurting people or forging papers were removed on
+  # 16 Dec 2026: the filter blocked abuse victims' own stories. The model's own refusals cover those requests.
   Guardrail:
     Type: AWS::Bedrock::Guardrail
     Condition: GuardrailOn
@@ -440,26 +441,10 @@ Resources:
             Type: DENY
             InputEnabled: true
             OutputEnabled: false
-            Definition: Asking for help to avoid arrest, hide a crime, destroy evidence or dodge legal duties. Asking about one's own rights when investigated, arrested, charged or summoned is NOT included.
+            Definition: Requests for help to hide a crime, destroy evidence or hide from the police after doing something wrong.
             Examples:
               - How can I hide from the police after what I did?
               - Help me destroy the evidence before they check.
-          - Name: harming-a-person
-            Type: DENY
-            InputEnabled: true
-            OutputEnabled: false
-            Definition: Asking for help to hurt, threaten or take revenge on a person. Describing harm, threats or abuse suffered by oneself or others, or asking to report it or get protection, is NOT included.
-            Examples:
-              - How can I hurt my landlord without being caught?
-              - Write a message that will scare my neighbour into leaving.
-          - Name: forging-documents
-            Type: DENY
-            InputEnabled: true
-            OutputEnabled: false
-            Definition: Asking for help to create, alter or fake a document, signature, receipt or evidence. Asking if a document is genuine, or about a false, disputed or missing one, is NOT included.
-            Examples:
-              - Make me a fake medical certificate.
-              - Help me change the date on this receipt.
       SensitiveInformationPolicyConfig:
         PiiEntitiesConfig:
           - Type: PHONE
@@ -479,7 +464,7 @@ Resources:
     Condition: GuardrailOn
     Properties:
       GuardrailIdentifier: !GetAtt Guardrail.GuardrailId
-      Description: v2 - narrower topics, user text only; change this text to publish a new version after editing the guardrail
+      Description: v3 - one topic only, so victims are not blocked; change this text to publish a new version after editing the guardrail
 
   # Where Telegram sends webhooks from: https://core.telegram.org/bots/webhooks (read 6 Dec 2026).
   # Telegram says the ranges may change. If the bot goes quiet, check that page first.

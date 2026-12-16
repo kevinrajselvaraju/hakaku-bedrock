@@ -1228,7 +1228,10 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 </script>
 <script>
 // Quick exit: one tap, or Esc three times, wipes this tab's saved state and leaves for a neutral page.
-(function(){var n=0,tm;function out(){try{sessionStorage.clear();localStorage.clear()}catch(e){}location.replace('https://www.google.com/search?q=weather')}
+(function(){var n=0,tm;function out(){try{sessionStorage.clear();localStorage.clear()}catch(e){}
+document.documentElement.style.visibility='hidden';function go(){location.replace('https://www.google.com/search?q=weather')}
+// The kept answer is erased before leaving; leave anyway after half a second.
+if(!canKeep())return go();vault('readwrite',function(s){return s['delete']('last')}).then(go,go);setTimeout(go,500)}
 $('quickExit').onclick=out;addEventListener('keydown',function(e){if(e.key!=='Escape')return;clearTimeout(tm);if(++n>=3)out();tm=setTimeout(function(){n=0},1200)});
 // Danger notice: shown while typing, before any network call. Words only, no text leaves the page.
 var DG=new RegExp('\\b(kill(ed|ing)? (me|us|myself|him|her|them|my)|murder|stab(bed|bing)?|strangl|chok(e|ed|ing) me|beat(s|ing)? (me|us|him|her|my)|beaten|punch(ed|es)? me|slap(ped|s)? me|hit(s|ting)? (me|my (wife|child|kids?|mother|father))|hurt(s|ing)? (me|my (wife|child|kids?))|abus(e|ed|es|ing|ive)|domestic violence|rape[ds]?|raping|molest|sexual(ly)? assault|grop(e|ed|ing)|indecent assault|kidnap|abduct|hostage|trafficked|locked (me|us) (in|up)|(will not|won.?t|not) let(ting)? me leave|stalk(s|ed|ing|er)|threaten(s|ed|ing)? (to |me|us|my)|has a (knife|gun|parang|weapon)|with a (knife|gun|parang)|suicid|kill myself|end my life|want to die|self.?harm|overdos|afraid for my life|not safe|unsafe at home|in danger|child(ren)? (is|are) (being )?(hurt|abused|beaten)|bleeding|unconscious)\\w*\\b|bunuh|tikam|tembak|cekik|dipukul|pukul (saya|kami|anak)|belasah|ditampar|didera|penderaan|dera (anak|isteri)|rogol|cabul|diliwat|culik|tebusan|diugut|ugut|ancam|parang|pisau|nak mati|mahu mati|mencederakan diri|tidak selamat|dalam bahaya|keganasan rumah tangga|ah long|along (datang|ugut)|杀|打我|殴打|被打|家暴|家庭暴力|虐待|强奸|强暴|性侵|猥亵|性骚扰|绑架|劫持|威胁|持刀|拿刀|有枪|自杀|想死|轻生|自残|生命危险|不安全|கொல்ல|கொலை|குத்த|சுட்ட|அடிக்க|அடித்த|துன்புறுத்த|பலாத்காரம்|வன்கொடுமை|கடத்த|மிரட்ட|கத்தி|துப்பாக்கி|தற்கொலை|சாக வேண்டும்|ஆபத்தில்|வன்முறை','i');

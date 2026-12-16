@@ -52,11 +52,17 @@ class TestMultiDeadline(unittest.TestCase):
         self.assertEqual([d["issue"] for d in r["deadlines"]], ["wage_claim"])
         self.assertEqual(r["deadline"]["kind"], "rule")
 
+    def test_moneylender_answer_gets_no_bank_scam_card(self):
+        rights = [{"text": "An unlicensed lender cannot enforce the loan.", "fact_ids": ["MON-2"]}]
+        r = ask("An Ah Long is threatening my family.", model_answer(area="scam", issue_type="other", issue_types=["other"], rights=rights))
+        self.assertEqual(r["deadline"]["kind"], "none")
+
     def test_dismissal_words_in_four_languages(self):
         import intake
-        for text in ("I was sacked yesterday", "Saya dipecat semalam", "我被解雇了", "நான் பணிநீக்கம் செய்யப்பட்டேன்", "they let me go last week"):
+        for text in ("I was sacked yesterday", "Saya dipecat semalam", "我被解雇了", "நான் பணிநீக்கம் செய்யப்பட்டேன்", "they let me go last week", "My boss terminated me yesterday"):
             self.assertTrue(intake.dismissed(text), text)
-        for text in ("my salary is two weeks late", "I resigned and want my leave pay"):
+        for text in ("my salary is two weeks late", "I resigned and want my leave pay",
+                     "My internet provider terminated my subscription", "The security guard would not let me go"):
             self.assertFalse(intake.dismissed(text), text)
 
     def test_most_urgent_order(self):
