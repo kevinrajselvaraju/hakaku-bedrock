@@ -98,7 +98,7 @@ Resources:
       Handler: app.handler
       Runtime: python3.12
       Timeout: 29
-      MemorySize: 512
+      MemorySize: 1024
       Environment:
         Variables:
           MODEL_ID: !Ref ModelId

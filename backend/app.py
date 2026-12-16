@@ -42,6 +42,9 @@ def client(read_timeout=READ_TIMEOUT):
     return _clients[read_timeout]
 
 
+client(), client(PICK_TIMEOUT)  # Lambda init gets extra CPU, so the first request skips the client setup
+
+
 # Official Malay names of the Acts and agencies. Names only, no law: the law comes from backend/facts/.
 MALAY_NAMES = (
     "Industrial Relations Act 1967 = Akta Perhubungan Perusahaan 1967; Employment Act 1955 = Akta Kerja 1955; "
