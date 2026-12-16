@@ -65,6 +65,16 @@ class TestExtractText(unittest.TestCase):
         self.assertIn("[PHONE]", body["text"])
         self.assertIn("text", sent["toolConfig"]["tools"][0]["toolSpec"]["inputSchema"]["json"]["properties"])
 
+    def test_summary_is_cleaned_and_readability_defaults_to_partly(self):
+        photo = {"media_type": "image/jpeg", "data": base64.b64encode(b"\xff\xd8\xffx").decode()}
+        summary = "A notice asking for RM2,400 by 30 November. Call 012-345 6789 or visit http://pay-now.xyz/a"
+        body = self.post(photo, {"text": "x", "summary": summary})[1]
+        self.assertIn("RM2,400 by 30 November", body["summary"])
+        for bad in ("012-345", "pay-now"):
+            self.assertNotIn(bad, body["summary"])
+        self.assertEqual(body["readability"], "partly")
+        self.assertEqual(self.post(docx(para("dismissed")), {"readability": "none"})[1]["readability"], "clear")
+
     def test_names_and_addresses_never_come_back_from_a_file(self):
         photo = {"media_type": "image/jpeg", "data": base64.b64encode(b"\xff\xd8\xffx").decode()}
         leaked = "Name: SECRETWORD\nEncik Rahman bin Ali, No. 4, Jalan Mawar, 81100 Johor Bahru"
