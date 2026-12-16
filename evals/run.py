@@ -3,6 +3,7 @@
     python evals/run.py                      local handler (needs SSO credentials)
     python evals/run.py --api https://...    a deployed API
     python evals/run.py --validate           check cases.yaml only (this is what CI runs)
+    python evals/run.py --cases evals/cases_extra.yaml   run another case file; writes evals/report-extra.md, never trust.json
 
 Writes evals/report.md and frontend/trust.json (the page reads it; see docs/EVALS.md). Nothing is written if the model cannot be reached,
 so the published numbers always come from a real run.
@@ -223,9 +224,11 @@ def main(argv=None):
     parser.add_argument("--api", help="base URL of a deployed API")
     parser.add_argument("--validate", action="store_true", help="check cases.yaml only")
     parser.add_argument("--only", help="run case ids containing this text; writes no files")
+    parser.add_argument("--cases", help="run another case file, for example evals/cases_extra.yaml; it writes its own report "
+                                        "(evals/report-extra.md) and never the published numbers")
     args = parser.parse_args(argv)
 
-    cases = load_cases()
+    cases = load_cases(args.cases or CASES)
     problems = validate(cases)
     if problems:
         print("\n".join(problems))
@@ -260,7 +263,12 @@ def main(argv=None):
     totals = summary(rows, model, today.isoformat())
     totals["source"] = "deployed API" if args.api else "local handler"
     print(json.dumps(totals))
-    if not args.only:
+    if args.cases and not args.only:
+        # Another case file: its own report, and the published numbers stay as they are.
+        stem = os.path.splitext(os.path.basename(args.cases))[0].replace("cases_", "", 1)
+        with open(os.path.join(os.path.dirname(os.path.abspath(args.cases)), f"report-{stem}.md"), "w", encoding="utf-8", newline="\n") as f:
+            f.write(report(rows, totals))
+    elif not args.only:
         with open(os.path.join(ROOT, "evals", "report.md"), "w", encoding="utf-8", newline="\n") as f:
             f.write(report(rows, totals))
         with open(os.path.join(ROOT, "frontend", "trust.json"), "w", encoding="utf-8", newline="\n") as f:
