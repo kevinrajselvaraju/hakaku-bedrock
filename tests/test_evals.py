@@ -21,7 +21,7 @@ class TestEvals(unittest.TestCase):
         for tag, least in (("injection", 3), ("off-topic", 3), ("sabah", 1), ("sarawak", 1), ("notice", 1),
                            ("passed", 1), ("two-issues", 1), ("slang", 1), ("no-date", 1)):
             self.assertGreaterEqual(tags.count(tag), least, tag)
-        self.assertEqual({c["language"] for c in cases}, {"en", "ms"})
+        self.assertEqual({c["language"] for c in cases}, {"en", "ms", "zh", "ta"})
 
     def test_scorer_passes_a_good_answer_and_names_each_failure(self):
         case = {"issue_type": ["unfair_dismissal"], "exact_date": "today-1", "last_day": "event+60d",

@@ -1,9 +1,28 @@
 {
  "run_date": "2026-12-16",
- "cases": 63,
- "pass_rate": 0.984,
- "citation_rate": 0.983,
- "avg_latency_ms": 8444,
+ "cases": 83,
+ "pass_rate": 0.964,
+ "citation_rate": 0.961,
+ "avg_latency_ms": 8806,
  "model": "global.anthropic.claude-haiku-5-5",
+ "slowest_ms": 19736,
+ "by_language": {
+  "ta": [
+   9,
+   10
+  ],
+  "ms": [
+   27,
+   29
+  ],
+  "zh": [
+   10,
+   10
+  ],
+  "en": [
+   34,
+   34
+  ]
+ },
  "source": "local handler"
 }

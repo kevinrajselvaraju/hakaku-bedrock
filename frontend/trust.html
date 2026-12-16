@@ -67,7 +67,8 @@ footer{padding:4px 0 30px}
         <div><dt>Answers with a source, where one was expected</dt><dd data-count data-n="citation_rate"></dd></div>
         <div><dt>Number of test cases</dt><dd data-count data-n="cases"></dd></div>
         <div><dt>Average answer time</dt><dd data-count data-n="avg_latency_ms"></dd></div>
-        <div class="wide"><dt>Run date and model</dt><dd data-n="run"></dd></div>
+        <div><dt>Slowest answer</dt><dd data-count data-n="slowest_ms"></dd></div>
+        <div class="wide"><dt>Passed by language</dt><dd data-n="by_language"></dd></div>
       </dl>
       <p class="small">These are automated checks on made-up situations: the problem type, the deadline, phrases that must or must not appear, and sources. They are not a lawyer's review.</p>
     </section>
@@ -120,7 +121,8 @@ footer{padding:4px 0 30px}
         <div><dt>Jawapan bersumber, apabila sumber dijangka</dt><dd data-count data-n="citation_rate"></dd></div>
         <div><dt>Bilangan kes ujian</dt><dd data-count data-n="cases"></dd></div>
         <div><dt>Purata masa menjawab</dt><dd data-count data-n="avg_latency_ms"></dd></div>
-        <div class="wide"><dt>Tarikh ujian dan model</dt><dd data-n="run"></dd></div>
+        <div><dt>Jawapan paling lambat</dt><dd data-count data-n="slowest_ms"></dd></div>
+        <div class="wide"><dt>Lulus mengikut bahasa</dt><dd data-n="by_language"></dd></div>
       </dl>
       <p class="small">Ini semakan automatik ke atas situasi rekaan: jenis masalah, tarikh akhir, frasa yang mesti atau tidak boleh muncul, dan sumber. Ia bukan semakan peguam.</p>
     </section>
@@ -173,7 +175,8 @@ footer{padding:4px 0 30px}
         <div><dt>应有来源时附有来源的答案</dt><dd data-count data-n="citation_rate"></dd></div>
         <div><dt>测试案例数量</dt><dd data-count data-n="cases"></dd></div>
         <div><dt>平均回答时间</dt><dd data-count data-n="avg_latency_ms"></dd></div>
-        <div class="wide"><dt>测试日期与模型</dt><dd data-n="run"></dd></div>
+        <div><dt>最慢回答时间</dt><dd data-count data-n="slowest_ms"></dd></div>
+        <div class="wide"><dt>各语言通过数</dt><dd data-n="by_language"></dd></div>
       </dl>
       <p class="small">这些是对虚构情境进行的自动检查：问题类型、期限、必须或不得出现的用语，以及来源。它们不是律师的审查。</p>
     </section>
@@ -226,7 +229,8 @@ footer{padding:4px 0 30px}
         <div><dt>மூலம் எதிர்பார்க்கப்பட்ட இடத்தில் மூலத்துடன் உள்ள பதில்கள்</dt><dd data-count data-n="citation_rate"></dd></div>
         <div><dt>சோதனை வழக்குகளின் எண்ணிக்கை</dt><dd data-count data-n="cases"></dd></div>
         <div><dt>சராசரி பதில் நேரம்</dt><dd data-count data-n="avg_latency_ms"></dd></div>
-        <div class="wide"><dt>சோதனை தேதி மற்றும் மாதிரி</dt><dd data-n="run"></dd></div>
+        <div><dt>மிகத் தாமதமான பதில்</dt><dd data-count data-n="slowest_ms"></dd></div>
+        <div class="wide"><dt>மொழி வாரியாகத் தேர்ச்சி</dt><dd data-n="by_language"></dd></div>
       </dl>
       <p class="small">இவை கற்பனையான சூழ்நிலைகளின் மீது நடத்தப்படும் தானியங்கிச் சோதனைகள்: பிரச்சினை வகை, காலக்கெடு, இடம்பெற வேண்டிய அல்லது கூடாத சொற்றொடர்கள், மற்றும் மூலங்கள். இவை வழக்கறிஞரின் மதிப்பாய்வு அல்ல.</p>
     </section>
@@ -283,7 +287,7 @@ var hashLang=location.hash.slice(1);
 show(['en','ms','zh','ta'].indexOf(hashLang)>-1?hashLang:'en');
 // The numbers come only from evals/run.py. Without its file the page says there is no run.
 fetch('trust.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
- var values={pass_rate:Math.round(d.pass_rate*100)+'%',citation_rate:Math.round(d.citation_rate*100)+'%',cases:d.cases,avg_latency_ms:(d.avg_latency_ms/1000).toFixed(1)+' s',run:d.run_date+' · '+d.model};
+ var values={pass_rate:Math.round(d.pass_rate*100)+'%',citation_rate:Math.round(d.citation_rate*100)+'%',cases:d.cases,avg_latency_ms:(d.avg_latency_ms/1000).toFixed(1)+' s',slowest_ms:d.slowest_ms?(d.slowest_ms/1000).toFixed(1)+' s':'–',by_language:Object.entries(d.by_language||{}).map(function(x){return {en:'EN',ms:'BM',zh:'中文',ta:'தமிழ்'}[x[0]]+' '+x[1][0]+'/'+x[1][1]}).join(' · ')};
  document.querySelectorAll('[data-n]').forEach(function(e){e.textContent=values[e.getAttribute('data-n')]});
  document.querySelectorAll('.numbers').forEach(function(e){e.hidden=false});
  document.querySelectorAll('.none').forEach(function(e){e.hidden=true});

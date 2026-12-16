@@ -200,6 +200,9 @@ def summary(rows, model, run_date):
         "citation_rate": round(sum(r["cited"] for r in wanted) / len(wanted), 3) if wanted else 0,
         "avg_latency_ms": round(sum(r["ms"] for r in rows) / len(rows)),
         "model": model,
+        "slowest_ms": max(r["ms"] for r in rows),
+        "by_language": {lang: [sum(not r["reasons"] for r in rows if r.get("language") == lang),
+                               sum(r.get("language") == lang for r in rows)] for lang in LANGS},
     }
 
 
