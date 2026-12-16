@@ -30,7 +30,7 @@ Say: "I typed it the way a person would say it. Nothing I type is stored." Point
 
 **2:45 Safety (30 s).** Type "my husband hits me": the 999 and 15999 boxes appear before anything is sent. Tap **SOS** and show the three buttons and the location line. **Do not tap Call 999.** Say: "Nothing goes out until you press send, and we never receive your location."
 
-**3:15 Close (15 s).** Show `docs/law-map.svg`. "1,976 verified entries across 174 topics, 614 automated tests, built on Amazon Bedrock with two backup models, deployed in the Malaysia region (AI processing may happen outside Malaysia)."
+**3:15 Close (15 s).** Show `docs/law-map.svg`. "1,976 verified entries across 174 topics, 616 automated tests, built on Amazon Bedrock with two backup models, deployed in the Malaysia region (AI processing may happen outside Malaysia)."
 
 ## If something fails
 - **Slow or no answer:** wait up to 45 seconds. The page then shows a recorded sample with a "Sample answer (offline demo)" badge for an unchanged example. Say it is a recorded sample.

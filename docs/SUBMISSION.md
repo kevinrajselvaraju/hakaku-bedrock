@@ -29,7 +29,7 @@ Amazon CloudFront and a private S3 bucket serve the site. Amazon API Gateway (th
 2. **A picking step keeps prompts small.** A short Bedrock call picks at most six topic files for each question, so a request carries about 6,000 to 11,000 tokens of law, not the whole library.
 3. **Citations are checked in code.** Fact IDs the model cites are looked up in the verified set, and an unknown ID is dropped. A right with no source is marked as such on screen.
 4. **Deadlines never come from the model.** `backend/deadlines.py` computes them.
-5. **Tests.** 614 automated tests run on every pull request, including one that fails if a string is missing in any of the four languages.
+5. **Tests.** 616 automated tests run on every pull request, including one that fails if a string is missing in any of the four languages.
 
 ## What we checked ourselves
 On 6 December 2026 we ran 40 realistic questions (work, renting, consumer, police, family, housing, land, scams, privacy, harassment, in English and Malay) against the deployed code on Bedrock:
