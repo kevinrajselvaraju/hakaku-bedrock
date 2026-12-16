@@ -72,6 +72,8 @@ printf "window.HAKAKU_API = '%s';\nwindow.HAKAKU_STREAM = '%s';\nwindow.HAKAKU_S
 
 # --delete would otherwise remove the file the daily function writes.
 aws s3 sync "$ROOT/frontend" "s3://$BUCKET" --region "$REGION" --delete --exclude "stats.json" --cache-control "no-cache"
+# Fonts never change under the same name: let browsers keep them.
+aws s3 cp "$ROOT/frontend/assets/fonts" "s3://$BUCKET/assets/fonts" --recursive --region "$REGION" --cache-control "public, max-age=31536000, immutable"
 # WhatsApp link previews need an absolute image URL, known only after deploy.
 TMP="$(mktemp)"
 sed "s|content=\"assets/og-image.png\"|content=\"$SITE/assets/og-image.png\"|g" "$ROOT/frontend/index.html" > "$TMP"

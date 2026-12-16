@@ -68,3 +68,19 @@ class TestPick(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestPromptCache(unittest.TestCase):
+    def test_cache_point_only_when_switched_on(self):
+        import os
+        try:
+            import app
+        except ModuleNotFoundError:
+            self.skipTest("boto3 not installed")
+        os.environ.pop("PROMPT_CACHE", None)
+        self.assertEqual(app.system_blocks("x"), [{"text": "x"}])
+        os.environ["PROMPT_CACHE"] = "1"
+        try:
+            self.assertEqual(app.system_blocks("x")[1], {"cachePoint": {"type": "default"}})
+        finally:
+            del os.environ["PROMPT_CACHE"]
