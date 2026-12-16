@@ -4,6 +4,8 @@ Team Spark Surge. Checked 16 December 2026 against the live stack `hakaku` (ap-s
 
 Live app: https://d19uik703m3ers.cloudfront.net
 
+First review before the fixes: [baseline](evidence/baseline-review.md). Latest [test results](evidence/test-results.md).
+
 ## Must (12)
 | ID | Check | Status | Evidence and how to show it |
 | --- | --- | --- | --- |
@@ -26,7 +28,7 @@ Live app: https://d19uik703m3ers.cloudfront.net
 | S5 | Minimal permissions | Done | The function can call only the three named models, apply its own guardrail, write logs and read its own call counts (`cloudwatch:GetMetricStatistics`). [evidence](evidence/aws-settings.md) |
 | S6 | AI notice on screen | Done | Home page and every answer say the answers are written by AI and may be wrong. [screenshot](evidence/s6-ai-notice.jpg) |
 | S7 | Short-lived deploy credentials | Done | Deploys use a short-lived AWS SSO sign-in as the sandbox user role: it works inside the sandbox account only, with no IAM users or access keys. The sandbox lease, and that access with it, ends about 2 January 2027 (17 days after 16 December). |
-| T4 | Three typical uses after the final update | Done | 16 December 2026, 15:43, live: [screenshot](evidence/t4-use1-work.jpg) (dismissal), [screenshot](evidence/t4-use2-renting.jpg) (deposit), [screenshot](evidence/t4-use3-scam.jpg) (scam). Repeat if anything changes before the lock. |
+| T4 | Three typical uses after the final update | Done | 16 December 2026, 16:54 to 16:55, live, after the last backend change; the time is on each picture: [screenshot](evidence/t4-use1-work.jpg) (dismissal), [screenshot](evidence/t4-use2-renting.jpg) (deposit), [screenshot](evidence/t4-use3-scam.jpg) (scam). Repeat if anything changes before the lock. |
 | C4 | Model chosen by testing | Done | [model-choice.md](model-choice.md). |
 | C5 | Logs 7 days or less, no personal data | Done | Log retention 7 days on the live stack `hakaku`. A sample line holds only area, language, timing and token counts. [sample](evidence/aws-settings.md) |
 | O3 | Small tracked changes, prompts in one place, Kiro spec | Partly | Git history and pull requests; the prompt is in `backend/app.py`. **No Kiro spec yet for the Day 2 improvement.** |
