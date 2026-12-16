@@ -36,7 +36,7 @@ scripts. The content security policy allows inline script and style because the 
 
 ## Alarms
 Lambda errors (more than 5 in 5 minutes), Bedrock throttles on the main model, and a monthly budget.
-Email and budget need `-AlertEmail`; the address is passed at deploy time and never committed.
+Alarm email needs `-AlertEmail`; the address is passed at deploy time and never committed. The budget is not part of the template (the resource type is missing in ap-southeast-5): create it once under AWS Budgets, with credits excluded.
 
 ## Personal data (PDPA)
 The page asks for consent before anything is sent, and the Telegram bot states it in `/start` and `/help`. Logs

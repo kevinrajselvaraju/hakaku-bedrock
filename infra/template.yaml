@@ -44,10 +44,7 @@ Parameters:
   AlertEmail:
     Type: String
     Default: ''
-    Description: Where alarm and budget emails go. Empty creates alarms without email and no budget.
-  MonthlyBudgetUsd:
-    Type: Number
-    Default: 20
+    Description: Where alarm emails go. Empty creates alarms without email.
   DailyCallLimit:
     Type: Number
     Default: 600
@@ -626,24 +623,8 @@ Resources:
       TreatMissingData: notBreaching
       AlarmActions: !If [HasAlertEmail, [!Ref AlertTopic], !Ref AWS::NoValue]
 
-  Budget:
-    Type: AWS::Budgets::Budget
-    Condition: HasAlertEmail
-    Properties:
-      Budget:
-        BudgetType: COST
-        TimeUnit: MONTHLY
-        BudgetLimit:
-          Amount: !Ref MonthlyBudgetUsd
-          Unit: USD
-      NotificationsWithSubscribers:
-        - Notification:
-            NotificationType: ACTUAL
-            ComparisonOperator: GREATER_THAN
-            Threshold: 80
-          Subscribers:
-            - SubscriptionType: EMAIL
-              Address: !Ref AlertEmail
+  # No AWS::Budgets::Budget here: that resource type does not exist in ap-southeast-5 and fails the whole deploy.
+  # Create the budget once for the account instead (see docs/SECURITY.md).
 
 Outputs:
   ApiUrl:

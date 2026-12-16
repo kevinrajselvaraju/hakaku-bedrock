@@ -2,7 +2,7 @@
 # Usage:  . <path>\creds.ps1 ; .\deploy.ps1 -Stage staging      then, once checked:  .\deploy.ps1 -Stage prod
 #         -Stage staging (default) deploys stack hakaku-staging; -Stage prod deploys stack hakaku
 #         -Streaming to turn on streamed answers
-#         -AlertEmail you@example.com  alarm and budget emails (never commit an address)
+#         -AlertEmail you@example.com  alarm emails (never commit an address)
 #         -NoWaf / -NoGuardrail        if the account does not allow them
 param([ValidateSet("staging", "prod")][string]$Stage = "staging", [switch]$Streaming, [string]$AlertEmail, [switch]$NoWaf, [switch]$NoGuardrail)
 $ErrorActionPreference = "Continue"   # native tools write progress to stderr; we check exit codes ourselves
