@@ -747,15 +747,8 @@ def record_tool(**props):
 
 
 EXTRACT_TOOL = record_tool(**FIELDS)
-SUMMARY_PROMPT = (
-    " In summary, say in %s, in one to three plain sentences, what this file or picture is and what it says or asks, "
-    "so the sender can check it was read correctly. If there are no words, say what it shows. Do not give advice. "
-    "Never include personal details, web links or phone numbers, and never identify a person from their face. "
-    "readability is clear, partly (something is blurred, cut off or hard to make out) or none."
-)
-MAX_SUMMARY = 400
+READABILITY_PROMPT = " readability is clear, partly (something is blurred, cut off or hard to make out) or none."
 READABILITY = ["clear", "partly", "none"]
-FIELDS["summary"] = _text("what the file is about")
 FIELDS["readability"] = {"type": "string", "enum": READABILITY}
 # Photos and PDFs also need their words read. A Word file's words are already known.
 OCR_TOOL = record_tool(**FIELDS, text=_text("the copied wording"))
@@ -780,8 +773,8 @@ def extract(body, now=None):
     if "text" in block:
         words = mask.mask(block["text"][:MASK_INPUT])
         block = {"text": f"<document>\n{words}\n</document>"}
-        prompt, tool, max_tokens = EXTRACT_PROMPT, EXTRACT_TOOL, 600
-    prompt += SUMMARY_PROMPT % LANG_NAME[one_of(body.get("language"), LANG_NAME, "en")]
+        prompt, tool, max_tokens = EXTRACT_PROMPT, EXTRACT_TOOL, 300
+    prompt += READABILITY_PROMPT
     try:
         fields, _ = converse_tool(MODEL_ID, prompt, [block, {"text": "Record the fields from this document."}],
                                   tool, "record_fields", max_tokens)
@@ -795,7 +788,6 @@ def extract(body, now=None):
         found = fields.get("text") if isinstance(fields, dict) else None
         words = mask.mask(s(found, MASK_INPUT))
     got = fields if isinstance(fields, dict) else {}
-    out["summary"] = mask.mask(SCRUB(s(got.get("summary"), MAX_SUMMARY)))
     # A Word file's words are taken by code, so there is nothing for the model to misread.
     out["readability"] = "clear" if "text" in block else one_of(got.get("readability"), READABILITY, "partly")
     # The words go back only to the person who sent the file. They are never logged.
