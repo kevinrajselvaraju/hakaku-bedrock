@@ -49,7 +49,7 @@ def events(ctx):
             **app.guardrail_args(stream=True),
             modelId=app.MODEL_ID,
             system=app.system_blocks(ctx["system"]),
-            messages=[{"role": "user", "content": [{"text": ctx["user"]}]}],
+            messages=[{"role": "user", "content": [app.user_content(ctx["user"])]}],
             inferenceConfig={"maxTokens": 2400, "temperature": 0.2},
             toolConfig=app.TOOL_CONFIG,
         )["stream"]

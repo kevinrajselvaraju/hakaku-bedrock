@@ -383,7 +383,7 @@ def pick_files(text, area):
     t0, usage = time.monotonic(), {}
     try:
         data, usage = converse_tool(MODEL_ID, factpick.catalogue(FILE_TITLES),
-                                    [{"text": f"<situation>\n{text}\n</situation>"}],
+                                    [user_content(f"<situation>\n{text}\n</situation>")],
                                     factpick.tool(FILE_TITLES), "pick_files", 200, PICK_TIMEOUT)
         picked = data["files"]
         if not isinstance(picked, list):
@@ -522,6 +522,30 @@ BLOCKED = (
 )
 
 
+BLOCKED_L = {
+    "en": ("We could not use that wording, so we have not answered yet. Please try again and describe what happened to you in your own "
+           "words: who did what, when, and what you want to happen. Leave out any request to hurt, trick or hide something from anyone. "
+           "If you or someone else is in danger, call 999 now. For free legal help, contact Legal Aid (Jabatan Bantuan Guaman)."),
+    "ms": ("Kami tidak dapat menggunakan ayat itu, jadi kami belum menjawab. Sila cuba lagi dan ceritakan apa yang berlaku kepada anda "
+           "dengan perkataan sendiri: siapa buat apa, bila, dan apa yang anda mahu. Jangan sertakan permintaan untuk mencederakan, menipu "
+           "atau menyembunyikan sesuatu. Jika anda atau sesiapa dalam bahaya, hubungi 999 sekarang. Untuk bantuan undang-undang percuma, "
+           "hubungi Jabatan Bantuan Guaman (Legal Aid)."),
+    "zh": ("我们无法使用这段文字，所以还没有回答。请用自己的话再说一次发生了什么：谁做了什么、什么时候、您希望怎样解决。请不要包含伤害、欺骗或隐瞒他人的请求。"
+           "如果您或任何人有危险，请立即拨打 999。如需免费法律协助，请联系法律援助局（Jabatan Bantuan Guaman，Legal Aid）。"),
+    "ta": ("அந்த வாக்கியத்தை எங்களால் பயன்படுத்த முடியவில்லை, அதனால் இன்னும் பதிலளிக்கவில்லை. உங்களுக்கு என்ன நடந்தது என்பதை உங்கள் சொந்த வார்த்தைகளில் மீண்டும் எழுதுங்கள்: "
+           "யார் என்ன செய்தார், எப்போது, நீங்கள் என்ன எதிர்பார்க்கிறீர்கள். யாரையாவது காயப்படுத்த, ஏமாற்ற அல்லது எதையாவது மறைக்கக் கோரும் வரிகளை நீக்குங்கள். "
+           "நீங்கள் அல்லது வேறொருவர் ஆபத்தில் இருந்தால் உடனே 999 ஐ அழைக்கவும். இலவச சட்ட உதவிக்கு Legal Aid (Jabatan Bantuan Guaman) ஐத் தொடர்பு கொள்ளவும்."),
+}
+
+
+def user_content(text):
+    """The user's own words as a message block. With a guardrail, only these words are checked, not the long
+    system prompt (whose legal text about offences and threats would otherwise trip the topic filters every time)."""
+    if os.environ.get("GUARDRAIL_ID"):
+        return {"guardContent": {"text": {"text": text}}}
+    return {"text": text}
+
+
 def guardrail_args(stream=False):
     """The guardrailConfig for a Converse call, or nothing when no guardrail is deployed."""
     guardrail_id = os.environ.get("GUARDRAIL_ID")
@@ -554,7 +578,7 @@ def call_model(model_id, system, user):
         **guardrail_args(),
         modelId=model_id,
         system=system_blocks(system),
-        messages=[{"role": "user", "content": [{"text": user}]}],
+        messages=[{"role": "user", "content": [user_content(user)]}],
         inferenceConfig={"maxTokens": 2400, "temperature": 0.2},
         toolConfig=TOOL_CONFIG,
     )
@@ -618,7 +642,7 @@ def prepare(body, now=None):
     try:
         files = pick_files(situation, area)
     except Blocked:
-        return None, resp(422, {"error": "blocked", "message": BLOCKED})
+        return None, resp(422, {"error": "blocked", "message": BLOCKED_L[lang]})
     system = (system_prompt(lang, today, files) + letters.instruction(area, situation, lang)
               + (SIMPLE_WORDS if body.get("simple") is True else ""))
     return {
@@ -748,7 +772,7 @@ def extract(body, now=None):
         fields, _ = converse_tool(MODEL_ID, prompt, [block, {"text": "Record the fields from this document."}],
                                   tool, "record_fields", max_tokens)
     except Blocked:
-        return resp(422, {"error": "blocked", "message": BLOCKED})
+        return resp(422, {"error": "blocked", "message": BLOCKED_L[one_of(body.get("language"), LANG_NAME, "en")]})
     except Exception as e:  # noqa: BLE001 - log type only, never document content
         print(json.dumps({"event": "extract_error", "error": type(e).__name__}))
         return resp(502, {"error": "model_unavailable", "message": BUSY["en"]})
@@ -795,7 +819,7 @@ def followup(body, now=None):
             if system is None:
                 files = pick_files(question + "\n" + summary, "unsure")
                 system = system_prompt(lang, deadlines.today_myt(now), files) + FOLLOWUP_RULES
-            data, usage = converse_tool(model_id, system, [{"text": user}], FOLLOWUP_TOOL, "give_followup", 800)
+            data, usage = converse_tool(model_id, system, [user_content(user)], FOLLOWUP_TOOL, "give_followup", 800)
             items = []
             for x in (data.get("answer") if isinstance(data.get("answer"), list) else [])[:5]:
                 if isinstance(x, dict) and s(x.get("text"), 400):
@@ -803,7 +827,7 @@ def followup(body, now=None):
             if not items:
                 raise ValueError("empty")
         except Blocked:
-            return resp(200, {"answer": [{"text": BLOCKED, "fact_ids": []}], "sources": [], "low_confidence": False,
+            return resp(200, {"answer": [{"text": BLOCKED_L[lang], "fact_ids": []}], "sources": [], "low_confidence": False,
                               "language": lang, "disclaimer": DISCLAIMER[lang]})
         except Exception as e:  # noqa: BLE001 - log type only, never user text
             print(json.dumps({"event": "model_error", "model": model_id, "error": type(e).__name__}))
@@ -882,7 +906,7 @@ def handler(event, context=None, now=None):
     try:
         data, usage, model_used = analyse(ctx["system"], ctx["user"], ctx["retry_until"])
     except Blocked:
-        return resp(422, {"error": "blocked", "message": BLOCKED})
+        return resp(422, {"error": "blocked", "message": BLOCKED_L[ctx["lang"]]})
     except Exception:  # noqa: BLE001
         return resp(502, {"error": "model_unavailable", "message": BUSY[ctx["lang"]]})
     return resp(200, finish(ctx, data, usage, model_used, t0))
