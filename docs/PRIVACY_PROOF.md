@@ -52,9 +52,9 @@ The tests are in [test_privacy_proof.py](../tests/test_privacy_proof.py).
 | A marker typed into every field is never printed or written | `TestCanaryNeverLeavesTheRequest` (real handlers, stand-in AI) | Proved in CI |
 | No third-party script, font or image, and no cookie | `TestBrowser` | Proved in CI |
 | The page connects only to itself and its API | `test_page_connects_only_to_itself_and_its_api_when_streaming_is_off` | Proved in CI |
-| The live account matches all of the above | [`tools/privacy_check.py`](../tools/privacy_check.py) | Not checked until the history has a row |
-| Bedrock model invocation logging is off | the same script | Not checked until the history has a row |
-| A marker sent to the live app is not in the logs or the site bucket | the same script with `--canary` | Not checked until the history has a row |
+| The live account matches all of the above | [`tools/privacy_check.py`](../tools/privacy_check.py) | Checked on the live account, 16 December 2026 |
+| Bedrock model invocation logging is off | the same script | Checked on the live account, 16 December 2026 |
+| A marker sent to the live app is not in the logs or the site bucket | the same script with `--canary` | Checked on the live account, 16 December 2026 |
 
 To check the live account (needs your own AWS sign-in; the script only reads, apart from the one marked request):
 
@@ -73,7 +73,9 @@ violence or an arrest. It holds no name, no words and no address, and it is dele
 ## 5. History of checks
 
 [privacy-history.md](evidence/privacy-history.md): one row for each run, added by the script and never rewritten.
-If that file does not exist yet, no live check has been run.
+Latest: **16 December 2026, 20:52 MYT, passed.** Logs kept 7 days, model invocation logging off, the gateway not
+recording requests, and a marked request sent to the live app was found 0 times in the logs and the site bucket.
+The commit column names the copy the check ran from; it does not prove which commit is deployed.
 
 ## 6. Limits
 

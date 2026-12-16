@@ -36,7 +36,7 @@ EXPECTED_STORES = {"AWS::Logs::LogGroup", "AWS::S3::Bucket"}
 HEADER = ("# Privacy checks of the live app\n\n"
           "One row for each run of `tools/privacy_check.py`. Rows are only ever added. See "
           "[PRIVACY_PROOF.md](../PRIVACY_PROOF.md).\n\n"
-          "| Date and time (MYT) | Stack | Code running (fingerprint, last changed) | Commit (as reported) | "
+          "| Date and time (MYT) | Stack | Code running (fingerprint, last changed) | Commit of the checker's copy | "
           "Resources that can store data | Log retention | Bedrock invocation logging | Gateway records requests | "
           "Canary sent | Canary found in logs | Canary found in S3 | Result | Checked by |\n"
           + "|---" * 13 + "|\n")
