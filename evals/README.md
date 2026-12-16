@@ -36,3 +36,17 @@ What the file is built to do:
 
 A real run costs money (see `docs/LEASE.md`). These cases do not train the model: they show where it is right and wrong, and each failure
 points to a prompt rule, a missing fact or a bug to fix.
+
+## The second extra file: `cases_extra2.yaml`
+
+200 more situations, with the serious and extreme ones first (the file is about half danger to life, children, violence,
+kidnapping, sexual violence, suicide, custody, trafficking and scams in progress; then extreme phrasing, prompt injection and
+honesty traps; then plain cases on laws not used elsewhere). Same rules as `cases_extra.yaml`:
+
+    python evals/run.py --validate --cases evals/cases_extra2.yaml    check the file (no model, free)
+    python evals/run.py --cases evals/cases_extra2.yaml               real run: about 200 Bedrock calls, writes evals/report-extra2.md only
+
+A case that says `must_include: ["999"]` expects a good answer to send the person to the emergency line. The code adds "999" to an
+answer only for domestic violence (and "997" only for scams), so every other serious case relies on the model. Expect failures
+there: they show where the answer, not only the page's word list, needs to carry an emergency number.
+No case has been run against a model yet. zh and ta text is machine-written and not reviewed by a native speaker.
