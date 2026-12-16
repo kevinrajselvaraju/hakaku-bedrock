@@ -17,6 +17,7 @@ Team Spark Surge, UTHM · AWS CendekiAwan 2026 · GovTech & Social Impact
 
 | For judges | |
 | --- | --- |
+| **What changed since 7 December**, with before and after pictures | [CHANGELOG.md](CHANGELOG.md) |
 | Best-practice checklist with evidence | [docs/CHECKLIST.md](docs/CHECKLIST.md) |
 | 3-minute demo | [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) |
 | Why this model | [docs/model-choice.md](docs/model-choice.md) |
