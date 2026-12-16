@@ -4,7 +4,7 @@ Team Spark Surge. Checked 16 December 2026 against the live stack `hakaku` (ap-s
 
 Live app: https://d19uik703m3ers.cloudfront.net
 
-First review before the fixes: [baseline](evidence/baseline-review.md).
+First review before the fixes: [baseline](evidence/baseline-review.md). Latest [test results](evidence/test-results.md).
 
 ## Must (12)
 | ID | Check | Status | Evidence and how to show it |
