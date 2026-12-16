@@ -3,7 +3,7 @@
 Second spec of the security work. Based on `docs/KIRO_feedback.md` sections 3.2 (text that can close its own wrapper), 3.3 (what the
 output filter lets through) and 3.4 (the daily cap and bad requests). Follows `CLAUDE.md`.
 
-**Status: draft for team review. No code is written until the team approves.**
+**Status: approved by the team on 16 December 2026 (decisions below). No code is written until the work is started task by task.**
 
 ## Goal
 
@@ -120,7 +120,24 @@ The AI refusal rule, the `declined` field, the Guardrail prompt-attack filter (o
 (`safe-handoff`); removing outcome promises or instructions from model text; the stream function's own public URL (off by default); rotating the Telegram secret;
 changing the stage-wide throttle for all routes.
 
-## Open questions for the team
+## Decisions (16 December 2026)
+
+The team accepted every suggestion in the questions below.
+
+| # | Decision |
+| --- | --- |
+| 1 | Try the free `AWS/Bedrock Invocations` metric on staging first (task 3.2). If it does not count the `global.` profiles correctly, use the custom metric. |
+| 2 | The shared per-caller counter is **approved** (task 3.8). The privacy page, `docs/PRIVACY_PROOF.md` and `tools/privacy_check.py` change in the same pull request. |
+| 3 | Per-caller limit: 4 answers in 10 minutes. `/analyze` throttle: 2 requests a second, burst 4. Daily cap in answers: set from the cost table in design 4.5 when task 3.3 is done. |
+| 4 | Telegram: 6 answers in 10 minutes per chat. |
+| 5 | The three R2 additions are **included** (`javascript:`/`data:`/`vbscript:` links, O or l for 0 or 1 in a phone number, phone numbers in words in English and Malay). They go into task 2.3 and 2.4 with one test each. Audit 02 target becomes 37 pass, 4 fail; the exact count is confirmed when the tasks are done. |
+| 6 | `safe-handoff` owns the daily-cap message. This spec only changes what is counted. |
+| 7 | A third spec will cover the AI refusal rule, the `declined` field and the Guardrail prompt-attack filter. It is not written yet. |
+| 8 | Merge order: `safe-handoff` R1 first, then this spec. |
+| 9 | Older cached pages keep working: the summary is ignored. |
+| 10 | `too_large` and `bad_attachment` are translated into four languages in task 3.1, with `bad_json`. |
+
+## Open questions that were asked
 
 1. **What counts the answers?** (a) the free `AWS/Bedrock` metric for the model calls, if it works for the `global.` profiles (one answer is about two or three calls: file picking plus the answer plus any retry), or (b) a small custom metric written from a log line (about US$0.30 a month, free inside the AWS Free Tier's 10 custom metrics). Task 3.2 checks (a) on staging first.
 2. **Shared per-caller counter?** A table that stores a salted hash of the caller for 15 minutes would stop one caller exactly, with no idle cost, but it is a new place where data is kept: the privacy page and `tools/privacy_check.py` must be updated. Without it the free limiter only bounds an attacker (design 4.3). Approve, or accept the bound?

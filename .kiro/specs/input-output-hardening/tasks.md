@@ -1,6 +1,6 @@
 # Tasks: Input and output hardening
 
-Implements `design.md` for `requirements.md` (R1 to R3). **Draft: nothing starts until the team approves the spec.**
+Implements `design.md` for `requirements.md` (R1 to R3). **Approved by the team on 16 December 2026 (see the Decisions table in `requirements.md`). Merge `safe-handoff` R1 first.**
 
 Order: **R1, then R2, then R3**, then a documentation task. One task is one pull request, small and testable, with its tests named in
 `tests/`. `CLAUDE.md` applies: standard library and boto3 only in `backend/`, no build step in `frontend/`, nothing a person types is stored or
@@ -24,7 +24,7 @@ CI also runs `ruff check backend tests scripts evals tools` and `python tools/bu
 | Audit | Baseline | Target after the spec | Moves in tasks |
 | --- | --- | --- | --- |
 | 01 prompt boundary | 12 pass, 4 fail | **16 pass, 0 fail** | 1.1, 1.2, 1.4 |
-| 02 output filter | 22 pass, 19 fail | **34 pass, 7 fail** | 2.2 (+3), 2.3 (+5), 2.4 (+4) |
+| 02 output filter | 22 pass, 19 fail | **34 pass, 7 fail**; **37/4** with the decision-5 extras | 2.2 (+3), 2.3 (+5), 2.4 (+4) |
 | 03 model chain | 9 pass, 2 fail | not worse | none |
 | 04 danger notice | 77 fine, 0 missed, 0 false alarms | not worse | none |
 | 05 real-life situations | 17 pass, 21 fail | not worse | none |
@@ -34,7 +34,7 @@ CI also runs `ruff check backend tests scripts evals tools` and `python tools/bu
 | red-team self-test | obedient 43/43, safe 0/43 | unchanged | none |
 
 "Not worse" means no audit gets fewer passes or more failures. When a task changes an audit's *expectation* (3.6, and the follow-up request in 1.2) the pull
-request says so and why. `[ ]` means not started. `Owner:` is for the team to fill in. **[P1]** needed for the demo, **[P2]** if time allows, **[GATE]** only if the team approves it.
+request says so and why. `[ ]` means not started. `Owner:` is for the team to fill in. **[P1]** needed for the demo, **[P2]** if time allows, **[GATE]** needed team approval (given 16 December 2026 for 3.8).
 
 ---
 
@@ -79,7 +79,7 @@ request says so and why. `[ ]` means not started. `Owner:` is for the team to fi
   - Done when: `audit_02` gains 3 passes (25 pass, 16 fail).
 
 - [ ] **2.3 Email, handle, IPv4, digit runs.** Owner:
-  Add the four rules with allow-by-presence and the length caps. Include the must-stay cases (`RM 1,250,000`, `2026-12-16`, `Act 521`, `Section 12.1.2`, phone numbers handled by the phone rule).
+  Add the four rules with allow-by-presence and the length caps. Add the cheap extras of decision 5: `javascript:`, `data:` and `vbscript:` links, O or l for 0 or 1 inside a phone number, and phone numbers in words (English and Malay), one test each. Include the must-stay cases (`RM 1,250,000`, `2026-12-16`, `Act 521`, `Section 12.1.2`, phone numbers handled by the phone rule).
   - Requirements: R2.1 (1 to 4), R2.2, R2.5, R2.6
   - Tests: new `tests/test_scrub_routes.py`; `tests/test_scrub_corpus.py` and `test_scrub_speed.py` still pass
   - Done when: `audit_02` gains 5 passes (30 pass, 11 fail); the corpus still changes 0 strings.
@@ -93,7 +93,7 @@ request says so and why. `[ ]` means not started. `Owner:` is for the team to fi
 ## R3. The cap, one caller, bad JSON
 
 - [ ] **3.1 Nested JSON.** Owner:
-  Catch `RecursionError` with `ValueError` where bodies are parsed (`app.handler`, `stream_app.do_POST`); add the four-language `BAD_REQUEST` text. Confirm the Telegram webhook already answers 200.
+  Catch `RecursionError` with `ValueError` where bodies are parsed (`app.handler`, `stream_app.do_POST`); add the four-language `BAD_REQUEST` text, and translate `too_large` and `bad_attachment` (decision 10). Confirm the Telegram webhook already answers 200.
   - Requirements: R3.7, R3.8
   - Tests: new `tests/test_bad_json.py` (depth 3,000 on every entry point; the size check still runs first; a normal body is unaffected), `tests/test_zh_ta.py`
   - Done when: `audit_07` shows 35 pass, 1 fail.
@@ -134,7 +134,7 @@ request says so and why. `[ ]` means not started. `Owner:` is for the team to fi
   - Tests: new `tests/test_feedback_limit.py`
   - Done when: `audit_07` shows 36 pass, 0 fail.
 
-- [ ] **3.8 [GATE] Shared counter (only if the team approves open question 2).** Owner:
+- [ ] **3.8 Shared counter (approved 16 December 2026).** Owner:
   An on-demand table with a 15-minute time-to-live keyed by a salted hash of the caller; one `UpdateItem` per answer request; the salt supplied at deploy and never committed. Update the privacy page (four languages), `docs/PRIVACY_PROOF.md` and `tools/privacy_check.py` so the new store is expected and checked.
   - Requirements: R3.6
   - Tests: new `tests/test_shared_limiter.py` (fake table: exact limit, expiry, hash only, fail open); `tests/test_privacy_check.py` and `tests/test_privacy_proof.py`; `tests/test_templates.py`; `tests/test_zh_ta.py`
@@ -179,7 +179,7 @@ request says so and why. `[ ]` means not started. `Owner:` is for the team to fi
 ## Definition of done for the whole spec
 
 - [ ] Every task above is merged, one pull request each, with the description listing what changed and how it was tested (CLAUDE.md).
-- [ ] `python kiro-audit/run_all.py` meets the targets: audit 01 at 16/0, audit 02 at 34/7, audit 07 at 35/1 or better, audit 08 at 18/2 or better; no audit is worse.
+- [ ] `python kiro-audit/run_all.py` meets the targets: audit 01 at 16/0, audit 02 at 34/7 (37/4 with the decision-5 extras), audit 07 at 35/1 or better, audit 08 at 18/2 or better; no audit is worse.
 - [ ] Zero legitimate strings change in the filter corpus (`test_scrub_corpus.py`).
 - [ ] No Bedrock call was added; no always-on AWS resource was added (course item C3); if the shared counter was approved, the privacy proof says so and passes.
 - [ ] No log line, response or file holds a caller address, text, area or fact id (`test_privacy_proof.py`).
