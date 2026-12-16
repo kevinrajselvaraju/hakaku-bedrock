@@ -4,7 +4,7 @@ API Gateway throttling limits the rate, not the total. This asks CloudWatch how 
 function ran in the last 24 hours and refuses new model work above DAILY_CALL_LIMIT. It stores
 nothing and reads only a count. The limit is a rough guide (each answer is one call here, but
 health, feedback and event calls count too). It fails open: if CloudWatch cannot be read, the
-request goes ahead, because the throttles and WAF still apply.
+request goes ahead, because the throttles (and WAF, when it is on) still apply.
 """
 import os
 import time

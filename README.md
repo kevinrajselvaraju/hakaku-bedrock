@@ -15,6 +15,8 @@ Team Spark Surge, UTHM · AWS CendekiAwan 2026 · GovTech & Social Impact
 
 **Live demo: https://d19uik703m3ers.cloudfront.net**
 
+The live site runs an earlier build. This repository is the latest version: it also keeps the chosen language between pages, and the offline demo's sample dates follow today's date.
+
 ![Home page on a phone](docs/screenshots/home-375.png)
 ![Home page on a desktop](docs/screenshots/home-1440.png)
 
@@ -22,7 +24,11 @@ Team Spark Surge, UTHM · AWS CendekiAwan 2026 · GovTech & Social Impact
 | --- | --- |
 | ![Laws page on a phone](docs/screenshots/laws-375.png) | ![Laws page on a desktop](docs/screenshots/laws-1440.png) |
 
-Screenshots are made with `tools/screenshots.md`. The answer screen is not in the strip yet because it needs a typed case.
+| Answer for the Work example (phone) | Answer for the Work example (desktop) |
+| --- | --- |
+| ![Answer with the deadline countdown on a phone](docs/screenshots/answer-375.png) | ![Answer with the deadline countdown on a desktop](docs/screenshots/answer-1440.png) |
+
+Screenshots are made on localhost with `python tools/screenshots.py` (see `tools/screenshots.md`). The answer shows the recorded sample for the Work example.
 
 ## Contents
 - [What it does](#what-it-does)
@@ -52,18 +58,25 @@ Type what happened. Get your rights, a deadline countdown, the right agency, a d
 
 ## Demo
 - Open the live site and press **Take the tour**, or add `?demo=1` to use the recorded sample answers without calling the AI.
-- Example to try: *"I was fired last week and my employer has not paid my last salary."*
+- Example to try: tap **Work** under "Or start from an example" (*"I was fired and my employer has not paid my last salary."*).
+
+### Run it on your own computer (no AWS, no cost)
+A fresh clone has no `frontend/config.js`, so the page uses the recorded sample answers and never calls AWS.
+```
+python -m http.server 8123 --directory frontend
+```
+Open http://localhost:8123 and tap one of the 11 examples. Recorded answers exist in English and Malay, and the Share tab shows a "Sample answer (offline demo)" badge. A typed question that is not one of the examples needs the deployed API.
 
 ## Features
 | Feature | What it does |
 | --- | --- |
 | Check my situation | guided questions, then rights with sources, a deadline, an action plan, the agency, documents to bring, a draft letter and a WhatsApp summary. One round of clarifying questions and follow-up questions. |
-| Ease of use | four interface languages (Chinese and Tamil still need review by a native speaker), plain-words mode, voice typing and read aloud where the browser supports them. |
+| Ease of use | four interface languages (Chinese and Tamil still need review by a native speaker), the chosen language is remembered between pages (in this browser only), plain-words mode, voice typing and read aloud where the browser supports them. |
 | Photo, PDF or Word file | reads the words, dates and amounts, for you to check and edit instead of typing. |
 | Where to go | verified office details by state, process stages and calendar reminders. |
 | Learn pages | one page per topic, built from the verified facts (`frontend/learn/`). |
 | Telegram bot | optional, in four languages (`/bm`, `/zh`, `/ta`, `/en`), see `docs/TELEGRAM.md`. |
-| Offline demo | recorded sample answers for the 11 examples in English and Malay, shown with a badge when the service cannot answer (see `docs/LEASE.md`). |
+| Offline demo | recorded sample answers for the 11 examples in English and Malay, shown with a badge when the service cannot answer (see `docs/LEASE.md`). Their case dates move to today, so the letter and the deadline match the example's date. |
 | Trust and privacy pages, | and an anonymous usage count page. |
 | Installable | web app with a cached shell for weak signal. |
 | Gavel intro and guided tour | A 3-second court-gavel intro once per session, then an optional 30-second, 7-step tour (`frontend/intro.js`, `frontend/tour.js`). Both can be skipped. |
@@ -119,7 +132,7 @@ sequenceDiagram
   participant B as Bedrock
   P->>W: Types what happened and agrees to share
   W->>A: POST /analyze
-  A->>L: Request (throttled, WAF)
+  A->>L: Request (throttled, daily cap)
   L->>L: Picks verified facts for the topic
   L->>B: Facts and question, structured tool call, Guardrails
   B-->>L: Rights with fact IDs
@@ -164,7 +177,7 @@ Model: global.anthropic.claude-haiku-4-5-20251001-v1:0. Generated from `frontend
 - Nothing you type is stored. Logs hold counts and metadata only.
 - Your text goes only to Amazon Bedrock for the AI step, and only after you tick the consent box. The models are `global.` inference profiles, so that step may be processed outside Malaysia.
 - No accounts, no cookies for tracking, no third-party scripts or fonts. The content security policy allows only this site and its own API.
-- Amazon Bedrock Guardrails, API throttling and AWS WAF are on. See `docs/SECURITY.md`.
+- Amazon Bedrock Guardrails and API throttling are on, with a daily cap of 200 calls to the main function. AWS WAF is in the template but off on the live stack, because its fixed daily charge does not fit the USD 20 sandbox budget. See `docs/SECURITY.md`.
 
 ## Tech stack
 Static HTML, CSS and vanilla JavaScript (no build step) on CloudFront and a private S3 bucket; API Gateway; Python 3.12 on AWS Lambda (standard library and boto3 only); Amazon Bedrock (Claude Haiku 4.5, fallback Nova 2 Lite); AWS SAM/CloudFormation; unittest, ruff, html-validate and gitleaks in CI.

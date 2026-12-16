@@ -687,6 +687,55 @@ html[data-theme=light]{--bar1:#13406F;--bar2:#3b7bc4}
 [data-page]>h1,[data-page]>.tiles,[data-page]>section{grid-column:1/-1}
 [data-page]>section{margin-bottom:0}
 
+/* ---- Examples vs Learn (7 Dec 2026) ----
+   Examples ("Or start from an example") are actions: raised 3D buttons that press down, with a gold arrow badge.
+   Learn your rights are pages to read: a flat list with a gold edge and a chevron. Arrows, not words, so every language works. */
+#chips .chip{position:relative;overflow:visible}
+html:not([data-theme=light]) #chips .chip{background:linear-gradient(160deg,#21548d 0%,#173e6c 55%,#11305a 100%)!important;border:1.5px solid rgba(232,196,74,.6)!important;
+  box-shadow:0 5px 0 #071730,0 12px 24px rgba(2,10,24,.45),inset 0 1px 0 rgba(255,255,255,.22)!important;color:#fff!important}
+html:not([data-theme=light]) #chips .chip:hover{border-color:#E8C44A!important;transform:translateY(-2px);box-shadow:0 7px 0 #071730,0 16px 30px rgba(2,10,24,.5),0 0 22px rgba(232,196,74,.28),inset 0 1px 0 rgba(255,255,255,.25)!important}
+html:not([data-theme=light]) #chips .chip:active{transform:translateY(4px);box-shadow:0 1px 0 #071730,0 4px 10px rgba(2,10,24,.4),inset 0 2px 8px rgba(0,0,0,.35)!important;transition-duration:.08s}
+html[data-theme=light] #chips .chip{background:linear-gradient(160deg,#ffffff 0%,#eef3fa 100%)!important;border:1.5px solid #c79a22!important;
+  box-shadow:0 5px 0 #b9cbe2,0 10px 20px rgba(19,64,111,.14)!important;color:#0B1D33!important}
+html[data-theme=light] #chips .chip:hover{transform:translateY(-2px);box-shadow:0 7px 0 #b9cbe2,0 14px 26px rgba(19,64,111,.18)!important}
+html[data-theme=light] #chips .chip:active{transform:translateY(4px);box-shadow:0 1px 0 #b9cbe2,0 3px 8px rgba(19,64,111,.15)!important;transition-duration:.08s}
+html:is([data-theme],:not([data-theme])) #chips .chip::after{content:"\2192";display:flex!important;align-items:center;justify-content:center;position:absolute;inset:9px 9px auto auto!important;
+  width:24px;height:24px;border-radius:50%;background:#E8C44A;color:#0B1D33;font:700 14px/1 Ubuntu,system-ui,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:transform .2s}
+html[data-theme=light] #chips .chip::after{background:#13406F;color:#fff}
+#chips .chip:hover::after{transform:translateX(2px)}
+
+html:is([data-theme],:not([data-theme])) #learnList{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:62px!important}
+html:is([data-theme],:not([data-theme])) #learnList .chip:nth-child(n){grid-column:auto!important;grid-row:auto!important;flex-direction:row!important;justify-content:flex-start!important;
+  gap:12px!important;padding:0 16px!important;text-align:left;font-weight:600;border-radius:14px!important}
+html:is([data-theme],:not([data-theme])) #learnList .chip svg{width:22px;height:22px;flex:0 0 auto}
+html:not([data-theme=light]) #learnList .chip{background:rgba(8,24,46,.72)!important;border:1px solid rgba(143,178,222,.28)!important;border-left:4px solid #E8C44A!important;box-shadow:none!important;color:#e3ebf6!important}
+html:not([data-theme=light]) #learnList .chip:hover{background:rgba(20,48,84,.9)!important;border-color:rgba(232,196,74,.55)!important;border-left-color:#E8C44A!important;transform:translateX(3px)}
+html[data-theme=light] #learnList .chip{background:rgba(255,255,255,.55)!important;border:1px solid #c3d2e5!important;border-left:4px solid #13406F!important;box-shadow:none!important;color:#0B1D33!important}
+html[data-theme=light] #learnList .chip:hover{background:#fff!important;transform:translateX(3px)}
+html:is([data-theme],:not([data-theme])) #learnList .chip::after{content:"\203A";display:block!important;position:static;margin-left:auto;font-size:26px;line-height:1;color:#E8C44A;transition:transform .2s}
+html[data-theme=light] #learnList .chip::after{color:#13406F}
+#learnList .chip:hover::after{transform:translateX(3px)}
+#learnList .chip:active{transform:translateX(1px) scale(.98)}
+@media(max-width:640px){html:is([data-theme],:not([data-theme])) #chips .chip::after{inset:5px 5px auto auto!important;width:18px;height:18px;font-size:11px}
+  html:is([data-theme],:not([data-theme])) #learnList{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:56px!important}
+  html:is([data-theme],:not([data-theme])) #learnList .chip:nth-child(n){padding:0 12px!important;gap:8px!important;font-size:.86rem}}
+@media(prefers-reduced-motion:reduce){#chips .chip,#learnList .chip,#chips .chip::after,#learnList .chip::after{transition:none!important}}
+
+/* ---- Laws search box: a solid, readable field in dark mode ---- */
+html:not([data-theme=light]) main.wide .tools input{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23E8C44A' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 14px center,#0a1c35!important;
+  border:1.5px solid rgba(232,196,74,.55)!important;color:#fff!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.35)!important}
+html:not([data-theme=light]) main.wide .tools select{background-color:#0a1c35!important;background-image:none!important;border:1.5px solid rgba(232,196,74,.55)!important;color:#fff!important}
+html:not([data-theme=light]) main.wide .tools input::placeholder{color:#b4c4d8;opacity:1}
+html:not([data-theme=light]) main.wide .tools :is(input,select):focus{border-color:#E8C44A!important;box-shadow:0 0 0 3px rgba(232,196,74,.3),inset 0 2px 6px rgba(0,0,0,.35)!important;outline:none}
+
+/* ---- How it works, "What happens to a request": the steps sit on the card itself, with no extra box around them ---- */
+/* The panel rules above list "#out .card" inside :is(), which gives them id-plus-class weight; "#hw-none .a .b" (never matches) lifts this rule above them. */
+html:is([data-theme],:not([data-theme])) :is(#hw-none .a .b,ol.hw-flow){background:none!important;border:0!important;box-shadow:none!important;padding:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important}
+
+/* ---- Header: one even gap between every item (links, tour, language, theme) ---- */
+html:not(.menu-open) header .nav{gap:8px!important}
+html:not(.menu-open) header .navtour{margin-left:0!important}
+
 /* ---- Small print on the home page: larger and brighter so it can be read ---- */
 html .badgenote,html .notice{font-size:1rem!important;line-height:1.5;opacity:1!important;color:var(--v-ink)!important;font-weight:500}
 html .stepno,html .micnote,html .count,html .hero .small,html .hero .count{font-size:.92rem!important;line-height:1.5;color:var(--v-ink)!important;font-weight:500}
@@ -695,47 +744,10 @@ html:not([data-theme=light]) :is(.badgenote,.notice,.stepno,.micnote,.count){tex
 html:not([data-theme=light]) textarea::placeholder,html:not([data-theme=light]) input::placeholder{color:#a9bbd0;opacity:1}
 html[data-theme=light] textarea::placeholder,html[data-theme=light] input::placeholder{color:#55677d;opacity:1}
 
-/* ---- "Learn your rights" is a list of wide row tiles; the examples stay square icon tiles ---- */
-html #learnList{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:68px!important}
-html #learnList .chip,html #learnList .chip:nth-child(n){grid-column:span 1!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center;gap:14px!important;padding:0 18px!important;text-align:left;font-size:.95rem!important;border-radius:18px!important}
-html #learnList .chip:nth-child(5n+1){grid-column:span 2!important}
-html #learnList .chip:last-child:nth-child(5n+1){grid-column:1/-1!important}
-html #learnList .chip svg{flex:none;box-sizing:border-box;width:40px;height:40px;padding:9px;border-radius:50%;background:rgba(232,196,74,.14);border:1px solid rgba(232,196,74,.45);stroke:#E8C44A}
-html[data-theme=light] #learnList .chip svg{background:rgba(19,64,111,.08);border-color:rgba(19,64,111,.3);stroke:#13406F}
-@media(max-width:767px){
-html #learnList{grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:62px!important}
-html #learnList .chip,html #learnList .chip:nth-child(n),html #learnList .chip:last-child:nth-child(5n+1){grid-column:1/-1!important}
-}
-
-/* ---- Header: every gap is the same (8 px; 4 px in Tamil, where the labels are long) ---- */
-html .navbar,html .nav{gap:8px}
-html[lang=ta] .navbar,html[lang=ta] .nav{gap:4px}
-html.menu-open .nav{gap:10px}
-
-/* ---- Learn your rights: outlined pills with an arrow, so they read differently from the filled example tiles ---- */
-html #learnList .chip,html #learnList .chip:nth-child(n){background:transparent!important;background-image:none!important;border:1.5px solid rgba(232,196,74,.55)!important;border-radius:999px!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0 20px 0 12px!important}
-html #learnList .chip::after{display:block!important;content:"\2192";margin-left:auto;font-size:1.25rem;line-height:1;color:#E8C44A;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
-html #learnList .chip:hover{background:rgba(232,196,74,.14)!important;border-color:#E8C44A!important}
-html #learnList .chip:hover::after{transform:translateX(5px)}
-html[data-theme=light] #learnList .chip,html[data-theme=light] #learnList .chip:nth-child(n){background:transparent!important;border:1.5px solid rgba(19,64,111,.45)!important;box-shadow:none!important}
-html[data-theme=light] #learnList .chip::after{color:#13406F}
-html[data-theme=light] #learnList .chip:hover{background:rgba(19,64,111,.08)!important;border-color:#13406F!important}
-@media(prefers-reduced-motion:reduce){html #learnList .chip::after{transition:none}}
-html header .navtour{margin-left:0!important}
-html #learnList .chip::after{position:static!important;inset:auto!important;width:auto!important;height:auto!important;background:none!important;opacity:1!important;flex:none}
-
-/* ---- Learn your rights pills: a soft dark fill so the words stay readable over the courthouse ---- */
-html:not([data-theme=light]) #learnList .chip,html:not([data-theme=light]) #learnList .chip:nth-child(n){background:rgba(8,22,42,.72)!important;color:#fff!important;font-weight:700}
-html:not([data-theme=light]) #learnList .chip:hover{background:rgba(40,52,40,.78)!important}
-html[data-theme=light] #learnList .chip,html[data-theme=light] #learnList .chip:nth-child(n){background:rgba(255,255,255,.82)!important}
-html[data-theme=light] #learnList .chip:hover{background:#fff!important}
-html #learnList .chip{text-shadow:none}
-
 /* ---- "Or start from an example" and "Learn your rights" each sit on a big glass panel, like the question form ---- */
 html #examples,html .content>.learn{position:relative;padding:22px!important;border-radius:26px;margin-bottom:24px}
 html #examples h2,html .learn>h2{margin:0 0 14px}
 html #examples .chips,html .learn .chips{margin:0!important}
 html:not([data-theme=light]) :is(#examples,.content>.learn){background:var(--gloss),var(--glass)!important;border:1px solid rgba(255,255,255,.24);box-shadow:0 12px 28px rgba(2,10,24,.3),var(--rim);-webkit-backdrop-filter:blur(8px) saturate(190%) brightness(1.08);backdrop-filter:blur(8px) saturate(190%) brightness(1.08)}
 html[data-theme=light] :is(#examples,.content>.learn){background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.5))!important;border:1px solid rgba(255,255,255,.9);box-shadow:0 12px 32px rgba(19,64,111,.14),inset 0 1px 0 #fff,inset 0 0 0 1px rgba(19,64,111,.06);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%)}
-html:not([data-theme=light]) #learnList .chip,html:not([data-theme=light]) #learnList .chip:nth-child(n){background:rgba(8,22,42,.5)!important}
 @media(max-width:560px){html #examples,html .content>.learn{padding:16px!important;border-radius:22px}}

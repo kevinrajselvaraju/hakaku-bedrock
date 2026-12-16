@@ -289,3 +289,26 @@ class TestLightDeadlineRing(unittest.TestCase):
         css = read("v4.css")
         for needle in ("html[data-theme=light] .ringtxt b{color:#0B1D33!important}", "html[data-theme=light] .ring .track{stroke:rgba(19,64,111,.14)!important}", "html[data-theme=light] .deadline.open .ring{color:#13663c!important}"):
             self.assertIn(needle, css)
+
+class TestRememberLanguage(unittest.TestCase):
+    def test_language_choice_is_kept_between_pages(self):
+        js = read("nav.js")
+        for needle in ("hakaku_lang", "localStorage.setItem(LANG_KEY, lang())", "function restoreLang()", "sel.dispatchEvent(new Event('change'"):
+            self.assertIn(needle, js)
+
+    def test_language_in_the_link_wins_and_only_the_choice_is_stored(self):
+        js = read("nav.js")
+        self.assertIn("new URLSearchParams(location.search).get('lang')", js)
+        self.assertIn("var want = asked || savedLang();", js)
+        self.assertNotIn("situation", js[js.index("LANG_KEY"):])
+
+
+class TestDemoDatesReplay(unittest.TestCase):
+    def test_sample_case_dates_move_to_today_but_law_dates_do_not(self):
+        html = read("index.html")
+        self.assertIn("render(replay(d),true)", html)
+        body = html[html.index("function replay(d){"):html.index("function fallback(s){")]
+        self.assertIn("['today','event_date','deadline','deadlines','letter','whatsapp']", body)
+        for untouched in ("law_refs", "sources", "facts_checked"):
+            self.assertNotIn(untouched, body)
+        self.assertIn("var SHIFT_MON=", html)

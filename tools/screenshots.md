@@ -8,18 +8,13 @@ Start the site locally first:
 python -m http.server 8123 --directory frontend
 ```
 
-Then, from the repository root (PowerShell):
+Then, from the repository root:
 
 ```
-$edge = "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
-& $edge --headless=new --disable-gpu --hide-scrollbars --virtual-time-budget=7000 --window-size=375,812  --screenshot="$PWD\docs\screenshots\home-375.png"   http://localhost:8123/
-& $edge --headless=new --disable-gpu --hide-scrollbars --virtual-time-budget=7000 --window-size=1440,900 --screenshot="$PWD\docs\screenshots\home-1440.png"  http://localhost:8123/
-& $edge --headless=new --disable-gpu --hide-scrollbars --virtual-time-budget=7000 --window-size=375,812  --screenshot="$PWD\docs\screenshots\laws-375.png"   http://localhost:8123/laws.html
-& $edge --headless=new --disable-gpu --hide-scrollbars --virtual-time-budget=7000 --window-size=1440,900 --screenshot="$PWD\docs\screenshots\laws-1440.png"  http://localhost:8123/laws.html
+python tools/screenshots.py
 ```
 
-`--virtual-time-budget=7000` lets the 3-second intro finish before the picture is taken. The "New here? Take a tour" card in the corner is real: it appears on a first visit.
+It writes `home`, `answer` and `laws` at 375 x 812 (phone) and 1440 x 900 (desktop) into `docs/screenshots/`. It uses headless Microsoft Edge through its DevTools port (set `EDGE` to another Chromium browser if needed), skips the intro and tour, taps the **Work** example for the answer, waits for animations to finish, and hides the scrollbar so the page fills the frame.
 
 Social preview (1280 x 640): put `docs/banner.svg` inside a 1280 x 640 page and take a screenshot with `--window-size=1280,640`, then save it as `docs/social-preview.png`.
 
-The answer screen is not captured here because it needs a typed case. Take it by hand with `?demo=1`.
