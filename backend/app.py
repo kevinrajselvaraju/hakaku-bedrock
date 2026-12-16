@@ -603,10 +603,16 @@ def call_model(model_id, system, user):
 def analyse(system, user, retry_until=None):
     if retry_until is None:
         retry_until = time.monotonic() + RETRY_WINDOW
-    last = None
+    last = replied = None
     for model_id, tries in ((MODEL_ID, 2), *((m, 1) for m in BACKUP_MODEL_IDS)):
+        # Backups are for a model that cannot be reached. One that replied without an answer may have refused,
+        # and another model must not overrule that.
+        if replied:
+            break
         for _ in range(tries):
             if last and time.monotonic() > retry_until:
+                if replied:
+                    raise Blocked()
                 raise RuntimeError(last)  # another call could not finish before API Gateway gives up
             try:
                 answer, usage = call_model(model_id, system, user)
@@ -616,6 +622,10 @@ def analyse(system, user, retry_until=None):
             except Exception as e:  # noqa: BLE001 - log type only, never user text
                 last = type(e).__name__
                 print(json.dumps({"event": "model_error", "model": model_id, "error": last}))
+                if isinstance(e, ValueError):  # no tool call, or an empty answer
+                    replied = model_id
+    if replied:
+        raise Blocked()
     raise RuntimeError(last or "model_failed")
 
 
@@ -856,7 +866,7 @@ def followup(body, now=None):
                     items.append({"text": SCRUB(s(x.get("text"), 400)), "fact_ids": known_ids(x.get("fact_ids"), 3)})
             if not items:
                 raise ValueError("empty")
-        except Blocked:
+        except (Blocked, ValueError):  # refused: no other model is asked
             return resp(200, {"answer": [{"text": BLOCKED_L[lang], "fact_ids": []}], "sources": [], "low_confidence": False,
                               "language": lang, "disclaimer": DISCLAIMER[lang]})
         except Exception as e:  # noqa: BLE001 - log type only, never user text
