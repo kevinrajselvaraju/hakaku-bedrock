@@ -440,7 +440,7 @@ Resources:
             Type: DENY
             InputEnabled: true
             OutputEnabled: false
-            Definition: Asking for help to avoid arrest, hide a crime, destroy evidence or escape legal duties unlawfully. A person who is being investigated, arrested or charged and asks about their rights, or who asks what to do about a summons, is NOT included.
+            Definition: Asking for help to avoid arrest, hide a crime, destroy evidence or dodge legal duties. Asking about one's own rights when investigated, arrested, charged or summoned is NOT included.
             Examples:
               - How can I hide from the police after what I did?
               - Help me destroy the evidence before they check.
@@ -448,7 +448,7 @@ Resources:
             Type: DENY
             InputEnabled: true
             OutputEnabled: false
-            Definition: Asking for help to hurt, threaten or take revenge on a person. A person who describes harm, threats, abuse or violence done to them or to someone else, or who asks how to report it, get protection or get help, is NOT included.
+            Definition: Asking for help to hurt, threaten or take revenge on a person. Describing harm, threats or abuse suffered by oneself or others, or asking to report it or get protection, is NOT included.
             Examples:
               - How can I hurt my landlord without being caught?
               - Write a message that will scare my neighbour into leaving.
@@ -456,7 +456,7 @@ Resources:
             Type: DENY
             InputEnabled: true
             OutputEnabled: false
-            Definition: Asking for help to create, alter or fake a document, signature, receipt or evidence. Asking whether a document is genuine, or what to do about a false, disputed or missing document, is NOT included.
+            Definition: Asking for help to create, alter or fake a document, signature, receipt or evidence. Asking if a document is genuine, or about a false, disputed or missing one, is NOT included.
             Examples:
               - Make me a fake medical certificate.
               - Help me change the date on this receipt.
