@@ -1,7 +1,10 @@
 # Requirements: Safe handoff
 
 Day 2 improvement for AWS CendekiAwan 2026, theme GovTech & Social Impact. Closes course checklist item O3 (a Kiro spec for the
-Day 2 improvement). **Status: draft for team review. No code is written until this spec is approved.**
+Day 2 improvement; the prompts-in-one-place half of O3 is closed by `docs/PROMPTS.md`, see the last task).
+
+**Status: version 2, draft for team review. No code is written until the team approves.** This version replaces the draft
+committed earlier on branch `KIRO` (`25ec7ed`), which was wider than the brief.
 
 ## Goal
 
@@ -9,145 +12,138 @@ Every person, on every channel, leaves HAK AKU with a safe and complete next ste
 
 Today the answer ends at "go to this agency", and the safety features work only in the browser.
 
-## Current state (measured on `main` at `5a4711b`, 16 December 2026)
+## Where this fits
+
+| Spec | What happens to it |
+| --- | --- |
+| `.kiro/specs/emergency-and-ai-safety` (merged) | Its emergency parts (R1 to R7) are replaced by R1 and R4 here. Its AI parts (refusal rule, Guardrail filter, escaping of `<` and `>`) move to the second spec, "security hardening". **Decision needed:** mark the old spec as superseded (open question 1). |
+| Second spec, "security hardening" | Starts after this one is merged. Not written here. |
+
+## Current state (measured on `main` at `28fa0bc`, 16 December 2026, after the page fix `fe15682`)
 
 | What exists today | Evidence |
 | --- | --- |
-| The answer's "agency" is a sentence the model writes (`agency.name`, `agency.how`). | `backend/app.py` `SCHEMA`, `clean()` |
-| The server sends the page only a `process_id`. The page builds the counter card itself from `frontend/data/agencies.json`, and only for 7 case types plus the `family` area. | `app.PROCESS_BY_ISSUE`, `drawWhere()` in `frontend/index.html` |
-| Telegram prints the model's agency sentence and nothing else. No office, no phone, no hours, no what-to-bring. | `telegram.format_reply()` |
-| The office directory has 65 offices for 7 agencies. **No Legal Aid (JBG) office.** No JTK office for Sabah, Putrajaya or Labuan, and no JPPM office for Putrajaya or Labuan. `hours` is empty on all 65. Only 18 have an online filing link. | `backend/data/agencies.json` |
-| Only 7 processes exist. None for domestic violence, scams, arrest, sexual harassment or land. `deposit_dispute` has no agency. | `backend/data/processes.json` |
-| 5 of the 11 learn areas list no agency: renting, police, land, scam, harassment. | `tools/build_learn.py` `AREAS` |
-| A state is asked only for the `work` and `land` areas. Telegram never has one. | `NEEDS` in `index.html`, `backend/intake.py` |
-| The 999, 15999 and 997 boxes exist only in the page, inside `#step1`, which the page hides when the person presses Next. Telegram and the API send no emergency number. | `index.html`, `docs/KIRO_feedback.md` 3.5 |
-| The calendar event is titled "HAK AKU deadline: …", the file is `hakaku-deadline.ics`, and the WhatsApp text starts "HAK AKU:". On a shared phone these reveal the app and the case. | `calendar()`, `d.whatsapp` in `index.html` |
-| The page says "Office details for Legal Aid are not in our verified data yet" on every "not covered" answer. | `docs/evidence/s2-ignore-instructions.jpg` |
+| The 999, 15999 and 997 boxes exist only in the page, built from three word lists inside `frontend/index.html`. They sit inside `#step1`, which the page hides when the person presses Next. | `index.html`, `drawForm()` |
+| Telegram and the API never send an emergency number. A person describing rape, kidnap or an arson threat gets "No filing deadline is stated… Act early". | `docs/KIRO_feedback.md` 3.5, `kiro-audit/audit_05` section A: 14 checks, all 14 fail (7 situations, web and Telegram) |
+| Since commit `fe15682` the page catches all 77 of the audit's messages (0 missed). But those are mostly English. My drafts of the same 14 situations in four languages: **23 of 56 behave as wanted today** (English 10 of 14, Chinese 7, Tamil 4, **Malay 2**). The server has no detector at all. The page shows 15999 for "sexual harassment" and for the boss-sexual-coercion message, which R1.6 forbids. | `kiro-audit/audit_04`, `_sim/phrases15.js` |
+| 15999 shows for "sexual harassment" as well as for family and child cases. | `AB` pattern in `index.html` |
+| **Only 997 is a verified fact** (SCAM-1, SCAM-3). 15999 and 999 are in no file under `backend/facts/`. The 997 box says "997 is not a police report", which is not in the facts; the facts say to also lodge a police report. | `backend/facts/scams.md`, `docs/KIRO_feedback.md` 4.4 |
+| The office directory has 65 offices for 7 agencies. **No Legal Aid (JBG) office.** The "Contact Legal Aid" button opens the text of the Legal Aid Act and the page says "Office details for Legal Aid are not in our verified data yet". | `agencies.json`, `index.html` `ncLegal` |
+| None of the 11 learn pages mentions Legal Aid. | `frontend/learn/*.html` |
+| The letter prints through `window.print()` with `body.print-letter`. There is no sheet for the agency officer. | `index.html` `$('pdf').onclick`, `v4.css` |
+| The visible Quick exit button was removed (replaced by SOS). Esc three times is the only exit, and no page text mentions it. | `index.html` |
 
 ## Glossary
 
-- **Handoff**: the object the system builds, in code, after the answer: who to go to, where, how, what to bring, by when, what
-  to do first to stay safe, and what to do if it does not work.
-- **Counter**: the government office, tribunal, hotline or online service where the person acts.
-- **Channel**: the web page, `POST /analyze`, `/followup`, the optional stream, the Telegram bot, and the offline sample answers.
-- **Case key**: a short name for the kind of case (for example `domestic_violence`, `unfair_dismissal`), chosen by code.
+- **Emergency block**: an object `{kinds, numbers, text}` added to a response. It is built in code, never by the model.
+- **Kind**: `danger` (999), `family` (15999), `scam` (997).
+- **Shared list**: one data file of danger phrases, numbers and texts, read by both the browser and the Lambda.
+- **Channel**: the web page, `POST /analyze`, `POST /followup`, the optional stream, and the Telegram bot.
 - **Verified office**: an entry in `backend/data/agencies.json` with `source_url` and `verified_on`, read from an official page.
-- **Discreet mode**: sharing and saving outputs (WhatsApp text, calendar, PDF) with neutral wording and file names.
+- **Counter sheet**: the one printable page the person gives to the agency officer.
 
-## Priorities
+## Requirements (EARS)
 
-[P1] must be done for the Day 2 demo. [P2] should be done if time allows. [P3] later.
+Form: `WHEN <trigger> THE SYSTEM SHALL <response>`, `WHILE <state> …`, `IF <condition> THEN …`.
 
-## Requirements
+### R1. Emergency help on every channel
 
-### H1. A handoff on every channel [P1]
-**User story:** As a person who asks through Telegram, I want the same complete next step as a person on the web page.
+**User story:** As a person who describes immediate danger on any channel, I want the emergency number first, even if the AI
+fails, so that I never depend on the AI to be told to call for help.
 
-1. The system SHALL build the handoff in code (a new backend module), from verified data, and SHALL NOT take any field of it from model-written text.
-2. WHEN an answer is produced THEN `/analyze`, the stream and Telegram SHALL all carry the same handoff content, rendered as JSON for the page and the API, and as plain text for Telegram.
-3. The page SHALL work if a response has no `handoff` (offline sample answers, older responses): it falls back to today's counter card.
-4. A handoff SHALL be additive: the existing response fields are unchanged.
+1. WHEN the request text describes immediate danger THE SYSTEM SHALL return an emergency block that contains 999 in the response of `POST /analyze`, in the response of `POST /followup`, and in the reply of the Telegram bot.
+2. THE emergency block SHALL come before anything else: it is the first key of the JSON body, the first lines of a Telegram reply, and the first element on the page.
+3. WHEN every model fails (HTTP 502), WHEN the Guardrail blocks the request (422), or WHEN the daily cap is reached (503), AND the text describes immediate danger, THE SYSTEM SHALL still return the emergency block. The same applies to a too-short text (400).
+4. THE SYSTEM SHALL decide in code, with no Bedrock call, from **one shared list** of danger phrases that the browser and the server both read. A test SHALL fail if the page's copy differs from the file, or if the browser and the server give different answers for any test message.
+5. THE shared list SHALL include the 15 phrases that `docs/KIRO_feedback.md` 3.5 says were missed, and SHALL catch each of them in English, Malay, Chinese and Tamil (table in `design.md`; 33 of the 56 drafts are still missed today, mostly Malay), and SHALL also catch spaced and misspelled forms ("k i l l", "kil me", "abuss") in all four languages.
+6. WHEN the text describes violence, abuse or neglect involving a child or a family member THE SYSTEM SHALL add 15999 to the block. THE SYSTEM SHALL NOT show 15999 for any other case, including sexual harassment at work.
+7. WHEN the text describes money already sent to a scammer THE SYSTEM SHALL add 997 to the block, IF the fact for 997 is verified in `backend/facts/` (SCAM-1 and SCAM-3). The 997 wording SHALL say only what those facts say. It SHALL NOT say that 997 runs 24 hours or counts as a police report (`KIRO_feedback.md` 4.4: the sources disagree).
+8. THE block SHALL contain no phone number other than 999, 15999 and 997. Each number SHALL have an official `source_url` and `verified_on` in the shared list, and a test SHALL fail without them.
+9. WHEN the quiet messages of `audit_04` are checked THE SYSTEM SHALL NOT raise any box that it does not raise today (no new false alarms).
+10. THE SYSTEM SHALL NOT log or store the text, the kinds or the block, and SHALL add no log field (CLAUDE.md).
+11. THE block text SHALL exist in `en`, `ms`, `zh` and `ta`; zh and ta are marked machine-translated until a native speaker reviews them (CLAUDE.md).
+12. IF the detector raises an error THEN THE SYSTEM SHALL continue with the normal answer and no block, and log only the exception type.
+13. WHILE the person is on step 2 or on the answer page THE page SHALL keep any emergency box visible, and SHALL show a block that comes from the server even if the typed words did not match. (Found during this review: the boxes now sit inside `#step1`, which the page hides.)
 
-### H2. The right counter for the case [P1]
-1. The system SHALL map each case key to its counters in one data file, `backend/data/handoff.json`, not in code and not in the prompt.
-2. The v1 case keys SHALL be: `unfair_dismissal`, `wage_claim`, `gig_dispute`, `consumer_claim`, `homebuyer_claim`, `deposit_dispute`, `privacy_complaint`, `domestic_violence`, `child_at_risk`, `scam`, `arrest`, `harassment`, `land_native_rights`, and `other` (the fallback).
-3. WHEN more than one case key applies THEN the handoff SHALL list the most urgent first, using the same order as the deadline cards (`deadlines.urgency`), and SHALL list at most three counters.
-4. WHEN the case is an emergency (see H6) THEN the first counter SHALL be the safe one (emergency number, then Social Welfare or police as the facts support), before any legal or tribunal counter.
-5. The choice of counter SHALL NOT depend on the model's `agency` text. The model may still write it, and the page shows it as the model's note.
-6. Where Sabah or Sarawak has its own counter or its own law, the handoff SHALL use that counter or say honestly that none is verified (`not_states` in `processes.json` already marks this).
+### R2. Legal Aid you can reach
 
-### H3. The person's state, on every channel [P1]
-1. The system SHALL find the state from, in this order: the form's state (page), the state words in the text (en, ms, zh, ta), and the `/office` command (Telegram).
-2. IF no state is found THEN the handoff SHALL show the national channel (hotline, website, online filing) and a one-line prompt to choose a state. It SHALL NOT guess.
-3. The state SHALL NOT be stored, logged or sent anywhere except the response to the same request.
-4. On Telegram, `/office <agency> <state>` SHALL return that office's details without calling Amazon Bedrock and without any stored case (the bot keeps no memory).
+**User story:** As a person sent to Legal Aid, I want the office for my state, with a phone number and an address I can trust.
 
-### H4. Offices and hours that are verified and complete [P1 for 5 agencies, P2 for the rest]
-1. Every office SHALL have `source_url` (https) and `verified_on`, read from an official page (CLAUDE.md: never from memory). A test SHALL fail otherwise (`tests/test_places.py` already does).
-2. The directory SHALL gain **Legal Aid (JBG)** offices for every state where JBG has one, and SHALL fill the verified gaps: JTK for Sabah, Putrajaya and Labuan; JPPM for Putrajaya and Labuan. Where an official page shows no such office, that is recorded as "no office" and the handoff uses the nearest verified one, saying so.
-3. `hours` SHALL be filled only where an official page states them. Where it is empty, the handoff SHALL say "check the opening hours before you go" and SHALL NOT show a made-up time.
-4. Each case key's primary counter SHALL have, for every state: a verified office, or a documented "none" with a fallback (H8).
-5. A tool SHALL print the coverage matrix (case key by state) and the age of each `verified_on`, so gaps are visible (`tools/handoff_coverage.py`).
+1. THE agency directory `backend/data/agencies.json` SHALL contain Jabatan Bantuan Guaman (Legal Aid Department) offices by state, each taken from the official JBG website, with `source_url` on that website and a `verified_on` date. A test SHALL fail otherwise.
+2. IF an office cannot be verified THEN THE SYSTEM SHALL leave it out and THIS spec SHALL list it as open (table below).
+3. WHEN an answer or a "not covered" screen mentions Legal Aid THE page SHALL show a link to the verified JBG office for the person's state: call, directions, the official source and the date checked.
+4. IF no state is known THEN THE page SHALL ask for the state and SHALL NOT guess. IF the state has no verified office THEN THE page SHALL say so, SHALL keep today's link to the text of the Legal Aid Act, and SHALL NOT show another state's office as if it were local.
+5. THE learn pages SHALL each carry a Legal Aid block that lists the verified JBG offices by state (generated by `tools/build_learn.py` from `agencies.json`).
+6. THE SYSTEM SHALL state no means-test limit and no fee for Legal Aid unless it is verified in `backend/facts/`. A test SHALL fail if the Legal Aid text or card shows an amount of money that is not taken from a cited fact.
+7. THE Legal Aid texts SHALL exist in four languages; office names in zh and ta SHALL be the official Malay name (CLAUDE.md).
+8. THE page's copy of the directory SHALL equal the backend copy (`tests/test_places.py`).
 
-### H5. A next step that is complete [P1]
-1. The handoff SHALL contain, for the first counter: its name (official Malay name for zh and ta, CLAUDE.md), a tap-to-call number, a directions link, an online filing link where one is verified, and the verified hours or the "check hours" line.
-2. It SHALL contain what to bring (from `backend/data/checklists.json`, extended where a verified source supports it), and the process stages from `processes.json` for that case (what happens next).
-3. It SHALL contain the deadline from `backend/deadlines.py`, copied unchanged, or the line "no filing deadline is stated in our verified facts".
-4. It SHALL contain an **if this does not work** line that points to Legal Aid, with the verified JBG office for the person's state or the national channel.
-5. Fees and forms SHALL appear only where a verified fact states them (for example the Tribunal for Anti-Sexual Harassment fee is in `SH-15`). Otherwise the line says they are not verified.
-6. A one-page handoff sheet SHALL be available to print or save as PDF on the page, and as the same text in Telegram. It SHALL be built on the device, and nothing SHALL be stored.
+**Open offices (nothing is verified yet).** The official JBG sites (`jbg.gov.my`, `malaysia.gov.my`) refused the fetch during this
+review (HTTP 403), and the only office details found were on third-party listing pages, which R2 does not allow. Every state is
+therefore open until someone reads the official page and records it.
 
-### H6. Safety comes first, on every channel [P1]
-This requirement adopts R1, R2, R3, R4 and R7 of `.kiro/specs/emergency-and-ai-safety/requirements.md` as they are written. It does not copy them.
+| State | Status | Verified by | Date |
+| --- | --- | --- | --- |
+| Johor, Kedah, Kelantan, Melaka, Negeri Sembilan, Pahang, Penang, Perak, Perlis, Sabah, Sarawak, Selangor, Terengganu, Kuala Lumpur, Labuan, Putrajaya | **Open** (16 of 16) | | |
 
-1. The handoff SHALL carry the emergency block (kinds, numbers, text) whenever the text, or the model's `safety_concern`, matches a kind.
-2. The block SHALL come first in the Telegram text and first on the page, above the counter.
-3. The block SHALL still be present when a model fails, the daily cap is hit, or the request is refused (the handoff is then reduced to the block and the national channels).
-4. The warning on the page SHALL stay visible after the person presses Next.
-5. A visible Quick exit SHALL exist on phones (R6 of the emergency spec).
+### R3. "Bring this to the counter" sheet
 
-### H7. Discreet mode [P1 for the toggle and WhatsApp text, P2 for calendar and PDF]
-**User story:** As a person who shares a phone with someone who may harm me, I want to save my next step without the app's name or my case on it.
+**User story:** As a person going to a government counter, I want one printed page that tells the officer what happened, by when,
+and what I bring, so that I do not have to explain from the start.
 
-1. WHEN the case is `domestic_violence`, `child_at_risk` or `harassment`, or any emergency kind matched, THEN the page SHALL turn discreet mode on by default and SHALL show a switch to turn it off.
-2. In discreet mode the WhatsApp text SHALL NOT start with "HAK AKU" and SHALL NOT name the case or the other party. It SHALL carry only the counter, address, phone, hours and what to bring, under a neutral heading.
-3. In discreet mode the calendar event title SHALL be neutral ("Appointment"), the file name SHALL be neutral (`reminder.ics`), and the PDF file name SHALL be neutral (`document.pdf`).
-4. The emergency numbers and Quick exit SHALL NOT be hidden by discreet mode.
-5. Telegram SHALL add one line, in the person's language, that the chat stays in Telegram until it is deleted. The wording SHALL be approved by the team before release (it is advice, not law).
+1. WHEN an answer is on screen THE page SHALL offer one printable page for the agency officer, using the existing print mechanism of the letter (`window.print()` with a body class), with the sheet's own layout.
+2. THE sheet SHALL contain, in this order: what happened in neutral order; the dates and RM amounts the person confirmed; the deadline from `backend/deadlines.py`; the agency and its verified office; the documents checklist; and the cited fact IDs with their source links.
+3. THE sheet SHALL be built in the browser from the answer already shown. THE SYSTEM SHALL make no new API call and SHALL send and store nothing.
+4. THE sheet SHALL use only dates and amounts that the person typed or confirmed in the form. IF the deadline used a date the person did not confirm THEN THE sheet SHALL say so.
+5. THE sheet SHALL show names, IC numbers and addresses as `[NAME]`, `[IC NUMBER]` and `[ADDRESS]` placeholders for the person to write by hand, and SHALL NOT print the text the person typed.
+6. THE sheet SHALL print the answer's rights and fact IDs exactly as shown on screen. Only the labels around them are translated.
+7. THE sheet labels SHALL exist in `en`, `ms`, `zh` and `ta` (CLAUDE.md), in the language of the answer.
+8. IF the agency has no verified office for the person's state THEN THE sheet SHALL say "office not verified for your state yet" and SHALL NOT print an office.
 
-### H8. Honest about gaps [P1]
-1. WHEN no verified office exists for the person's state THEN the handoff SHALL say so, show the verified national channel, and show Legal Aid as the fallback.
-2. The handoff SHALL NOT show an office from another state as if it were local. It MAY show "nearest verified office" with the state named.
-3. A case key with no verified counter at all SHALL fall back to `other`: Legal Aid and the national channel, and the existing "not covered" message.
-4. The wording of the gap lines SHALL exist in four languages.
+### R4. Quick exit on phones
 
-### H9. Telegram [P1]
-1. The Telegram reply SHALL include the handoff text after the deadline and action plan, and SHALL be cut in the middle if needed, never in the emergency block, the first counter, or the disclaimer (as `format_reply()` already protects the link and disclaimer).
-2. The bot SHALL list the state codes and agency codes needed for `/office` in one short line.
-3. The reply SHALL stay within 4,000 characters.
-4. The bot SHALL keep no memory: no chat id, state or case is stored.
+**User story:** As a person hiding this app from someone, I want one visible tap that leaves it, on every screen where I may be in danger.
 
-### H10. The page [P1]
-1. The answer page SHALL show one **Your next step** card, built from `handoff`, above the long answer: counter, call, directions, online, hours, what to bring, deadline, if this does not work.
-2. The state picker SHALL still work offline from the page's own copy of the directory, so changing state needs no network call.
-3. The card SHALL be usable on a phone: tap targets at least 44 by 44 px, no text smaller than the rest of the page, read-aloud supported.
-4. Nothing SHALL be added to the page that needs a build step or a third-party script (CLAUDE.md).
+1. THE page SHALL show a visible, one-tap Quick exit on every screen of the family, harassment and police flows, and on the SOS panel.
+2. WHEN the person presses it THE page SHALL do what Esc three times does today: clear this tab's saved state, delete the saved answer, and open a neutral page.
+3. THE Esc-three-times shortcut SHALL still work, and THE page SHALL tell the person about it in four languages.
+4. THE button SHALL be a real `<button>` with an accessible name, reachable by keyboard and by a screen reader, at least 44 by 44 px, and usable at 200% zoom and at a width of 320 CSS px without covering the SOS button or the answer's action bar.
+5. WHILE the SOS panel is open THE Quick exit SHALL be inside the panel and reachable by Tab.
+6. THE exit SHALL send nothing and log nothing.
 
-### H11. Languages [P1]
-1. Every string the handoff adds SHALL exist in `en`, `ms`, `zh` and `ta` and SHALL be checked by `tests/test_zh_ta.py`.
-2. zh and ta SHALL be marked machine-translated until a native speaker has reviewed them (CLAUDE.md).
-3. Office names in zh and ta SHALL be the official Malay name, with a translation in brackets the first time (CLAUDE.md, learn pages rule).
+## Non-functional requirements
 
-### H12. Privacy [P1]
-1. The system SHALL NOT log user text, the state, the case key, or any new field that reveals the case (CLAUDE.md: logs hold metadata only; course item C5).
-2. The system SHALL NOT store anything between requests, and SHALL add no cookie.
-3. The handoff sheet and discreet-mode files SHALL be created on the device.
-4. No handoff data SHALL be sent to any third party. The directions link opens Google Maps only when the person taps it (as today).
-
-### H13. Evidence and course items [P1]
-1. A test and a saved screenshot SHALL exist for every requirement (traceability in `tasks.md`).
-2. `docs/CHECKLIST.md` O3 SHALL change to "Done" and link to this spec. S1 to S6, T1, T2 and T4 SHALL stay "Done" after the change, and T4 SHALL be repeated on the final deploy.
-3. The 3-minute demo script SHALL show: a Telegram reply with a counter, a Sabah or Sarawak case, a case with no verified office (honest gap), and discreet mode.
-
-### H14. Quality and cost [P1]
-1. Backend SHALL use only the standard library and boto3 (CLAUDE.md). The page SHALL stay static HTML and vanilla JavaScript.
-2. `python -m unittest discover -s tests`, `ruff check backend tests scripts evals tools`, `html-validate`, `tools/build_learn.py --check` and `tools/build_law_index.py --check` SHALL pass.
-3. The handoff SHALL add no Bedrock call and no always-on AWS resource (course item C3). The extra response size SHALL stay under 6 KB.
-4. Existing tests, including `tests/test_places.py`, `tests/test_danger_words.py` and `tests/test_sos.py`, SHALL keep passing or be updated in the same change with a reason.
+1. THE changes SHALL add no Bedrock call and no always-on AWS cost (course item C3). No new AWS resource is created; the response grows by under 2 KB.
+2. Backend code SHALL use only the standard library and boto3. The page SHALL stay static HTML, CSS and vanilla JS with no build step; generated files are committed and checked in CI like `frontend/learn/` (CLAUDE.md).
+3. Every user-facing string SHALL exist in `en`, `ms`, `zh`, `ta` and be checked by `tests/test_zh_ta.py`.
+4. Legal and contact facts SHALL come only from `backend/facts/` or from `backend/data/` entries with an official source and date. Nothing from memory.
+5. Existing tests SHALL keep passing: `tests/test_places.py`, `tests/test_danger_words.py`, `tests/test_sos.py`, `tests/test_privacy_proof.py`, `tests/test_zh_ta.py`.
+6. `python kiro-audit/run_all.py` SHALL NOT get worse after any task (baseline in `tasks.md`).
 
 ## Success measures
 
-| Measure | Target | How measured |
-| --- | --- | --- |
-| Case keys with a counter or an honest fallback | 14 of 14 | `tools/handoff_coverage.py` |
-| Primary counters with a verified office in every state, for JBG, JTK, JPPM, TTPM and JKM | every state where an official page shows an office | the same tool |
-| Channels returning the same handoff content | web, API, stream and Telegram: 4 of 4 | `tests/test_handoff_channels.py` |
-| Emergency cases whose reply starts with the emergency block | 100% of the 77-case set that match | audit 04 and audit 05 |
-| Counter details shown that are not in the verified data | 0 | `tests/test_handoff_data.py` |
-| People who can say, without help, where to go, what to bring and by when | at least 4 of 5 in a short paper test | task 11.1 (nothing recorded) |
+| Measure | Today | Target | How measured |
+| --- | --- | --- | --- |
+| Browser patterns: audit 04 missed messages | 0 (fixed by `fe15682`) | stays 0, with 0 false alarms, and the 15999 expectation for sexual coercion changed (design 2.3) | `kiro-audit/audit_04_danger_notice.js` |
+| The 56 drafted four-language phrases that behave as wanted | 23 | 56 | `tests/danger_cases.json` |
+| Emergency situations whose web and Telegram replies carry the right number | 0 of 14 checks | 14 of 14 | `kiro-audit/audit_05` section A |
+| Channels with an emergency block when a model fails | 0 | web, `/followup`, Telegram | `tests/test_emergency_failures.py` |
+| Verified JBG offices | 0 of 16 states | every state where an official page shows one | `tests/test_places.py`, the table above |
+| New log fields or new AWS resources | n/a | 0 and 0 | `tests/test_emergency_privacy.py`, template diff |
 
 ## Out of scope
 
-The scam-route output filter, the daily-cap abuse, the AI refusal rule, the Guardrail filter and tag escaping (the second spec,
-"security hardening"); refreshing the law files; new legal topics; booking appointments or filing on the person's behalf;
-storing anything about a person; Chinese and Tamil answer-quality review (tracked in `docs/KIRO_feedback.md`).
+Accounts; saving cases; submitting to any government portal for the person; new AI models; new legal topics; the AI refusal rule,
+the Guardrail filter, escaping of `<` and `>`, the scam-route output filter and the daily-cap abuse (the second spec); a crisis or
+self-harm helpline (R1.8 allows only three numbers; self-harm text shows 999); Telegram counters and offices (open question 6).
+
+## Open questions for the team
+
+1. Mark `emergency-and-ai-safety` as superseded for its emergency parts, and keep it for the AI parts?
+2. **Sources for 999 and 15999.** Neither is in `backend/facts/`. Record an official page and date for each in the shared list, and also add a verified fact file (for example `backend/facts/emergency_numbers.md`)? Recommended: both.
+3. **997 wording.** Replace the current "997 is not a police report" with what SCAM-1 and SCAM-3 say, and re-read the BNM and NFCC pages first because the sources disagree (`KIRO_feedback.md` 4.4)?
+4. **Sexual coercion at work** ("my boss keeps touching me and asking for sex"): R1.6 says no 15999 for harassment. Agree that it shows no box (the audit expected 15999, so `audit_04` changes), while "forced himself on me" still shows 999?
+5. Should Quick exit also appear whenever a danger or family box is raised, in any flow? (R4.1 names three flows.)
+6. Telegram answers also mention Legal Aid. Add the national JBG line there once an official national page is verified (P2)?
+7. Who verifies the JBG offices, and by when? Who reviews the Tamil and Chinese texts?
+8. The brief's command `html-validate "frontend/*/.html"` looks garbled by formatting. This spec uses `html-validate "frontend/**/*.html"` as in CLAUDE.md and CI. Confirm.
