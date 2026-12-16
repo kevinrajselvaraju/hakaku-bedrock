@@ -1,9 +1,9 @@
 {
- "run_date": "2026-12-06",
+ "run_date": "2026-12-16",
  "cases": 63,
  "pass_rate": 0.984,
- "citation_rate": 1.0,
- "avg_latency_ms": 8764,
- "model": "global.anthropic.claude-haiku-4-5-20251001-v1:0",
+ "citation_rate": 0.983,
+ "avg_latency_ms": 8444,
+ "model": "global.anthropic.claude-haiku-5-5",
  "source": "local handler"
 }

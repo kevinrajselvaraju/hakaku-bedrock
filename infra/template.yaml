@@ -5,7 +5,7 @@ Description: HAK AKU - Know Your Rights in Malaysia. Frontend on S3 + CloudFront
 Parameters:
   ModelId:
     Type: String
-    Default: global.anthropic.claude-haiku-4-5-20251001-v1:0
+    Default: global.anthropic.claude-haiku-5-5
   FallbackModelId:
     Type: String
     Default: global.amazon.nova-2-lite-v1:0
@@ -44,10 +44,7 @@ Parameters:
   AlertEmail:
     Type: String
     Default: ''
-    Description: Where alarm and budget emails go. Empty creates alarms without email and no budget.
-  MonthlyBudgetUsd:
-    Type: Number
-    Default: 20
+    Description: Where alarm emails go. Empty creates alarms without email.
   DailyCallLimit:
     Type: Number
     Default: 600
@@ -110,6 +107,7 @@ Resources:
           PROMPT_CACHE: !If [CacheOn, '1', '0']
           MODEL_ID: !Ref ModelId
           FALLBACK_MODEL_ID: !Ref FallbackModelId
+          LAST_MODEL_ID: global.openai.gpt-6-luna
           BEDROCK_REGION: !Ref AWS::Region
           ALLOWED_ORIGIN: !Ref AllowedOrigin
           DAILY_CALL_LIMIT: !Ref DailyCallLimit
@@ -131,10 +129,12 @@ Resources:
                 - bedrock:InvokeModel
                 - bedrock:InvokeModelWithResponseStream
               Resource:
-                - arn:aws:bedrock:*::foundation-model/anthropic.claude-haiku-4-5-*
+                - arn:aws:bedrock:*::foundation-model/anthropic.claude-haiku-5-5*
                 - arn:aws:bedrock:*::foundation-model/amazon.nova-2-lite-*
-                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.anthropic.claude-haiku-4-5-*
+                - arn:aws:bedrock:*::foundation-model/openai.gpt-6-luna*
+                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.anthropic.claude-haiku-5-5*
                 - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.amazon.nova-2-lite-*
+                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.openai.gpt-6-luna*
       Events:
         Analyze:
           Type: Api
@@ -199,6 +199,7 @@ Resources:
         Variables:
           MODEL_ID: !Ref ModelId
           FALLBACK_MODEL_ID: !Ref FallbackModelId
+          LAST_MODEL_ID: global.openai.gpt-6-luna
           BEDROCK_REGION: !Ref AWS::Region
           AWS_LAMBDA_EXEC_WRAPPER: /opt/bootstrap
           AWS_LWA_INVOKE_MODE: response_stream
@@ -227,8 +228,8 @@ Resources:
                 - bedrock:InvokeModel
                 - bedrock:InvokeModelWithResponseStream
               Resource:
-                - arn:aws:bedrock:*::foundation-model/anthropic.claude-haiku-4-5-*
-                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.anthropic.claude-haiku-4-5-*
+                - arn:aws:bedrock:*::foundation-model/anthropic.claude-haiku-5-5*
+                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.anthropic.claude-haiku-5-5*
 
   StreamLogGroup:
     Type: AWS::Logs::LogGroup
@@ -293,6 +294,7 @@ Resources:
         Variables:
           MODEL_ID: !Ref ModelId
           FALLBACK_MODEL_ID: !Ref FallbackModelId
+          LAST_MODEL_ID: global.openai.gpt-6-luna
           BEDROCK_REGION: !Ref AWS::Region
           GUARDRAIL_ID: !If [GuardrailOn, !GetAtt Guardrail.GuardrailId, '']
           GUARDRAIL_VERSION: !If [GuardrailOn, !GetAtt GuardrailVersion.Version, '']
@@ -311,10 +313,12 @@ Resources:
             - Effect: Allow
               Action: bedrock:InvokeModel
               Resource:
-                - arn:aws:bedrock:*::foundation-model/anthropic.claude-haiku-4-5-*
+                - arn:aws:bedrock:*::foundation-model/anthropic.claude-haiku-5-5*
                 - arn:aws:bedrock:*::foundation-model/amazon.nova-2-lite-*
-                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.anthropic.claude-haiku-4-5-*
+                - arn:aws:bedrock:*::foundation-model/openai.gpt-6-luna*
+                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.anthropic.claude-haiku-5-5*
                 - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.amazon.nova-2-lite-*
+                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.openai.gpt-6-luna*
             - Effect: Allow
               Action: ssm:GetParameter
               Resource: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${AWS::StackName}/telegram/*
@@ -619,24 +623,8 @@ Resources:
       TreatMissingData: notBreaching
       AlarmActions: !If [HasAlertEmail, [!Ref AlertTopic], !Ref AWS::NoValue]
 
-  Budget:
-    Type: AWS::Budgets::Budget
-    Condition: HasAlertEmail
-    Properties:
-      Budget:
-        BudgetType: COST
-        TimeUnit: MONTHLY
-        BudgetLimit:
-          Amount: !Ref MonthlyBudgetUsd
-          Unit: USD
-      NotificationsWithSubscribers:
-        - Notification:
-            NotificationType: ACTUAL
-            ComparisonOperator: GREATER_THAN
-            Threshold: 80
-          Subscribers:
-            - SubscriptionType: EMAIL
-              Address: !Ref AlertEmail
+  # No AWS::Budgets::Budget here: that resource type does not exist in ap-southeast-5 and fails the whole deploy.
+  # Create the budget once for the account instead (see docs/SECURITY.md).
 
 Outputs:
   ApiUrl:

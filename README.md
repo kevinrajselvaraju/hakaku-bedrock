@@ -119,7 +119,7 @@ flowchart LR
   U --> API[API Gateway, throttled]
   TG[Telegram, optional] --> API
   API --> L[AWS Lambda, Python 3.12]
-  L --> B[Amazon Bedrock: Claude Haiku 4.5, fallback Nova 2 Lite]
+  L --> B[Amazon Bedrock: Claude Haiku 5.5, fallback Nova 2 Lite]
   L --- F[Verified facts and deadline code]
 ```
 
@@ -168,9 +168,9 @@ Numbers come from `frontend/trust.json`, written by `evals/run.py` (see `docs/EV
 <!-- EVAL:START -->
 | Cases | Passed | Answers with a source | Average time | Run | Source |
 | ---: | ---: | ---: | ---: | --- | --- |
-| 63 | 98% | 100% | 8.8 s | 2026-12-06 | local handler |
+| 63 | 98% | 98% | 8.4 s | 2026-12-16 | local handler |
 
-Model: global.anthropic.claude-haiku-4-5-20251001-v1:0. Generated from `frontend/trust.json`.
+Model: global.anthropic.claude-haiku-5-5. Generated from `frontend/trust.json`.
 <!-- EVAL:END -->
 
 ## Privacy and security
@@ -180,7 +180,7 @@ Model: global.anthropic.claude-haiku-4-5-20251001-v1:0. Generated from `frontend
 - Amazon Bedrock Guardrails and API throttling are on, with a daily cap of 200 calls to the main function. AWS WAF is in the template but off on the live stack, because its fixed daily charge does not fit the USD 20 sandbox budget. See `docs/SECURITY.md`.
 
 ## Tech stack
-Static HTML, CSS and vanilla JavaScript (no build step) on CloudFront and a private S3 bucket; API Gateway; Python 3.12 on AWS Lambda (standard library and boto3 only); Amazon Bedrock (Claude Haiku 4.5, fallback Nova 2 Lite); AWS SAM/CloudFormation; unittest, ruff, html-validate and gitleaks in CI.
+Static HTML, CSS and vanilla JavaScript (no build step) on CloudFront and a private S3 bucket; API Gateway; Python 3.12 on AWS Lambda (standard library and boto3 only); Amazon Bedrock (Claude Haiku 5.5, fallback Nova 2 Lite); AWS SAM/CloudFormation; unittest, ruff, html-validate and gitleaks in CI.
 
 ## Repo structure
 ```

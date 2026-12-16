@@ -65,15 +65,25 @@ class TestExtractText(unittest.TestCase):
         self.assertIn("[PHONE]", body["text"])
         self.assertIn("text", sent["toolConfig"]["tools"][0]["toolSpec"]["inputSchema"]["json"]["properties"])
 
-    def test_summary_is_cleaned_and_readability_defaults_to_partly(self):
+    def test_readability_defaults_to_partly_and_a_word_file_is_clear(self):
         photo = {"media_type": "image/jpeg", "data": base64.b64encode(b"\xff\xd8\xffx").decode()}
-        summary = "A notice asking for RM2,400 by 30 November. Call 012-345 6789 or visit http://pay-now.xyz/a"
-        body = self.post(photo, {"text": "x", "summary": summary})[1]
-        self.assertIn("RM2,400 by 30 November", body["summary"])
-        for bad in ("012-345", "pay-now"):
-            self.assertNotIn(bad, body["summary"])
-        self.assertEqual(body["readability"], "partly")
+        body = self.post(photo, {"text": "x", "summary": "an explanation"})[1]
+        self.assertEqual((body["readability"], "summary" in body), ("partly", False))
         self.assertEqual(self.post(docx(para("dismissed")), {"readability": "none"})[1]["readability"], "clear")
+
+    def test_each_backup_model_is_tried_when_the_one_before_fails(self):
+        tried = []
+
+        def fail_twice(model_id, *args):
+            tried.append(model_id)
+            if len(tried) < 3:
+                raise RuntimeError("down")
+            return {"text": "x"}, {}
+
+        photo = {"media_type": "image/jpeg", "data": base64.b64encode(b"\xff\xd8\xffx").decode()}
+        with mock.patch.object(app, "converse_tool", fail_twice), mock.patch("builtins.print"):
+            r = app.handler({"httpMethod": "POST", "path": "/extract", "body": json.dumps({"attachment": photo})})
+        self.assertEqual((r["statusCode"], tried), (200, [app.MODEL_ID, *app.BACKUP_MODEL_IDS]))
 
     def test_names_and_addresses_never_come_back_from_a_file(self):
         photo = {"media_type": "image/jpeg", "data": base64.b64encode(b"\xff\xd8\xffx").decode()}

@@ -2,7 +2,7 @@
 # Usage:  . <path>\creds.ps1 ; .\deploy.ps1 -Stage staging      then, once checked:  .\deploy.ps1 -Stage prod
 #         -Stage staging (default) deploys stack hakaku-staging; -Stage prod deploys stack hakaku
 #         -Streaming to turn on streamed answers
-#         -AlertEmail you@example.com  alarm and budget emails (never commit an address)
+#         -AlertEmail you@example.com  alarm emails (never commit an address)
 #         -NoWaf / -NoGuardrail        if the account does not allow them
 param([ValidateSet("staging", "prod")][string]$Stage = "staging", [switch]$Streaming, [string]$AlertEmail, [switch]$NoWaf, [switch]$NoGuardrail)
 $ErrorActionPreference = "Continue"   # native tools write progress to stderr; we check exit codes ourselves
@@ -29,6 +29,8 @@ $Params = @(
   "EnableWaf=$((-not $NoWaf.IsPresent).ToString().ToLower())",
   "EnableGuardrail=$((-not $NoGuardrail.IsPresent).ToString().ToLower())"
 )
+# A redeploy keeps the values a stack already has, so the model is named each time.
+$Params += "ModelId=global.anthropic.claude-haiku-5-5"
 if ($AlertEmail) { $Params += "AlertEmail=$AlertEmail" }
 function Deploy($extra) {
   aws cloudformation deploy --region $Region --template-file "$Root\infra\packaged.yaml" --stack-name $Stack --capabilities CAPABILITY_IAM CAPABILITY_AUTO_EXPAND --no-fail-on-empty-changeset --parameter-overrides ($Params + $extra); Check "deploy"

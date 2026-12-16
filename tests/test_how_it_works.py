@@ -42,7 +42,7 @@ class TestHowItWorks(unittest.TestCase):
     def test_processing_location_wording_is_truthful(self):
         self.assertIn("may be processed outside Malaysia", self.js)
         self.assertNotRegex(self.js.lower(), r"stays in malaysia|data never leaves")
-        for part in ("CloudFront", "API Gateway", "Lambda", "Bedrock", "Claude Haiku 4.5", "Guardrails"):
+        for part in ("CloudFront", "API Gateway", "Lambda", "Bedrock", "Claude Haiku 5.5", "Guardrails"):
             self.assertIn(part, self.js)
 
     def test_reduced_motion_shows_everything_at_once(self):

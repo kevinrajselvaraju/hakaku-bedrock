@@ -37,7 +37,7 @@ FEATURES = {
         (L, "Unverified law never shown"), (L, "Input length cap"), (L, "API throttling"), (L, "Validated JSON answer"),
     ],
     "Platform on AWS": [
-        (L, "Amazon Bedrock Claude Haiku 4.5"), (L, "Nova 2 Lite fallback"), (L, "Lambda + API Gateway"), (L, "CloudFront + private S3"),
+        (L, "Amazon Bedrock Claude Haiku 5.5"), (L, "Nova 2 Lite fallback"), (L, "Lambda + API Gateway"), (L, "CloudFront + private S3"),
         (L, "One-file SAM template"), (L, "Region ap-southeast-5 (Malaysia)"), (L, "Structured tool output"), (L, "CloudWatch logs, 14 days"),
     ],
     "Quality": [

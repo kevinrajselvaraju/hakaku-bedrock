@@ -50,7 +50,7 @@ def events(ctx):
             modelId=app.MODEL_ID,
             system=app.system_blocks(ctx["system"]),
             messages=[{"role": "user", "content": [app.user_content(ctx["user"])]}],
-            inferenceConfig={"maxTokens": 2400, "temperature": 0.2},
+            inferenceConfig=app.sampling(app.MODEL_ID, 2400, 0.2),
             toolConfig=app.TOOL_CONFIG,
         )["stream"]
         buf, sent, usage = "", "", {}

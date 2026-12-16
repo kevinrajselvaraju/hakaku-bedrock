@@ -21,8 +21,11 @@ import quota
 import scrub
 import summary
 
-MODEL_ID = os.environ.get("MODEL_ID", "global.anthropic.claude-haiku-4-5-20251001-v1:0")
+MODEL_ID = os.environ.get("MODEL_ID", "global.anthropic.claude-haiku-5-5")
 FALLBACK_MODEL_ID = os.environ.get("FALLBACK_MODEL_ID", "global.amazon.nova-2-lite-v1:0")
+# The last resort, from a third company. frontend/trust.html names all three for users; keep them in step.
+LAST_MODEL_ID = os.environ.get("LAST_MODEL_ID", "global.openai.gpt-6-luna")
+BACKUP_MODEL_IDS = (FALLBACK_MODEL_ID, LAST_MODEL_ID)
 REGION = os.environ.get("BEDROCK_REGION", os.environ.get("AWS_REGION", "ap-southeast-5"))
 
 # API Gateway gives up after 29 seconds, so every wait has to fit inside that.
@@ -573,13 +576,20 @@ def tool_input(resp, name="give_answer"):
     raise ValueError("no tool call")
 
 
+def sampling(model_id, max_tokens, temperature):
+    """Claude 5 and OpenAI models refuse a temperature setting; the Nova backup keeps its own."""
+    if "claude-haiku-5" in model_id or "openai." in model_id:
+        return {"maxTokens": max_tokens}
+    return {"maxTokens": max_tokens, "temperature": temperature}
+
+
 def call_model(model_id, system, user):
     resp = client().converse(
         **guardrail_args(),
         modelId=model_id,
         system=system_blocks(system),
         messages=[{"role": "user", "content": [user_content(user)]}],
-        inferenceConfig={"maxTokens": 2400, "temperature": 0.2},
+        inferenceConfig=sampling(model_id, 2400, 0.2),
         toolConfig=TOOL_CONFIG,
     )
     note_truncated(resp, model_id)
@@ -590,7 +600,7 @@ def analyse(system, user, retry_until=None):
     if retry_until is None:
         retry_until = time.monotonic() + RETRY_WINDOW
     last = None
-    for model_id, tries in ((MODEL_ID, 2), (FALLBACK_MODEL_ID, 1)):
+    for model_id, tries in ((MODEL_ID, 2), *((m, 1) for m in BACKUP_MODEL_IDS)):
         for _ in range(tries):
             if last and time.monotonic() > retry_until:
                 raise RuntimeError(last)  # another call could not finish before API Gateway gives up
@@ -747,15 +757,8 @@ def record_tool(**props):
 
 
 EXTRACT_TOOL = record_tool(**FIELDS)
-SUMMARY_PROMPT = (
-    " In summary, say in %s, in one to three plain sentences, what this file or picture is and what it says or asks, "
-    "so the sender can check it was read correctly. If there are no words, say what it shows. Do not give advice. "
-    "Never include personal details, web links or phone numbers, and never identify a person from their face. "
-    "readability is clear, partly (something is blurred, cut off or hard to make out) or none."
-)
-MAX_SUMMARY = 400
+READABILITY_PROMPT = " readability is clear, partly (something is blurred, cut off or hard to make out) or none."
 READABILITY = ["clear", "partly", "none"]
-FIELDS["summary"] = _text("what the file is about")
 FIELDS["readability"] = {"type": "string", "enum": READABILITY}
 # Photos and PDFs also need their words read. A Word file's words are already known.
 OCR_TOOL = record_tool(**FIELDS, text=_text("the copied wording"))
@@ -765,7 +768,7 @@ def converse_tool(model_id, system, content, tool_config, name, max_tokens, read
     r = client(read_timeout).converse(
         **guardrail_args(),
         modelId=model_id, system=system_blocks(system), messages=[{"role": "user", "content": content}],
-        inferenceConfig={"maxTokens": max_tokens, "temperature": 0}, toolConfig=tool_config,
+        inferenceConfig=sampling(model_id, max_tokens, 0), toolConfig=tool_config,
     )
     note_truncated(r, model_id)
     return tool_input(r, name), r.get("usage", {})
@@ -780,22 +783,25 @@ def extract(body, now=None):
     if "text" in block:
         words = mask.mask(block["text"][:MASK_INPUT])
         block = {"text": f"<document>\n{words}\n</document>"}
-        prompt, tool, max_tokens = EXTRACT_PROMPT, EXTRACT_TOOL, 600
-    prompt += SUMMARY_PROMPT % LANG_NAME[one_of(body.get("language"), LANG_NAME, "en")]
-    try:
-        fields, _ = converse_tool(MODEL_ID, prompt, [block, {"text": "Record the fields from this document."}],
-                                  tool, "record_fields", max_tokens)
-    except Blocked:
-        return resp(422, {"error": "blocked", "message": BLOCKED_L[one_of(body.get("language"), LANG_NAME, "en")]})
-    except Exception as e:  # noqa: BLE001 - log type only, never document content
-        print(json.dumps({"event": "extract_error", "error": type(e).__name__}))
-        return resp(502, {"error": "model_unavailable", "message": BUSY["en"]})
+        prompt, tool, max_tokens = EXTRACT_PROMPT, EXTRACT_TOOL, 300
+    prompt += READABILITY_PROMPT
+    retry_until = time.monotonic() + RETRY_WINDOW
+    for n, model_id in enumerate((MODEL_ID, *BACKUP_MODEL_IDS)):
+        try:
+            fields, _ = converse_tool(model_id, prompt, [block, {"text": "Record the fields from this document."}],
+                                      tool, "record_fields", max_tokens)
+            break
+        except Blocked:
+            return resp(422, {"error": "blocked", "message": BLOCKED_L[one_of(body.get("language"), LANG_NAME, "en")]})
+        except Exception as e:  # noqa: BLE001 - log type only, never document content
+            print(json.dumps({"event": "extract_error", "model": model_id, "error": type(e).__name__}))
+            if n == len(BACKUP_MODEL_IDS) or time.monotonic() > retry_until:
+                return resp(502, {"error": "model_unavailable", "message": BUSY["en"]})
     out = intake.clean_fields(fields, deadlines.today_myt(now))
     if words is None:
         found = fields.get("text") if isinstance(fields, dict) else None
         words = mask.mask(s(found, MASK_INPUT))
     got = fields if isinstance(fields, dict) else {}
-    out["summary"] = mask.mask(SCRUB(s(got.get("summary"), MAX_SUMMARY)))
     # A Word file's words are taken by code, so there is nothing for the model to misread.
     out["readability"] = "clear" if "text" in block else one_of(got.get("readability"), READABILITY, "partly")
     # The words go back only to the person who sent the file. They are never logged.
@@ -830,7 +836,7 @@ def followup(body, now=None):
         return resp(400, {"error": "too_short", "message": TOO_SHORT[lang]})
     system = None
     user = f"<previous_answer>\n{summary}\n</previous_answer>\n<question>\n{question}\n</question>"
-    for n, model_id in enumerate((MODEL_ID, FALLBACK_MODEL_ID)):
+    for n, model_id in enumerate((MODEL_ID, *BACKUP_MODEL_IDS)):
         if n and time.monotonic() > retry_until:
             break
         try:
