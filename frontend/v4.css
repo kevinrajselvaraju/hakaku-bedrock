@@ -151,7 +151,7 @@ html[data-theme=light] .tr-card,html[data-theme=light] .tour-card{background:#ff
 .hw-step p,.hw-box,.hw-card{color:var(--v-ink)}
 
 /* ---- Scrolling to the answer lands below the sticky header and tabs ---- */
-#dlT,#ncT,#out .card{scroll-margin-top:calc(var(--hdr) + 20px)}
+#needs,#dlT,#ncT,#out .card{scroll-margin-top:calc(var(--hdr) + 20px)}
 
 /* ---- Phone menu sheet follows the theme ---- */
 @media(max-width:1279px){
