@@ -17,7 +17,7 @@ Live app: https://d19uik703m3ers.cloudfront.net
 | C1 | Budget alert | Done | AWS Budget `hakaku-35usd`: USD 35 a month, alerts at 50, 75 and 90%, credits excluded. |
 | C2 | Answer length capped | Done | `maxTokens`: answer 2,400, follow-up 800, file reading 300 or 2,500, file picking 200 (`backend/app.py`). |
 | C3 | Nothing billed by the hour while idle | Done | 0 EC2, RDS, NAT gateways, load balancers and static IPs. Lambda, API Gateway, S3, CloudFront and Bedrock are pay per use. |
-| O1 | Alarm sends an email | **Needs a team member** | Three alarms, each with one action. The email subscription is still PendingConfirmation: click "Confirm subscription" in the AWS email. |
+| O1 | Alarm sends an email | Done | Three alarms (API errors, function errors, model throttling), each notifying the team by email. Subscription confirmed 16 December 2026. Show it in CloudWatch, Alarms, and SNS, Subscriptions. |
 | O2 | README | Done | [README](../README.md): what it does, a picture of how it is built, how to redeploy. |
 
 ## Should (7)
