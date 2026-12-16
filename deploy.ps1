@@ -48,6 +48,8 @@ $Started = (aws cloudformation describe-stacks --region $Region --stack-name $St
 "window.HAKAKU_API = '$($o.ApiUrl)';`nwindow.HAKAKU_STREAM = '$($o.StreamUrl)';`nwindow.HAKAKU_STARTED = '$Started';" | Set-Content -Encoding ascii "$Root\frontend\config.js"
 
 aws s3 sync "$Root\frontend" "s3://$($o.BucketName)" --region $Region --delete --exclude "stats.json" --cache-control "no-cache"; Check "s3 sync"
+# Fonts never change under the same name: let browsers keep them.
+aws s3 cp "$Root\frontend\assets\fonts" "s3://$($o.BucketName)/assets/fonts" --recursive --region $Region --cache-control "public, max-age=31536000, immutable"; Check "fonts cache"
 # WhatsApp link previews need an absolute image URL, known only after deploy.
 $index = [IO.File]::ReadAllText("$Root\frontend\index.html").Replace('content="assets/og-image.png"', "content=`"$($o.SiteUrl)/assets/og-image.png`"")
 $tmp = Join-Path ([IO.Path]::GetTempPath()) "hakaku-index.html"
