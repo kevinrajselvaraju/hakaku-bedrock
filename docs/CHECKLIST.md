@@ -17,7 +17,7 @@ Live app: https://d19uik703m3ers.cloudfront.net
 | C1 | Budget alert | Done | AWS Budget `hakaku-35usd`: USD 35 a month, alerts at 50, 75 and 90%, credits excluded. |
 | C2 | Answer length capped | Done | `maxTokens`: answer 2,400, follow-up 800, file reading 300 or 2,500, file picking 200 (`backend/app.py`). |
 | C3 | Nothing billed by the hour while idle | Done | 0 EC2, RDS, NAT gateways, load balancers and static IPs. Lambda, API Gateway, S3, CloudFront and Bedrock are pay per use. |
-| O1 | Alarm sends an email | Done | Three alarms (API errors, function errors, model throttling), each notifying the team by email. Subscription confirmed 16 December 2026. Show it in CloudWatch, Alarms, and SNS, Subscriptions. |
+| O1 | Alarm sends an email | Done | Three alarms (API errors, function errors, model throttling), each notifying the team by email. A test alarm email arrived on 16 December 2026 at 3:58 pm. The email is kept outside the repository, as it holds the account number. |
 | O2 | README | Done | [README](../README.md): what it does, a picture of how it is built, how to redeploy. |
 
 ## Should (7)
@@ -25,7 +25,7 @@ Live app: https://d19uik703m3ers.cloudfront.net
 | --- | --- | --- | --- |
 | S5 | Minimal permissions | Done | The function can call only the three named models, apply its own guardrail, write logs and read its own call counts (`cloudwatch:GetMetricStatistics`). [evidence](evidence/aws-settings.md) |
 | S6 | AI notice on screen | Done | Home page and every answer say the answers are written by AI and may be wrong. [screenshot](evidence/s6-ai-notice.jpg) |
-| S7 | Short-lived deploy credentials | Partly | AWS SSO sandbox role, short-lived, no IAM users or access keys. Removal date: **fill in the lease end date.** |
+| S7 | Short-lived deploy credentials | Done | Deploys use a short-lived AWS SSO sign-in as the sandbox user role: it works inside the sandbox account only, with no IAM users or access keys. The sandbox lease, and that access with it, ends about 2 January 2027 (17 days after 16 December). |
 | T4 | Three typical uses after the final update | Done | 16 December 2026, 15:43, live: [screenshot](evidence/t4-use1-work.jpg) (dismissal), [screenshot](evidence/t4-use2-renting.jpg) (deposit), [screenshot](evidence/t4-use3-scam.jpg) (scam). Repeat if anything changes before the lock. |
 | C4 | Model chosen by testing | Done | [model-choice.md](model-choice.md). |
 | C5 | Logs 7 days or less, no personal data | Done | Log retention 7 days on the live stack `hakaku`. A sample line holds only area, language, timing and token counts. [sample](evidence/aws-settings.md) |
