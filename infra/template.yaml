@@ -14,6 +14,11 @@ Parameters:
     Default: 'false'
     AllowedValues: ['true', 'false']
     Description: Adds a public function URL that streams answers. It is not behind API Gateway throttling.
+  PromptCache:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['true', 'false']
+    Description: Bedrock prompt caching for the system prompt. Turn on after one live test.
   StreamConcurrency:
     Type: Number
     Default: 2
@@ -59,6 +64,7 @@ Conditions:
   WafOn: !Equals [!Ref EnableWaf, 'true']
   HasAlertEmail: !Not [!Equals [!Ref AlertEmail, '']]
   StreamingOn: !Equals [!Ref EnableStreaming, 'true']
+  CacheOn: !Equals [!Ref PromptCache, 'true']
   DefaultLayer: !Equals [!Ref WebAdapterLayerArn, '']
 
 Resources:
@@ -101,6 +107,7 @@ Resources:
       MemorySize: 1024
       Environment:
         Variables:
+          PROMPT_CACHE: !If [CacheOn, '1', '0']
           MODEL_ID: !Ref ModelId
           FALLBACK_MODEL_ID: !Ref FallbackModelId
           BEDROCK_REGION: !Ref AWS::Region

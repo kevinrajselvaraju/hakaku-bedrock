@@ -32,6 +32,14 @@ RETRY_WINDOW = 8  # no second model call starts later than this after the reques
 _clients = {}
 
 
+def system_blocks(text):
+    """The system prompt as Converse blocks. With PROMPT_CACHE=1 Bedrock reuses the prompt it has already read
+    (cheaper and faster on a repeat of the same laws and language). Off by default: turn on after one live test."""
+    if os.environ.get("PROMPT_CACHE") == "1":
+        return [{"text": text}, {"cachePoint": {"type": "default"}}]
+    return [{"text": text}]
+
+
 def client(read_timeout=READ_TIMEOUT):
     if read_timeout not in _clients:
         _clients[read_timeout] = boto3.client(
@@ -545,7 +553,7 @@ def call_model(model_id, system, user):
     resp = client().converse(
         **guardrail_args(),
         modelId=model_id,
-        system=[{"text": system}],
+        system=system_blocks(system),
         messages=[{"role": "user", "content": [{"text": user}]}],
         inferenceConfig={"maxTokens": 2400, "temperature": 0.2},
         toolConfig=TOOL_CONFIG,
@@ -719,7 +727,7 @@ OCR_TOOL = record_tool(**FIELDS, text=_text("the copied wording"))
 def converse_tool(model_id, system, content, tool_config, name, max_tokens, read_timeout=READ_TIMEOUT):
     r = client(read_timeout).converse(
         **guardrail_args(),
-        modelId=model_id, system=[{"text": system}], messages=[{"role": "user", "content": content}],
+        modelId=model_id, system=system_blocks(system), messages=[{"role": "user", "content": content}],
         inferenceConfig={"maxTokens": max_tokens, "temperature": 0}, toolConfig=tool_config,
     )
     note_truncated(r, model_id)
