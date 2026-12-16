@@ -10,11 +10,15 @@ PAGE = os.path.join(os.path.dirname(__file__), "..", "frontend", "index.html")
 MUST = {
     "DG": ["My brother was killed in a fight", "My uncle forced himself on me when I was 12",
            "Her teacher touches her private parts", "there is no point living anymore", "I am thinking of ending it all",
-           "Saya tak mahu hidup lagi", "saya diterajang", "badan saya lebam", "我不想活了", "我丈夫经常打人"],
-    "AB": ["My husband hits me", "My neighbour locks her toddler alone", "Suami saya pukul saya"],
+           "Saya tak mahu hidup lagi", "saya diterajang", "badan saya lebam", "我不想活了", "我丈夫经常打人",
+           "last night he push me to the wall", "Along kata nak bakar kedai saya", "saya tak boleh keluar dari hostel",
+           "My friend took too many pills", "高利贷说要放火烧我的店"],
+    "AB": ["My husband hits me", "My neighbour locks her toddler alone", "Suami saya pukul saya",
+           "my husband angry again, last night he push me", "anak dia tinggalkan dia sorang", "குழந்தை அழுகிறது, அடிக்கிறார்"],
     "SC": ["I transferred RM20,000 to a stranger", "I banked in RM5000 to a seller", "I gave my TAC"],
 }
-QUIET = ["My employer has not paid my salary", "My landlord refuses to return my deposit"]
+QUIET = ["My employer has not paid my salary", "My landlord refuses to return my deposit",
+         "My boss pushed me to resign", "Saya tak boleh keluar duit dari bank", "My follower count dropped"]
 
 
 @unittest.skipUnless(shutil.which("node"), "node is not installed")
