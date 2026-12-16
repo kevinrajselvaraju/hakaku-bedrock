@@ -1,4 +1,4 @@
-# HAK AKU – demo script (about 3 minutes)
+# HAK AKU – demo script (about 3.5 minutes)
 
 For a live presentation. For the recorded Round 1 video, use `docs/DEMO_VIDEO.md`.
 
@@ -28,7 +28,9 @@ Say: "I typed it the way a person would say it. Nothing I type is stored." Point
 
 **2:15 Honesty (30 s).** Type something we do not cover, for example "Can my university expel me without a hearing?". Show the "not covered" answer and the pointer to Legal Aid (Jabatan Bantuan Guaman). If a point has no source, show the line "Some points above have no linked source." Say: "When we do not know, it says so."
 
-**2:45 Close (15 s).** Show `docs/law-map.svg`. "1,976 verified entries across 174 topics, 606 automated tests, built on Amazon Bedrock, deployed in the Malaysia region (AI processing may happen outside Malaysia), and nothing stored."
+**2:45 Safety (30 s).** Type "my husband hits me": the 999 and 15999 boxes appear before anything is sent. Tap **SOS** and show the three buttons and the location line. **Do not tap Call 999.** Say: "Nothing goes out until you press send, and we never receive your location."
+
+**3:15 Close (15 s).** Show `docs/law-map.svg`. "1,976 verified entries across 174 topics, 614 automated tests, built on Amazon Bedrock with two backup models, deployed in the Malaysia region (AI processing may happen outside Malaysia)."
 
 ## If something fails
 - **Slow or no answer:** wait up to 45 seconds. The page then shows a recorded sample with a "Sample answer (offline demo)" badge for an unchanged example. Say it is a recorded sample.
@@ -36,9 +38,9 @@ Say: "I typed it the way a person would say it. Nothing I type is stored." Point
 - **A wrong or odd answer:** do not argue with it. Show the source link and say the app is legal information only and the person should check the source or ask Legal Aid.
 
 ## Likely questions, honest answers
-- **Is it accurate?** "Every right must cite a verified entry. We ran 40 test questions ourselves and found one failure, which is fixed. We publish no accuracy score yet, and no lawyer has reviewed the facts."
+- **Is it accurate?** "Every right must cite a verified entry. Our 63 automated test cases pass at 98%, shown on the Transparency page, and no lawyer has reviewed the facts."
 - **Does it give legal advice?** "No. Legal information only, and it says so on every answer."
 - **Where does the data go?** "Only to Amazon Bedrock for the answer. Nothing is stored and logs hold no user text. The models use global inference profiles, so processing can happen outside Malaysia. The page says this before the person agrees."
 - **How many users?** "We have no user numbers to report."
-- **What does it cost?** "We estimate under US$0.02 per answer."
+- **What does it cost?** "We estimate about US$0.003 per answer."
 - **Why not just ask a chatbot?** "A general chatbot can invent a law. Ours can only cite entries that were read from official text, and the code drops any citation it cannot find."

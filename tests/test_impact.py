@@ -63,7 +63,7 @@ class TestStats(unittest.TestCase):
                  "by_language": {"en": 3}, "dated": {"open": 1, "passed": 1}, "actions": {"letter_pdf": 1},
                  "feedback": {"1": 3, "0": 1}}
         d = stats.build(found, datetime.date(2026, 12, 6))
-        self.assertEqual((d["from"], d["to"], len(d["by_day"])), ("2026-11-07", "2026-12-06", 30))
+        self.assertEqual((d["from"], d["to"], len(d["by_day"])), ("2026-11-30", "2026-12-06", 7))
         self.assertEqual((d["total"], d["by_day"][-1]["n"], d["helpful_rate"]), (3, 3, 0.75))
         self.assertEqual(d["deadlines"], {"found": 2, "passed": 1, "live": 1})
 

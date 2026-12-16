@@ -177,7 +177,7 @@ Resources:
     Type: AWS::Logs::LogGroup
     Properties:
       LogGroupName: !Sub /aws/lambda/${HakAkuFunction}
-      RetentionInDays: 30
+      RetentionInDays: 7
 
   StreamFunction:
     Type: AWS::Serverless::Function
@@ -236,9 +236,9 @@ Resources:
     Condition: StreamingOn
     Properties:
       LogGroupName: !Sub /aws/lambda/${StreamFunction}
-      RetentionInDays: 30
+      RetentionInDays: 7
 
-  # Counts the last 30 days of log lines once a day and publishes stats.json for impact.html.
+  # Counts the last 7 days of log lines once a day and publishes stats.json for impact.html.
   StatsFunction:
     Type: AWS::Serverless::Function
     Properties:
@@ -279,7 +279,7 @@ Resources:
     Type: AWS::Logs::LogGroup
     Properties:
       LogGroupName: !Sub /aws/lambda/${StatsFunction}
-      RetentionInDays: 30
+      RetentionInDays: 7
 
   # Telegram webhook. Rejects every request until the two parameters in docs/TELEGRAM.md exist.
   TelegramFunction:
@@ -334,7 +334,7 @@ Resources:
     Type: AWS::Logs::LogGroup
     Properties:
       LogGroupName: !Sub /aws/lambda/${TelegramFunction}
-      RetentionInDays: 30
+      RetentionInDays: 7
 
   SiteBucket:
     Type: AWS::S3::Bucket

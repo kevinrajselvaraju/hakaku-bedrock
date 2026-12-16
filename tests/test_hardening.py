@@ -114,5 +114,11 @@ class TestRequests(unittest.TestCase):
         self.assertNotIn("\n10cz. ", app.system_prompt("en", datetime.date(2026, 12, 6), ["legal_aid", "tenancy"]))
 
 
+class TestTooLong(unittest.TestCase):
+    def test_over_long_text_is_refused_not_cut(self):
+        _, error = app.prepare({"situation": "I was fired. " * 200, "language": "en"})
+        self.assertEqual((error["statusCode"], "too_long" in error["body"]), (400, True))
+
+
 if __name__ == "__main__":
     unittest.main()
