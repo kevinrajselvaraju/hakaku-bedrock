@@ -15,7 +15,7 @@
       ],
       typed: 'My boss fired me last week and has not paid my last salary.', facts: 'verified facts', left: 'days left', sample: 'Example only',
       cards: ['Your rights', 'Action plan', 'Draft letter'],
-      archH: 'What happens to a request', arch: ['Your phone', 'CloudFront + S3', 'API Gateway', 'Lambda: deadlines in code', 'Bedrock: Claude Haiku 4.5, with Guardrails'],
+      archH: 'What happens to a request', arch: ['Your phone', 'CloudFront + S3', 'API Gateway', 'Lambda: deadlines in code', 'Bedrock: Claude Haiku 5.5, with Guardrails'],
       note: 'The AI step may be processed outside Malaysia. Legal information only, not legal advice.',
       tests: 'Latest test run: {p} passed, {c} answers with a source, {k} cases, {d}.'
     },
@@ -29,7 +29,7 @@
       ],
       typed: 'Bos saya memecat saya minggu lalu dan belum membayar gaji terakhir saya.', facts: 'fakta disahkan', left: 'hari lagi', sample: 'Contoh sahaja',
       cards: ['Hak anda', 'Pelan tindakan', 'Draf surat'],
-      archH: 'Apa yang berlaku kepada permintaan', arch: ['Telefon anda', 'CloudFront + S3', 'API Gateway', 'Lambda: tarikh akhir dalam kod', 'Bedrock: Claude Haiku 4.5, dengan Guardrails'],
+      archH: 'Apa yang berlaku kepada permintaan', arch: ['Telefon anda', 'CloudFront + S3', 'API Gateway', 'Lambda: tarikh akhir dalam kod', 'Bedrock: Claude Haiku 5.5, dengan Guardrails'],
       note: 'Langkah AI mungkin diproses di luar Malaysia. Maklumat undang-undang sahaja, bukan nasihat undang-undang.',
       tests: 'Ujian terkini: {p} lulus, {c} jawapan bersumber, {k} kes, {d}.'
     },
@@ -43,7 +43,7 @@
       ],
       typed: '上周老板解雇了我，还没付我最后的工资。', facts: '条已核实事实', left: '天剩余', sample: '仅为示例',
       cards: ['您的权利', '行动计划', '信函草稿'],
-      archH: '一次请求的流程', arch: ['您的手机', 'CloudFront + S3', 'API Gateway', 'Lambda：由代码计算期限', 'Bedrock：Claude Haiku 4.5，配合 Guardrails'],
+      archH: '一次请求的流程', arch: ['您的手机', 'CloudFront + S3', 'API Gateway', 'Lambda：由代码计算期限', 'Bedrock：Claude Haiku 5.5，配合 Guardrails'],
       note: 'AI 步骤可能在马来西亚境外处理。仅为法律信息，不是法律意见。',
       tests: '最新测试：通过 {p}，有来源的答案 {c}，共 {k} 个案例，{d}。'
     },
@@ -57,7 +57,7 @@
       ],
       typed: 'என் முதலாளி கடந்த வாரம் என்னை வேலையிலிருந்து நீக்கினார்; கடைசி சம்பளம் இன்னும் தரவில்லை.', facts: 'சரிபார்க்கப்பட்ட உண்மைகள்', left: 'நாட்கள் உள்ளன', sample: 'எடுத்துக்காட்டு மட்டும்',
       cards: ['உங்கள் உரிமைகள்', 'செயல் திட்டம்', 'கடித வரைவு'],
-      archH: 'ஒரு கோரிக்கைக்கு என்ன நடக்கிறது', arch: ['உங்கள் தொலைபேசி', 'CloudFront + S3', 'API Gateway', 'Lambda: குறியீட்டில் கெடு', 'Bedrock: Claude Haiku 4.5, Guardrails உடன்'],
+      archH: 'ஒரு கோரிக்கைக்கு என்ன நடக்கிறது', arch: ['உங்கள் தொலைபேசி', 'CloudFront + S3', 'API Gateway', 'Lambda: குறியீட்டில் கெடு', 'Bedrock: Claude Haiku 5.5, Guardrails உடன்'],
       note: 'AI படி மலேசியாவுக்கு வெளியே செயலாக்கப்படலாம். சட்டத் தகவல் மட்டுமே, சட்ட ஆலோசனை அல்ல.',
       tests: 'சமீபத்திய சோதனை: {p} தேர்ச்சி, {c} ஆதாரத்துடன் பதில்கள், {k} வழக்குகள், {d}.'
     }

@@ -5,7 +5,7 @@ Description: HAK AKU - Know Your Rights in Malaysia. Frontend on S3 + CloudFront
 Parameters:
   ModelId:
     Type: String
-    Default: global.anthropic.claude-haiku-4-5-20251001-v1:0
+    Default: global.anthropic.claude-haiku-5-5
   FallbackModelId:
     Type: String
     Default: global.amazon.nova-2-lite-v1:0
@@ -110,6 +110,7 @@ Resources:
           PROMPT_CACHE: !If [CacheOn, '1', '0']
           MODEL_ID: !Ref ModelId
           FALLBACK_MODEL_ID: !Ref FallbackModelId
+          LAST_MODEL_ID: apac.amazon.nova-lite-v1:0
           BEDROCK_REGION: !Ref AWS::Region
           ALLOWED_ORIGIN: !Ref AllowedOrigin
           DAILY_CALL_LIMIT: !Ref DailyCallLimit
@@ -131,10 +132,12 @@ Resources:
                 - bedrock:InvokeModel
                 - bedrock:InvokeModelWithResponseStream
               Resource:
-                - arn:aws:bedrock:*::foundation-model/anthropic.claude-haiku-4-5-*
+                - arn:aws:bedrock:*::foundation-model/anthropic.claude-haiku-5-5*
                 - arn:aws:bedrock:*::foundation-model/amazon.nova-2-lite-*
-                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.anthropic.claude-haiku-4-5-*
+                - arn:aws:bedrock:*::foundation-model/amazon.nova-lite-*
+                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.anthropic.claude-haiku-5-5*
                 - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.amazon.nova-2-lite-*
+                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/apac.amazon.nova-lite-*
       Events:
         Analyze:
           Type: Api
@@ -199,6 +202,7 @@ Resources:
         Variables:
           MODEL_ID: !Ref ModelId
           FALLBACK_MODEL_ID: !Ref FallbackModelId
+          LAST_MODEL_ID: apac.amazon.nova-lite-v1:0
           BEDROCK_REGION: !Ref AWS::Region
           AWS_LAMBDA_EXEC_WRAPPER: /opt/bootstrap
           AWS_LWA_INVOKE_MODE: response_stream
@@ -227,8 +231,8 @@ Resources:
                 - bedrock:InvokeModel
                 - bedrock:InvokeModelWithResponseStream
               Resource:
-                - arn:aws:bedrock:*::foundation-model/anthropic.claude-haiku-4-5-*
-                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.anthropic.claude-haiku-4-5-*
+                - arn:aws:bedrock:*::foundation-model/anthropic.claude-haiku-5-5*
+                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.anthropic.claude-haiku-5-5*
 
   StreamLogGroup:
     Type: AWS::Logs::LogGroup
@@ -293,6 +297,7 @@ Resources:
         Variables:
           MODEL_ID: !Ref ModelId
           FALLBACK_MODEL_ID: !Ref FallbackModelId
+          LAST_MODEL_ID: apac.amazon.nova-lite-v1:0
           BEDROCK_REGION: !Ref AWS::Region
           GUARDRAIL_ID: !If [GuardrailOn, !GetAtt Guardrail.GuardrailId, '']
           GUARDRAIL_VERSION: !If [GuardrailOn, !GetAtt GuardrailVersion.Version, '']
@@ -311,10 +316,12 @@ Resources:
             - Effect: Allow
               Action: bedrock:InvokeModel
               Resource:
-                - arn:aws:bedrock:*::foundation-model/anthropic.claude-haiku-4-5-*
+                - arn:aws:bedrock:*::foundation-model/anthropic.claude-haiku-5-5*
                 - arn:aws:bedrock:*::foundation-model/amazon.nova-2-lite-*
-                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.anthropic.claude-haiku-4-5-*
+                - arn:aws:bedrock:*::foundation-model/amazon.nova-lite-*
+                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.anthropic.claude-haiku-5-5*
                 - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.amazon.nova-2-lite-*
+                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/apac.amazon.nova-lite-*
             - Effect: Allow
               Action: ssm:GetParameter
               Resource: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${AWS::StackName}/telegram/*

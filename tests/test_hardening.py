@@ -91,7 +91,7 @@ class TestRequests(unittest.TestCase):
             self.assertEqual(len(calls), 1)
             with self.assertRaises(RuntimeError):
                 app.analyse("s", "u", time.monotonic() + 60)
-            self.assertEqual(len(calls), 4)
+            self.assertEqual(len(calls), 5)
 
     def test_stream_holds_back_half_sentences_and_scrubs(self):
         half = '{"rights": [{"text": "Call 012-345 6789 or see claim.xyz/pay", "fact_ids": []}, {"text": "See bit.l'

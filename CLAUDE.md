@@ -4,7 +4,7 @@ Know-your-rights app for Malaysia (AWS CendekiAwan 2026). Legal information only
 
 ## Architecture
 CloudFront + private S3 (OAC) -> API Gateway (REST, throttled) -> AWS Lambda (Python 3.12) -> Amazon Bedrock, region ap-southeast-5.
-Models: Claude Haiku 4.5, fallback Nova 2 Lite. Both IDs are `global.` inference profiles, so do not claim processing stays in Malaysia.
+Models: Claude Haiku 5.5, fallback Nova 2 Lite. Both IDs are `global.` inference profiles, so do not claim processing stays in Malaysia.
 Deployed with `infra/template.yaml` via `deploy.ps1` using short-lived SSO credentials. Never create IAM users or access keys.
 
 ## Layout

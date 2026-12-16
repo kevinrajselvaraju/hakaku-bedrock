@@ -29,6 +29,8 @@ $Params = @(
   "EnableWaf=$((-not $NoWaf.IsPresent).ToString().ToLower())",
   "EnableGuardrail=$((-not $NoGuardrail.IsPresent).ToString().ToLower())"
 )
+# A redeploy keeps the values a stack already has, so the model is named each time.
+$Params += "ModelId=global.anthropic.claude-haiku-5-5"
 if ($AlertEmail) { $Params += "AlertEmail=$AlertEmail" }
 function Deploy($extra) {
   aws cloudformation deploy --region $Region --template-file "$Root\infra\packaged.yaml" --stack-name $Stack --capabilities CAPABILITY_IAM CAPABILITY_AUTO_EXPAND --no-fail-on-empty-changeset --parameter-overrides ($Params + $extra); Check "deploy"

@@ -71,6 +71,20 @@ class TestExtractText(unittest.TestCase):
         self.assertEqual((body["readability"], "summary" in body), ("partly", False))
         self.assertEqual(self.post(docx(para("dismissed")), {"readability": "none"})[1]["readability"], "clear")
 
+    def test_each_backup_model_is_tried_when_the_one_before_fails(self):
+        tried = []
+
+        def fail_twice(model_id, *args):
+            tried.append(model_id)
+            if len(tried) < 3:
+                raise RuntimeError("down")
+            return {"text": "x"}, {}
+
+        photo = {"media_type": "image/jpeg", "data": base64.b64encode(b"\xff\xd8\xffx").decode()}
+        with mock.patch.object(app, "converse_tool", fail_twice), mock.patch("builtins.print"):
+            r = app.handler({"httpMethod": "POST", "path": "/extract", "body": json.dumps({"attachment": photo})})
+        self.assertEqual((r["statusCode"], tried), (200, [app.MODEL_ID, *app.BACKUP_MODEL_IDS]))
+
     def test_names_and_addresses_never_come_back_from_a_file(self):
         photo = {"media_type": "image/jpeg", "data": base64.b64encode(b"\xff\xd8\xffx").decode()}
         leaked = "Name: SECRETWORD\nEncik Rahman bin Ali, No. 4, Jalan Mawar, 81100 Johor Bahru"
