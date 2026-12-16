@@ -931,7 +931,7 @@ def handler(event, context=None, now=None):
         body = json.loads(event.get("body") or "{}")
         if not isinstance(body, dict):
             raise ValueError
-    except ValueError:
+    except (ValueError, RecursionError):  # very deep nesting is a bad request, not a crash
         return resp(400, {"error": "bad_json", "message": "Invalid request."})
 
     if path.endswith("/feedback"):

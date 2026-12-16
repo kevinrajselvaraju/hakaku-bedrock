@@ -25,11 +25,6 @@ except ImportError:
     app = None
 
 KNOWN_GAPS = {
-    "depth-50000-list": "a body nested about 1,000 levels or more (Python's recursion limit) makes json.loads raise RecursionError, which the handler does not catch, so the function crashes (a raw 502). A body nested 900 levels is answered with 400. Named in the input-output-hardening spec, R3.7",
-    "depth-1000-object": "a body nested 1,000 levels deep crashes the same way",
-    "followup-depth-1000": "the follow-up path crashes the same way",
-    "feedback-depth-1000": "the feedback counter crashes the same way",
-    "event-depth-1000": "the event counter crashes the same way",
     "javascript-link-in-agency": "a javascript: link written by the model reaches the page; the filter removes web addresses and HTML tags but not other schemes",
     "rtl-override": "a right-to-left override character in model text reaches the page, where it can make a link or number read backwards",
     "nul-byte": "a NUL character in model text reaches the page",
