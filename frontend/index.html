@@ -956,7 +956,7 @@ function guessState(){
 function drawWhere(offices,processes){
  var d=placeData,l=UI[d.language]?d.language:cur,t=UI[l],pick=function(o,k){return o[k+'_'+l]||o[k+'_en']};
  var proc=processes.filter(function(p){return p.id===d.process_id})[0];
- var agency=proc?proc.agency:(d.area==='family'?'jkm':'');
+ var agency=proc?proc.agency:({family:'jkm',other:'jbg'}[d.area]||'');
  if(!proc&&!agency)return;
  $('where').hidden=false;
  var sel=$('state'),state='';
