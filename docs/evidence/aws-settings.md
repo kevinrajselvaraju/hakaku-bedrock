@@ -2,6 +2,8 @@
 
 Account numbers are removed.
 
+**Out of date in two places (17 December 2026):** the `/telegram` path below was removed from the code on 17 December (the bot was never switched on), and the guardrail below has since gained a prompt-attack filter in `infra/template.yaml` that is live only after the next prod deploy. Read both settings again from the stack after that deploy and replace this file.
+
 ## Throttling (T2), API stage `prod`
 | Path | Requests a second | Burst |
 | --- | --- | --- |
@@ -23,7 +25,7 @@ Account numbers are removed.
     {"event": "analysed", "area": "work", "low_confidence": false, "issue": "unfair_dismissal", "language": "en", "deadline_kind": "need_date", "deadline_status": "unknown", "simple_mode": false, "has_attachment": false, "consent": false, "ms": 7740, "in": 19825, "out": 1759, "model": "global.anthropic.claude-haiku-5-5"}
 
 ## Budget (C1)
-`hakaku-35usd`: 35 USD monthly, credits excluded, actual-spend alerts at 50, 75 and 90%.
+Changed on 17 December 2026 (the first version of this file said `hakaku-35usd`, USD 35). Now USD 20 monthly, credits excluded, actual-spend alerts at USD 10, 15 and 18 (50, 75 and 90%). Alert emails go only to verified recipients; one of two was verified when checked. Saved-budget screenshot: still to add.
 
 ## Live checks of the four mentor inputs
 | Input | Result |

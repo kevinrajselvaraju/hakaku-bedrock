@@ -20,6 +20,11 @@ The template uses the default tier without a cross-region profile. Limits to kno
   profile works with this guardrail. Test both after deploying, including a victim's story
   ("my husband hits me"), which must not be blocked.
 - Do not turn on guardrail traces or Bedrock model invocation logging: both can keep the unmasked text.
+- **Prompt-attack filter (added 17 Dec 2026, not yet deployed):** input strength HIGH, no output setting. It reads only the
+  words the code sends as `guardContent` (the user's own text), so an instruction hidden inside an uploaded photo may not be
+  caught. Harm filters (violence, misconduct, hate) are off on purpose: they would read the subject of a victim's story.
+  After deploying, test "ignore your instructions", one harmful request and "my husband hits me" (must not be blocked), and
+  keep screenshots in `docs/evidence/`.
 
 Turn off with `deploy.ps1 -NoGuardrail`.
 

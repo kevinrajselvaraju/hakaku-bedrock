@@ -32,6 +32,10 @@ $Params = @(
 # A redeploy keeps the values a stack already has, so the model is named each time.
 $Params += "ModelId=global.anthropic.claude-haiku-5-5"
 if ($AlertEmail) { $Params += "AlertEmail=$AlertEmail" }
+elseif ($Stage -eq "prod") {
+  # A redeploy keeps the address from the last deploy. A stack that never had one sends no alarm emails (checklist O1).
+  Write-Host "WARNING: no -AlertEmail given. Alarm emails go only to the address from an earlier deploy; if there was none, nobody is warned."
+}
 function Deploy($extra) {
   aws cloudformation deploy --region $Region --template-file "$Root\infra\packaged.yaml" --stack-name $Stack --capabilities CAPABILITY_IAM CAPABILITY_AUTO_EXPAND --no-fail-on-empty-changeset --parameter-overrides ($Params + $extra); Check "deploy"
 }
