@@ -10,16 +10,16 @@ First review before the fixes: [baseline](evidence/baseline-review.md). Latest [
 | ID | Check | Status | Evidence and how to show it |
 | --- | --- | --- | --- |
 | S1 | HTTPS | Done | Open the live link: padlock shown. [screenshot](evidence/s1-home.jpg) |
-| S2 | Guardrails on model calls | Done | Guardrail `hakaku-guardrail` (status READY). [screenshot](evidence/s2-ignore-instructions.jpg) (stays on task), [screenshot](evidence/s2-harmful.jpg) (refused). [settings](evidence/aws-settings.md) |
+| S2 | Guardrails on model calls | Done | Guardrail `hakaku-guardrail` (status READY). [screenshot](evidence/s2-ignore-instructions.jpg) (stays on task), [screenshot](evidence/s2-harmful.jpg) (refused). [settings](evidence/aws-settings.md) Prompt-attack filter in the console, 17 December: [screenshot](evidence/s2-prompt-attack-filter.png). |
 | S3 | Empty and over-long input refused | Done | Empty [screenshot](evidence/s3-empty.jpg), over-long [screenshot](evidence/s3-too-long.jpg). The API refuses over 2,000 characters (`tests/test_hardening.py`). |
 | S4 | No secrets in the repository | Done | History searched for access keys, private keys and bot tokens: none. CI runs a secrets scan on every pull request. |
 | T1 | Clear message when the AI is slow or down; time limit | Done | Model read timeout 19 s, function 29 s, two backup models. With the service unreachable the page shows a plain message: [screenshot](evidence/t1-ai-unavailable.jpg) |
 | T2 | Throttling | Done | API Gateway: 5 requests a second, burst 10; lower on `/extract` and `/followup`. [evidence](evidence/aws-settings.md) |
 | T3 | Go back to the last working version | Done | Version `v1.0-lock`, a git tag on GitHub. Steps: `git checkout v1.0-lock`, then `.\deploy.ps1 -Stage prod -NoWaf`. |
-| C1 | Budget alert | Done | AWS Budget: USD 20 a month (the lab report's limit), actual-spend alerts at USD 10, 15 and 18 (50, 75 and 90%), credits excluded. Changed from USD 35 on 17 December 2026. The 50% and 75% alerts fire at once, because December spend was already about USD 15.7. Screenshot of the saved budget: to be added in `evidence/`. |
+| C1 | Budget alert | Done | AWS Budget: USD 20 a month (the lab report's limit), actual-spend alerts at USD 10, 15 and 18 (50, 75 and 90%), credits excluded. Changed from USD 35 on 17 December 2026. The 50% and 75% alerts fire at once, because December spend was already about USD 15.7. Screenshot of the saved budget: to be added in `evidence/`. Saved budget with its three alerts, 17 December: [screenshot](evidence/c1-budget-alerts.png). |
 | C2 | Answer length capped | Done | `maxTokens`: answer 2,400, follow-up 800, file reading 300 or 2,500, file picking 200 (`backend/app.py`). |
 | C3 | Nothing billed by the hour while idle | Done | 0 EC2, RDS, NAT gateways, load balancers and static IPs. Lambda, API Gateway, S3, CloudFront and Bedrock are pay per use. |
-| O1 | Alarm sends an email | Done | Three alarms (API errors, function errors, model throttling), each notifying the team by email. A test alarm email arrived on 16 December 2026 at 3:58 pm. The email is kept outside the repository, as it holds the account number. |
+| O1 | Alarm sends an email | Done | Three alarms (API errors, function errors, model throttling), each notifying the team by email. A test alarm email arrived on 16 December 2026 at 3:58 pm. The email is kept outside the repository, as it holds the account number. Alarm email subscription shown as Confirmed, 17 December: [screenshot](evidence/o1-sns-confirmed.png). |
 | O2 | README | Done | [README](../README.md): what it does, a picture of how it is built, how to redeploy. |
 
 ## Should (7)
