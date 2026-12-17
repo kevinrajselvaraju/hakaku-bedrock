@@ -1,6 +1,6 @@
 # What changed since 7 December
 
-**From** the version of 7 December, 16:18 ([`3604cb8`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/3604cb8)) **to** 17 December, 01:10 ([`4877a98`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/4877a98), what is on `main`), plus one change that is live but still in a pull request (section 10). Times are Malaysia time.
+**From** the version of 7 December, 16:18 ([`3604cb8`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/3604cb8)) **to** 17 December, 01:10 ([`4877a98`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/4877a98), what is on `main`), plus the waiting screen and language fix of 17 December (section 10, [#234](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/234)). Times are Malaysia time.
 **Proof:** [see every changed line on GitHub](https://github.com/kevinrajselvaraju/hakaku-bedrock/compare/3604cb8...4877a98) · 33 merged pull requests · 104 commits · 141 files changed, 12494 insertions(+), 944 deletions(-)
 
 ## At a glance
@@ -91,8 +91,8 @@ The 17 December evaluation ran through the app's own handler on a laptop, **with
 ## 9. Specs for the next improvements (written, not built)
 Four Kiro specs, each with requirements, design and tasks: emergency help on every channel ([#218](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/218)), safe handoff ([#222](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/222), [#224](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/224)), input and output hardening ([#227](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/227)), rights-gap insights ([#228](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/228), [#229](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/229)), and the steering files ([#220](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/220)). **No task in them is ticked yet.**
 
-## 10. Live on 17 December, in a pull request (not yet on `main`)
-- **A waiting screen that shows it is working.** The button changes to "Analysing…", the page scrolls to a blue and gold panel with two glowing rings, a four-stage track (reading, law check, deadline, writing), a progress bar, a tip and a **Cancel** button. In four languages. The old spinner shared its style with the grey placeholder blocks, so those looked broken; that is fixed and a test guards it. Motion is off for people who ask their device for less · [`590d23b`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/590d23b) and the commit that carries this file
+## 10. Waiting screen and language fix (17 December)
+- **A waiting screen that shows it is working.** The button changes to "Analysing…", the page scrolls to a blue and gold panel with two glowing rings, a four-stage track (reading, law check, deadline, writing), a progress bar, a tip and a **Cancel** button. In four languages. The old spinner shared its style with the grey placeholder blocks, so those looked broken; that is fixed and a test guards it. Motion is off for people who ask their device for less · [`590d23b`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/590d23b) [#234](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/234). The first version of this screen is live; the blue and gold design is on GitHub and **not yet deployed**
 - **Changing the language after an answer now changes the answer.** Before, only the page labels changed. Now the page asks again in the new language (one extra analysis, about US$0.003). Clicking languages quickly ends on the last one chosen with one extra call · [`590d23b`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/590d23b)
 
 ## Still open on 17 December
