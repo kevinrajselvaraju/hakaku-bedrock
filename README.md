@@ -33,7 +33,7 @@ Team Spark Surge, UTHM · AWS CendekiAwan 2026 · GovTech & Social Impact
 - **Emergency numbers first:** 999, 15999 and 997 appear while you type, and at the top of Telegram replies.
 - **Four languages**, and the answer follows the language you choose, even after it is shown. Photo, PDF or Word reading, and about US$0.003 a question.
 - **A clear waiting screen** with four stages, a progress bar and a Cancel button, so nobody wonders whether it froze.
-- **Tested in the open:** 183 evaluation cases on the real AI (179 passed, every failure explained), 58 human scenarios and 849 automated tests.
+- **Tested in the open:** 183 evaluation cases on the real AI (179 passed, every failure explained), 118 human scenarios and 1,079 automated tests.
 
 ![Home page on a phone](docs/screenshots/home-375.png)
 ![Home page on a desktop](docs/screenshots/home-1440.png)
@@ -198,7 +198,7 @@ Model: global.anthropic.claude-haiku-5-5. Generated from `frontend/trust.json`.
 
 **How to read this.** The 183 cases run through the app's own handler on a laptop, **without the safety filter** the live app uses. 179 passed. The four failures are listed in [evals/report.md](evals/report.md): two answers contain the word "guaranteed" (in the one we could reproduce the answer says money back is *not* guaranteed, so the check is probably too blunt), one Tamil answer had no source, and one Tamil question was blocked. We did not change any case to make a number look better.
 
-**Also tested.** 58 human scenarios, run offline with a stand-in AI ([report](evals/human/report-offline.md)). A further 300 evaluation cases are written (`evals/cases_extra.yaml`, `evals/cases_extra2.yaml`) but **have not been run on the AI yet**, so they are not counted anywhere.
+**Also tested.** 118 human scenarios (messy, four languages, follow-ups, files, Telegram), run offline with a stand-in AI ([report](evals/human/report-offline.md)): 112 of 124 turns passed. The 12 that failed are mostly emergency numbers the web answer does not return yet. A further 300 evaluation cases are written (`evals/cases_extra.yaml`, `evals/cases_extra2.yaml`) but **have not been run on the AI yet**, so they are not counted anywhere.
 
 ## Known limits
 - **No lawyer has reviewed the facts.** Chinese and Tamil text is machine-translated and not yet read by a native speaker.
@@ -224,7 +224,7 @@ infra/        template.yaml (everything in one SAM file)
 tests/        unit tests, including contrast and layout checks
 tools/        build_learn.py, build_law_index.py, smoke.py, screenshots.md
 scripts/      draw the three maps
-evals/        183 test situations, 300 more not yet run, 58 human scenarios (evals/human), the runner and its reports
+evals/        183 test situations, 300 more not yet run, 118 human scenarios (evals/human), the runner and its reports
 kiro-audit/   an audit of the safeguards (python kiro-audit/run_all.py)
 .kiro/        steering files and four specs for the next improvements
 docs/         banner, maps, security, evals, demo script, privacy proof, evidence/ (dated proof and test results)
@@ -239,7 +239,7 @@ Regenerate with `python scripts/tests_map.py`. It runs the tests, so a red squar
 python -m unittest discover -s tests -v
 ```
 
-**849 automated tests** (17 December 2026). They run by themselves on every pull request and on every push to `main`; the CI badge at the top shows the latest result.
+**1,079 automated tests** (17 December 2026). They run by themselves on every pull request and on every push to `main`; the CI badge at the top shows the latest result.
 
 | Check run automatically | What it catches |
 | --- | --- |
