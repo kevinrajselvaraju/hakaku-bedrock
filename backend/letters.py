@@ -55,9 +55,11 @@ FORBIDDEN = re.compile(
     r"tanpa prejudis|surat tuntutan|tindakan undang-undang akan|notis akhir|saya akan saman|anda akan menang", re.I)
 LAW_TALK = re.compile(r"\b[A-Z][\w']*(?: [A-Z][\w']*)* (?:Act|Ordinance|Code) \d{4}|\bAkta [A-Z]\w*(?: [A-Z]\w*)* \d{4}|"
                       r"\bss?\.\s?\d+|\b(?:[Ss]ection|[Ss]eksyen) \d+")
-LEAD = {"en": "Under", "ms": "Di bawah"}
+LAW_LINE = {"en": "I respectfully draw your attention to {cites}, which I understand to be relevant to this matter.",
+            "ms": "Dengan hormatnya saya ingin menarik perhatian pihak tuan/puan kepada {cites}, yang saya fahami berkaitan dengan perkara ini."}
 NO_LAW = {"en": "I would be grateful if you could confirm your position on this matter in writing.",
           "ms": "Saya amat menghargai sekiranya pihak tuan/puan dapat mengesahkan pendirian pihak tuan/puan secara bertulis."}
+NO_AGENCY = {"en": "the relevant government agency", "ms": "agensi kerajaan yang berkenaan"}
 PLACEHOLDER = re.compile(r"\[[A-Z][A-Z0-9 /_]{1,40}\]")
 
 
@@ -73,16 +75,14 @@ def sanitize(text):
 
 
 def law_paragraph(rights, sources, lang):
-    """Built in code from the facts the answer cites: the Act and section, then the answer's own sentence for it."""
+    """Built in code: only the Act and section of the facts the answer cites. The answer's own sentences are advice to the
+    person ("you may..."), so they never go into a letter addressed to the other party."""
     titles = {x["id"]: x["title"] for x in sources}
-    parts = []
-    for right in rights[:3]:
-        ids = [i for i in right.get("fact_ids", []) if i in titles]
-        if ids:
-            cite = "; ".join(dict.fromkeys(titles[i] for i in ids))
-            # zh and ta letters are in Malay: the answer's sentence is in another language, so only the Act is named.
-            parts.append(f"{LEAD[lang]} {cite}" + (f": {right['text']}" if lang in ("en", "ms") else "."))
-    return " ".join(parts) or NO_LAW[lang]
+    cites = list(dict.fromkeys(titles[i] for right in rights[:3] for i in right.get("fact_ids", []) if i in titles))
+    if not cites:
+        return NO_LAW[lang]
+    joined = cites[0] if len(cites) == 1 else "; ".join(cites[:-1]) + (" and " if lang == "en" else " dan ") + cites[-1]
+    return LAW_LINE[lang].format(cites=joined)
 
 
 OPTIONAL = re.compile(r"^(\s*)\?\? ?")
@@ -136,8 +136,7 @@ def build(name, facts, data, today, lang):
     if not facts:
         text = re.sub(r"\n[^\n]*#\. \n", "", text.replace("{FACTS}", ""))  # no paragraph from the model: no gap left behind
     fills = {"[DATE]": deadlines.fmt(today, lang), "[REPLY BY]": deadlines.fmt(today + dt.timedelta(days=REPLY_DAYS), lang)}
-    if data.get("agency", {}).get("name"):
-        fills["[AGENCY NAME]"] = data["agency"]["name"]
+    fills["[AGENCY NAME]"] = data.get("agency", {}).get("name") or NO_AGENCY[lang]
     if data.get("documents"):
         fills["[DOCUMENTS LIST]"] = "; ".join(data["documents"])
     for key, value in fills.items():
