@@ -790,14 +790,32 @@ function buildLetter(text,t){
  });
  fillLetter();
 }
+// Phones print the whole page when the page itself is printed, so the letter goes into its own small page and that page is printed.
+// Fallbacks: a hidden frame, then the old way (the rest of the page hidden by CSS while printing).
+function letterPage(doc,text,date,foot){
+ doc.open();doc.write('<!doctype html><html lang="'+cur+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HAK AKU</title>'+
+  '<style>@page{size:A4;margin:18mm}body{margin:0;padding:16px;background:#fff;color:#000;font:11.5pt/1.5 Georgia,serif}.h{display:flex;align-items:center;justify-content:space-between;border-bottom:1pt solid #000;padding-bottom:8pt;margin-bottom:16pt}.h img{width:40pt;height:40pt}.l{white-space:pre-wrap;word-wrap:break-word}.f{border-top:1pt solid #000;margin-top:24pt;padding-top:8pt;font-size:9pt}</style></head>'+
+  '<body><div class="h"><img id="i" alt="HAK AKU" width="40" height="40"><span id="d"></span></div><div class="l" id="l"></div><div class="f" id="f"></div></body></html>');
+ doc.close();
+ doc.getElementById('i').src=new URL('assets/icon-192.png',location.href).href;
+ doc.getElementById('d').textContent=date;doc.getElementById('l').textContent=text;doc.getElementById('f').textContent=foot;
+}
+function printViaClass(text,date,foot){
+ $('printLetter').textContent=text;$('printDate').textContent=date;$('printFoot').textContent=foot;
+ document.body.classList.add('print-letter');window.print();
+}
 $('pdf').onclick=function(){
- $('printLetter').textContent=finalLetter();
- $('printDate').textContent=new Date().toLocaleDateString(CODE[cur],{day:'numeric',month:'long',year:'numeric'});
- $('printFoot').textContent=disclaimer;
- document.body.classList.add('print-letter');
- window.print();
+ var text=finalLetter(),date=new Date().toLocaleDateString(CODE[cur],{day:'numeric',month:'long',year:'numeric'}),foot=disclaimer;
+ var w=null;try{w=window.open('','_blank')}catch(e){}
+ if(w){letterPage(w.document,text,date,foot);setTimeout(function(){try{w.focus();w.print()}catch(e){}},400);return}
+ try{
+  var f=document.createElement('iframe');f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';document.body.appendChild(f);
+  letterPage(f.contentWindow.document,text,date,foot);
+  setTimeout(function(){f.contentWindow.focus();f.contentWindow.print();setTimeout(function(){f.remove()},60000)},400);
+ }catch(e){printViaClass(text,date,foot)}
 };
-window.addEventListener('afterprint',function(){document.body.classList.remove('print-letter')});
+// Some phones fire this at once, before the print preview is drawn, so the page is restored a little later.
+window.addEventListener('afterprint',function(){setTimeout(function(){document.body.classList.remove('print-letter')},1500)});
 // A date such as 2026-11-16 is never shown on screen: 16 Nov 2026 (Malay month names in ms, 2026年11月16日 in zh).
 var MON={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],ms:['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis']};
 function fmtIso(v,l){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');if(!m)return v||'';
