@@ -217,20 +217,6 @@ class TestCanaryNeverLeavesTheRequest(unittest.TestCase):
                     self.post(path, {**self.BODY, field: value})
         self.assert_nothing_kept()
 
-    def test_telegram_messages_are_not_logged(self):
-        import telegram
-
-        event = {"headers": {"x-telegram-bot-api-secret-token": "s"},
-                 "body": json.dumps({"message": {"text": self.BODY["situation"], "chat": {"type": "private", "id": 1},
-                                                 "from": {"username": CANARY}}})}
-        for fail in (None, RuntimeError(CANARY)):
-            self.fake(fail=fail)
-            sent = mock.Mock(side_effect=None if fail is None else OSError(CANARY))
-            with mock.patch.object(telegram, "secret", return_value="s"), mock.patch.object(telegram, "send", sent):
-                self.watch(lambda: telegram.handler(event))
-            sent.assert_called_once()
-        self.assert_nothing_kept()
-
     def test_the_streaming_path_does_not_log(self):
         import stream_app
 

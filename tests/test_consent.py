@@ -9,9 +9,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "backend"))
 try:
     import app
-    import telegram
 except ImportError:  # boto3 missing
-    app = telegram = None
+    app = None
 
 
 def read(name):
@@ -39,13 +38,6 @@ class TestPages(unittest.TestCase):
 
 @unittest.skipIf(app is None, "boto3 not installed")
 class TestBackend(unittest.TestCase):
-    def test_telegram_start_gives_the_notice(self):
-        with mock.patch.dict(os.environ, {"SITE_URL": "https://site.example"}):
-            reply = telegram.reply_for({"text": "/start"})
-        for wanted in ("By sending a message you agree", "https://site.example/privacy.html",
-                       "privacy.html#ms", "a@sample.com"):
-            self.assertIn(wanted, reply)
-
     def test_the_log_records_consent_only_as_yes_or_no(self):
         with mock.patch.object(app, "converse_tool", return_value=({}, {})), mock.patch("builtins.print") as out:
             app.handler({"httpMethod": "POST", "path": "/extract", "body": json.dumps({

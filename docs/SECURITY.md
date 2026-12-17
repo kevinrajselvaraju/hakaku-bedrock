@@ -39,7 +39,7 @@ Lambda errors (more than 5 in 5 minutes), Bedrock throttles on the main model, a
 Alarm email needs `-AlertEmail`; the address is passed at deploy time and never committed. The budget is not part of the template (the resource type is missing in ap-southeast-5): create it once under AWS Budgets, with credits excluded.
 
 ## Personal data (PDPA)
-The page asks for consent before anything is sent, and the Telegram bot states it in `/start` and `/help`. Logs
+The page asks for consent before anything is sent. Logs
 record only whether the box was ticked. `frontend/privacy.html` names Team Spark Surge from UTHM with the sample address
 a@sample.com: replace it with a monitored address before real users. Not done: a written breach procedure, and a
 check of the 2013 Regulations on how consent must be recorded.

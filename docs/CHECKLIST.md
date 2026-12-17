@@ -14,7 +14,7 @@ First review before the fixes: [baseline](evidence/baseline-review.md). Latest [
 | S3 | Empty and over-long input refused | Done | Empty [screenshot](evidence/s3-empty.jpg), over-long [screenshot](evidence/s3-too-long.jpg). The API refuses over 2,000 characters (`tests/test_hardening.py`). |
 | S4 | No secrets in the repository | Done | History searched for access keys, private keys and bot tokens: none. CI runs a secrets scan on every pull request. |
 | T1 | Clear message when the AI is slow or down; time limit | Done | Model read timeout 19 s, function 29 s, two backup models. With the service unreachable the page shows a plain message: [screenshot](evidence/t1-ai-unavailable.jpg) |
-| T2 | Throttling | Done | API Gateway: 5 requests a second, burst 10; lower on `/extract`, `/followup`, `/telegram`. [evidence](evidence/aws-settings.md) |
+| T2 | Throttling | Done | API Gateway: 5 requests a second, burst 10; lower on `/extract` and `/followup`. [evidence](evidence/aws-settings.md) |
 | T3 | Go back to the last working version | Done | Version `v1.0-lock`, a git tag on GitHub. Steps: `git checkout v1.0-lock`, then `.\deploy.ps1 -Stage prod -NoWaf`. |
 | C1 | Budget alert | Done | AWS Budget `hakaku-35usd`: USD 35 a month, alerts at 50, 75 and 90%, credits excluded. |
 | C2 | Answer length capped | Done | `maxTokens`: answer 2,400, follow-up 800, file reading 300 or 2,500, file picking 200 (`backend/app.py`). |

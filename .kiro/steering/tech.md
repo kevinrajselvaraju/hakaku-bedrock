@@ -31,7 +31,7 @@ Static HTML, CSS and vanilla JavaScript (no build step) on CloudFront and a priv
 - Each verified top-level bullet has a unique ID (`[EMP-4]`) under a `<!-- src: Act | URL -->` comment. Never renumber or reuse an ID.
 
 ### Languages
-- Every user-facing string exists in `en`, `ms`, `zh` and `ta` (`tests/test_zh_ta.py` checks the page, backend messages, checklists, office processes and Telegram). zh and ta are machine-translated until a native speaker has reviewed them. `trust.html`, `privacy.html`, `impact.html`, `laws.html`, `how.html` and the generated `frontend/learn/*.html` pages all have the four-language switch. On the learn pages only the words around the facts are translated (`ZT` in `tools/build_learn.py`); the legal facts stay in English and office names show the official Malay name (zh and ta).
+- Every user-facing string exists in `en`, `ms`, `zh` and `ta` (`tests/test_zh_ta.py` checks the page, backend messages, checklists, and office processes). zh and ta are machine-translated until a native speaker has reviewed them. `trust.html`, `privacy.html`, `impact.html`, `laws.html`, `how.html` and the generated `frontend/learn/*.html` pages all have the four-language switch. On the learn pages only the words around the facts are translated (`ZT` in `tools/build_learn.py`); the legal facts stay in English and office names show the official Malay name (zh and ta).
 
 ## Checks
 Run before every commit; all tests must pass (install boto3, or some tests are skipped):

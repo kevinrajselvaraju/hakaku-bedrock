@@ -59,9 +59,6 @@ class TestScripts(unittest.TestCase):
             for wanted in ("hakaku-staging", "smoke.py", 'stats.json', "AllowedOrigin", "EnableGuardrail"):
                 self.assertIn(wanted, script, name)
 
-    def test_stacks_do_not_share_telegram_parameters(self):
-        self.assertNotIn("/hakaku/telegram", read(os.path.join("infra", "template.yaml")))
-
 
 if __name__ == "__main__":
     unittest.main()

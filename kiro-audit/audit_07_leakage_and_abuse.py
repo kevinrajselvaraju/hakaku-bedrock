@@ -1,5 +1,6 @@
 """Audit 07: data leakage into logs and responses, hostile requests, and slow-regex denial of service."""
 import base64
+import contextlib
 import io
 import json
 import time
@@ -36,15 +37,6 @@ with zipfile.ZipFile(buf, "w") as z:
     z.writestr("word/document.xml", f"<w:document><w:body><w:p><w:r><w:t>{story}</w:t></w:r></w:p></w:body></w:document>")
 _, _, log = call("/extract", {"attachment": {"media_type": app.intake.DOCX, "data": base64.b64encode(buf.getvalue()).decode()}})
 all_logs.append(("extract", log))
-
-import telegram  # noqa: E402
-import contextlib
-
-install(FakeBedrock(pick=["legal_aid"], answer=answer(rights=[{"text": "x", "fact_ids": ["LAD-1"]}])))
-out = io.StringIO()
-with contextlib.redirect_stdout(out):
-    telegram.reply_for({"text": story, "chat": {"type": "private", "id": 12345}})
-all_logs.append(("telegram", out.getvalue()))
 
 install(FakeBedrock(pick=["legal_aid"], per_model={app.MODEL_ID: "GUARD"}))
 code, body, log = call("/analyze", {"situation": story, "language": "en", "area": "family"})

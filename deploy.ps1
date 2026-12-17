@@ -74,7 +74,6 @@ if ($LASTEXITCODE -eq 0 -and $StatsFn) {
 aws cloudfront create-invalidation --distribution-id $o.DistributionId --paths "/*" | Out-Null; Check "invalidation"
 Write-Host "API : $($o.ApiUrl)"
 Write-Host "SITE: $($o.SiteUrl)"
-Write-Host "Telegram bot setup (optional): docs/TELEGRAM.md"
 
 Write-Host "Smoke test..."
 python "$Root\tools\smoke.py" $o.ApiUrl; Check "smoke test"

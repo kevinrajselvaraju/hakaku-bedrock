@@ -1,4 +1,4 @@
-"""The web page's emergency word lists and notes, for replies that have no page (Telegram).
+"""The web page's emergency word lists and notes, for code that has no page to show them.
 
 A copy of DG, AB, SC and the three notes in frontend/index.html: tests/test_danger_words.py fails if they differ.
 """

@@ -42,7 +42,7 @@ docs/         banner, maps, security, evals, demo script, GitHub setup
 ## Also present in the repository (checked 16 December 2026)
 | Path | What is there |
 | --- | --- |
-| `backend/*.py` | `app.py`, `deadlines.py`, `factpick.py`, `factsload.py`, `intake.py`, `letters.py`, `mask.py`, `quota.py`, `scrub.py`, `stats.py`, `stream_app.py`, `summary.py`, `telegram.py` |
+| `backend/*.py` | `app.py`, `deadlines.py`, `factpick.py`, `factsload.py`, `intake.py`, `letters.py`, `mask.py`, `quota.py`, `scrub.py`, `stats.py`, `stream_app.py`, `summary.py` |
 | `backend/data/` | `agencies.json`, `categories.json`, `checklists.json`, `processes.json` (the page keeps copies of `agencies.json` and `processes.json` in `frontend/data/`) |
 | `backend/rules/` | topic rule files loaded into the prompt |
 | `backend/templates/` | letter templates in English and Malay |

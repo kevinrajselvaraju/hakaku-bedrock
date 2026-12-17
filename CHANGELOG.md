@@ -108,6 +108,9 @@ Four Kiro specs, each with requirements, design and tasks: emergency help on eve
 - The draft letter is now a formal letter with numbered paragraphs, a respectful opening and close, a lettered request with a reply date, and enclosures, in English and Malay. The app builds it from a template; the AI adds at most one short paragraph of what happened, and the law paragraph is built from the facts the answer cites. The law paragraph names only the Act and section. Chinese and Tamil users get the Malay letter with a note. The person fills the blanks. No send-by-email button yet. The Malay is not yet proofread.
 - The live app refused everyone for a while: it had reached its limit of 200 calls in 24 hours. The limit is now 600.
 
+## 13. Telegram bot removed (17 December)
+- The Telegram bot was never switched on (no token was set up and it had no calls), so its code, webhook, settings, privacy-page section, 6 scenarios and tests are gone. Counts are now **112 human scenarios** (107 of 118 turns passed) and **1,071 automated tests**. Earlier entries below still describe it as it was.
+
 ## Removed or changed on purpose
 - Two of the three guardrail topics, because they blocked victims describing what happened to them.
 - The on-screen quick-exit button, replaced by SOS. On a phone there is now no one-tap way to hide the page.

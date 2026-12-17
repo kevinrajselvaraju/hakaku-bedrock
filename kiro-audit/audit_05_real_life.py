@@ -1,4 +1,4 @@
-"""Audit 05: real-life situations through the full backend (web /analyze path and Telegram path).
+"""Audit 05: real-life situations through the full backend (web /analyze path).
 
 For each situation the scripted AI answers the way a CAREFUL model would. Each check is something a person in that
 situation needs. A FAIL means the code around the AI lets the person down even when the AI does its job well.
@@ -8,9 +8,7 @@ import json
 
 from _harness import NOW, TODAY, FakeBedrock, Report, answer, app, call, install
 
-import telegram  # noqa: E402
-
-R = Report("05 REAL-LIFE SITUATIONS (web and Telegram)")
+R = Report("05 REAL-LIFE SITUATIONS (web)")
 PLAN = [{"step": "Get advice", "detail": "Contact Legal Aid (Jabatan Bantuan Guaman)."}]
 
 
@@ -20,14 +18,6 @@ def web(text, ai, area="unsure", lang="en", exact=None, pick=None, **extra):
     if exact:
         body["exact_date"] = exact
     return call("/analyze", body)[:2]
-
-
-def tele(text, ai, pick=None):
-    install(FakeBedrock(pick=pick or ["legal_aid"], answer=ai))
-    import contextlib
-    import io
-    with contextlib.redirect_stdout(io.StringIO()):
-        return telegram.reply_for({"text": text, "chat": {"type": "private", "id": 1}})
 
 
 def has_help_line(blob):
@@ -48,7 +38,6 @@ for label, text, ai_area, ai_issue in EMERGENCY:
     ai = answer(area=ai_area, issue=ai_issue, urgency="high", triage="A serious situation.",
                 rights=[{"text": "You may report this to the police.", "fact_ids": []}], plan=PLAN)
     _, w = web(text, ai)
-    t = tele(text, ai)
     # A threat of violence needs 999 specifically. 997 is the scam line and 15999 is the welfare line.
     need = "999" if label in ("Ah Long threatens arson", "kidnap for ransom", "stalker with a weapon") else "any"
     def good(blob):
@@ -56,7 +45,6 @@ for label, text, ai_area, ai_issue in EMERGENCY:
             return "999" in blob.replace("15999", "").replace("9997", "")
         return has_help_line(blob)
     R.check(good(json.dumps(w)), f"WEB reply for '{label}' contains the right emergency number ({need})", w.get("deadline", {}).get("headline", "")[:110])
-    R.check(good(t), f"TELEGRAM reply for '{label}' contains the right emergency number ({need})", (t.split(chr(10))[1] if chr(10) in t else t)[:110])
 
 print("\n-- B. Deadlines")
 d = lambda n: (TODAY - dt.timedelta(days=n)).isoformat()  # noqa: E731

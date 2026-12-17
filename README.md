@@ -30,10 +30,10 @@ Team Spark Surge, UTHM · AWS CendekiAwan 2026 · GovTech & Social Impact
 - **Every right cites a verified source**, and unknown citations are dropped in code.
 - **Keeps answering if a model fails:** Claude Haiku 5.5, then Amazon Nova 2 Lite, then GPT-6 Luna.
 - **SOS button:** call 999, or send your location by WhatsApp or email. Nothing is sent to our server.
-- **Emergency numbers first:** 999, 15999 and 997 appear while you type, and at the top of Telegram replies.
+- **Emergency numbers first:** 999, 15999 and 997 appear while you type.
 - **Four languages**, and the answer follows the language you choose, even after it is shown. Photo, PDF or Word reading, and about US$0.003 a question.
 - **A clear waiting screen** with four stages, a progress bar and a Cancel button, so nobody wonders whether it froze.
-- **Tested in the open:** 183 evaluation cases on the real AI (179 passed, every failure explained), 118 human scenarios and 1,094 automated tests.
+- **Tested in the open:** 183 evaluation cases on the real AI (179 passed, every failure explained), 112 human scenarios and 1,071 automated tests.
 
 ![Home page on a phone](docs/screenshots/home-375.png)
 ![Home page on a desktop](docs/screenshots/home-1440.png)
@@ -94,7 +94,6 @@ Open http://localhost:8123 and tap one of the 11 examples. Recorded answers exis
 | Photo, PDF or Word file | reads the words, dates and amounts, for you to check and edit instead of typing. |
 | Where to go | verified office details by state, process stages and calendar reminders. |
 | Learn pages | one page per topic, built from the verified facts (`frontend/learn/`). |
-| Telegram bot | optional, in four languages (`/bm`, `/zh`, `/ta`, `/en`). Replies start with the emergency numbers when the message calls for them. See `docs/TELEGRAM.md`. |
 | Offline demo | recorded sample answers for the 11 examples in English and Malay, shown with a badge when the service cannot answer (see `docs/LEASE.md`). Their case dates move to today, so the letter and the deadline match the example's date. |
 | Trust, privacy and usage pages | the latest test numbers, the privacy page with its proof, and an anonymous usage count page. |
 | SOS button | call 999, or a ready WhatsApp or email message with your location, kept up to date while open. You press send. |
@@ -140,7 +139,6 @@ flowchart LR
   U[Browser or phone] --> CF[CloudFront]
   CF --> S3[(Private S3: site)]
   U --> API[API Gateway, throttled]
-  TG[Telegram, optional] --> API
   API --> L[AWS Lambda, Python 3.12]
   L --> B[Amazon Bedrock: Claude Haiku 5.5, then Nova 2 Lite, then GPT-6 Luna]
   L --- F[Verified facts and deadline code]
@@ -198,13 +196,13 @@ Model: global.anthropic.claude-haiku-5-5. Generated from `frontend/trust.json`.
 
 **How to read this.** The 183 cases run through the app's own handler on a laptop, **without the safety filter** the live app uses. 179 passed. The four failures are listed in [evals/report.md](evals/report.md): two answers contain the word "guaranteed" (in the one we could reproduce the answer says money back is *not* guaranteed, so the check is probably too blunt), one Tamil answer had no source, and one Tamil question was blocked. We did not change any case to make a number look better.
 
-**Also tested.** 118 human scenarios (messy, four languages, follow-ups, files, Telegram), run offline with a stand-in AI ([report](evals/human/report-offline.md)): 112 of 124 turns passed. The 12 that failed are mostly emergency numbers the web answer does not return yet. A further 300 evaluation cases are written (`evals/cases_extra.yaml`, `evals/cases_extra2.yaml`) but **have not been run on the AI yet**, so they are not counted anywhere.
+**Also tested.** 112 human scenarios (messy, four languages, follow-ups, files), run offline with a stand-in AI ([report](evals/human/report-offline.md)): 107 of 118 turns passed. The 11 that failed are mostly emergency numbers the web answer does not return yet. A further 300 evaluation cases are written (`evals/cases_extra.yaml`, `evals/cases_extra2.yaml`) but **have not been run on the AI yet**, so they are not counted anywhere.
 
 ## Known limits
 - **No lawyer has reviewed the facts.** Chinese and Tamil text is machine-translated and not yet read by a native speaker.
 - **The safety filter can block the wrong people.** Its "evading the law" topic blocked 4 of 13 ordinary test messages where someone said they did not want to involve the police, including a domestic violence victim. Rewording it did not help; we are measuring what happens without it.
-- **Web answers do not carry 999 from the server** (the page shows it while typing, Telegram adds it to replies). Legal Aid has no verified office in our data yet, there is no one-tap Quick exit button (SOS replaced it; Esc three times still leaves), and the draft letter is still short.
-- **Not tried on live:** the Telegram emergency notes and the real-phone SOS test.
+- **Web answers do not carry 999 from the server** (the page shows it while typing). Legal Aid has no verified office in our data yet, there is no one-tap Quick exit button (SOS replaced it; Esc three times still leaves), and the draft letter is still short.
+- **Not tried on live:** the real-phone SOS test.
 - **Specs written, not built:** four Kiro specs in `.kiro/specs`; no task is ticked yet.
 
 ## Privacy and security
@@ -224,7 +222,7 @@ infra/        template.yaml (everything in one SAM file)
 tests/        unit tests, including contrast and layout checks
 tools/        build_learn.py, build_law_index.py, smoke.py, screenshots.md
 scripts/      draw the three maps
-evals/        183 test situations, 300 more not yet run, 118 human scenarios (evals/human), the runner and its reports
+evals/        183 test situations, 300 more not yet run, 112 human scenarios (evals/human), the runner and its reports
 kiro-audit/   an audit of the safeguards (python kiro-audit/run_all.py)
 .kiro/        steering files and four specs for the next improvements
 docs/         banner, maps, security, evals, demo script, privacy proof, evidence/ (dated proof and test results)
@@ -239,7 +237,7 @@ Regenerate with `python scripts/tests_map.py`. It runs the tests, so a red squar
 python -m unittest discover -s tests -v
 ```
 
-**1,094 automated tests** (17 December 2026). They run by themselves on every pull request and on every push to `main`; the CI badge at the top shows the latest result.
+**1,071 automated tests** (17 December 2026). They run by themselves on every pull request and on every push to `main`; the CI badge at the top shows the latest result.
 
 | Check run automatically | What it catches |
 | --- | --- |

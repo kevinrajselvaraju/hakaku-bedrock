@@ -89,10 +89,6 @@ Resources:
           HttpMethod: POST
           ThrottlingBurstLimit: 5
           ThrottlingRateLimit: 2
-        - ResourcePath: '/~1telegram'
-          HttpMethod: POST
-          ThrottlingBurstLimit: 3
-          ThrottlingRateLimit: 1
 
   HakAkuFunction:
     Type: AWS::Serverless::Function
@@ -253,7 +249,6 @@ Resources:
             - ','
             - - !Ref FunctionLogGroup
               - !If [StreamingOn, !Ref StreamLogGroup, '']
-              - !Ref TelegramLogGroup
           SITE_BUCKET: !Ref SiteBucket
       Policies:
         - Statement:
@@ -262,7 +257,6 @@ Resources:
               Resource:
                 - !GetAtt FunctionLogGroup.Arn
                 - !If [StreamingOn, !GetAtt StreamLogGroup.Arn, !Ref AWS::NoValue]
-                - !GetAtt TelegramLogGroup.Arn
             - Effect: Allow
               Action: logs:GetQueryResults
               Resource: '*'
@@ -279,61 +273,6 @@ Resources:
     Type: AWS::Logs::LogGroup
     Properties:
       LogGroupName: !Sub /aws/lambda/${StatsFunction}
-      RetentionInDays: 7
-
-  # Telegram webhook. Rejects every request until the two parameters in docs/TELEGRAM.md exist.
-  TelegramFunction:
-    Type: AWS::Serverless::Function
-    Properties:
-      CodeUri: ../backend/
-      Handler: telegram.handler
-      Runtime: python3.12
-      Timeout: 28
-      MemorySize: 512
-      Environment:
-        Variables:
-          MODEL_ID: !Ref ModelId
-          FALLBACK_MODEL_ID: !Ref FallbackModelId
-          LAST_MODEL_ID: global.openai.gpt-6-luna
-          BEDROCK_REGION: !Ref AWS::Region
-          GUARDRAIL_ID: !If [GuardrailOn, !GetAtt Guardrail.GuardrailId, '']
-          GUARDRAIL_VERSION: !If [GuardrailOn, !GetAtt GuardrailVersion.Version, '']
-          # The site address deploy.ps1 passes in. Referring to Distribution here would be a circular dependency.
-          SITE_URL: !Ref AllowedOrigin
-          TOKEN_PARAM: !Sub /${AWS::StackName}/telegram/bot-token
-          SECRET_PARAM: !Sub /${AWS::StackName}/telegram/webhook-secret
-      Policies:
-        - Statement:
-            - !If
-              - GuardrailOn
-              - Effect: Allow
-                Action: bedrock:ApplyGuardrail
-                Resource: !GetAtt Guardrail.GuardrailArn
-              - !Ref AWS::NoValue
-            - Effect: Allow
-              Action: bedrock:InvokeModel
-              Resource:
-                - arn:aws:bedrock:*::foundation-model/anthropic.claude-haiku-5-5*
-                - arn:aws:bedrock:*::foundation-model/amazon.nova-2-lite-*
-                - arn:aws:bedrock:*::foundation-model/openai.gpt-6-luna*
-                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.anthropic.claude-haiku-5-5*
-                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.amazon.nova-2-lite-*
-                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/global.openai.gpt-6-luna*
-            - Effect: Allow
-              Action: ssm:GetParameter
-              Resource: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/${AWS::StackName}/telegram/*
-      Events:
-        Webhook:
-          Type: Api
-          Properties:
-            RestApiId: !Ref Api
-            Path: /telegram
-            Method: post
-
-  TelegramLogGroup:
-    Type: AWS::Logs::LogGroup
-    Properties:
-      LogGroupName: !Sub /aws/lambda/${TelegramFunction}
       RetentionInDays: 7
 
   SiteBucket:
@@ -470,19 +409,6 @@ Resources:
       GuardrailIdentifier: !GetAtt Guardrail.GuardrailId
       Description: v3 - one topic only, so victims are not blocked; change this text to publish a new version after editing the guardrail
 
-  # Where Telegram sends webhooks from: https://core.telegram.org/bots/webhooks (read 6 Dec 2026).
-  # Telegram says the ranges may change. If the bot goes quiet, check that page first.
-  TelegramIpSet:
-    Type: AWS::WAFv2::IPSet
-    Condition: WafOn
-    Properties:
-      Name: !Sub ${AWS::StackName}-telegram
-      Scope: REGIONAL
-      IPAddressVersion: IPV4
-      Addresses:
-        - 149.154.160.0/20
-        - 91.108.4.0/22
-
   WebAcl:
     Type: AWS::WAFv2::WebACL
     Condition: WafOn
@@ -527,31 +453,6 @@ Resources:
             CloudWatchMetricsEnabled: true
             MetricName: aws-common
             SampledRequestsEnabled: false
-        # Stops other senders using up the webhook's small shared throttle.
-        - Name: telegram-source
-          Priority: 2
-          Action:
-            Block: {}
-          Statement:
-            AndStatement:
-              Statements:
-                - ByteMatchStatement:
-                    FieldToMatch:
-                      UriPath: {}
-                    PositionalConstraint: CONTAINS
-                    SearchString: /telegram
-                    TextTransformations:
-                      - Priority: 0
-                        Type: URL_DECODE
-                - NotStatement:
-                    Statement:
-                      IPSetReferenceStatement:
-                        Arn: !GetAtt TelegramIpSet.Arn
-          VisibilityConfig:
-            CloudWatchMetricsEnabled: true
-            MetricName: telegram-source
-            SampledRequestsEnabled: false
-
   WebAclAssociation:
     Type: AWS::WAFv2::WebACLAssociation
     Condition: WafOn

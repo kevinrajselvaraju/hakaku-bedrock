@@ -139,7 +139,7 @@ extra("emergency" in json.dumps(body).lower() or "999" in json.dumps(body), "T1:
 # ---------------------------------------------------------------- T2 throttling
 print("\n-- T2 Throttling")
 R.check("ThrottlingRateLimit: 5" in TPL and "ThrottlingBurstLimit: 10" in TPL, "T2: API Gateway rate 5/s burst 10 is set in code")
-R.check(TPL.count("ThrottlingRateLimit") >= 4, "T2: tighter limits on /extract, /followup and /telegram")
+R.check(TPL.count("ThrottlingRateLimit") >= 3, "T2: tighter limits on /extract and /followup")
 extra("UsagePlan" in TPL or "ApiKey" in TPL, "T2: a usage plan or API key identifies callers", "limits are stage-wide: one caller can use all of it (see audit 08)")
 
 # ---------------------------------------------------------------- T3 rollback
@@ -203,8 +203,6 @@ print("\n-- O1 Alarm email")
 R.check(TPL.count("AWS::CloudWatch::Alarm") >= 3 and "AlarmActions" in TPL, "O1: alarms exist in code and have an action")
 R.check(re.search(r"AlertEmail:\n\s+Type: String\n\s+Default: ''", TPL) is not None and "HasAlertEmail" in TPL,
         "O1: the email address is a deploy-time option (no address = alarms with nobody notified)")
-alarm_funcs = set(re.findall(r"Name: FunctionName\n\s+Value: !Ref (\w+)", TPL))
-extra({"HakAkuFunction", "TelegramFunction"} <= alarm_funcs, "O1: alarms cover the Telegram function too", f"functions with an alarm: {sorted(alarm_funcs)}")
 weak(os.path.exists(os.path.join(REPO, "docs", "evidence", "o1-alarm-email.jpg")), "O1: evidence of the confirmed alarm email is kept in the repository (checklist: 'keep evidence in your repository')",
         "docs/CHECKLIST.md says the test email 'is kept outside the repository'")
 
