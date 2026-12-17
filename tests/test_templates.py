@@ -54,6 +54,15 @@ class TestTemplates(unittest.TestCase):
                     self.assertIn(closing, text)
                     self.assertGreaterEqual(len(re.findall(r"^(?:\?\? )?#\. ", text, re.M)), 6)
 
+    def test_the_letter_names_the_law_and_never_repeats_advice_to_the_person(self):
+        data = {"rights": [{"text": "If you were dismissed, you may file.", "fact_ids": ["EMP-28"]}],
+                "sources": [{"id": "EMP-28", "title": "Industrial Relations Act 1967 s.20(1)"}], "agency": {}, "documents": []}
+        for lang in ("en", "ms"):
+            out = L.build("dismissal_reasons", "", data, datetime.date(2026, 12, 17), lang)
+            self.assertIn("Industrial Relations Act 1967 s.20(1)", out)
+            self.assertNotIn("you may", out)
+            self.assertNotIn("[AGENCY NAME]", out)
+
     def test_the_built_letter_has_no_markers_and_numbers_without_gaps(self):
         data = {"rights": [], "sources": [], "agency": {}, "documents": []}
         for name in NAMES:
