@@ -117,6 +117,9 @@ Four Kiro specs, each with requirements, design and tasks: emergency help on eve
 ## 15. Emergency numbers move to after the answer (17 December)
 - The 999, 15999 and 997 boxes no longer appear while someone types. After they press the button, if their words match the emergency word lists, a red "Call first" block at the top of the deadline card shows the number and what to say on the call, in four languages (zh and ta machine-translated). The words are still checked only on the page.
 
+## 16. Printing the letter on a phone (17 December)
+- The PDF button printed the whole web page on phones. It now opens the letter in its own small page and prints that, with two fallbacks (a hidden frame, then the old way). Not tested on a real phone yet.
+
 ## Removed or changed on purpose
 - Two of the three guardrail topics, because they blocked victims describing what happened to them.
 - The on-screen quick-exit button, replaced by SOS. On a phone there is now no one-tap way to hide the page.
