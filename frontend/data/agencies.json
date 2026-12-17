@@ -908,5 +908,19 @@
   "hours": "",
   "source_url": "https://www.kpkt.gov.my/index.php/pages/view/292",
   "verified_on": "2026-12-06"
+ },
+ {
+  "id": "jbg-national-1",
+  "agency": "jbg",
+  "name_en": "Legal Aid Department (JBG headquarters)",
+  "name_ms": "Jabatan Bantuan Guaman (ibu pejabat)",
+  "state": "National",
+  "address": "Aras 1, Bangunan Hal Ehwal Undang-Undang, Presint 3, Pusat Pentadbiran Kerajaan Persekutuan, 62692 Putrajaya",
+  "phone": "03-8885 1827",
+  "website": "https://www.jbg.gov.my",
+  "online_filing_url": "",
+  "hours": "",
+  "source_url": "https://www.jbg.gov.my/index.php/ms-my/",
+  "verified_on": "2026-12-17"
  }
 ]
