@@ -38,8 +38,8 @@ class TestDangerWords(unittest.TestCase):
         self.assertEqual(json.loads(run.stdout), [])
 
 
-class TestTelegramCopy(unittest.TestCase):
-    """Telegram has no page, so backend/danger.py repeats the page's lists and notes."""
+class TestBackendCopy(unittest.TestCase):
+    """backend/danger.py repeats the page's lists and notes."""
 
     def test_the_copy_matches_the_page(self):
         with open(PAGE, encoding="utf-8") as f:

@@ -58,29 +58,6 @@ class TestBackendStrings(unittest.TestCase):
         for key, q in intake.QUESTIONS.items():
             self.assertEqual(set(q), set(LANGS), key)
 
-    def test_telegram_has_all_four_languages_and_commands(self):
-        try:
-            import telegram
-        except ModuleNotFoundError:
-            self.skipTest("boto3 not installed")
-        keys = set(telegram.TEXT["en"])
-        for lang in LANGS:
-            self.assertEqual(set(telegram.TEXT[lang]), keys, lang)
-        self.assertEqual(telegram.parse("/zh 我被解雇了"), ("", "zh", "我被解雇了"))
-        self.assertEqual(telegram.parse("/ta\nhello"), ("", "ta", "hello"))
-        self.assertEqual(telegram.parse("/bm Saya dipecat"), ("", "ms", "Saya dipecat"))
-        self.assertEqual(telegram.parse("/help@HakAkuBot"), ("/help", "en", ""))
-
-    def test_telegram_start_in_chinese_has_only_chinese_and_the_disclaimer(self):
-        try:
-            import telegram
-        except ModuleNotFoundError:
-            self.skipTest("boto3 not installed")
-        reply = telegram.reply_for({"text": "/zh /start", "chat": {"id": 1, "type": "private"}})
-        self.assertIn(telegram.app.DISCLAIMER["zh"], reply)
-        self.assertNotIn("not legal advice", reply)
-        self.assertNotIn("bukan nasihat guaman", reply)
-
 
 @unittest.skipUnless(shutil.which("node"), "node is not installed")
 class TestPageStrings(unittest.TestCase):

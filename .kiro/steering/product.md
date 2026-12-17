@@ -12,7 +12,7 @@ Know-your-rights app for Malaysia (AWS CendekiAwan 2026). Legal information only
 From the README: "Type what happened. Get your rights, a deadline countdown, the right agency, a draft letter and a WhatsApp summary, in English, Bahasa Malaysia, Chinese or Tamil. No account, nothing stored."
 
 ## Who it is for
-People in Malaysia who want to know their rights ("HAK AKU – Know Your Rights in Malaysia"). The app works in English, Bahasa Malaysia, Chinese and Tamil, needs no account, and can also be used through an optional Telegram bot.
+People in Malaysia who want to know their rights ("HAK AKU – Know Your Rights in Malaysia"). The app works in English, Bahasa Malaysia, Chinese and Tamil, needs no account.
 
 ## Competition and goal
 Team Spark Surge, Universiti Tun Hussein Onn Malaysia (UTHM). AWS CendekiAwan 2026, category GovTech & Social Impact.

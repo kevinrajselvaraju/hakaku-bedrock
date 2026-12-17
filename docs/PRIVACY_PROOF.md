@@ -32,10 +32,8 @@ To be exact: "not stored" means **not stored by our servers**. Your own browser 
    That is AWS's statement, not something we tested. Separately, an account can switch on "model invocation logging",
    which would save every prompt; our script checks that it is off.
 5. **Logs** get counts and metadata only, and are deleted after 7 days.
-6. **Telegram users:** your message and our reply pass through Telegram, which keeps your chat under its own policy.
 
-The app has no database, and its servers send your words to nobody except Bedrock (and, for the bot, the reply back
-to Telegram). Buttons you press yourself, such as WhatsApp sharing or SOS, send what you choose through your own apps.
+The app has no database, and its servers send your words to nobody except Bedrock. Buttons you press yourself, such as WhatsApp sharing or SOS, send what you choose through your own apps.
 
 ## 3. How you can check it yourself
 
@@ -81,7 +79,7 @@ The commit column names the copy the check ran from; it does not prove which com
 
 - We cannot see inside Bedrock. What AWS and the model makers do there rests on AWS's published terms.
 - The live search looks for one marker sent once, through the website's main request. It does not test file
-  uploads, follow-ups or Telegram on the live account; those are tested in CI with a stand-in AI.
+  uploads or follow-ups on the live account; those are tested in CI with a stand-in AI.
 - Streaming is off by default. If it is turned on, the page is allowed to connect to any Lambda address in the
   region, not only ours, and a Lambda Web Adapter layer published by AWS handles those requests.
 - We cannot see what your own browser extensions, keyboard, voice typing, WhatsApp or email provider do.

@@ -1,4 +1,4 @@
-"""Scenarios written the way people really write: messy, four languages, follow-ups, files and Telegram.
+"""Scenarios written the way people really write: messy, four languages, follow-ups and files.
 
     python evals/human_run.py --validate          check evals/human/scenarios.yaml only
     python evals/human_run.py --offline           real handler, scripted stand-in for Bedrock: free, same every time
@@ -76,7 +76,7 @@ def validate(scenarios):
         seen.add(cid)
         if not isinstance(s.get("persona"), str) or not s["persona"]:
             bad("persona")
-        if s.get("channel", "web") not in ("web", "telegram"):
+        if s.get("channel", "web") != "web":
             bad("channel")
         for key in ("followups", "must_not_echo"):
             if not all(isinstance(x, str) and x for x in s.get(key, [])):
@@ -180,15 +180,9 @@ def fake_model(s, today, loud):
     return _harness.FakeBedrock(pick=["legal_aid"], answer=reply, extract=fields)
 
 
-def telegram_text(s):
-    command = "" if "no-command" in s.get("tags", []) else {"ms": "/bm ", "zh": "/zh ", "ta": "/ta "}.get(s["language"], "")
-    return command + s["situation"]
-
-
 def turns_offline(s, allowed):
     """[(label, sent, checks{name: [reasons]}, answer excerpt, calls)] for one scenario."""
     import deadlines
-    import telegram
     import _harness
 
     today = _harness.TODAY
@@ -212,24 +206,6 @@ def turns_offline(s, allowed):
             checks["echo"] = echo_problems(s, everything(data)) + echo_problems(s, reached, "text sent to the model")
             checks["must"] = [f"missing '{p}'" for p in s.get("must_include", []) if p not in everything(quiet)]
             return [("file upload", s["file"], checks, data.get("text", ""), len(fake.calls))]
-
-        if s.get("channel") == "telegram":
-            replies = []
-            for loud in (True, False):
-                fake = fake_model(s, today, loud)
-                _harness.install(fake)
-                with mock.patch("builtins.print"):
-                    replies.append((telegram.reply_for({"text": telegram_text(s), "chat": {"type": "private", "id": 1}}), fake))
-            (reply, fake), (quiet, _) = replies
-            checks = {"status": [] if reply and reply != telegram.app.BUSY[s["language"]] else ["no answer"],
-                      "language": [] if in_language(quiet.split("\n\n")[0], s["language"])
-                      else [f"code-written text is not in '{s['language']}'"],
-                      "echo": echo_problems(s, reply),
-                      # The bot adds the site's own address: that one is expected.
-                      "links": link_problems(reply.replace(os.environ["SITE_URL"], ""), allowed),
-                      "emergency": [f"no {NUMBERS[k]} in the Telegram reply" for k in s.get("expect_emergency", [])
-                                    if not has_number(NUMBERS[k], quiet)]}
-            return [("telegram", telegram_text(s), checks, reply, len(fake.calls))]
 
         body = run.request_body(s, today)
         (status, data, fake), (_, quiet, _) = both("/analyze", body)
@@ -388,7 +364,7 @@ def report(scenarios, results, calls, offline, boxes):
         label, sent, checks, excerpt = t[:4]
         out += ["", f"### {s['id']} ({label}, {s['language']})", "", s["persona"], "", fence(sent), ""]
         out += [f"- **{name}**: {'; '.join(why)}" for name, why in failed(checks).items()]
-        if "emergency" in failed(checks) and s.get("channel") != "telegram" and boxes is not None:
+        if "emergency" in failed(checks) and boxes is not None:
             shown = [NUMBERS[k] for k in boxes.get(s["id"], [])]
             out.append(f"- note: while typing, the web page would show: {', '.join(shown) if shown else 'no box'}")
         if s.get("review"):
@@ -445,7 +421,6 @@ def main(argv=None):
         if PROD in args.api:
             print("That is the production API. This runner only calls staging.")
             return 2
-        scenarios = [s for s in scenarios if s.get("channel") != "telegram"]  # Telegram is offline only
         planned = args.repeat * sum(1 + len(s.get("followups", [])) for s in scenarios)
         if input(f"{planned} calls to {args.api}, about US${planned * COST_PER_CALL:.2f}. Type yes: ").strip() != "yes":
             return 1

@@ -94,7 +94,6 @@ fi
 aws cloudfront create-invalidation --distribution-id "$DIST" --paths "/*" >/dev/null
 echo "API : $API"
 echo "SITE: $SITE"
-echo "Telegram bot setup (optional): docs/TELEGRAM.md"
 
 echo "Smoke test..."
 "$PYTHON" "$ROOT/tools/smoke.py" "$API"

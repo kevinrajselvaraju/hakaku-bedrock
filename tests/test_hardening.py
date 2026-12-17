@@ -46,10 +46,6 @@ class TestPlainCode(unittest.TestCase):
             t = f.read()
         stream = t[t.index("  StreamFunction:"):t.index("  StreamLogGroup:")]
         self.assertIn("- bedrock:InvokeModel\n", stream)
-        stats = t[t.index("  StatsFunction:"):t.index("  StatsLogGroup:")]
-        self.assertIn("!Ref TelegramLogGroup", stats)
-        self.assertIn("!GetAtt TelegramLogGroup.Arn", stats)
-        self.assertIn("149.154.160.0/20", t)
 
 
 @unittest.skipIf(app is None, "boto3 not installed")

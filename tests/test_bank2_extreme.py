@@ -1,4 +1,4 @@
-"""Case bank 2: extreme behaviour. Failing, refusing or hostile models, hostile request bodies, odd Telegram updates, partial JSON.
+"""Case bank 2: extreme behaviour. Failing, refusing or hostile models, hostile request bodies, partial JSON.
 
 The model is a script (a list of replies and errors), so every sequence is repeatable and nothing is sent anywhere. The question
 for each row is "what should a careful service do?", and the answer is written down before the code is looked at. A row the code
@@ -19,7 +19,6 @@ sys.path.insert(0, HERE)
 try:
     import app
     import stream_app
-    import telegram
     from support import NOW, ask, model_answer
 except ImportError:
     app = None
@@ -242,112 +241,6 @@ class TestHostileBodies(unittest.TestCase):
         with mock.patch("builtins.print") as p:
             app.handler({"httpMethod": "POST", "path": "/feedback", "body": json.dumps({"helpful": True, "area": "a" * 100000})}, now=NOW)
         self.assertEqual(json.loads(p.call_args[0][0]), {"event": "feedback", "helpful": True, "area": "other"})
-
-
-# ---- Telegram: what each kind of update must do. It must always answer 200 and never log words or chat ids. ----
-def private(**extra):
-    return {"message": {"chat": {"id": 424242, "type": "private"}, **extra}}
-
-
-ANSWER = {"area": "work", "issue_type": "unfair_dismissal", "rights": [{"text": "r"}], "triage": "t",
-          "action_plan": [{"step": f"S{i}", "detail": "d"} for i in range(1, 6)], "agency": {"name": "JPPM", "how": "File"}, "letter": "l", "event_date": ""}
-LONG_TEXT = "I was fired by my boss yesterday for no reason at all."
-TELEGRAM = [
-    # (id, update, replies sent, text that must be in the first reply)
-    ("edited-message", {"edited_message": {"chat": {"id": 1, "type": "private"}, "text": LONG_TEXT}}, 0, None),
-    ("channel-post", {"channel_post": {"chat": {"id": 1, "type": "channel"}, "text": "x"}}, 0, None),
-    ("callback-query", {"callback_query": {"id": "1"}}, 0, None),
-    ("inline-query", {"inline_query": {"id": "1", "query": "x"}}, 0, None),
-    ("empty-update", {}, 0, None),
-    ("message-null", {"message": None}, 0, None),
-    ("message-string", {"message": "hello"}, 0, None),
-    ("chat-missing", {"message": {"text": LONG_TEXT}}, 0, None),
-    ("chat-not-a-dict", {"message": {"chat": "x", "text": LONG_TEXT}}, 0, None),
-    ("group-chat", {"message": {"chat": {"id": -100, "type": "group"}, "text": LONG_TEXT}}, 0, None),
-    ("supergroup", {"message": {"chat": {"id": -100, "type": "supergroup"}, "text": LONG_TEXT}}, 0, None),
-    ("photo-no-caption", private(photo=[{"file_id": "x"}]), 1, "Please send your message as text"),
-    ("sticker", private(sticker={"file_id": "x"}), 1, "Please send your message as text"),
-    ("voice-note", private(voice={"file_id": "x"}), 1, "Please send your message as text"),
-    ("location", private(location={"latitude": 3.1, "longitude": 101.6}), 1, "Please send your message as text"),
-    ("contact-card", private(contact={"phone_number": "0123456789", "first_name": "A"}), 1, "Please send your message as text"),
-    ("document", private(document={"file_id": "x"}), 1, "Please send your message as text"),
-    ("text-is-number", private(text=12345), 0, None),
-    ("text-is-list", private(text=["a"]), 0, None),
-    ("text-null", private(text=None), 1, "Send one message describing"),
-    ("only-spaces", private(text="          "), 1, "Send one message describing"),
-    ("start", private(text="/start"), 1, "know your rights in Malaysia"),
-    ("help", private(text="/help"), 1, "Send one message describing"),
-    ("start-ms", private(text="/start /bm"), 1, "ketahui hak anda"),
-    ("unknown-command", private(text="/weather"), 1, "Send one message describing"),
-    ("bm-only", private(text="/bm"), 1, "Hantar satu mesej"),
-    ("zh-only", private(text="/zh"), 1, "请发送一条消息"),
-    ("ta-only", private(text="/ta"), 1, "நடந்ததை விவரிக்கும்"),
-    ("ordinary-english", private(text=LONG_TEXT), 1, "DEADLINE"),
-    ("ordinary-malay", private(text="/bm Saya dipecat semalam tanpa sebab oleh majikan saya."), 1, "TARIKH AKHIR"),
-    ("ordinary-chinese", private(text="/zh 我昨天被老板无故开除了，没有任何通知。"), 1, "期限"),
-    ("ordinary-tamil", private(text="/ta நேற்று என்னை முதலாளி காரணமின்றி வேலையிலிருந்து நீக்கினார்."), 1, "காலக்கெடு"),
-    ("command-chain-last-language-wins", private(text="/bm /zh /ta I was fired by my boss yesterday"), 1, "காலக்கெடு"),
-    ("too-long-5000", private(text="I was fired. " * 400), 1, "too long"),
-    ("emoji-only", private(text="😡😡😡😡😡😡😡😡😡😡"), 1, None),
-    ("rtl-text", private(text="\u202e" + LONG_TEXT), 1, None),
-    ("newline-command", private(text="/bm\nSaya dipecat semalam tanpa sebab oleh majikan saya."), 1, "TARIKH AKHIR"),
-    ("bot-suffix", private(text="/help@HakAkuBot"), 1, "Send one message describing"),
-    ("chained-without-space-ignores-language", private(text="/bm/zh " + LONG_TEXT), 1, "DEADLINE"),
-]
-
-
-def call_telegram(update, secret="right", raw=None):
-    sent = []
-    printed = io.StringIO()
-    event = {"headers": {"X-Telegram-Bot-Api-Secret-Token": secret}, "body": raw if raw is not None else json.dumps(update)}
-    with mock.patch.object(telegram, "secret", return_value="right"), mock.patch.object(telegram, "send", lambda chat, text: sent.append(text)), \
-            mock.patch.object(telegram.app, "pick_files", return_value=["employment_peninsular"]), \
-            mock.patch.object(telegram.app, "call_model", return_value=(ANSWER, {})), \
-            mock.patch.dict(os.environ, {"SITE_URL": "https://x.example"}), contextlib.redirect_stdout(printed):
-        code = telegram.handler(event)["statusCode"]
-    return code, sent, printed.getvalue()
-
-
-@unittest.skipIf(app is None, "boto3 not installed")
-class TestTelegramUpdates(unittest.TestCase):
-    def test_every_kind_of_update(self):
-        for cid, update, sent_count, wanted in TELEGRAM:
-            with self.subTest(cid):
-                code, sent, log = call_telegram(update)
-                self.assertEqual(code, 200)
-                if cid in KNOWN_GAPS:
-                    self.assertNotIn("DEADLINE", " ".join(sent), f"{cid} now passes: remove it from KNOWN_GAPS")
-                    continue
-                self.assertEqual(len(sent), sent_count)
-                if wanted:
-                    self.assertIn(wanted, sent[0])
-                self.assertNotIn("424242", log)
-                self.assertNotIn("fired", log)
-
-    def test_a_bad_body_is_always_200_and_sends_nothing(self):
-        for cid, raw in (("words", "not json"), ("list", "[1]"), ("empty", ""), ("number", "5"), ("null", "null"), ("depth", "[" * 5000 + "]" * 5000)):
-            with self.subTest(cid):
-                code, sent, _ = call_telegram(None, raw=raw)
-                self.assertEqual((code, sent), (200, []))
-
-    def test_a_wrong_secret_gets_403_and_no_work_is_done(self):
-        for cid, secret in (("wrong", "wrong"), ("empty", ""), ("padded", " right"), ("upper", "RIGHT"), ("prefix", "righ"), ("longer", "rightt")):
-            with self.subTest(cid):
-                code, sent, _ = call_telegram(private(text=LONG_TEXT), secret=secret)
-                self.assertEqual((code, sent), (403, []))
-
-    def test_the_reply_never_goes_over_the_limit_and_keeps_its_ending(self):
-        big = dict(ANSWER, action_plan=[{"step": "S" * 140, "detail": "D" * 400} for _ in range(5)],
-                   agency={"name": "A" * 200, "how": "H" * 500})
-        for lang in ("en", "ms", "zh", "ta"):
-            with self.subTest(lang):
-                data = app.clean(dict(big, rights=[{"text": "r", "fact_ids": ["EMP-28"]}], issue_type="unfair_dismissal"))
-                data["deadline"] = {"headline": "H" * 3000}
-                with mock.patch.dict(os.environ, {"SITE_URL": "https://x.example"}):
-                    text = telegram.format_reply(data, lang)
-                self.assertLessEqual(len(text), telegram.MAX_REPLY)
-                self.assertTrue(text.endswith(app.DISCLAIMER[lang]))
-                self.assertIn("https://x.example", text)
 
 
 # ---- the streaming helper: a half-finished JSON string must show only finished sentences, cleaned ----

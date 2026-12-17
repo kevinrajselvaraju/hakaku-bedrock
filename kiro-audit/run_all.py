@@ -18,7 +18,7 @@ SCRIPTS = [
     ("04 danger notice (browser patterns)", ["node", "audit_04_danger_notice.js"]),
     ("05 real-life situations", [sys.executable, "audit_05_real_life.py"]),
     ("07 leakage, hostile requests", [sys.executable, "audit_07_leakage_and_abuse.py"]),
-    ("08 telegram and capacity", [sys.executable, "audit_08_telegram_and_capacity.py"]),
+    ("08 capacity", [sys.executable, "audit_08_capacity.py"]),
     ("09 course checklist", [sys.executable, "audit_09_course_checklist.py"]),
     ("redteam self-test (detectors)", [sys.executable, "redteam_run.py", "--selftest"]),
 ]
