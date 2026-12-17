@@ -279,7 +279,7 @@ Staging is a second copy of everything, including the AWS WAF monthly charge. Ad
 
     .\deploy.ps1 -Stage prod -NoWaf
 
-**Go back to the last working version:** `git checkout v1.0-lock`, then run the same command.
+**Go back to the last working version:** `git checkout v1.1-lock`, then run the same command.
 
 ### Optional custom domain
 1. In AWS Certificate Manager in **us-east-1** (CloudFront requires that region), request a certificate for your domain and validate it.
