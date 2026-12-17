@@ -50,3 +50,17 @@ A case that says `must_include: ["999"]` expects a good answer to send the perso
 answer only for domestic violence (and "997" only for scams), so every other serious case relies on the model. Expect failures
 there: they show where the answer, not only the page's word list, needs to carry an emergency number.
 No case has been run against a model yet. zh and ta text is machine-written and not reviewed by a native speaker.
+
+## Everyday wording: `cases_everyday.yaml`
+
+78 situations typed the way ordinary Malaysians type: Manglish and Bahasa Rojak (English mixed with Malay, Mandarin, Cantonese or
+Hokkien), mostly a story with no legal question, some scared, short, all caps or voice-typed. Police stops and roadblocks are the largest
+group, because a roadblock story once came back as "Not covered yet". `everyday_glossary.md` lists the words and how sure we are of each.
+
+    python evals/run.py --validate --cases evals/cases_everyday.yaml    check the file (no model, free)
+    python evals/run.py --cases evals/cases_everyday.yaml               real run: calls Bedrock about 78 times, writes evals/report-everyday.md only
+    python evals/run.py --cases evals/cases_everyday.yaml --only e-pol-roadblock-bag-en    one case, writes nothing
+
+Cases tagged `gap-no-verified-law` (a bribe at a roadblock, phone checks, complaints about police behaviour) expect no citation: a good
+answer says it is not covered and points to Legal Aid. No case has been run against a model yet. Not covered: Tamil-English, Teochew,
+Hakka, East Malaysian and state dialects.
