@@ -1,9 +1,8 @@
-import json
+import datetime
 import os
 import re
 import sys
 import unittest
-from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "backend"))
 import letters as L  # noqa: E402
@@ -24,13 +23,14 @@ class TestTemplates(unittest.TestCase):
             found = {lang: set(re.findall(r"\[[^\]]+\]", L.load(name, lang))) for lang in ("en", "ms")}
             self.assertEqual(found["en"], found["ms"], name)
             self.assertTrue(ALLOWED <= found["en"] or name in ("complaint_cover",) or ALLOWED - {"[IC NUMBER]"} <= found["en"], name)
-            self.assertNotIn("(", L.load(name, "en").replace("(Jabatan", ""), name)
+            self.assertNotIn("(", re.sub(r"\([a-c]\) |\(Jabatan[^)]*\)", "", L.load(name, "en")), name)
 
     def test_templates_state_no_sections_limits_or_amounts(self):
         for name in NAMES:
             for lang in ("en", "ms"):
                 text = re.sub(r"\[[^\]]+\]", "", L.load(name, lang)).replace("Act 2010", "").replace("Peribadi 2010", "")
-                self.assertNotRegex(text, r"\d|\bs\.|\b[Ss]ection\b|\bSeksyen\b|RM", f"{name}.{lang}")
+                text = text.replace("{FACTS}", "").replace("{LAW}", "").replace("s.k.:", "").replace("ACT 2010", "").replace("PERIBADI 2010", "")
+                self.assertNotRegex(text, r"\d|\bs\.|\b[Ss]ection\b|\bSeksyen\b|\bRM\b", f"{name}.{lang}")
 
     def test_pick(self):
         cases = [("work", "I was fired and not paid my salary", "unpaid_wages"),
@@ -45,18 +45,24 @@ class TestTemplates(unittest.TestCase):
         for area, text, want in cases:
             self.assertEqual(L.pick(area, text), want, text)
 
-    @unittest.skipIf(app is None, "boto3 not installed")
-    def test_handler_sends_the_matching_template(self):
-        seen = {}
+    def test_every_letter_is_formal_and_has_many_paragraphs(self):
+        for name in NAMES:
+            for lang, opening, closing in (("en", "Dear Sir/Madam,", "Yours faithfully,"), ("ms", "Tuan/Puan,", "Yang benar,")):
+                with self.subTest(f"{name}.{lang}"):
+                    text = L.load(name, lang)
+                    self.assertIn(opening, text)
+                    self.assertIn(closing, text)
+                    self.assertGreaterEqual(len(re.findall(r"^(?:\?\? )?#\. ", text, re.M)), 6)
 
-        def fake(system, user, retry_until=None):
-            seen["system"] = system
-            raise RuntimeError("stop here")
-
-        body = {"situation": "My landlord kept my deposit", "area": "renting", "language": "ms"}
-        with mock.patch.object(app, "analyse", fake), mock.patch.object(app, "pick_files", return_value=["tenancy"]):
-            app.handler({"httpMethod": "POST", "path": "/analyze", "body": json.dumps(body)})
-        self.assertIn(L.load("deposit_refund", "ms"), seen["system"])
+    def test_the_built_letter_has_no_markers_and_numbers_without_gaps(self):
+        data = {"rights": [], "sources": [], "agency": {}, "documents": []}
+        for name in NAMES:
+            for lang in ("en", "ms"):
+                with self.subTest(f"{name}.{lang}"):
+                    out = L.build(name, "", data, datetime.date(2026, 12, 17), lang)
+                    self.assertNotRegex(out, r"\?\?|#\.|\{")
+                    numbers = [int(n) for n in re.findall(r"^(\d+)\. ", out, re.M)]
+                    self.assertEqual(numbers, list(range(1, len(numbers) + 1)))
 
 
 if __name__ == "__main__":

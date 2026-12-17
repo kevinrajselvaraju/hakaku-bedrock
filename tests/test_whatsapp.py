@@ -49,7 +49,7 @@ class TestWhatsapp(unittest.TestCase):
     def test_schema_asks_for_the_reply_language(self):
         import app
         self.assertIn("reply language", app.SCHEMA["properties"]["whatsapp"]["description"])
-        self.assertIn("whatsapp summary and the letter are written in English", app.system_prompt("en", __import__("datetime").date(2026, 12, 6), []))
+        self.assertIn("whatsapp summary is written in English", app.system_prompt("en", __import__("datetime").date(2026, 12, 6), []))
 
 
 if __name__ == "__main__":

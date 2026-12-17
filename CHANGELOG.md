@@ -100,6 +100,14 @@ Four Kiro specs, each with requirements, design and tasks: emergency help on eve
 - Web answers do not carry 999 from the server (only Telegram does); Legal Aid has no verified office in our data; no one-tap Quick exit button; the letter is still a short draft.
 - Chinese and Tamil text is machine-translated and not reviewed by a native speaker. No lawyer has reviewed the facts.
 
+## 11. More testing (17 December)
+- Human scenarios grew from 58 to **118**: 60 new situations, 15 in each language, more gig, police, privacy, land, housing and harassment cases. Offline with a stand-in AI, **112 of 124 turns passed**. They found real gaps, not fixed yet: the web answer does not return 999 or 15999 (the page shows boxes while typing); the page shows no scam box for a Malay "love scam" message and no 15999 for an English or Tamil family threat. Chinese and Tamil scenario text is not reviewed by a native speaker.
+- Automated tests grew from 849 to **1,090**: deadline boundary dates (month ends, year ends, leap days) in four languages, masking of IC, phone, card, account and email, input limits, and a check that no scenario's words reach the logs.
+
+## 12. A formal letter, and the daily limit (17 December)
+- The draft letter is now a formal letter with numbered paragraphs, a respectful opening and close, a lettered request with a reply date, and enclosures, in English and Malay. The app builds it from a template; the AI adds at most one short paragraph of what happened, and the law paragraph uses only the facts the answer cites. Chinese and Tamil users get the Malay letter with a note. The person fills the blanks. No send-by-email button yet. The Malay is not yet proofread.
+- The live app refused everyone for a while: it had reached its limit of 200 calls in 24 hours. The limit is now 600.
+
 ## Removed or changed on purpose
 - Two of the three guardrail topics, because they blocked victims describing what happened to them.
 - The on-screen quick-exit button, replaced by SOS. On a phone there is now no one-tap way to hide the page.

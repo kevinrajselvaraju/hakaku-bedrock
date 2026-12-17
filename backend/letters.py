@@ -37,38 +37,141 @@ def load(name, lang):
 
 
 def instruction(area, situation, lang):
-    """Text added to the system prompt."""
+    """Text added to the system prompt: the model writes one short paragraph, code builds the rest of the letter."""
     return (
-        "\n\nLETTER STRUCTURE\n"
-        "Use this structure for the letter field. Keep its order and keep every [PLACEHOLDER] exactly as written, "
-        "in capitals and square brackets: the person fills each one in on the page. Replace a placeholder only when "
-        "the situation states that exact detail (for example an amount the person gave). Never write a gap in round "
-        "brackets, never write a date as 2026-11-16, and never choose a reply-by date: [REPLY BY] stays as it is and "
-        "the app fills it in. Write the letter in the answer language. Change the recipient wording or subject only if "
-        "the facts show this structure does not fit the case. Do not add any law that is not in the verified facts.\n"
-        f"<template>\n{load(pick(area, situation), lang)}\n</template>"
+        "\n\nLETTER PARAGRAPH\n"
+        "The letter field is ONE paragraph of at most 70 words: what happened, in the order it happened, in plain neutral "
+        "words, using only details the person gave (dates and amounts exactly as given). "
+        + ("Write it in Bahasa Malaysia. " if lang in ("zh", "ta") else "")
+        + "The app builds the rest of the formal letter around it. Never write a greeting, a sign-off, a [PLACEHOLDER], a "
+        "threat, a promise of the outcome, an Act name or a section number in it. If the situation gives no usable details, "
+        "leave the field empty."
     )
 
 
 REPLY_DAYS = 7
-# Gaps a model may still write in round brackets, turned into the square-bracket placeholders the page knows.
-GAPS = (
-    (r"\((?:reply[^()]*|date[^()]*\d+\s+days[^()]*|[^()]*7 days from today[^()]*|tarikh balasan[^()]*)\)", "[REPLY BY]"),
-    (r"\((?:salary )?period\)|\(tempoh\)", "[SALARY PERIOD]"),
-    (r"\((?:unpaid )?amount(?: in RM)?\)|\(jumlah\)", "[AMOUNT RM]"),
-    (r"\(job title\)|\(jawatan\)", "[JOB TITLE]"),
-    (r"\(date of dismissal\)|\(tarikh pemecatan\)", "[DATE OF DISMISSAL]"),
-    (r"\(purchase date\)|\(tarikh belian\)", "[PURCHASE DATE]"),
-    (r"\(move-out date\)|\(tarikh pindah\)", "[MOVE OUT DATE]"),
-)
+FORBIDDEN = re.compile(
+    r"without prejudice|letter of demand|legal action will|final notice|we will sue|i will sue|you will win|"
+    r"tanpa prejudis|surat tuntutan|tindakan undang-undang akan|notis akhir|saya akan saman|anda akan menang", re.I)
+LAW_TALK = re.compile(r"\b[A-Z][\w']*(?: [A-Z][\w']*)* (?:Act|Ordinance|Code) \d{4}|\bAkta [A-Z]\w*(?: [A-Z]\w*)* \d{4}|"
+                      r"\bss?\.\s?\d+|\b(?:[Ss]ection|[Ss]eksyen) \d+")
+LEAD = {"en": "Under", "ms": "Di bawah"}
+NO_LAW = {"en": "I would be grateful if you could confirm your position on this matter in writing.",
+          "ms": "Saya amat menghargai sekiranya pihak tuan/puan dapat mengesahkan pendirian pihak tuan/puan secara bertulis."}
+PLACEHOLDER = re.compile(r"\[[A-Z][A-Z0-9 /_]{1,40}\]")
 
 
-def finish(text, today, lang="en"):
-    """Fill [REPLY BY] with a date worked out here (today + 7 days) and turn leftover round-bracket gaps into placeholders."""
+ROUND_GAP = re.compile(r"\([^()]*\b(?:date|period|amount|title|reply|days|tarikh|tempoh|jumlah|jawatan)\b[^()]*\)", re.I)
+
+
+def sanitize(text):
+    """Keep only sentences with no threat, no promise of the outcome and no Act name or section: law comes from the facts."""
+    text = text if isinstance(text, str) else ""
+    sentences = re.split(r"(?<=[.!?])\s+", text.strip())
+    kept = [x for x in sentences if x and not FORBIDDEN.search(x) and not LAW_TALK.search(x) and not PLACEHOLDER.search(x) and not ROUND_GAP.search(x)]
+    return " ".join(kept)[:700]
+
+
+def law_paragraph(rights, sources, lang):
+    """Built in code from the facts the answer cites: the Act and section, then the answer's own sentence for it."""
+    titles = {x["id"]: x["title"] for x in sources}
+    parts = []
+    for right in rights[:3]:
+        ids = [i for i in right.get("fact_ids", []) if i in titles]
+        if ids:
+            cite = "; ".join(dict.fromkeys(titles[i] for i in ids))
+            # zh and ta letters are in Malay: the answer's sentence is in another language, so only the Act is named.
+            parts.append(f"{LEAD[lang]} {cite}" + (f": {right['text']}" if lang in ("en", "ms") else "."))
+    return " ".join(parts) or NO_LAW[lang]
+
+
+OPTIONAL = re.compile(r"^(\s*)\?\? ?")
+NUMBERED = re.compile(r"^(?:#|\d+)\. ")
+LETTERED = re.compile(r"^(\s+)\(([a-z])\) ")
+
+
+def tidy(text, drop=True):
+    """Drop optional ('?? ') lines that still hold a [PLACEHOLDER] (when drop), remove the marker from the others, and
+    number the paragraphs and (a), (b) lists again so there are no gaps. The page runs the same steps on what the person typed."""
+    out, skip_blank, first = [], False, None
+    for line in text.split("\n"):
+        if skip_blank and not line.strip():
+            skip_blank = False
+            continue
+        skip_blank = False
+        marker = OPTIONAL.match(line)
+        if marker:
+            line = marker.group(1) + line[marker.end():]
+            if drop and PLACEHOLDER.search(line):
+                skip_blank = not line.startswith(" ")
+                continue
+        out.append(line)
+    number, letter = 0, 0
+    for n, line in enumerate(out):
+        found = NUMBERED.match(line)
+        if found:
+            if first is None:
+                first = int(re.match(r"\d+", line).group()) if line[0].isdigit() else 1
+            number += 1
+            out[n] = f"{first + number - 1}. " + line[found.end():]
+            letter = 0
+        elif LETTERED.match(line):
+            out[n] = LETTERED.sub(lambda m: f"{m.group(1)}({chr(97 + letter)}) ", line, count=1)
+            letter += 1
+        elif not line.strip():
+            letter = 0
+    return "\n".join(out).strip()
+
+
+def build(name, facts, data, today, lang):
+    """The formal letter: the template, today's date, the app's own details, the law paragraph from cited facts, and the
+    model's one short paragraph. zh and ta users get the letter in Bahasa Malaysia (the page adds a note in their language)."""
     import datetime as dt
 
     import deadlines
-    text = text if isinstance(text, str) else ""
-    for pattern, placeholder in GAPS:
-        text = re.sub(pattern, placeholder, text, flags=re.I)
-    return text.replace("[REPLY BY]", deadlines.fmt(today + dt.timedelta(days=REPLY_DAYS), lang))
+    lang = "en" if lang == "en" else "ms"
+    text = load(name, lang)
+    facts = sanitize(facts)
+    text = text.replace("{FACTS}", facts or "{FACTS}").replace("{LAW}", law_paragraph(data.get("rights", []), data.get("sources", []), lang))
+    if not facts:
+        text = re.sub(r"\n[^\n]*#\. \n", "", text.replace("{FACTS}", ""))  # no paragraph from the model: no gap left behind
+    fills = {"[DATE]": deadlines.fmt(today, lang), "[REPLY BY]": deadlines.fmt(today + dt.timedelta(days=REPLY_DAYS), lang)}
+    if data.get("agency", {}).get("name"):
+        fills["[AGENCY NAME]"] = data["agency"]["name"]
+    if data.get("documents"):
+        fills["[DOCUMENTS LIST]"] = "; ".join(data["documents"])
+    for key, value in fills.items():
+        text = text.replace(key, value)
+    return tidy(text, drop=False)
+
+
+TITLE_SMALL = {"for", "of", "the", "under", "to", "and", "on", "about", "in", "bagi", "di", "dan", "yang", "kepada", "terhadap", "atau", "pada"}
+
+
+def to_email(letter):
+    """The letter as email text, made by code: {"subject", "body"}. No sender block, date, recipient or reference."""
+    lines = letter.split("\n")
+    subject_at = next((n for n, x in enumerate(lines) if re.match(r"(RE|PER): ", x)), None)
+    close_at = next((n for n, x in enumerate(lines) if x in ("Yours faithfully,", "Yang benar,")), None)
+    if subject_at is None or close_at is None:
+        return {"subject": "", "body": letter}
+    def title(piece):  # capitals become Title Case; a [PLACEHOLDER] and anything the person typed stay as they are
+        return " ".join(w if not w.isupper() or len(w) < 2 else (w.lower() if w.lower() in TITLE_SMALL else w.capitalize())
+                        for w in piece.split(" "))
+
+    subject = "".join(x if x.startswith("[") else title(x)
+                      for x in re.split(r"(\[[^\]]+\])", re.sub(r"^(RE|PER): ", "", lines[subject_at])))
+    subject = subject[:1].upper() + subject[1:]
+    tel = next((re.match(r"Tel: (.*?)(?:\s{2,}|$)", x).group(1) for x in lines[:6] if x.startswith("Tel: ")), "")
+    salutation = next(n for n, x in enumerate(lines) if x in ("Dear Sir/Madam,", "Tuan/Puan,"))
+    body = [x for n, x in enumerate(lines[salutation:close_at + 1]) if salutation + n != subject_at]
+    body = re.sub(r"\n{3,}", "\n\n", "\n".join(body))
+    tail = lines[close_at + 1:]
+    dots = next((n for n, x in enumerate(tail) if x.startswith("....")), -1)
+    name = tail[dots + 1].strip("()") if dots >= 0 and dots + 1 < len(tail) else ""
+    ic = tail[dots + 2] if dots >= 0 and dots + 2 < len(tail) else ""
+    enclosed = next((x for x in tail if x.startswith(("Enclosures:", "Lampiran:"))), "")
+    sign = "\n".join(x for x in (name, ic, f"Tel: {tel}" if tel else "") if x)
+    attach = enclosed.replace("Enclosures:", "Attachments:")
+    return {"subject": subject, "body": f"{body}\n{sign}\n\n{attach}".strip()}
+

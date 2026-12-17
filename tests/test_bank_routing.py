@@ -199,37 +199,31 @@ class TestLetterChoice(unittest.TestCase):
                 with self.subTest(f"{name}/{lang}"):
                     self.assertTrue(letters.load(name, lang))
 
-    def test_zh_and_ta_use_the_english_structure(self):
-        for lang in ("zh", "ta", "fr", None):
-            with self.subTest(repr(lang)):
-                self.assertEqual(letters.load("unpaid_wages", lang), letters.load("unpaid_wages", "en"))
+    def test_zh_and_ta_get_the_letter_in_malay(self):
+        data = {"rights": [], "sources": [], "agency": {}, "documents": []}
+        for lang in ("zh", "ta", "ms"):
+            with self.subTest(lang):
+                self.assertIn("Tuan/Puan,", letters.build("unpaid_wages", "", data, TODAY, lang))
+        self.assertIn("Dear Sir/Madam,", letters.build("unpaid_wages", "", data, TODAY, "en"))
 
     def test_reply_date_is_seven_days_on(self):
+        data = {"rights": [], "sources": [], "agency": {}, "documents": []}
         for cid, today, lang, expected in (
-            ("en", TODAY, "en", "13 Dec 2026"), ("ms", TODAY, "ms", "13 Dis 2026"), ("zh", TODAY, "zh", "2026年12月13日"),
+            ("en", TODAY, "en", "13 Dec 2026"), ("ms", TODAY, "ms", "13 Dis 2026"), ("zh", TODAY, "zh", "13 Dis 2026"),
             ("year-end", deadlines.dt.date(2026, 12, 28), "en", "4 Jan 2027"), ("leap", deadlines.dt.date(2028, 2, 25), "en", "3 Mar 2028"),
         ):
             with self.subTest(cid):
-                self.assertEqual(letters.finish("Reply by [REPLY BY].", today, lang), f"Reply by {expected}.")
+                self.assertIn(expected, letters.build("unpaid_wages", "", data, today, lang))
 
-    def test_round_bracket_gaps_become_placeholders(self):
-        for cid, text, expected in (
-            ("reply", "(reply within 7 days)", "[REPLY BY]"), ("period", "(period)", "[SALARY PERIOD]"),
-            ("amount", "(amount in RM)", "[AMOUNT RM]"), ("amount-short", "(amount)", "[AMOUNT RM]"),
-            ("job", "(job title)", "[JOB TITLE]"), ("ms-job", "(jawatan)", "[JOB TITLE]"),
-            ("dismissal", "(date of dismissal)", "[DATE OF DISMISSAL]"), ("purchase", "(purchase date)", "[PURCHASE DATE]"),
-            ("moveout", "(move-out date)", "[MOVE OUT DATE]"), ("ms-amount", "(jumlah)", "[AMOUNT RM]"),
-        ):
-            with self.subTest(cid):
-                out = letters.finish(text, TODAY, "en")
-                self.assertNotIn("(", out)
-                if expected != "[REPLY BY]":
-                    self.assertEqual(out, expected)
+    def test_round_bracket_gaps_from_the_model_never_reach_the_letter(self):
+        for gap in ("(reply within 7 days)", "(period)", "(amount in RM)", "(job title)", "(jawatan)", "(purchase date)", "(jumlah)"):
+            with self.subTest(gap):
+                self.assertEqual(letters.sanitize(f"I worked there. My pay for {gap} is missing."), "I worked there.")
 
-    def test_non_text_letter_is_empty(self):
+    def test_non_text_paragraph_is_empty(self):
         for value in (None, 5, ["x"], {"a": 1}):
             with self.subTest(repr(value)):
-                self.assertEqual(letters.finish(value, TODAY, "en"), "")
+                self.assertEqual(letters.sanitize(value), "")
 
 
 class TestQuestions(unittest.TestCase):
