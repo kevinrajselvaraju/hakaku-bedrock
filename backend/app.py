@@ -538,6 +538,12 @@ def clean(d):
 NO_LIMIT_PHRASE = re.compile(r"\s*(?:with|in)?\s*(?:out\s+|without\s+)?any\s+time\s+limit\s+being\s+verified\.?", re.I)
 
 
+# A zh or ta reply sometimes comes back with an English summary. A second model call would rarely fit in the time
+# limit, so the summary is swapped for one fixed line that points to the answer below it.
+REPLY_SCRIPT = {"zh": re.compile("[\u4e00-\u9fff]"), "ta": re.compile("[\u0b80-\u0bff]")}
+SUMMARY_FALLBACK = {"zh": "请查看下面列出的权利和下一步。", "ta": "உங்கள் உரிமைகளையும் அடுத்த படிகளையும் கீழே பாருங்கள்."}
+
+
 class Blocked(Exception):
     """The Bedrock Guardrail stopped the request."""
 
@@ -765,6 +771,8 @@ def finish(ctx, data, usage, model_used, t0):
     for key in ("triage", "letter", "whatsapp"):
         data[key] = deadlines.humanize(data[key], lang)
     data["rights"] = [dict(r, text=deadlines.humanize(r["text"], lang)) for r in data["rights"]]
+    if lang in REPLY_SCRIPT and not REPLY_SCRIPT[lang].search(data["triage"]):
+        data["triage"] = SUMMARY_FALLBACK[lang]
     urgent = safety_lines(ctx.get("situation", ""), lang)
     if urgent:
         data["triage"] = urgent + " " + data["triage"]
