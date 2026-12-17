@@ -408,10 +408,16 @@ def pick_files(text, area):
     return files
 
 
-def user_message(situation, area, when, exact):
+def reply_in(lang):
+    # Rule 5 alone was ignored: an English story with zh or ta chosen came back all in English (17 Dec, 6 of 6 tries).
+    return (f"\nReply language: {LANG_NAME[lang]}. Write every user-facing string in it, even when the text above is in "
+            "another language (the letter paragraph follows its own instruction).")
+
+
+def user_message(situation, area, when, exact, lang="en"):
     return (
         f"Area chosen by user: {area}. When it happened (user's choice): {when or 'not given'}. "
-        f"Exact date given by user: {exact or 'none'}.\n<situation>\n{situation}\n</situation>"
+        f"Exact date given by user: {exact or 'none'}.\n<situation>\n{situation}\n</situation>" + reply_in(lang)
     )
 
 
@@ -702,7 +708,7 @@ def prepare(body, now=None):
         "lang": lang, "area": area, "today": today, "exact": exact, "notice_end_date": body.get("notice_end_date"),
         "region": intake.region(situation), "started": time.time(), "retry_until": begun + RETRY_WINDOW, "smoke": body.get("smoke") is True,
         "simple_mode": body.get("simple") is True, "has_attachment": body.get("has_attachment") is True, "consent": body.get("consent") is True,
-        "situation": situation, "system": system, "user": user_message(situation, area, when, exact.isoformat() if exact else ""),
+        "situation": situation, "system": system, "user": user_message(situation, area, when, exact.isoformat() if exact else "", lang),
     }, None
 
 
@@ -912,7 +918,7 @@ def followup(body, now=None):
     if len(question) < 5:
         return resp(400, {"error": "too_short", "message": TOO_SHORT[lang]})
     system = None
-    user = f"<previous_answer>\n{summary}\n</previous_answer>\n<question>\n{question}\n</question>"
+    user = f"<previous_answer>\n{summary}\n</previous_answer>\n<question>\n{question}\n</question>" + reply_in(lang)
     for n, model_id in enumerate((MODEL_ID, *BACKUP_MODEL_IDS)):
         if n and time.monotonic() > retry_until:
             break
