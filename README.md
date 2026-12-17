@@ -33,7 +33,7 @@ Team Spark Surge, UTHM · AWS CendekiAwan 2026 · GovTech & Social Impact
 - **Emergency numbers first:** 999, 15999 and 997 appear while you type, and at the top of Telegram replies.
 - **Four languages**, and the answer follows the language you choose, even after it is shown. Photo, PDF or Word reading, and about US$0.003 a question.
 - **A clear waiting screen** with four stages, a progress bar and a Cancel button, so nobody wonders whether it froze.
-- **Tested in the open:** 183 evaluation cases on the real AI (179 passed, every failure explained), 118 human scenarios and 1,079 automated tests.
+- **Tested in the open:** 183 evaluation cases on the real AI (179 passed, every failure explained), 118 human scenarios and 1,090 automated tests.
 
 ![Home page on a phone](docs/screenshots/home-375.png)
 ![Home page on a desktop](docs/screenshots/home-1440.png)
@@ -239,7 +239,7 @@ Regenerate with `python scripts/tests_map.py`. It runs the tests, so a red squar
 python -m unittest discover -s tests -v
 ```
 
-**1,079 automated tests** (17 December 2026). They run by themselves on every pull request and on every push to `main`; the CI badge at the top shows the latest result.
+**1,090 automated tests** (17 December 2026). They run by themselves on every pull request and on every push to `main`; the CI badge at the top shows the latest result.
 
 | Check run automatically | What it catches |
 | --- | --- |
