@@ -18,13 +18,13 @@ Account numbers are removed.
 - `cloudwatch:GetMetricStatistics` (for the daily call limit)
 
 ## Guardrail (S2)
-`hakaku-guardrail`, status READY. One denied topic (`evading-the-law`), one prompt-attack filter (input strength HIGH, output none), two personal-data filters (phone, email) and two pattern filters (Malaysian IC, bank account number). Read from the live stack on 17 December 2026.
+`hakaku-guardrail`, status READY. One denied topic (`evading-the-law`), one prompt-attack filter (input strength HIGH, output none), two personal-data filters (phone, email) and two pattern filters (Malaysian IC, bank account number). Read from the live stack on 17 December 2026. [Console screenshot](s2-prompt-attack-filter.png); alarm email [subscription confirmed](o1-sns-confirmed.png).
 
 ## Sample log line (C5)
     {"event": "analysed", "area": "work", "low_confidence": false, "issue": "unfair_dismissal", "language": "en", "deadline_kind": "need_date", "deadline_status": "unknown", "simple_mode": false, "has_attachment": false, "consent": false, "ms": 7740, "in": 19825, "out": 1759, "model": "global.anthropic.claude-haiku-5-5"}
 
 ## Budget (C1)
-Changed on 17 December 2026 (the first version of this file said `hakaku-35usd`, USD 35). Now USD 20 monthly, credits excluded, actual-spend alerts at USD 10, 15 and 18 (50, 75 and 90%). Alert emails go only to verified recipients; one of two was verified when checked. Saved-budget screenshot: still to add.
+Changed on 17 December 2026 (the first version of this file said `hakaku-35usd`, USD 35). Now USD 20 monthly, credits excluded, actual-spend alerts at USD 10, 15 and 18 (50, 75 and 90%). Alert emails go only to verified recipients; one of two was verified when checked. [Saved-budget screenshot](c1-budget-alerts.png), 17 December: USD 15.72 of 20 spent; the budget still carries its old name.
 
 ## Live checks of the four mentor inputs
 | Input | Result |
