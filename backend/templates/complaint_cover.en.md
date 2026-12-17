@@ -1,20 +1,50 @@
 [NAME]
 [IC NUMBER]
 [ADDRESS]
+Tel: [PHONE]   Email: [EMAIL]
 
 [DATE]
 
-To: [OTHER PARTY]
+[AGENCY NAME]
+[OFFICE ADDRESS]
 
-Subject: Complaint
+?? Our ref: [YOUR REFERENCE]
 
-I wish to make a complaint about [OTHER PARTY].
+Dear Sir/Madam,
 
-What happened: [WHAT HAPPENED].
+RE: COMPLAINT ABOUT [OTHER PARTY] – [NAME]
 
-What I am asking for: [OUTCOME WANTED].
+I refer to the above matter.
 
-I attach copies of the documents I have: [DOCUMENTS LIST]. Please confirm in writing that you have received this complaint and tell me the next step.
+#. With due respect, I am writing to bring the following matter to your kind attention and to seek your assistance in resolving it.
+
+#. I am writing to make a complaint about [OTHER PARTY].
+
+#. What happened: [WHAT HAPPENED].
+
+?? #. I raised this matter with [PERSON CONTACTED] on [DATE RAISED]. To date, it has not been resolved and I have not received any written explanation.
+
+?? #. {FACTS}
+
+#. {LAW}
+
+#. I therefore respectfully request that you:
+   (a) look into this complaint and tell me the next step; and
+   (b) take the following action: [OUTCOME WANTED],
+   on or before [REPLY BY].
+
+#. Enclosed are copies of the following documents in support of this letter: [DOCUMENTS LIST].
+
+#. I would be most grateful if you could acknowledge receipt of this letter in writing. Should you require any further information or documents, please contact me at [PHONE] or [EMAIL], and I will gladly assist.
+
+Thank you for your time and kind consideration. I look forward to your favourable reply.
 
 Yours faithfully,
+
+
+............................
 [NAME]
+IC No.: [IC NUMBER]
+
+Enclosures: [DOCUMENTS LIST]
+?? cc: [CC]

@@ -42,7 +42,7 @@ class TestEvent(unittest.TestCase):
 
     def test_analysed_log_line_holds_no_user_text(self):
         today = datetime.date(2026, 12, 6)
-        ctx = {"lang": "en", "today": today, "exact": datetime.date(2026, 11, 20), "notice_end_date": "",
+        ctx = {"lang": "en", "area": "work", "today": today, "exact": datetime.date(2026, 11, 20), "notice_end_date": "",
                "simple_mode": True, "has_attachment": False}
         data = app.clean({"area": "work", "issue_type": "unfair_dismissal",
                           "triage": "SECRET-TEXT", "letter": "SECRET-TEXT",

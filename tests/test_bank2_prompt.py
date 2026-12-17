@@ -241,10 +241,10 @@ class TestLetterTemplates(unittest.TestCase):
         on_disk = {os.path.basename(p).rsplit(".", 2)[0] for p in glob.glob(os.path.join(ROOT, "backend", "templates", "*.md"))}
         self.assertEqual(on_disk, set(TEMPLATE_NAMES))
 
-    def test_the_instruction_carries_exactly_one_template(self):
+    def test_the_instruction_asks_for_one_paragraph_and_sends_no_template(self):
         text = letters.instruction("work", "I was fired", "en")
-        self.assertEqual(text.count("<template>"), 1)
-        self.assertIn("LETTER STRUCTURE", text)
+        self.assertIn("ONE paragraph", text)
+        self.assertNotIn("<template>", text)
 
 
 @unittest.skipIf(app is None, "boto3 not installed")
