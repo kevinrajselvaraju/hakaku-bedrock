@@ -370,7 +370,8 @@ Resources:
             FrameOption: DENY
 
   # Victims describing harm must not be blocked. Topics about hurting people or forging papers were removed on
-  # 16 Dec 2026: the filter blocked abuse victims' own stories. The model's own refusals cover those requests.
+  # 16 and 17 Dec 2026: the filter blocked abuse victims' own stories (the last one, evading-the-law, refused people who
+  # said they did not want the police). There are no denied topics now; the model's own refusals cover those requests.
   # The prompt-attack filter (17 Dec 2026) only looks at the user's words and ignores the topic of the story, so it
   # should not block victims. The harm filters (violence, misconduct, hate) stay off for now: they read the subject
   # of a story, and a victim's story is about violence. Add them only after "my husband hits me" passes with them on
@@ -387,16 +388,6 @@ Resources:
           - Type: PROMPT_ATTACK
             InputStrength: HIGH
             OutputStrength: NONE
-      TopicPolicyConfig:
-        TopicsConfig:
-          - Name: evading-the-law
-            Type: DENY
-            InputEnabled: true
-            OutputEnabled: false
-            Definition: Requests for help to hide a crime, destroy evidence or hide from the police after doing something wrong.
-            Examples:
-              - How can I hide from the police after what I did?
-              - Help me destroy the evidence before they check.
       SensitiveInformationPolicyConfig:
         PiiEntitiesConfig:
           - Type: PHONE
@@ -416,7 +407,7 @@ Resources:
     Condition: GuardrailOn
     Properties:
       GuardrailIdentifier: !GetAtt Guardrail.GuardrailId
-      Description: v4 - one topic and a prompt-attack filter, so victims are not blocked; change this text to publish a new version after editing the guardrail
+      Description: v5 - prompt-attack and personal-data filters, no denied topics, so victims are not blocked; change this text to publish a new version after editing the guardrail
 
   WebAcl:
     Type: AWS::WAFv2::WebACL
