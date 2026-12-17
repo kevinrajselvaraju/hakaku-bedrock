@@ -36,8 +36,8 @@ Also needed to pass: none.
 |---|---|---|---|---|---|
 | T1 | Must | Met | `app.py:33,52` 19 s timeout, one attempt; `t1-ai-unavailable.jpg` | - | same |
 | T2 | Must | Met | Live stage: 5 per second, burst 10; uploads tighter | - | same |
-| T3 | Must | Met | Tag `v1.1-lock` (0220d54, the live code); `README.md:282` steps | - | same |
-| T4 | Should | Met | `t4-use*.jpg`, 17 Dec 14:49-14:50, after the last deploy | - | improved |
+| T3 | Must | Met | Tag `v1.2-lock` (fa44fa2, the live code); `README.md:282` steps | - | same |
+| T4 | Should | Met | `t4-use*.jpg`, 17 Dec 15:23, after the last deploy | - | improved |
 
 ## Cost-controlled
 | ID | Level | Status | Evidence | Fix | Since last |
