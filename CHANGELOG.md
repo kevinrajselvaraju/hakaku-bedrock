@@ -1,28 +1,36 @@
 # What changed since 7 December
 
-**From** the version of 7 December, 16:18 ([`3604cb8`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/3604cb8)) **to** 16 December, 16:12 ([`bda0ba9`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/bda0ba9)). Times are Malaysia time.
-**Proof:** [see every changed line on GitHub](https://github.com/kevinrajselvaraju/hakaku-bedrock/compare/3604cb8...bda0ba9) · 16 merged pull requests · 38 commits · 75 files changed, 3323 insertions(+), 930 deletions(-)
+**From** the version of 7 December, 16:18 ([`3604cb8`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/3604cb8)) **to** 17 December, 01:10 ([`4877a98`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/4877a98), what is on `main`), plus the waiting screen and language fix of 17 December (section 10, [#234](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/234)). Times are Malaysia time.
+**Proof:** [see every changed line on GitHub](https://github.com/kevinrajselvaraju/hakaku-bedrock/compare/3604cb8...4877a98) · 33 merged pull requests · 104 commits · 141 files changed, 12494 insertions(+), 944 deletions(-)
 
 ## At a glance
-| | 7 December | 16 December |
-| --- | --- | --- |
-| Emergency numbers while typing | None | **999, 15999 and 997**, in four languages |
-| SOS button | None | **Call 999, or send your location** by WhatsApp or email |
-| AI models | Claude Haiku 4.5, backup Nova 2 Lite | **Claude Haiku 5.5**, then Nova 2 Lite, then GPT-6 Luna |
-| List-price cost per question (our measurement) | about US$0.022 | **about US$0.003** |
-| If a model declines a request | The backup model was asked | **No other model is asked** |
-| Over-long message | Cut without saying so | **Refused with a clear message** |
-| Server logs kept | 30 days | **7 days** |
-| Lambda memory (main function) | 512 MB | 1024 MB |
-| Alarm emails | Alarms emailed nobody | **Three alarms email the team** (test email received) |
-| Spending alert | None | **Budget USD 35**, alerts at 50, 75 and 90% |
-| Automated tests | 606 | **616** |
-| Evaluation, 63 cases: passed | 98.4% | 98.4% |
-| Evaluation: answers with a source | 100.0% | 98.3% |
-| Evaluation: average answer time | 8.8 s | 8.4 s |
-| Named version to roll back to | None | `v1.0-lock` |
+| | 7 December | 16 December | 17 December |
+| --- | --- | --- | --- |
+| Emergency numbers while typing | None | **999, 15999 and 997**, in four languages | 19 more phrasings caught |
+| Emergency numbers in Telegram | None | None | **Shown first** when the message calls for them |
+| SOS button | None | **Call 999, or send your location** by WhatsApp or email | same |
+| AI models | Claude Haiku 4.5, backup Nova 2 Lite | **Claude Haiku 5.5**, then Nova 2 Lite, then GPT-6 Luna | same |
+| List-price cost per question (our measurement) | about US$0.022 | **about US$0.003** | same |
+| If a model declines a request | The backup model was asked | **No other model is asked** | same |
+| Over-long message | Cut without saying so | **Refused with a clear message** | same |
+| Very deeply nested request | Could crash on Python 3.11 (the live function runs 3.12, which coped) | same | **Refused with HTTP 400 on every version** |
+| Answer the model packed into one field | Person told "blocked" | same | **Read back and shown** |
+| While waiting for an answer | Small spinner | same | **"Analysing" screen with four stages, a bar and Cancel** (section 10) |
+| Language changed after an answer | Only the page labels changed | same | **The answer is asked again in the new language** (section 10) |
+| Server logs kept | 30 days | **7 days** | same |
+| Lambda memory (main function) | 512 MB | 1024 MB | same |
+| Alarm emails | Alarms emailed nobody | **Three alarms email the team** (test email received) | same |
+| Spending alert | None | **Budget USD 35**, alerts at 50, 75 and 90% | same |
+| Privacy evidence | None | None | **Dated proof**, first live check passed 16 Dec 20:52 |
+| Automated tests | 606 | 616 | **849** |
+| Evaluation cases run on the real AI | 63 | 63 | **183** |
+| Evaluation: passed | 98.4% | 98.4% | 97.8% (179 of 183) |
+| Evaluation: answers with a source | 100.0% | 98.3% | 98.8% |
+| Evaluation: average answer time | 8.8 s | 8.4 s | 8.6 s (slowest 12.0 s) |
+| Human-scenario tests (stand-in AI, offline) | None | None | **58 scenarios** |
+| Named version to roll back to | None | `v1.0-lock` | `v1.0-lock` (now behind the live site) |
 
-The 2026-12-16 evaluation was run before that afternoon's last backend changes. Cost: [model-choice.md](docs/model-choice.md). Settings: [aws-settings.md](docs/evidence/aws-settings.md). Tests: [test-results.md](docs/evidence/test-results.md).
+The 17 December evaluation ran through the app's own handler on a laptop, **without the safety filter** that the live app uses. The 16 December evaluation was run before that afternoon's last backend changes. Cost: [model-choice.md](docs/model-choice.md). Settings: [aws-settings.md](docs/evidence/aws-settings.md). Tests: [test-results.md](docs/evidence/test-results.md).
 
 ## 1. Help when someone is in danger
 <img src="docs/changes/abuse.jpg" alt="Husband hits me: no warning on 7 December, 999 and 15999 on 16 December" width="620">
@@ -66,10 +74,37 @@ The 2026-12-16 evaluation was run before that afternoon's last backend changes. 
 - Server logs kept 7 days instead of 30 · [#211](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/211) · [`614fade`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/614fade) 16 Dec 15:34
 - Quick exit (added 16 December) erases the saved answer. The button was later removed for the SOS button; Esc three times still leaves the page · [#211](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/211) · [`d0a8d8b`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/d0a8d8b) 16 Dec 12:49, [`a181f08`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/a181f08) 16 Dec 15:27
 
+## 7. Steadier answers (17 December)
+- A very deeply nested request now gets HTTP 400 on every Python version. Before, it could crash the function on Python 3.11 (the live function runs 3.12, where it coped), which turned the main branch's checks red until this fix; five known gaps in the tests were closed · [#232](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/232) · [`68046b5`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/68046b5) 17 Dec 00:53
+- An answer the model packed into a single field is read back and shown, instead of telling the person it was "blocked". One rider question failed about 2 times in 5 before and answered 12 of 12 after · [#232](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/232) · [`33a5931`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/33a5931) 17 Dec 00:38
+- Telegram replies begin with the same emergency notes as the page (999, 15999, 997) when the message calls for them. Not yet tried on the live bot · [#232](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/232) · [`d2c17e4`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/d2c17e4) 17 Dec 00:40
+- The page shows the emergency box for 19 more phrasings it used to miss · [#223](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/223) · [`fe15682`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/fe15682) 16 Dec 21:06
+
+## 8. Proof you can check
+- **Privacy proof** with a dated history: what can store data, log retention, no Bedrock logging, a canary check · [#221](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/221) · [`bdbfa06`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/bdbfa06), [`9c7e74b`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/9c7e74b) 16 Dec 20:54. See [PRIVACY_PROOF.md](docs/PRIVACY_PROOF.md).
+- **58 human scenarios** (a person describing a real situation over one or more turns), run offline with a stand-in AI · [#219](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/219) · [`5bc2dba`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/5bc2dba) 16 Dec 20:31
+- **Evaluation grew from 63 to 183 cases**: 20 Chinese and Tamil cases · [#225](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/225) · [`caf8827`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/caf8827); 100 more · [#233](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/233) · [`a98e350`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/a98e350). The 183-case run passed 179. The four failures: two answers contain the word "guaranteed" (in the one we could reproduce, the answer says money back is **not** guaranteed, so the check is probably too blunt, not the answer), one Tamil answer had no source, one Tamil question was blocked. See [evals/report.md](evals/report.md).
+- **300 more cases are written and not yet run** on the AI: [#230](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/230) (100) and [#231](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/231) (200). They are not counted anywhere on the site.
+- The Transparency page no longer names the model or the run date (removed on purpose), and shows the slowest answer and results by language · [#225](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/225) · [`42a73e7`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/42a73e7) 16 Dec 21:55
+- Checklist review, baseline and before-and-after evidence · [#216](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/216), [#217](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/217)
+
+## 9. Specs for the next improvements (written, not built)
+Four Kiro specs, each with requirements, design and tasks: emergency help on every channel ([#218](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/218)), safe handoff ([#222](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/222), [#224](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/224)), input and output hardening ([#227](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/227)), rights-gap insights ([#228](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/228), [#229](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/229)), and the steering files ([#220](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/220)). **No task in them is ticked yet.**
+
+## 10. Waiting screen and language fix (17 December)
+- **A waiting screen that shows it is working.** The button changes to "Analysing…", the page scrolls to a blue and gold panel with two glowing rings, a four-stage track (reading, law check, deadline, writing), a progress bar, a tip and a **Cancel** button. In four languages. The old spinner shared its style with the grey placeholder blocks, so those looked broken; that is fixed and a test guards it. Motion is off for people who ask their device for less · [`590d23b`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/590d23b) [#234](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/234). The first version of this screen is live; the blue and gold design is on GitHub and **not yet deployed**
+- **Changing the language after an answer now changes the answer.** Before, only the page labels changed. Now the page asks again in the new language (one extra analysis, about US$0.003). Clicking languages quickly ends on the last one chosen with one extra call · [`590d23b`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/590d23b)
+
+## Still open on 17 December
+- The safety filter's "evading the law" topic blocks some people who say they do not want to involve the police (4 of 13 test messages, including a domestic violence victim). Rewording it did not help; the next test is removing it and measuring.
+- Web answers do not carry 999 from the server (only Telegram does); Legal Aid has no verified office in our data; no one-tap Quick exit button; the letter is still a short draft.
+- Chinese and Tamil text is machine-translated and not reviewed by a native speaker. No lawyer has reviewed the facts.
+
 ## Removed or changed on purpose
 - Two of the three guardrail topics, because they blocked victims describing what happened to them.
 - The on-screen quick-exit button, replaced by SOS. On a phone there is now no one-tap way to hide the page.
 - A budget resource in the template that this region does not support; the budget is set up separately.
+- The "Which AI model answers" section and the run date and model box on the Transparency page, so that the page does not look like a promise about one model.
 
 ## Complete history
 Every merge into `main` since the 7 December version, oldest first, with every commit in it.
@@ -208,9 +243,137 @@ Every merge into `main` since the 7 December version, oldest first, with every c
 | --- | --- | --- | --- |
 | [`be3847e`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/be3847e) | 16 Dec 16:11 | rajkevin111-cmd | New README screenshots |
 
+### 16 Dec 16:49 · Pull request [#216](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/216) · merge [`fe3c95d`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/fe3c95d)
+3 files changed, 289 insertions(+)
+
+| Commit | Time | Author | What it did |
+| --- | --- | --- | --- |
+| [`12b221d`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/12b221d) | 16 Dec 08:45 | Kiro Agent | Add course checklist review (19 items) and audit 09 |
+
+### 16 Dec 16:56 · Pull request [#217](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/217) · merge [`abf05d4`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/abf05d4)
+18 files changed, 308 insertions(+), 1 deletion(-)
+
+| Commit | Time | Author | What it did |
+| --- | --- | --- | --- |
+| [`77cdbe9`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/77cdbe9) | 16 Dec 16:32 | rajkevin111-cmd | Evidence: baseline of the first checklist review |
+| [`f5da008`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/f5da008) | 16 Dec 16:34 | rajkevin111-cmd | Evidence: test results with GitHub checks and evaluation screenshots |
+| [`5063555`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/5063555) | 16 Dec 16:37 | rajkevin111-cmd | Evidence: the same four situations before and after |
+| [`a4fec21`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/a4fec21) | 16 Dec 16:49 | rajkevin111-cmd | CHANGELOG: what changed since 7 December, with pictures, timestamps and links |
+| [`81fc5d5`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/81fc5d5) | 16 Dec 16:55 | rajkevin111-cmd | Repeat the three test uses after the last backend change, time on each picture |
+
+### 16 Dec 20:12 · Pull request [#218](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/218) · merge [`ce30c2e`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/ce30c2e)
+3 files changed, 597 insertions(+)
+
+| Commit | Time | Author | What it did |
+| --- | --- | --- | --- |
+| [`faf8ce6`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/faf8ce6) | 16 Dec 12:01 | Kiro Agent | Add Kiro spec: emergency help on every channel and an AI that holds up (Day 2 improvement) |
+
+### 16 Dec 20:37 · Pull request [#219](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/219) · merge [`3566730`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/3566730)
+9 files changed, 789 insertions(+)
+
+| Commit | Time | Author | What it did |
+| --- | --- | --- | --- |
+| [`5bc2dba`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/5bc2dba) | 16 Dec 20:31 | rajkevin111-cmd | Tests: real human scenarios (offline) and runner |
+
+### 16 Dec 20:42 · Pull request [#220](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/220) · merge [`5a4711b`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/5a4711b)
+3 files changed, 148 insertions(+)
+
+| Commit | Time | Author | What it did |
+| --- | --- | --- | --- |
+| [`ab624a8`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/ab624a8) | 16 Dec 12:40 | Kiro Agent | Add Kiro steering files: product, tech and structure |
+
+### 16 Dec 20:58 · Pull request [#221](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/221) · merge [`e9f8fbd`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/e9f8fbd)
+7 files changed, 714 insertions(+), 2 deletions(-)
+
+| Commit | Time | Author | What it did |
+| --- | --- | --- | --- |
+| [`bdbfa06`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/bdbfa06) | 16 Dec 20:44 | rajkevin111-cmd | C5: privacy proof with dated history |
+| [`9c7e74b`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/9c7e74b) | 16 Dec 20:54 | rajkevin111-cmd | C5: first live privacy check, passed |
+
+### 16 Dec 21:02 · Pull request [#222](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/222) · merge [`9f2b8e8`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/9f2b8e8)
+3 files changed, 596 insertions(+)
+
+| Commit | Time | Author | What it did |
+| --- | --- | --- | --- |
+| [`25ec7ed`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/25ec7ed) | 16 Dec 12:54 | Kiro Agent | Add Kiro spec: safe-handoff (Day 2 improvement, checklist O3) |
+
+### 16 Dec 21:47 · Pull request [#223](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/223) · merge [`28fa0bc`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/28fa0bc)
+3 files changed, 15 insertions(+), 11 deletions(-)
+
+| Commit | Time | Author | What it did |
+| --- | --- | --- | --- |
+| [`fe15682`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/fe15682) | 16 Dec 21:06 | rajkevin111-cmd | S2: show the emergency box for 19 phrasings the page missed |
+
+### 16 Dec 22:02 · Pull request [#224](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/224) · merge [`89bf2c7`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/89bf2c7)
+3 files changed, 548 insertions(+), 519 deletions(-)
+
+| Commit | Time | Author | What it did |
+| --- | --- | --- | --- |
+| [`9745fe1`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/9745fe1) | 16 Dec 13:50 | Kiro Agent | safe-handoff spec v2: rewrite to the R1 to R4 brief (draft for review) |
+
+### 16 Dec 22:26 · Pull request [#225](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/225) · merge [`bffb392`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/bffb392)
+9 files changed, 145 insertions(+), 191 deletions(-)
+
+| Commit | Time | Author | What it did |
+| --- | --- | --- | --- |
+| [`42a73e7`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/42a73e7) | 16 Dec 21:55 | rajkevin111-cmd | Remove the 'Which AI model answers' section from the Transparency page |
+| [`caf8827`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/caf8827) | 16 Dec 22:24 | rajkevin111-cmd | Add 20 Chinese and Tamil eval cases, publish the 83-case run, add two figures |
+
+### 16 Dec 22:28 · Pull request [#227](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/227) · merge [`6dc7989`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/6dc7989)
+3 files changed, 659 insertions(+)
+
+| Commit | Time | Author | What it did |
+| --- | --- | --- | --- |
+| [`5010ebc`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/5010ebc) | 16 Dec 14:18 | Kiro Agent | input-output-hardening spec: requirements, design, tasks (draft for review, no code) |
+| [`4f94753`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/4f94753) | 16 Dec 14:21 | Kiro Agent | input-output-hardening spec: record team decisions (16 Dec 2026) |
+
+### 16 Dec 22:36 · Pull request [#228](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/228) · merge [`1429ca7`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/1429ca7)
+3 files changed, 357 insertions(+)
+
+| Commit | Time | Author | What it did |
+| --- | --- | --- | --- |
+| [`71a75f6`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/71a75f6) | 16 Dec 14:30 | Kiro Agent | rights-gap-insights spec: requirements, design, tasks (draft for review, no code) |
+
+### 16 Dec 22:47 · Pull request [#229](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/229) · merge [`4ab6eec`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/4ab6eec)
+
+
+| Commit | Time | Author | What it did |
+| --- | --- | --- | --- |
+| [`054fdf5`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/054fdf5) | 16 Dec 14:30 | Kiro Agent | rights-gap-insights spec: requirements, design, tasks (draft for review, no code) |
+
+### 17 Dec 00:00 · Pull request [#230](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/230) · merge [`2b5b1e8`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/2b5b1e8)
+8 files changed, 1811 insertions(+), 2 deletions(-)
+
+| Commit | Time | Author | What it did |
+| --- | --- | --- | --- |
+| [`f7dc0ea`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/f7dc0ea) | 16 Dec 15:48 | Kiro Agent | Add about 620 offline test cases and 100 evaluated cases |
+
+### 17 Dec 00:46 · Pull request [#231](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/231) · merge [`1f3b2a8`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/1f3b2a8)
+10 files changed, 2610 insertions(+)
+
+| Commit | Time | Author | What it did |
+| --- | --- | --- | --- |
+| [`6e879b3`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/6e879b3) | 16 Dec 16:41 | Kiro Agent | Add about 950 more offline test cases and 200 more evaluated cases, serious and extreme first |
+
+### 17 Dec 00:57 · Pull request [#232](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/232) · merge [`27799ba`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/27799ba)
+7 files changed, 105 insertions(+), 8 deletions(-)
+
+| Commit | Time | Author | What it did |
+| --- | --- | --- | --- |
+| [`33a5931`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/33a5931) | 17 Dec 00:38 | rajkevin111-cmd | Read back an answer the model packed into one field, instead of telling the user it was blocked |
+| [`d2c17e4`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/d2c17e4) | 17 Dec 00:40 | rajkevin111-cmd | S2: Telegram replies show the page's emergency notes |
+| [`68046b5`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/68046b5) | 17 Dec 00:53 | rajkevin111-cmd | Return 400 for a very deeply nested request instead of crashing; drop the five known gaps it closes |
+
+### 17 Dec 01:10 · Pull request [#233](https://github.com/kevinrajselvaraju/hakaku-bedrock/pull/233) · merge [`4877a98`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/4877a98)
+5 files changed, 307 insertions(+), 107 deletions(-)
+
+| Commit | Time | Author | What it did |
+| --- | --- | --- | --- |
+| [`a98e350`](https://github.com/kevinrajselvaraju/hakaku-bedrock/commit/a98e350) | 17 Dec 01:07 | rajkevin111-cmd | Add 100 evaluation cases and publish the 183-case run |
+
 ## How to check this yourself
 ```
-git log --first-parent 3604cb8..bda0ba9
-git diff 3604cb8..bda0ba9
+git log --first-parent 3604cb8..4877a98
+git diff 3604cb8..4877a98
 ```
 The "7 December" pictures are that version's page code (3604cb8) run on a laptop at phone size on 16 December with the same input as the current version. They are not photographs taken on 7 December. Four commits dated 7 December (`a5ba70a` to `c451ca2`) were written that day but merged on 16 December, so they are listed here.
