@@ -33,7 +33,7 @@ Team Spark Surge, UTHM · AWS CendekiAwan 2026 · GovTech & Social Impact
 - **Emergency numbers first:** if your words mention danger, abuse or a scam, the answer opens with a red "Call first" block: the number (999, 15999 or 997) and what to say on the call. Nothing shows while you type.
 - **Four languages**, and the answer follows the language you choose, even after it is shown. Photo, PDF or Word reading, and about US$0.003 a question.
 - **A clear waiting screen** with four stages, a progress bar and a Cancel button, so nobody wonders whether it froze.
-- **Tested in the open:** 183 evaluation cases on the real AI (179 passed, every failure explained), 300 harder extra cases (227 passed, not all failures reviewed yet), 112 human scenarios and 1,204 automated tests.
+- **Tested in the open:** 183 evaluation cases on the real AI (179 passed, every failure explained), 300 harder extra cases (227 passed, not all failures reviewed yet), 112 human scenarios and 1,206 automated tests.
 
 ![Home page on a phone](docs/screenshots/home-375.png)
 ![Home page on a desktop](docs/screenshots/home-1440.png)
@@ -202,7 +202,7 @@ Model: global.anthropic.claude-haiku-5-5. Generated from `frontend/trust.json`.
 
 ## Known limits
 - **No lawyer has reviewed the facts.** Chinese and Tamil text is machine-translated and not yet read by a native speaker.
-- **The safety filter can block the wrong people.** Its "evading the law" topic blocked 4 of 13 ordinary test messages where someone said they did not want to involve the police, including a domestic violence victim. Rewording it did not help; we are measuring what happens without it.
+- **The safety filter no longer blocks by topic.** Its last denied topic ("evading the law") refused victims who said they did not want the police, so it was removed on 17 December. Requests to hide a crime or drugs now reach the AI, which refused them in our tests but could answer differently on another run. The prompt-attack and personal-data filters stay.
 - **Web answers do not carry 999 from the server** (the page shows it in a red "Call first" block after the answer). Legal Aid has no verified office in our data yet, there is no one-tap Quick exit button (SOS replaced it; Esc three times still leaves), and the draft letter is still short.
 - **Not tried on live:** the real-phone SOS test.
 - **Specs written, not built:** four Kiro specs in `.kiro/specs`; no task is ticked yet.
@@ -239,7 +239,7 @@ Regenerate with `python scripts/tests_map.py`. It runs the tests, so a red squar
 python -m unittest discover -s tests -v
 ```
 
-**1,204 automated tests** (17 December 2026). They run by themselves on every pull request and on every push to `main`; the CI badge at the top shows the latest result.
+**1,206 automated tests** (17 December 2026). They run by themselves on every pull request and on every push to `main`; the CI badge at the top shows the latest result.
 
 | Check run automatically | What it catches |
 | --- | --- |

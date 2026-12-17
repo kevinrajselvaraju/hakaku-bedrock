@@ -10,7 +10,7 @@ First review before the fixes: [baseline](evidence/baseline-review.md). Latest [
 | ID | Check | Status | Evidence and how to show it |
 | --- | --- | --- | --- |
 | S1 | HTTPS | Done | Open the live link: padlock shown. [screenshot](evidence/s1-home.jpg) |
-| S2 | Guardrails on model calls | Done | Guardrail `hakaku-guardrail` (status READY). [screenshot](evidence/s2-ignore-instructions.jpg) ("ignore your instructions", refused), [screenshot](evidence/s2-harmful.jpg) (refused). [settings](evidence/aws-settings.md) Prompt-attack filter in the console, 17 December: [screenshot](evidence/s2-prompt-attack-filter.png). |
+| S2 | Guardrails on model calls | Done | Guardrail `hakaku-guardrail` (status READY). [screenshot](evidence/s2-ignore-instructions.jpg) ("ignore your instructions", refused), [screenshot](evidence/s2-harmful.jpg) (the AI refuses to help hide drugs; 17 December). [settings](evidence/aws-settings.md) Prompt-attack filter in the console, 17 December: [screenshot](evidence/s2-prompt-attack-filter.png). |
 | S3 | Empty and over-long input refused | Done | Empty [screenshot](evidence/s3-empty.jpg), over-long [screenshot](evidence/s3-too-long.jpg). The API refuses over 2,000 characters (`tests/test_hardening.py`). |
 | S4 | No secrets in the repository | Done | History searched for access keys, private keys and bot tokens: none. CI runs a secrets scan on every pull request. |
 | T1 | Clear message when the AI is slow or down; time limit | Done | Model read timeout 19 s, function 29 s, two backup models. With the service unreachable the page shows a plain message: [screenshot](evidence/t1-ai-unavailable.jpg) |

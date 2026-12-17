@@ -14,11 +14,11 @@ The template uses the default tier without a cross-region profile. Limits to kno
 
 - The answer comes back as a tool call, and Guardrails do not check tool-call arguments
   ([Converse with guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-converse-api.html)).
-  The denied topics therefore apply to what the user sends, not to the answer.
+  The filters therefore apply to what the user sends, not to the answer. There are no denied topics since 17 December
+  2026: they refused abuse victims' own stories. Refusing harmful requests is left to the model's instructions.
 - **Contextual grounding is not enabled**: it checks response text, which for the same reason it would not see.
-- Not verified: how well the denied topics work in Malay, Chinese or Tamil, and whether a global model
-  profile works with this guardrail. Test both after deploying, including a victim's story
-  ("my husband hits me"), which must not be blocked.
+- Not verified: how well the prompt-attack filter works in Malay, Chinese or Tamil. A victim's story
+  ("my husband hits me") must not be blocked: test it after any change to the guardrail.
 - Do not turn on guardrail traces or Bedrock model invocation logging: both can keep the unmasked text.
 - **Prompt-attack filter (added 17 Dec 2026, not yet deployed):** input strength HIGH, no output setting. It reads only the
   words the code sends as `guardContent` (the user's own text), so an instruction hidden inside an uploaded photo may not be

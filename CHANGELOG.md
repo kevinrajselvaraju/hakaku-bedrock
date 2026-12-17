@@ -120,6 +120,9 @@ Four Kiro specs, each with requirements, design and tasks: emergency help on eve
 ## 16. Printing the letter on a phone (17 December)
 - The PDF button printed the whole web page on phones. It now opens the letter in its own small page and prints that, with two fallbacks (a hidden frame, then the old way). Not tested on a real phone yet.
 
+## 17. Abuse victims are no longer refused (17 December)
+- The filter's last denied topic, "evading the law", refused people who wrote that they did not want the police, including domestic violence victims. It is removed and live: five such messages are all answered. The prompt-attack and personal-data filters stay. Requests to hide a crime or drugs are now refused by the AI's instructions, not by the filter.
+
 ## Removed or changed on purpose
 - Two of the three guardrail topics, because they blocked victims describing what happened to them.
 - The on-screen quick-exit button, replaced by SOS. On a phone there is now no one-tap way to hide the page.
