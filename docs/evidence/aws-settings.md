@@ -2,6 +2,8 @@
 
 Account numbers are removed.
 
+**Out of date in two places (17 December 2026):** the `/telegram` path below was removed from the code on 17 December (the bot was never switched on), and the guardrail below has since gained a prompt-attack filter in `infra/template.yaml` that is live only after the next prod deploy. Read both settings again from the stack after that deploy and replace this file.
+
 ## Throttling (T2), API stage `prod`
 | Path | Requests a second | Burst |
 | --- | --- | --- |
