@@ -40,8 +40,17 @@ def backlog():
         return list(csv.DictReader(f))
 
 
+STATUTE = re.compile(r"\bAct \d+\b|\bA1\d{3}\b|\bP\.U\.\(A\)\s?\d+|\bss?\.\s?\d+[A-Z]?(?:[-–]\d+[A-Z]?)?|\bsections? \d+|\bRM ?\d[\d,]*")
+REPORT = os.path.join(ROOT, "docs", "KIRO_law_gaps_and_unverified.md")
+
+
+def repo_facts_text():
+    import glob
+    return "\n".join(open(p, encoding="utf-8").read() for p in glob.glob(os.path.join(ROOT, "backend", "facts", "*.md")))
+
+
 class TestBacklog(unittest.TestCase):
-    def test_every_row_is_complete_and_honest_about_what_was_confirmed(self):
+    def test_every_row_is_complete_and_marked_not_verified(self):
         rows = backlog()
         self.assertGreaterEqual(len(rows), 26)
         self.assertEqual(len({r["id"] for r in rows}), len(rows))
@@ -50,13 +59,35 @@ class TestBacklog(unittest.TestCase):
                 self.assertIn(r["priority"], {"P1", "P2", "P3"})
                 for key, value in r.items():
                     self.assertTrue(value.strip(), f"{r['id']} has an empty {key}")
-                self.assertIn("what I confirmed (not official text)", r)
-                self.assertNotIn("ss.?", " ".join(r.values()))
+                self.assertTrue(r["status"].startswith("NOT VERIFIED"))
 
-    def test_no_row_claims_to_be_verified(self):
+    def test_no_act_number_section_or_figure_that_is_not_already_in_the_verified_facts(self):
+        """The backlog and the report may name a law family but must not state a number, section or amount from outside the repo."""
+        known = repo_facts_text()
+        for path in (BACKLOG, REPORT):
+            with open(path, encoding="utf-8") as f:
+                text = f.read()
+            for token in sorted({m.group(0) for m in STATUTE.finditer(text)}):
+                with self.subTest(f"{os.path.basename(path)}: {token}"):
+                    self.assertIn(token, known, "this number or section is not in backend/facts: read the official text before using it")
+
+    def test_the_report_says_it_contains_no_verified_law(self):
+        with open(REPORT, encoding="utf-8") as f:
+            text = f.read()
+        self.assertIn("contains no verified law", text)
+        self.assertIn("HTTP 403", text)
+
+    def test_the_hit_counts_in_the_backlog_match_the_facts(self):
+        index = factsload.load_index()
         for r in backlog():
+            counted = list(r.values())[5]
             with self.subTest(r["id"]):
-                self.assertNotRegex(" ".join(r.values()).lower(), r"\bverified from the official text\b|\bofficially verified\b")
+                if counted.startswith("none"):
+                    continue
+                ids = re.findall(r"\b[A-Z]{2,5}-\d+\b", counted)
+                self.assertTrue(ids)
+                for fact_id in ids:
+                    self.assertIn(fact_id, index)
 
 
 class TestGapCases(unittest.TestCase):
