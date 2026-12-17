@@ -1,8 +1,8 @@
-# AWS settings read from the live stack, 16 December 2026
+# AWS settings read from the live stack, 16 and 17 December 2026
 
 Account numbers are removed.
 
-**Out of date in two places (17 December 2026):** the `/telegram` path below was removed from the code on 17 December (the bot was never switched on), and the guardrail below has since gained a prompt-attack filter in `infra/template.yaml` that is live only after the next prod deploy. Read both settings again from the stack after that deploy and replace this file.
+**Refreshed on 17 December 2026 after the production deploy:** the throttling and guardrail sections below were read again from the live stack. The rest of this file is from 16 December.
 
 ## Throttling (T2), API stage `prod`
 | Path | Requests a second | Burst |
@@ -10,7 +10,6 @@ Account numbers are removed.
 | all | 5 | 10 |
 | /extract POST | 1 | 3 |
 | /followup POST | 2 | 5 |
-| /telegram POST | 1 | 3 |
 
 ## Function permissions (S5)
 - `AWSLambdaBasicExecutionRole` (write logs)
@@ -19,7 +18,7 @@ Account numbers are removed.
 - `cloudwatch:GetMetricStatistics` (for the daily call limit)
 
 ## Guardrail (S2)
-`hakaku-guardrail`, status READY, one denied topic (`evading-the-law`) and two personal-data filters.
+`hakaku-guardrail`, status READY. One denied topic (`evading-the-law`), one prompt-attack filter (input strength HIGH, output none), two personal-data filters (phone, email) and two pattern filters (Malaysian IC, bank account number). Read from the live stack on 17 December 2026.
 
 ## Sample log line (C5)
     {"event": "analysed", "area": "work", "low_confidence": false, "issue": "unfair_dismissal", "language": "en", "deadline_kind": "need_date", "deadline_status": "unknown", "simple_mode": false, "has_attachment": false, "consent": false, "ms": 7740, "in": 19825, "out": 1759, "model": "global.anthropic.claude-haiku-5-5"}
