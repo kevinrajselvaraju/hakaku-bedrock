@@ -194,6 +194,12 @@ class TestPrompt(unittest.TestCase):
     def test_the_prompt_is_the_same_every_time(self):
         self.assertEqual(app.system_prompt("en", TODAY, ["legal_aid", "tenancy"]), app.system_prompt("en", TODAY, ["legal_aid", "tenancy"]))
 
+    def test_the_reply_language_follows_the_story_so_a_story_in_english_is_still_answered_in_the_chosen_language(self):
+        for lang, name in (("ms", "Bahasa Malaysia"), ("zh", "Simplified Chinese"), ("ta", "Tamil")):
+            msg = app.user_message("I was fired", "work", "", "", lang)
+            self.assertIn(f"Reply language: {name}.", msg)
+            self.assertGreater(msg.index("Reply language"), msg.index("</situation>"))
+
     def test_the_user_message_wraps_the_story_in_a_data_tag(self):
         msg = app.user_message("I was fired", "work", "today", "2026-12-05")
         self.assertIn("<situation>\nI was fired\n</situation>", msg)
