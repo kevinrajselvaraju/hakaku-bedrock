@@ -371,6 +371,10 @@ Resources:
 
   # Victims describing harm must not be blocked. Topics about hurting people or forging papers were removed on
   # 16 Dec 2026: the filter blocked abuse victims' own stories. The model's own refusals cover those requests.
+  # The prompt-attack filter (17 Dec 2026) only looks at the user's words and ignores the topic of the story, so it
+  # should not block victims. The harm filters (violence, misconduct, hate) stay off for now: they read the subject
+  # of a story, and a victim's story is about violence. Add them only after "my husband hits me" passes with them on
+  # (.kiro/specs/emergency-and-ai-safety, R9.3). A prompt-attack filter allows no output setting, so it is NONE.
   Guardrail:
     Type: AWS::Bedrock::Guardrail
     Condition: GuardrailOn
@@ -378,6 +382,11 @@ Resources:
       Name: !Sub ${AWS::StackName}-guardrail
       BlockedInputMessaging: We cannot help with this request. Contact Legal Aid (Jabatan Bantuan Guaman).
       BlockedOutputsMessaging: We cannot help with this request. Contact Legal Aid (Jabatan Bantuan Guaman).
+      ContentPolicyConfig:
+        FiltersConfig:
+          - Type: PROMPT_ATTACK
+            InputStrength: HIGH
+            OutputStrength: NONE
       TopicPolicyConfig:
         TopicsConfig:
           - Name: evading-the-law
@@ -407,7 +416,7 @@ Resources:
     Condition: GuardrailOn
     Properties:
       GuardrailIdentifier: !GetAtt Guardrail.GuardrailId
-      Description: v3 - one topic only, so victims are not blocked; change this text to publish a new version after editing the guardrail
+      Description: v4 - one topic and a prompt-attack filter, so victims are not blocked; change this text to publish a new version after editing the guardrail
 
   WebAcl:
     Type: AWS::WAFv2::WebACL

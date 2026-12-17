@@ -260,7 +260,7 @@ See `.github/workflows/ci.yml`.
 5. Run `python tools/build_learn.py` and `python tools/build_law_index.py` and commit what they change.
 
 ## Deploy
-1. Get an active lease on aws-sandbox.eliteacademy.id and sign in with your SSO login. **Never create IAM users or access keys. Never commit credentials.**
+1. Get an active lease on aws-sandbox.eliteacademy.id and sign in with your SSO login. **Never create IAM users or access keys. Never commit credentials.** The sign-in is short-lived and the sandbox lease, with the access it gives, ends about 2 January 2027.
 2. Get short-lived SSO credentials into your shell. You also need the AWS CLI and Python.
 3. **Deploy to staging** (stack `hakaku-staging`, with its own site and API):
    - Windows: `./deploy.ps1 -Stage staging`

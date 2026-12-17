@@ -41,7 +41,12 @@ fi
 aws cloudformation package --region "$REGION" --template-file "$ROOT/infra/template.yaml" --s3-bucket "$ARTIFACTS" --output-template-file "$ROOT/infra/packaged.yaml"
 
 PARAMS=("EnableStreaming=$STREAMING" "EnableWaf=$WAF" "EnableGuardrail=$GUARDRAIL")
-if [ -n "$ALERT_EMAIL" ]; then PARAMS+=("AlertEmail=$ALERT_EMAIL"); fi
+if [ -n "$ALERT_EMAIL" ]; then
+  PARAMS+=("AlertEmail=$ALERT_EMAIL")
+elif [ "$STAGE" = prod ]; then
+  # A redeploy keeps the address from the last deploy. A stack that never had one sends no alarm emails (checklist O1).
+  echo "WARNING: no --alert-email given. Alarm emails go only to the address from an earlier deploy; if there was none, nobody is warned." >&2
+fi
 
 deploy() {
   aws cloudformation deploy --region "$REGION" --template-file "$ROOT/infra/packaged.yaml" --stack-name "$STACK" \
