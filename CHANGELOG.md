@@ -109,10 +109,13 @@ Four Kiro specs, each with requirements, design and tasks: emergency help on eve
 - The live app refused everyone for a while: it had reached its limit of 200 calls in 24 hours. The limit is now 600.
 
 ## 13. Telegram bot removed (17 December)
-- The Telegram bot was never switched on (no token was set up and it had no calls), so its code, webhook, settings, privacy-page section, 6 scenarios and tests are gone. Counts are now **112 human scenarios** (107 of 118 turns passed) and **1,077 automated tests** by the end of the day. Earlier entries below still describe it as it was.
+- The Telegram bot was never switched on (no token was set up and it had no calls), so its code, webhook, settings, privacy-page section, 6 scenarios and tests are gone. Counts are now **112 human scenarios** (107 of 118 turns passed) and **1,094 automated tests** by the end of the day. Earlier entries below still describe it as it was.
 
 ## 14. The 300 extra cases, run (17 December)
 - Run with the live safety filter: **227 of 300 passed (76%)**, against 179 of 183 on the main set. Shown separately on the Trust page and in the README. Not all failures are reviewed.
+
+## 15. Emergency numbers move to after the answer (17 December)
+- The 999, 15999 and 997 boxes no longer appear while someone types. After they press the button, if their words match the emergency word lists, a red "Call first" block at the top of the deadline card shows the number and what to say on the call, in four languages (zh and ta machine-translated). The words are still checked only on the page.
 
 ## Removed or changed on purpose
 - Two of the three guardrail topics, because they blocked victims describing what happened to them.

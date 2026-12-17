@@ -30,10 +30,10 @@ Team Spark Surge, UTHM · AWS CendekiAwan 2026 · GovTech & Social Impact
 - **Every right cites a verified source**, and unknown citations are dropped in code.
 - **Keeps answering if a model fails:** Claude Haiku 5.5, then Amazon Nova 2 Lite, then GPT-6 Luna.
 - **SOS button:** call 999, or send your location by WhatsApp or email. Nothing is sent to our server.
-- **Emergency numbers first:** 999, 15999 and 997 appear while you type.
+- **Emergency numbers first:** if your words mention danger, abuse or a scam, the answer opens with a red "Call first" block: the number (999, 15999 or 997) and what to say on the call. Nothing shows while you type.
 - **Four languages**, and the answer follows the language you choose, even after it is shown. Photo, PDF or Word reading, and about US$0.003 a question.
 - **A clear waiting screen** with four stages, a progress bar and a Cancel button, so nobody wonders whether it froze.
-- **Tested in the open:** 183 evaluation cases on the real AI (179 passed, every failure explained), 300 harder extra cases (227 passed, not all failures reviewed yet), 112 human scenarios and 1,077 automated tests.
+- **Tested in the open:** 183 evaluation cases on the real AI (179 passed, every failure explained), 300 harder extra cases (227 passed, not all failures reviewed yet), 112 human scenarios and 1,094 automated tests.
 
 ![Home page on a phone](docs/screenshots/home-375.png)
 ![Home page on a desktop](docs/screenshots/home-1440.png)
@@ -97,7 +97,7 @@ Open http://localhost:8123 and tap one of the 11 examples. Recorded answers exis
 | Offline demo | recorded sample answers for the 11 examples in English and Malay, shown with a badge when the service cannot answer (see `docs/LEASE.md`). Their case dates move to today, so the letter and the deadline match the example's date. |
 | Trust, privacy and usage pages | the latest test numbers, the privacy page with its proof, and an anonymous usage count page. |
 | SOS button | call 999, or a ready WhatsApp or email message with your location, kept up to date while open. You press send. |
-| Emergency numbers | 999, 15999 (Talian Kasih) and 997 (scams) appear while you type. |
+| Emergency numbers | after you press the button, a red "Call first" block at the top of the deadline card shows 999, 15999 (Talian Kasih) or 997 (scams) with what to say on the call. |
 | Waiting screen | while the answer is made: an "Analysing" button, four stages (reading, law check, deadline, writing), a progress bar, a tip and **Cancel**. Motion is off if your device asks for less. |
 | Language switch | change the language after an answer and the answer is asked again in the new language (one extra analysis). |
 | Installable | web app with a cached shell for weak signal. |
@@ -203,7 +203,7 @@ Model: global.anthropic.claude-haiku-5-5. Generated from `frontend/trust.json`.
 ## Known limits
 - **No lawyer has reviewed the facts.** Chinese and Tamil text is machine-translated and not yet read by a native speaker.
 - **The safety filter can block the wrong people.** Its "evading the law" topic blocked 4 of 13 ordinary test messages where someone said they did not want to involve the police, including a domestic violence victim. Rewording it did not help; we are measuring what happens without it.
-- **Web answers do not carry 999 from the server** (the page shows it while typing). Legal Aid has no verified office in our data yet, there is no one-tap Quick exit button (SOS replaced it; Esc three times still leaves), and the draft letter is still short.
+- **Web answers do not carry 999 from the server** (the page shows it in a red "Call first" block after the answer). Legal Aid has no verified office in our data yet, there is no one-tap Quick exit button (SOS replaced it; Esc three times still leaves), and the draft letter is still short.
 - **Not tried on live:** the real-phone SOS test.
 - **Specs written, not built:** four Kiro specs in `.kiro/specs`; no task is ticked yet.
 
@@ -239,7 +239,7 @@ Regenerate with `python scripts/tests_map.py`. It runs the tests, so a red squar
 python -m unittest discover -s tests -v
 ```
 
-**1,077 automated tests** (17 December 2026). They run by themselves on every pull request and on every push to `main`; the CI badge at the top shows the latest result.
+**1,094 automated tests** (17 December 2026). They run by themselves on every pull request and on every push to `main`; the CI badge at the top shows the latest result.
 
 | Check run automatically | What it catches |
 | --- | --- |
