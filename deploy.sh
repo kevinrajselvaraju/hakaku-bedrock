@@ -40,7 +40,7 @@ fi
 
 aws cloudformation package --region "$REGION" --template-file "$ROOT/infra/template.yaml" --s3-bucket "$ARTIFACTS" --output-template-file "$ROOT/infra/packaged.yaml"
 
-PARAMS=("EnableStreaming=$STREAMING" "EnableWaf=$WAF" "EnableGuardrail=$GUARDRAIL")
+PARAMS=("EnableStreaming=$STREAMING" "EnableWaf=$WAF" "EnableGuardrail=$GUARDRAIL" "DailyCallLimit=600")
 if [ -n "$ALERT_EMAIL" ]; then
   PARAMS+=("AlertEmail=$ALERT_EMAIL")
 elif [ "$STAGE" = prod ]; then

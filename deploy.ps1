@@ -27,7 +27,8 @@ aws cloudformation package --region $Region --template-file "$Root\infra\templat
 $Params = @(
   "EnableStreaming=$($Streaming.IsPresent.ToString().ToLower())",
   "EnableWaf=$((-not $NoWaf.IsPresent).ToString().ToLower())",
-  "EnableGuardrail=$((-not $NoGuardrail.IsPresent).ToString().ToLower())"
+  "EnableGuardrail=$((-not $NoGuardrail.IsPresent).ToString().ToLower())",
+  "DailyCallLimit=600"
 )
 # A redeploy keeps the values a stack already has, so the model is named each time.
 $Params += "ModelId=global.anthropic.claude-haiku-5-5"
